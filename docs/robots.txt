@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tahasolution9.github.io/taha-solution-development-portfolio/sitemap.xml

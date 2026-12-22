@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FleetPulse — Logistics Dashboard (Laravel Sample)</title>
-<link rel="stylesheet" href="../shared.css">
-<style>:root{--bg:#fdf3ee;--panel:#ffffff;--ink:#2b1a12;--muted:#7d665a;--accent:#e4572e;--line:#f0ddd2}</style>
+<link rel="stylesheet" href="../shared.css?v=20261222-6">
+<style>:root{--bg:#EEF3FB;--panel:#ffffff;--ink:#0B1220;--muted:#51637A;--accent:#2563EB;--line:#D8E2F2}</style>
 </head><body>
 <header class="topbar">
   <div class="logo">Fleet<span>Pulse</span><span class="sample-tag">SAMPLE · LARAVEL</span></div>
@@ -150,7 +150,7 @@ function renderAlerts(){
  var delayed=shipments.filter(function(s){return s.status==="Delayed"});
  var pending=shipments.filter(function(s){return s.status==="Pending"});
  var html=delayed.map(function(s){return '<div class="card" style="margin-bottom:.8rem;border-left:6px solid #dc2626">🚨 <strong>'+s.id+"</strong> delayed on "+s.from+" → "+s.to+"</div>"}).join("")+
-  pending.map(function(s){return '<div class="card" style="margin-bottom:.8rem;border-left:6px solid #f59e0b">⏳ <strong>'+s.id+"</strong> is pending driver assignment ("+s.from+" → "+s.to+")</div>"}).join("");
+  pending.map(function(s){return '<div class="card" style="margin-bottom:.8rem;border-left:6px solid #3978FF">⏳ <strong>'+s.id+"</strong> is pending driver assignment ("+s.from+" → "+s.to+")</div>"}).join("");
  $("alert-list").innerHTML=html||'<p class="empty">No alerts right now.</p>';
 }
 function renderDrivers(){

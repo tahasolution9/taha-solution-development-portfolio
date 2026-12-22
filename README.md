@@ -1,8 +1,24 @@
 # Taha Solutions — Development Portfolio
 
+**Technology. Innovation. Growth.**
+
 A development portfolio by **Taha Solutions** (Lahore): web development across
 PHP, Laravel, Django and Full Stack, plus WordPress, Shopify, Webflow, UI/UX
 and QA / software testing (3 years of experience).
+
+Live site: https://tahasolution9.github.io/taha-solution-development-portfolio/
+
+The site follows the Taha Solutions Website Improvement Plan: a clear hero
+("We Build Digital Solutions That Move Businesses Forward") with Get a Free
+Quote / Explore Our Work calls to action, full navigation (Home, Services,
+Industries, Portfolio, About, Process, Insights, FAQ, Contact), industries
+demonstrated by the sample builds, structured case studies, an About teaser plus a separate
+intro page (`docs/about.html`) for Tanseer Nasir, Founder & CEO of Taha Solutions, a
+Why-Choose section, a 5-stage process with client deliverables, FAQs, a
+quote-enquiry form (validates locally and generates a copy-ready summary —
+no data is sent or stored), an Insights page with original articles, and
+individual pages for key services. The Taha Solutions logo is embedded as an
+optimised data URI so the site stays fully static.
 
 > **Every project in this repository is a fictional sample/concept build**
 > created from scratch for this portfolio. No client work, client names,
@@ -123,8 +139,15 @@ live sample demos above where one exists.
 
 ```
 docs/                    Portfolio website (GitHub Pages root)
-  index.html             The Two-Door Studio
-  assets/                Styles + mode-switch logic
+  index.html             Home: hero, Studio Rooms, industries, case studies,
+                         about, process, insights teaser, FAQ, quote form
+  about.html             Personal introduction — Tanseer Nasir, Founder & CEO of Taha Solutions
+  insights.html          Original articles (QA, speed, choosing a stack)
+  services/              Individual service pages (PHP, Laravel, Django,
+                         Full Stack, WordPress, Shopify, Webflow, QA,
+                         UI/UX, Logo & Graphic Design)
+  sitemap.xml, robots.txt
+  assets/                Styles + mode-switch / rooms / form logic
   demos/                 Interactive demo for each sample project
 projects/                Backend code for each sample project
   mediqueue-php/         PHP: PDO, services, front controller

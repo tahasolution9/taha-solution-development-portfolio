@@ -4,7 +4,7 @@
 
   /* ---------- Studio Rooms data ----------
      Service titles are taken exactly from Taha's Guru profile snapshot
-     (2026-12-22). QA Testing is added on top: 3 years of QA experience,
+     (2026-12-22). QA Testing is added on top as a dedicated service;
      it simply was not listed as a Guru service yet.
      Fields: [category, icon, title, lounge benefit, workshop tools,
               [3 tags], deliverables, proof link or null] */
@@ -263,13 +263,28 @@
       ["Market research", "Data extraction", "Veterinary"],
       "Research findings · Extracted datasets · Organised reports", null],
 
-    /* ---- QA Testing (added: 3 years of QA experience) ---- */
+    /* ---- QA Testing (dedicated service) ---- */
     ["qa", "check", "QA / Software Testing",
-      "3 years of testing experience: I find the bugs before your users do, on real devices.",
+      "We find the bugs before your users do — tested on real devices, reported with clear steps to reproduce.",
       "Functional & regression testing · Cross-device (Windows, Android, iPhone, Mac) · Bug reports with repro steps",
-      ["3 years experience", "Web & mobile", "Bug reports"],
+      ["Real devices", "Web & mobile", "Bug reports"],
       "Test execution · Detailed bug reports · Regression checks · Release-readiness summary", null]
   ];
+
+  var SERVICE_PAGES = {
+    "PHP Website Design & Development": "php-website-development",
+    "Laravel Web Development": "laravel-development",
+    "Django Web Development": "django-development",
+    "Full Stack Web Development": "full-stack-development",
+    "WordPress Website Development": "wordpress-development",
+    "Shopify Store Design & Development": "shopify-store-development",
+    "Webflow Website Design & Development": "webflow-development",
+    "QA / Software Testing": "qa-software-testing",
+    "Modern UI/UX Design": "ui-ux-design",
+    "Figma UI/UX Design & Prototyping": "ui-ux-design",
+    "Modern Minimalist Logo Design": "logo-graphic-design",
+    "Creative Graphic Designer | Logos, Brand": "logo-graphic-design"
+  };
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -323,6 +338,7 @@
     var tags = s[5].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
     var deliver = s[6].split(" · ").map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("");
     var proof = s[7] ? '<a class="svc-proof" href="' + esc(s[7][0]) + '">' + esc(s[7][1]) + " →</a>" : "";
+    var page = SERVICE_PAGES[s[2]] ? '<a class="svc-proof" href="services/' + SERVICE_PAGES[s[2]] + '.html">Service page →</a>' : "";
     return '<article class="service" data-room="' + s[0] + '">' +
       '<div class="svc-top"><span class="svc-icon">' + icon(s[1]) + "</span>" +
       '<span class="svc-room">' + esc(catLabel(s[0])) + "</span></div>" +
@@ -333,7 +349,7 @@
       '<div class="svc-actions">' +
         '<button type="button" class="svc-toggle" aria-expanded="false" aria-controls="' + detailId + '">' +
           '<span class="only-lounge">What you get</span><span class="only-workshop">Deliverables</span>' +
-          '<span class="svc-chevron" aria-hidden="true">▾</span></button>' + proof +
+          '<span class="svc-chevron" aria-hidden="true">▾</span></button>' + page + proof +
       "</div>" +
       '<div class="svc-detail" id="' + detailId + '" hidden>' +
         '<p class="svc-detail-head only-lounge">What you receive:</p>' +
@@ -419,10 +435,8 @@
   var btnW = document.getElementById("btn-workshop");
   function setMode(mode) {
     document.body.dataset.mode = mode;
-    btnL.classList.toggle("active", mode === "lounge");
-    btnW.classList.toggle("active", mode === "workshop");
-    btnL.setAttribute("aria-pressed", mode === "lounge");
-    btnW.setAttribute("aria-pressed", mode === "workshop");
+    if (btnL) { btnL.classList.toggle("active", mode === "lounge"); btnL.setAttribute("aria-pressed", mode === "lounge"); }
+    if (btnW) { btnW.classList.toggle("active", mode === "workshop"); btnW.setAttribute("aria-pressed", mode === "workshop"); }
     if (searchEl) {
       searchEl.placeholder = mode === "workshop"
         ? "Search stack or service — e.g. Laravel, Figma, scraping…"
@@ -430,9 +444,113 @@
     }
     try { localStorage.setItem("ts-mode", mode); } catch (e) {}
   }
-  btnL.addEventListener("click", function () { setMode("lounge"); });
-  btnW.addEventListener("click", function () { setMode("workshop"); });
+  if (btnL) btnL.addEventListener("click", function () { setMode("lounge"); });
+  if (btnW) btnW.addEventListener("click", function () { setMode("workshop"); });
   var params = new URLSearchParams(location.search);
   var initial = params.get("mode") || (function () { try { return localStorage.getItem("ts-mode"); } catch (e) { return null; } })();
   if (initial === "workshop" || initial === "lounge") setMode(initial);
+
+  /* ---------- Generic expanders (case studies, FAQs) ---------- */
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".expander") : null;
+    if (!btn) return;
+    var panel = document.getElementById(btn.getAttribute("aria-controls"));
+    var open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    if (panel) panel.hidden = open;
+  });
+
+  /* ---------- Footer year ---------- */
+  var yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+  /* ---------- Quote form: validate + generate copy-ready enquiry ---------- */
+  var form = document.getElementById("quote-form");
+  if (form) {
+    var svcSelect = document.getElementById("q-service");
+    if (svcSelect) {
+      CATEGORIES.forEach(function (c) {
+        var group = document.createElement("optgroup");
+        group.label = c[1];
+        SERVICES.filter(function (s) { return s[0] === c[0]; }).forEach(function (s) {
+          var opt = document.createElement("option");
+          opt.value = s[2]; opt.textContent = s[2];
+          group.appendChild(opt);
+        });
+        svcSelect.appendChild(group);
+      });
+      var other = document.createElement("option");
+      other.value = "Something else / not sure yet";
+      other.textContent = "Something else / not sure yet";
+      svcSelect.appendChild(other);
+    }
+    function fieldError(id, bad) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = !bad;
+      return !bad;
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = document.getElementById("q-name").value.trim();
+      var email = document.getElementById("q-email").value.trim();
+      var service = svcSelect ? svcSelect.value : "";
+      var budget = document.getElementById("q-budget").value;
+      var timeline = document.getElementById("q-timeline").value;
+      var desc = document.getElementById("q-desc").value.trim();
+      var ok = true;
+      ok = fieldError("err-name", name.length < 2) && ok;
+      ok = fieldError("err-email", !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+      ok = fieldError("err-service", !service) && ok;
+      ok = fieldError("err-desc", desc.length < 10) && ok;
+      var result = document.getElementById("quote-result");
+      if (!ok) { if (result) result.hidden = true; return; }
+      var lines = [
+        "Hello Taha Solutions, I'd like a free quote.",
+        "",
+        "Name: " + name,
+        "Email: " + email,
+        "Service needed: " + service
+      ];
+      if (budget) lines.push("Budget range: " + budget);
+      if (timeline) lines.push("Timeline: " + timeline);
+      lines.push("", "Project description:", desc, "", "Sent via the Taha Solutions website enquiry form.");
+      document.getElementById("quote-summary").value = lines.join("\n");
+      if (result) { result.hidden = false; result.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    });
+    var copyBtn = document.getElementById("quote-copy");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var ta = document.getElementById("quote-summary");
+        var status = document.getElementById("quote-copy-status");
+        function done(msg) { if (status) status.textContent = msg; }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(ta.value).then(function () { done("Copied — paste it into your Guru message."); },
+            function () { ta.select(); done("Selected — press Ctrl/Cmd+C to copy."); });
+        } else {
+          ta.focus(); ta.select();
+          var copied = false;
+          try { copied = document.execCommand("copy"); } catch (err) {}
+          done(copied ? "Copied — paste it into your Guru message." : "Selected — press Ctrl/Cmd+C to copy.");
+        }
+      });
+    }
+
+    function sendEnquiry(channel) {
+      form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
+      var result = document.getElementById("quote-result");
+      if (!result || result.hidden) return;
+      var text = document.getElementById("quote-summary").value;
+      if (channel === "whatsapp") {
+        window.open("https://wa.me/923241016136?text=" + encodeURIComponent(text), "_blank", "noopener");
+      } else {
+        var service = svcSelect ? svcSelect.value : "";
+        window.location.href = "mailto:tahasolutions9@gmail.com?subject=" +
+          encodeURIComponent("Quote request — " + service) + "&body=" + encodeURIComponent(text);
+      }
+    }
+    var waBtn = document.getElementById("quote-whatsapp");
+    if (waBtn) waBtn.addEventListener("click", function () { sendEnquiry("whatsapp"); });
+    var emBtn = document.getElementById("quote-email");
+    if (emBtn) emBtn.addEventListener("click", function () { sendEnquiry("email"); });
+  }
 })();
