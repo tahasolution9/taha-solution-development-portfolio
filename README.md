@@ -164,4 +164,4 @@ server, e.g. `python3 -m http.server` from the repository root, then open
 
 ## Contact
 
-Available for freelance projects via Guru — search **Taha Solutions**.
+Available for freelance projects via Guru — [Taha Solutions on Guru.com](https://www.guru.com/freelancers/taha-solutions).
