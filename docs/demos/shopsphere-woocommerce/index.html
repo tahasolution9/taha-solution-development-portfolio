@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRi4OAABXRUJQVlA4ICIOAACQPgCdASqAAIAAPjEUiEKiISEVys8EIAMEswBlHRK/jOvg632j8mfZ3rf9a++fO2nX69f0n9m/IX4E/4D2dfdV7gH6S/5b7ce6x+KvsA/ln9g/3/+D96r+0+qL9hvYA/sX92///YH/qr7EHleftv8JH7ifsv7Rn/muxXTI+svYn9y+jhEm7K/wP9V/Z7lL4AX41/Lf77+UX5dc4oAL6s/6n8p/6X8cfynmN4gH6k/3z8o+bYoB/yr+p/7r+1/kB8jH/B/qfyq9zH0b/1PcM/l39Z/3P92/en/I/Nl7DvRP/bRTtPbk2Vv/92I++Ntxqr8X61qjI7R1op66KE7DyLfLCSiOCDvyUALVt54BZRncrrn6U231Fdi2esOORXNeYZpDojLvhAvfbpNn9iSTbnaYTZ5u1KR2nR+qaWzqdpKBoW2xwg6MTUuALpjCF01koxteK3vYoi74ZYk/FoO7IW9W58JQPjzKLJu3J0MRoaCtjM0UgQ2m3Dcmwl9Z+fYmVXX/uz91YpTtKwBODhLKkZ4f+kGhYBcnucfTZn7DsD9t5h69ATx1AzrEARy526xZDP1ynssqVJ6/z5k8VEDQou0NnIjl2dGd4WjbueU1KXQBhdpSxw7CNV5KWmpf43mUH6qc+lEO/C6IaJtyWnH59xS3tARKV8WC637glbu3wAD+/toM4v8n2ucqSd77paRb1L8FBPSpQbfMfeApwmJS1gO3qJRnBAs5rqW3taZfMS6PJe3PPp5xZ7EWOo7gVZsKfMF7MCqoLZgD4EW40pIAqKzsFlfp6EOvuFge3QVf/uJtZ0iKcYGtFF/6GqwannQzqHxvQUdbHKBwW7hMIORjEI9B5kgPyWct8mYiKgTycVPKyhH3OPQVsRgIsuHR5hiaF6Mv+UvTXvnEgme7aYPwoaV4pFhpBolTZ5QIQhD+ZpZfu7guTtEtV9h1WgGs6PiRFXw2FTq3POfn16JYBWTGN58QxgilGlNX4RwmHYrYvGkljo/aEbXAPtrcXqQZgmap1F18HmNM7C4ZD+06g2RRR5tIDFFnQZpLIgA/HgK3PhGBxZiTwCKzArXr4tVrnUiQxLnnh/Hv4oZCNs5yeeg8ZAb+gajRAnHJjWmFH5y7dTcGLX/oxmYfGNddjL/7XAn4WUyLx+cyMQ2yQuA2sOwPFxDA/YdQk4X61PUPvjKvkcUGxOjZ+mKfOj6C+Kqx6G9y5k+kUDROKt0WnbPzNLK9om8hRK+j3HsTIfbZ3PFMZrW/Vvh5czizJtrVddmAuZNdZzStDbMICioIykmqkm3Rn47hUxVwx4usw2HydH2GxHom250K2XBgHFsh1f6HubuFQ3rYWitp07QHA7dpquU7XdcfYmh8uiu2oih4cWfH+EzE6cincBZh64y7cVxp7Gz/tBeKKRrtNlnNxkZyTolusnZ72zbUnDBy3UkA7wQaOX43F++xdl0eHg3901KP5XIB49fVsHLzhfqM2L4o0zWiGnr8AngCs11OO+UDvzYA1HeMrhiz290usDDUmhOEZf/sQBTksFrxUidJQTnYVxi8ICTHZe/m2c6ETmjvb4veCsm06athwdprP3h5uwkuJaCeitd9OnjQ5eCxfOvFvpkBxzvMfFAbRO27mRRK/D46wth1XZ4Bky1FtJM/JQbBbaLiMESpm1ekn3YZ3356IPfQVdKPbiIGkluSJxxuOXlFYsu8hj36cFLvvrieKcRgws1O8eqSFePPrErvFHku5peBWA1JCjXQAXT7fxrA7AAlAnVJBPUPFXcVfibzEqklywhmfP/q9/Be/hWyG3v6La631n7Kt9AB1PjGlqiHwgJaTdLySCOKuyOHmvvTHkcEtzvzAuHGix/W/XOIJ9jFfQSnxx8rviixFyEoOtf/5GhOUs33/qORTrykOh9eQQYzUfPa8trz6G47rSKsLRfxfOgaZjegUEB//jVvJdRuQufpC994Empea5xuaoNWx27ZfHfMpYHsyKBsvl09c0iQnwVGpv+RkaAW8k9GG+j07f8VrKPqajQ3/q0VnPu4NxOlOTf0Hdcz+r9nF+iBY2Sh/pBZ804LJPit7kvGde+/03RxGqlG/5QdC6Sj4QU+pojwZJPhTKoyoiq5gp9jZu62LLaf2qgKAhsDeCWbRemROmP5Ey2K0g4wXLAntYk+XqEWh/sLlXlLsQcGkTfF+RDmnKpqvKjysbogrSym516NwUj0xB6Y41sHfdY3gfc+xlde/olAyfUlS7WB2qkevGeJlJOF3pz5T8qW8DfsdcBn/Rb4TBoR/4pYTeXee7/u+iv0q2Ej+mb+Ckr9wVLobPYTuSqp/ve9J5nRhN7iENnqOKvvay2VwzIxfV+S2nM0ORN+sqs/C+r3kIxGL0RDUUgvYKrLqvuABNx74qrnjGJrLiY4JsLa/bA7pHWOytO1WF0nCWGVJnJLNvpSLwxHZOI0xyWBRo4fcKntHddcozxjs/+jBb5T1EIfKANW6x+wtUDlyVJdOslRMmP5uF7N3OGXzR2e8YiMGl7a2olTXQsjLwfxI7fn4lHPXhT/r2UMgUdk2Ml6BmqNpei9bWlNfZSJIzVVPWkADuMdqI64er0jYYn9U9NdzMZJUqad097pfsynIh53NIyoHMxPAPWdptH3Qk+h8MqVGVOg1ivYTxN7b5cxjfVfEd66oJnX1I5baGcwdQ1K2xOH1LFI7Nkdi2nMGiODW8mv2Vj2ox7k1b1LwVwFZk+DMsQ0RI2Krv8FgDq6Qz8IIRUvgsgfmgG9F5d3xBSHw/LfCLHrQn22beZIEnnNhPd/uWglWETFGCCn+l/7D4Dld1/GbL7hgCQjqjP8TJXjI3Zr4X+AFWoFND+UEsM94UZYeorlfqeGK9DRqBdn1nEn6/SUhvzNvfZLpgllUwpMN2MPwaqwA8VRSjSrr9+URf9+brroJ97UgSZLM9QobGRXJVOo4pw01f9G9y1+Xur1n+my8S9NSq0C7LrJxf17HsUZcKh/klviSu8agf5XfgMdkllUipdUiib1cN5Z8NfRb6A0oXvHo0g2De5gn9RQent26YJa3RL2KvDvkcHHv4quCifzkjYx/cxFATJFmbNqOpHKubIBGSeJ3qpITZdQ3tcg7Qig2Lr/DQ7TYTFk5i5EdwRp+b86s4Qfho3XMIJ74RWDex3ZnKfQOLJ9e+07pG4ZGfbOUC7ftwJYeT0LUh2e+8S9LHfg7N2+9AkMVgBmpOTwJcPSfRX0Ijec/bbHg3rvDKBykDNt4OTkYlaw+x7Pi7ZQ+j4shYykGnfJfEM06Wyyvi/mCxKkbcHUrKxJ6+w+YoQ5P8exGivF7tbvWaUsrcnkydaczn80XZH56wgaACxXlIeBpqYutw+xth0neMTNXCPJE3yiXJLUyLpXnktEm4jHA2/77NKfP4CZIjGeMoKb42nAsSKebnzwIWiLKdSBZErHSuezphMvUV6m9JyACJJ3hlDCHt4Y1ivuaLyD2tPh16gBvna4XrUaPiNYsnmysFeWsG+gZegsAEuP+X+NOzFjEGSXSxxc4oYe2Z7c7Jji6//3/vRtPO7tAdAT7E6/roUU31hXBLjpUq7fyc5+vZ+yWbHXEZTGNu45x1Geya4S4h8zvZKj/d3+FlBX4v/6qqBD5y9qLibB7HPHp8/V8nMm1++53hvMH5rtHaOYGlW6lvwpwB0db/eNN4cy5L/h/VGovPkP33e01LsYKjn4mreom/o4SDotBbUwiN0n48OvW3t1/+WmL+XUqhcdWgM5n3BQGuZdIjNSbFKUzcrFFCLFdg6dbta3zBiA51ER/hBVnCbhqJHvSPhllCA9VdxrOr/EOjsuUNHn9oQMDGAZfQ6AXO7ggX1N0ZSEKTBrml6rAFKAKZMT99r1Uy6wo2iUtwud6SaRrX6TDzRyhyhuGTj2RvHgOwAZqQxNp2SGlQUisPNHFbsigR/tPa0CtbJydHJe1SNGGnQ3daSWGHxMV0sToOKpOoBPvlE3+4pVcPNFPBC3lONSN/q1qckhUSMuWIbf1IrcJpaitWi1XQ8QyOk0FeNaU5y2Gybq4mtQe+fDBDe0+goy5k0S+z7cZUNpJTzgGzcS4J08cyLx6XZD651YRX2VsC+yToJrLlBnyZxRSqMoCSXvZY0H/Nceqb4ekpjaR0zxlAx4av/MgaHX0Gv/UFXbXRw3m9MpkCQ0fCnyNINC7E6wO57lHdx4F1mtOmEu1Q6Z31EjbC6D+vZQq/hy/ZY0CAQqb8YTcf7+uo1D0rARNK7Suh+tnKGMPbquWJe7xyRp/ykYMcI7fllAEDYX+Niv0T/WTkF5UDoPLi17oRs7ze4Lp1PkN5BaOZw2sGe1Dv7tz9kk9l27qz8dDhNjg6dmCOrTBDvVfgMC8AVpSsDoxNsFZNW24upOrh5G4buTr0jQvvWtZ/0MDvLwYFIso8k7wgcJXxkBNVhz9Fy5jovoDfOT++7YaBr4xycKrwjsJWG73u/EXOGI9o64Bn4nO+K42DOsDDoXJ195U+ZmR85YnZYSevE594dcrz8IXCeCcdQXdpXF4e5MySxiLKwTZUNPvvt2W8gCP6YloSvSVJrUpzY/fAKlGPM/ZIsNBPn/e5+stDoh5lNoy1adDtMJ8hxQcvwvfRHAPSWFVKRr3yv//bvivOqDlIpav7QBlV1ISpsOS5YRCsMS428QFsA46IvPle+RHTkjxr32V8hPDPI9S/h0JdpkCkSCm8ZyaCAnC2PSiomaHtDSINxYHdklGOVqeHkAFMFYfueeY4Ge+TxiiRyQH50xn2IMDqSu0DrR88gaNjCKdEWFZESfKYswAummjQiNOIFEEYsAOjYAAAA=">
+<link rel="apple-touch-icon" href="data:image/webp;base64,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">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopSphere — E-commerce Store (WordPress / WooCommerce Sample)</title>
+<link rel="stylesheet" href="../shared.css?v=20261222-6">
+<style>
+:root{--bg:#EEF4FC;--panel:#F8FAFC;--ink:#0B1220;--muted:#4B6076;--accent:#3978FF;--line:#D6E4F5;--cyan:#20C5D8;--navy:#111C2E}
+.thumb{height:120px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:linear-gradient(135deg,var(--navy),var(--accent) 60%,var(--cyan));margin-bottom:.8rem}
+.price{font-size:1.15rem;font-weight:900;color:var(--ink)}
+.old{color:var(--muted);text-decoration:line-through;font-weight:600;font-size:.92rem}
+.stars{color:#3978FF;font-weight:800}
+.rowline{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.card .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.side-note{margin-top:auto;padding:.8rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line)}
+.side-note strong{color:var(--ink)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(11,18,32,.62);z-index:60;padding:1rem;overflow:auto}
+.modal-bg.open{display:block}
+.modal{max-width:760px;margin:2rem auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.5rem;position:relative}
+.modal .close{position:absolute;top:.8rem;right:.8rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:2.2rem;height:2.2rem;border-radius:50%;font:inherit;font-weight:900;cursor:pointer}
+.qty{display:inline-flex;align-items:center;gap:.4rem}
+.qty button{width:2rem;height:2rem;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+.qty input{width:3.4rem;text-align:center;padding:.35rem}
+.line-item{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:.8rem}
+.totals p{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0}
+.totals .grand{font-size:1.2rem;font-weight:900;border-top:1px solid var(--line);margin-top:.5rem;padding-top:.7rem}
+.steps{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.step{flex:1;min-width:130px;text-align:center;padding:.6rem;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);font-weight:800}
+.step.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step.done{border-color:var(--cyan);color:var(--ink)}
+.review{border-top:1px solid var(--line);padding:.8rem 0}
+.checklist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.checklist li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem}
+.checklist b{color:var(--accent)}
+.bars-wrap{padding-bottom:1.8rem}
+.bar em{position:absolute;top:-1.45rem;left:50%;transform:translateX(-50%);font-style:normal;font-size:.72rem;font-weight:800;color:var(--muted);white-space:nowrap}
+.range-wrap{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);padding:0}
+.radio-card{display:flex;gap:.7rem;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.8rem;background:var(--panel);cursor:pointer}
+.radio-card input{margin-top:.25rem}
+.radio-card small{color:var(--muted);font-weight:600}
+@media(max-width:760px){.checklist{grid-template-columns:1fr}.side-note{display:none}}
+</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">Shop<span>Sphere</span><span class="sample-tag">SAMPLE · WOOCOMMERCE</span></div>
+  <a class="back" href="../../index.html#portfolio">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="ShopSphere sections">
+    <button class="nav-btn active" data-view="shop">🛍️ Shop</button>
+    <button class="nav-btn" data-view="cart">🛒 Cart <span id="cart-count"></span></button>
+    <button class="nav-btn" data-view="wishlist">❤️ Wishlist <span id="wish-count"></span></button>
+    <button class="nav-btn" data-view="checkout">🧾 Checkout</button>
+    <button class="nav-btn" data-view="orders">📦 My Orders <span id="order-count"></span></button>
+    <button class="nav-btn" data-view="admin">📊 Admin Stats</button>
+    <button class="nav-btn" data-view="about">✨ 12 Features</button>
+    <div class="side-note"><strong>12 working features</strong><br>Catalogue, search, filters, quick-view, cart, coupons, wishlist, checkout, orders, tracking, reviews, stock &amp; admin stats. Fictional sample data.</div>
+  </nav>
+  <main class="main">
+    <section class="view active" id="view-shop">
+      <h1>ShopSphere Store</h1>
+      <p class="sub">A fictional WordPress / WooCommerce-style storefront sample. All products, prices and reviews are sample data — try search, filters, quick-view, wishlist and coupons.</p>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Search products…" aria-label="Search products">
+        <select id="cat" aria-label="Filter by category">
+          <option value="">All categories</option><option>Audio</option><option>Wearables</option>
+          <option>Home</option><option>Accessories</option><option>Fashion</option>
+        </select>
+        <select id="sort" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="name">Name A–Z</option>
+        </select>
+        <span class="range-wrap"><label for="max-price" style="flex-direction:row">Max price</label>
+          <input type="range" id="max-price" min="25" max="250" step="5" value="250">
+          <span id="max-price-label">$250</span></span>
+      </div>
+      <p class="sub" id="result-count" style="margin-bottom:.8rem"></p>
+      <div class="grid" id="product-grid"></div>
+      <p class="empty" id="no-products" hidden>No products match your search and filters. Try widening the price range.</p>
+    </section>
+
+    <section class="view" id="view-cart">
+      <h1>Your Cart</h1><p class="sub">Edit quantities, apply a coupon, then head to checkout. Try <strong>WELCOME10</strong> (10% off) or <strong>FREESHIP</strong> (free shipping).</p>
+      <div id="cart-list"></div>
+      <div class="card totals" id="cart-summary" style="margin-top:1.2rem">
+        <div class="toolbar" style="margin-bottom:.6rem">
+          <input id="coupon" placeholder="Coupon code" aria-label="Coupon code" style="text-transform:uppercase">
+          <button class="btn ghost" id="coupon-btn" type="button">Apply coupon</button>
+          <button class="btn ghost" id="coupon-remove" type="button" hidden>Remove coupon</button>
+        </div>
+        <p class="err" id="coupon-msg"></p>
+        <p><span>Subtotal</span><strong id="c-sub">$0.00</strong></p>
+        <p><span>Discount</span><strong id="c-disc">−$0.00</strong></p>
+        <p><span>Shipping <small style="color:var(--muted)">(free over $75)</small></span><strong id="c-ship">$0.00</strong></p>
+        <p class="grand"><span>Total</span><span id="c-total">$0.00</span></p>
+        <button class="btn" id="to-checkout" type="button" style="margin-top:1rem">Proceed to checkout →</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-wishlist">
+      <h1>Wishlist</h1><p class="sub">Saved items live in your browser (localStorage). Move them to the cart whenever you are ready.</p>
+      <div class="grid" id="wishlist-grid"></div>
+      <p class="empty" id="no-wishlist" hidden>Your wishlist is empty — tap ♡ Wishlist on any product.</p>
+    </section>
+
+    <section class="view" id="view-checkout">
+      <h1>Checkout</h1><p class="sub">Demo checkout only — no real payment is taken and nothing is sent anywhere. Do not enter real card details.</p>
+      <div id="checkout-empty" class="card" hidden>
+        <h3>Your cart is empty</h3><p>Add a product first, then come back to checkout.</p>
+        <button class="btn small" type="button" onclick="show('shop')" style="margin-top:.8rem">Browse the shop</button>
+      </div>
+      <div id="checkout-flow">
+        <div class="steps" aria-label="Checkout steps">
+          <div class="step active" id="step-tab-1">1 · Your details</div>
+          <div class="step" id="step-tab-2">2 · Payment method</div>
+          <div class="step" id="step-tab-3">3 · Review &amp; place order</div>
+        </div>
+
+        <form id="step-1" class="card" novalidate>
+          <div class="row">
+            <label>Full name<input id="co-name" autocomplete="name" placeholder="e.g. Alex Sample"><span class="err" id="e-name"></span></label>
+            <label>Email<input id="co-email" type="email" autocomplete="email" placeholder="you@example.com"><span class="err" id="e-email"></span></label>
+          </div>
+          <label style="margin-bottom:1rem">Street address<input id="co-address" autocomplete="street-address" placeholder="House / street"><span class="err" id="e-address"></span></label>
+          <div class="row">
+            <label>City<input id="co-city" autocomplete="address-level2" placeholder="City"><span class="err" id="e-city"></span></label>
+            <label>Postcode<input id="co-postcode" autocomplete="postal-code" placeholder="Postcode"><span class="err" id="e-postcode"></span></label>
+          </div>
+          <label style="margin-bottom:1rem">Phone (optional)<input id="co-phone" autocomplete="tel" placeholder="Phone number"></label>
+          <button class="btn" type="submit">Continue to payment →</button>
+        </form>
+
+        <form id="step-2" class="card" novalidate hidden>
+          <label class="radio-card"><input type="radio" name="pay" value="Card (demo)" checked>
+            <span>💳 Card <small>— demo fields only. Use a test number such as 4242 4242 4242 4242, never a real card.</small></span></label>
+          <div id="card-fields">
+            <div class="row">
+              <label>Test card number<input id="card-num" inputmode="numeric" placeholder="4242 4242 4242 4242"><span class="err" id="e-card-num"></span></label>
+              <label>Expiry (MM/YY)<input id="card-exp" placeholder="12/28"><span class="err" id="e-card-exp"></span></label>
+            </div>
+            <label style="margin-bottom:1rem;max-width:180px">CVC<input id="card-cvc" inputmode="numeric" placeholder="123"><span class="err" id="e-card-cvc"></span></label>
+          </div>
+          <label class="radio-card"><input type="radio" name="pay" value="Cash on delivery">
+            <span>💵 Cash on delivery <small>— pay when your sample order arrives.</small></span></label>
+          <label class="radio-card"><input type="radio" name="pay" value="Bank transfer">
+            <span>🏦 Bank transfer <small>— instructions would be shown after ordering in a live store.</small></span></label>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+            <button class="btn ghost" type="button" onclick="goStep(1)">← Back</button>
+            <button class="btn" type="submit">Review order →</button>
+          </div>
+        </form>
+
+        <div id="step-3" class="card" hidden>
+          <h3 style="margin-bottom:.8rem">Review your order</h3>
+          <div id="review-items"></div>
+          <div class="totals" id="review-totals" style="margin-top:1rem"></div>
+          <p id="review-meta" style="margin-top:1rem;color:var(--muted)"></p>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem">
+            <button class="btn ghost" type="button" onclick="goStep(2)">← Back</button>
+            <button class="btn" type="button" id="place-order">Place order ✓</button>
+          </div>
+        </div>
+
+        <div id="confirmation" class="card" hidden style="text-align:center;padding:2rem">
+          <div style="font-size:3rem">🎉</div>
+          <h2>Order confirmed!</h2>
+          <p class="sub" id="confirmation-text" style="margin:.6rem 0 1.2rem"></p>
+          <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+            <button class="btn" type="button" onclick="show('orders')">Track in My Orders</button>
+            <button class="btn ghost" type="button" onclick="show('shop')">Continue shopping</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-orders">
+      <h1>My Orders</h1><p class="sub">Orders you place in this demo are saved in your browser. Use “Simulate next status” to advance the delivery timeline.</p>
+      <div id="orders-list"></div>
+      <p class="empty" id="no-orders" hidden>No orders yet — place one from checkout and it will appear here.</p>
+    </section>
+
+    <section class="view" id="view-admin">
+      <h1>Admin Stats</h1><p class="sub">WooCommerce-style store overview. Figures combine fictional sample data with orders you place in this demo.</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="k-revenue">$0</strong><span>Revenue (sample + demo orders)</span></div>
+        <div class="kpi"><strong id="k-orders">0</strong><span>Orders (sample + demo)</span></div>
+        <div class="kpi"><strong id="k-products">0</strong><span>Products in catalogue</span></div>
+        <div class="kpi"><strong id="k-low">0</strong><span>Low / out-of-stock alerts</span></div>
+      </div>
+      <div class="card" style="margin-bottom:1.2rem">
+        <h3>Revenue — last 7 days (sample)</h3>
+        <p>Demo orders you place are added to today’s bar.</p>
+        <div class="bars-wrap"><div class="bars" id="revenue-bars"></div></div>
+      </div>
+      <div class="grid" style="grid-template-columns:1fr 1fr">
+        <div class="card"><h3 style="margin-bottom:.7rem">🏆 Top products</h3><div id="top-products"></div></div>
+        <div class="card"><h3 style="margin-bottom:.7rem">⚠️ Low-stock alerts</h3><div id="low-stock"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-about">
+      <h1>About this sample</h1>
+      <p class="sub">ShopSphere is a fictional e-commerce sample presented the way a WordPress / WooCommerce store would work. The matching representative plugin code lives in <code>projects/shopsphere-woocommerce/</code> in the repository. No real products are sold here.</p>
+      <h2 style="margin-bottom:.8rem">✅ 12 features — all working in this demo</h2>
+      <ol class="checklist">
+        <li><b>1.</b> Product catalogue grid — 14 products with categories, prices &amp; ratings</li>
+        <li><b>2.</b> Live search as you type</li>
+        <li><b>3.</b> Category + price-range filters and sorting</li>
+        <li><b>4.</b> Product quick-view modal with quantity &amp; size/colour variants</li>
+        <li><b>5.</b> Cart page with quantity editing, remove &amp; totals</li>
+        <li><b>6.</b> Coupon codes (WELCOME10, FREESHIP) with validation</li>
+        <li><b>7.</b> Wishlist toggle + wishlist view</li>
+        <li><b>8.</b> Multi-step checkout with validation (details → payment → review)</li>
+        <li><b>9.</b> Order placement + confirmation with order number</li>
+        <li><b>10.</b> My Orders list with status timeline advancement</li>
+        <li><b>11.</b> Product reviews — read &amp; submit (rating updates live)</li>
+        <li><b>12.</b> Stock badges (in / low / out) + admin stats with chart &amp; alerts</li>
+      </ol>
+      <div class="card" style="margin-top:1.2rem">
+        <h3>How it maps to WooCommerce</h3>
+        <p>Catalogue, cart, coupons, checkout and orders mirror WooCommerce core; wishlist, stock badges, custom coupon rules and the stats endpoint are the kind of additions the sample plugin in <code>projects/shopsphere-woocommerce/shopsphere-store.php</code> demonstrates with hooks, a shortcode and REST routes.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>ShopSphere is a fictional sample project by Taha Solutions, built to demonstrate WordPress / WooCommerce e-commerce development. All products, prices, reviews and sales figures are sample data. Backend code: <code>projects/shopsphere-woocommerce/</code> in the repository.</footer>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <button class="close" id="modal-close" type="button" aria-label="Close quick view">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var products=[
+ {id:1,name:"Aurora Wireless Headphones",cat:"Audio",price:129,old:159,rating:4.8,reviewCount:214,stock:24,sold:342,icon:"🎧",desc:"Noise-cancelling over-ear headphones with 40-hour battery.",sizes:["Standard"],colors:["Black","White","Blue"]},
+ {id:2,name:"Pulse Smart Watch",cat:"Wearables",price:199,old:249,rating:4.7,reviewCount:168,stock:8,sold:287,icon:"⌚",desc:"Heart-rate, sleep and workout tracking with AMOLED display.",sizes:["40mm","44mm"],colors:["Black","Silver","Blue"]},
+ {id:3,name:"Nebula Mechanical Keyboard",cat:"Accessories",price:89,old:0,rating:4.6,reviewCount:97,stock:0,sold:154,icon:"⌨️",desc:"Hot-swappable switches, aluminium frame, RGB backlight.",sizes:["75%","Full size"],colors:["Black","White"]},
+ {id:4,name:"Orbit Wireless Mouse",cat:"Accessories",price:49,old:65,rating:4.5,reviewCount:231,stock:42,sold:410,icon:"🖱️",desc:"Ergonomic silent-click mouse, 18-month battery life.",sizes:["Standard"],colors:["Black","Grey","White"]},
+ {id:5,name:"Halo Desk Lamp",cat:"Home",price:59,old:0,rating:4.4,reviewCount:76,stock:4,sold:98,icon:"💡",desc:"Dimmable warm-to-cool light with USB charging port.",sizes:["Standard"],colors:["White","Black"]},
+ {id:6,name:"Drift Ergonomic Chair",cat:"Home",price:249,old:299,rating:4.9,reviewCount:143,stock:12,sold:176,icon:"🪑",desc:"Mesh back, adjustable lumbar support and armrests.",sizes:["Standard","XL"],colors:["Grey","Black","Blue"]},
+ {id:7,name:"Echo Bluetooth Speaker",cat:"Audio",price:79,old:99,rating:4.6,reviewCount:189,stock:18,sold:264,icon:"🔊",desc:"Room-filling 360° sound, waterproof for outdoor use.",sizes:["Mini","Standard"],colors:["Black","Blue","White"]},
+ {id:8,name:"Stride Running Shoes",cat:"Fashion",price:119,old:0,rating:4.7,reviewCount:205,stock:21,sold:318,icon:"👟",desc:"Lightweight breathable knit with responsive foam sole.",sizes:["UK 8","UK 9","UK 10","UK 11"],colors:["White","Black","Blue"]},
+ {id:9,name:"Urban Travel Backpack",cat:"Fashion",price:95,old:120,rating:4.8,reviewCount:132,stock:3,sold:201,icon:"🎒",desc:"Padded 16-inch laptop sleeve, anti-theft pocket, 25L.",sizes:["20L","25L"],colors:["Black","Grey"]},
+ {id:10,name:"Lumen LED Strip Lights",cat:"Home",price:34,old:45,rating:4.3,reviewCount:264,stock:60,sold:455,icon:"✨",desc:"5m app-controlled colour strip with music sync.",sizes:["5m","10m"],colors:["RGB"]},
+ {id:11,name:"Vista Polarised Sunglasses",cat:"Fashion",price:69,old:0,rating:4.5,reviewCount:58,stock:0,sold:87,icon:"🕶️",desc:"UV400 polarised lenses in a lightweight acetate frame.",sizes:["Standard"],colors:["Black","Tortoise"]},
+ {id:12,name:"Core Fitness Tracker",cat:"Wearables",price:99,old:129,rating:4.4,reviewCount:176,stock:15,sold:233,icon:"📿",desc:"Step, sleep and SpO2 tracking, 14-day battery.",sizes:["S","M","L"],colors:["Black","Blue","White"]},
+ {id:13,name:"Studio USB Microphone",cat:"Audio",price:149,old:0,rating:4.9,reviewCount:88,stock:6,sold:121,icon:"🎙️",desc:"Cardioid condenser mic for streaming and podcasting.",sizes:["Standard"],colors:["Black","Silver"]},
+ {id:14,name:"Nomad Insulated Travel Mug",cat:"Accessories",price:24,old:32,rating:4.6,reviewCount:312,stock:80,sold:520,icon:"☕",desc:"Keeps drinks hot 12h or cold 24h, leak-proof lid.",sizes:["350ml","500ml"],colors:["Silver","Black","Blue"]}
+];
+var COUPONS={WELCOME10:{type:"percent",value:10,label:"10% off"},FREESHIP:{type:"shipping",value:0,label:"free shipping"}};
+var SAMPLE_WEEK=[820,1040,960,1280,1510,1890,1340];
+var SAMPLE_REVENUE=12480,SAMPLE_ORDERS=186;
+var cart=[],wishlist=[],orders=[],userReviews={},stockMap={},coupon=null,checkoutStep=1,modalState=null;
+function load(key,fallback){try{var v=JSON.parse(localStorage.getItem(key));return v==null?fallback:v}catch(e){return fallback}}
+function save(){try{
+ localStorage.setItem("ss-cart",JSON.stringify(cart));
+ localStorage.setItem("ss-wishlist",JSON.stringify(wishlist));
+ localStorage.setItem("ss-orders",JSON.stringify(orders));
+ localStorage.setItem("ss-reviews",JSON.stringify(userReviews));
+ localStorage.setItem("ss-stock",JSON.stringify(stockMap));
+ localStorage.setItem("ss-coupon",JSON.stringify(coupon));
+}catch(e){}}
+cart=load("ss-cart",[]);wishlist=load("ss-wishlist",[]);orders=load("ss-orders",[]);
+userReviews=load("ss-reviews",{});stockMap=load("ss-stock",{});coupon=load("ss-coupon",null);
+if(coupon&&!COUPONS[coupon])coupon=null;
+products.forEach(function(p){if(typeof stockMap[p.id]==="number")p.stock=stockMap[p.id];else stockMap[p.id]=p.stock});
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "$"+Number(n).toFixed(2)}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+function byId(id){return products.filter(function(p){return p.id===id})[0]}
+function ratingOf(p){var mine=userReviews[p.id]||[];var sum=p.rating*p.reviewCount;
+ mine.forEach(function(r){sum+=r.stars});return{avg:sum/(p.reviewCount+mine.length),count:p.reviewCount+mine.length}}
+function starsText(avg){var full=Math.round(avg);var s="";for(var i=1;i<=5;i++)s+=i<=full?"★":"☆";return s}
+function stockBadge(p){
+ if(p.stock<=0)return '<span class="status st-red">Out of stock</span>';
+ if(p.stock<=5)return '<span class="status st-amber">Low stock — only '+p.stock+' left</span>';
+ return '<span class="status st-green">In stock</span>';
+}
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+function show(v){
+ document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+ document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)});
+ if(v==="cart")renderCart();if(v==="wishlist")renderWishlist();
+ if(v==="orders")renderOrders();if(v==="admin")renderAdmin();
+ if(v==="checkout")renderCheckout();
+ window.scrollTo(0,0);
+}
+function updateCounts(){
+ var n=cart.reduce(function(a,i){return a+i.qty},0);
+ $("cart-count").textContent=n?"("+n+")":"";
+ $("wish-count").textContent=wishlist.length?"("+wishlist.length+")":"";
+ $("order-count").textContent=orders.length?"("+orders.length+")":"";
+}
+/* ---------- Shop: catalogue, search, filters, sorting ---------- */
+function productCard(p){
+ var r=ratingOf(p),wished=wishlist.indexOf(p.id)>-1;
+ return '<article class="card"><div class="thumb" aria-hidden="true">'+p.icon+'</div>'+
+ '<div class="rowline"><span class="badge">'+esc(p.cat)+'</span>'+stockBadge(p)+'</div>'+
+ '<h3 style="margin-top:.5rem">'+esc(p.name)+'</h3><p>'+esc(p.desc)+'</p>'+
+ '<p><span class="stars">'+starsText(r.avg)+'</span> '+r.avg.toFixed(1)+' ('+r.count+' reviews)</p>'+
+ '<p><span class="price">'+money(p.price)+'</span>'+(p.old?' <span class="old">'+money(p.old)+'</span>':'')+'</p>'+
+ '<div class="actions">'+
+ '<button class="btn small" type="button" onclick="openQuickView('+p.id+')">Quick view</button>'+
+ '<button class="btn ghost small" type="button" '+(p.stock<=0?"disabled":"")+' onclick="addToCart('+p.id+')">'+(p.stock<=0?"Sold out":"Add to cart")+'</button>'+
+ '<button class="btn ghost small" type="button" aria-pressed="'+wished+'" onclick="toggleWishlist('+p.id+')">'+(wished?"❤️ Saved":"♡ Wishlist")+'</button>'+
+ '</div></article>';
+}
+function renderShop(){
+ var q=$("search").value.trim().toLowerCase(),cat=$("cat").value,
+     max=Number($("max-price").value),sort=$("sort").value;
+ $("max-price-label").textContent="$"+max;
+ var list=products.filter(function(p){
+  return (!q||(p.name+" "+p.cat+" "+p.desc).toLowerCase().indexOf(q)>-1)&&
+         (!cat||p.cat===cat)&&p.price<=max;
+ });
+ if(sort==="price-asc")list.sort(function(a,b){return a.price-b.price});
+ else if(sort==="price-desc")list.sort(function(a,b){return b.price-a.price});
+ else if(sort==="rating")list.sort(function(a,b){return ratingOf(b).avg-ratingOf(a).avg});
+ else if(sort==="name")list.sort(function(a,b){return a.name<b.name?-1:1});
+ $("product-grid").innerHTML=list.map(productCard).join("");
+ $("no-products").hidden=list.length>0;
+ $("result-count").textContent="Showing "+list.length+" of "+products.length+" sample products";
+}
+["search","cat","sort","max-price"].forEach(function(id){
+ $(id).addEventListener("input",renderShop);$(id).addEventListener("change",renderShop);
+});
+/* ---------- Wishlist ---------- */
+function toggleWishlist(id){
+ var i=wishlist.indexOf(id);
+ if(i>-1){wishlist.splice(i,1);toast("Removed from wishlist")}
+ else{wishlist.push(id);toast("Saved to wishlist ❤️")}
+ save();updateCounts();renderShop();renderWishlist();
+ if(modalState&&modalState.id===id)renderModal();
+}
+function renderWishlist(){
+ var items=wishlist.map(byId).filter(Boolean);
+ $("wishlist-grid").innerHTML=items.map(productCard).join("");
+ $("no-wishlist").hidden=items.length>0;
+}
+/* ---------- Cart ---------- */
+function cartKey(id,size,color){return id+"|"+size+"|"+color}
+function addToCart(id,size,color,qty){
+ var p=byId(id);if(!p)return;
+ size=size||p.sizes[0];color=color||p.colors[0];qty=qty||1;
+ if(p.stock<=0){toast("Sorry — "+p.name+" is out of stock");return}
+ var key=cartKey(id,size,color);
+ var line=cart.filter(function(i){return i.key===key})[0];
+ var inCart=cart.filter(function(i){return i.id===id}).reduce(function(a,i){return a+i.qty},0);
+ if(inCart+qty>p.stock){toast("Only "+p.stock+" in stock for "+p.name);qty=p.stock-inCart;if(qty<=0)return}
+ if(line)line.qty+=qty;else cart.push({key:key,id:id,size:size,color:color,qty:qty});
+ save();updateCounts();toast(p.name+" added to cart 🛒");
+}
+function totals(){
+ var sub=cart.reduce(function(a,i){var p=byId(i.id);return a+(p?p.price*i.qty:0)},0);
+ var discount=0,shipping=cart.length?(sub>=75?0:6.99):0;
+ if(coupon==="WELCOME10")discount=sub*0.10;
+ if(coupon==="FREESHIP")shipping=0;
+ return{sub:sub,discount:discount,shipping:shipping,total:Math.max(0,sub-discount+shipping)};
+}
+function renderCart(){
+ var box=$("cart-list");
+ if(!cart.length){
+  box.innerHTML='<p class="empty">Your cart is empty. <button class="btn small" type="button" onclick="show(\'shop\')">Browse products</button></p>';
+ }else{
+  box.innerHTML=cart.map(function(i){
+   var p=byId(i.id);if(!p)return"";
+   return '<div class="line-item"><div style="display:flex;gap:1rem;align-items:center">'+
+    '<span style="font-size:2rem" aria-hidden="true">'+p.icon+'</span><div><strong>'+esc(p.name)+'</strong>'+
+    '<p style="color:var(--muted);font-size:.9rem">'+esc(i.size)+' · '+esc(i.color)+' · '+money(p.price)+' each</p></div></div>'+
+    '<div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">'+
+    '<span class="qty"><button type="button" aria-label="Decrease quantity" onclick="changeQty(\''+i.key+'\',-1)">−</button>'+
+    '<input type="number" min="1" max="'+p.stock+'" value="'+i.qty+'" aria-label="Quantity for '+esc(p.name)+'" onchange="setQty(\''+i.key+'\',this.value)">'+
+    '<button type="button" aria-label="Increase quantity" onclick="changeQty(\''+i.key+'\',1)">+</button></span>'+
+    '<strong>'+money(p.price*i.qty)+'</strong>'+
+    '<button class="btn ghost small" type="button" onclick="removeLine(\''+i.key+'\')">Remove</button></div></div>';
+  }).join("");
+ }
+ var t=totals();
+ $("c-sub").textContent=money(t.sub);
+ $("c-disc").textContent="−"+money(t.discount);
+ $("c-ship").textContent=t.shipping===0&&cart.length?"FREE":money(t.shipping);
+ $("c-total").textContent=money(t.total);
+ $("to-checkout").disabled=!cart.length;
+ $("coupon-remove").hidden=!coupon;
+ if(coupon)$("coupon-msg").innerHTML='<span style="color:var(--accent)">Coupon '+esc(coupon)+' applied — '+esc(COUPONS[coupon].label)+'.</span>';
+ updateCounts();
+}
+function changeQty(key,delta){
+ var line=cart.filter(function(i){return i.key===key})[0];if(!line)return;
+ setQty(key,line.qty+delta);
+}
+function setQty(key,value){
+ var line=cart.filter(function(i){return i.key===key})[0];if(!line)return;
+ var p=byId(line.id),qty=parseInt(value,10);
+ if(isNaN(qty)||qty<1)qty=1;
+ var others=cart.filter(function(i){return i.id===line.id&&i.key!==key}).reduce(function(a,i){return a+i.qty},0);
+ if(p&&others+qty>p.stock){qty=Math.max(1,p.stock-others);toast("Only "+p.stock+" in stock")}
+ line.qty=qty;save();renderCart();
+}
+function removeLine(key){
+ cart=cart.filter(function(i){return i.key!==key});save();renderCart();toast("Removed from cart");
+}
+$("coupon-btn").addEventListener("click",function(){
+ var code=$("coupon").value.trim().toUpperCase();
+ if(!code){$("coupon-msg").textContent="Enter a coupon code first — try WELCOME10 or FREESHIP.";return}
+ if(!COUPONS[code]){coupon=null;$("coupon-msg").textContent="“"+code+"” is not a valid coupon. Try WELCOME10 or FREESHIP.";save();renderCart();$("coupon-msg").textContent="“"+code+"” is not a valid coupon. Try WELCOME10 or FREESHIP.";return}
+ coupon=code;save();renderCart();toast("Coupon applied: "+COUPONS[code].label+" 🎟️");
+});
+$("coupon-remove").addEventListener("click",function(){
+ coupon=null;$("coupon").value="";$("coupon-msg").textContent="";save();renderCart();toast("Coupon removed");
+});
+$("to-checkout").addEventListener("click",function(){if(cart.length)show("checkout")});
+
+/* ---------- Quick-view modal, variants, reviews ---------- */
+var SEED_REVIEWS=[
+ {name:"Sample reviewer — Maya",stars:5,text:"Exactly as described in this fictional sample listing. Would buy again."},
+ {name:"Sample reviewer — Jordan",stars:4,text:"Good quality for the sample price; delivery estimate was clear."},
+ {name:"Sample reviewer — Priya",stars:5,text:"Easy checkout and the variant options made choosing simple."},
+ {name:"Sample reviewer — Sam",stars:4,text:"Solid sample product. Packaging and instructions were tidy."}
+];
+function seedReviewsFor(p){return [SEED_REVIEWS[p.id%SEED_REVIEWS.length],SEED_REVIEWS[(p.id+2)%SEED_REVIEWS.length]]}
+function openQuickView(id){
+ var p=byId(id);if(!p)return;
+ modalState={id:id,size:p.sizes[0],color:p.colors[0],qty:1};
+ renderModal();$("modal-bg").classList.add("open");
+}
+function closeModal(){$("modal-bg").classList.remove("open");modalState=null}
+$("modal-close").addEventListener("click",closeModal);
+$("modal-bg").addEventListener("click",function(e){if(e.target===$("modal-bg"))closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+function pickVariant(kind,value){if(!modalState)return;modalState[kind]=value;renderModal()}
+function modalQty(delta){
+ if(!modalState)return;var p=byId(modalState.id);
+ modalState.qty=Math.min(Math.max(1,modalState.qty+delta),Math.max(1,p.stock));
+ renderModal();
+}
+function renderModal(){
+ if(!modalState)return;
+ var p=byId(modalState.id),r=ratingOf(p),wished=wishlist.indexOf(p.id)>-1;
+ var mine=userReviews[p.id]||[];
+ var allReviews=mine.concat(seedReviewsFor(p));
+ function chips(kind,options){
+  return '<div class="chips">'+options.map(function(o){
+   return '<button type="button" class="chip'+(modalState[kind]===o?" selected":"")+'" onclick="pickVariant(\''+kind+'\',\''+esc(o)+'\')">'+esc(o)+'</button>';
+  }).join("")+'</div>';
+ }
+ $("modal-body").innerHTML=
+  '<div class="thumb" aria-hidden="true">'+p.icon+'</div>'+
+  '<div class="rowline"><span class="badge">'+esc(p.cat)+'</span>'+stockBadge(p)+'</div>'+
+  '<h2 id="modal-title" style="margin:.5rem 0 .3rem">'+esc(p.name)+'</h2>'+
+  '<p style="color:var(--muted)">'+esc(p.desc)+'</p>'+
+  '<p><span class="stars">'+starsText(r.avg)+'</span> '+r.avg.toFixed(1)+' · '+r.count+' reviews</p>'+
+  '<p style="margin:.4rem 0"><span class="price">'+money(p.price)+'</span>'+(p.old?' <span class="old">'+money(p.old)+'</span>':'')+'</p>'+
+  '<p><strong>Size / option</strong></p>'+chips("size",p.sizes)+
+  '<p><strong>Colour</strong></p>'+chips("color",p.colors)+
+  '<div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin:1rem 0">'+
+   '<span class="qty"><button type="button" aria-label="Decrease quantity" onclick="modalQty(-1)">−</button>'+
+   '<input type="number" min="1" max="'+Math.max(1,p.stock)+'" value="'+modalState.qty+'" aria-label="Quantity" onchange="modalState.qty=Math.min(Math.max(1,parseInt(this.value,10)||1),'+Math.max(1,p.stock)+');renderModal()">'+
+   '<button type="button" aria-label="Increase quantity" onclick="modalQty(1)">+</button></span>'+
+   '<button class="btn" type="button" '+(p.stock<=0?"disabled":"")+' onclick="addToCart('+p.id+',modalState.size,modalState.color,modalState.qty)">'+(p.stock<=0?"Out of stock":"Add to cart — "+money(p.price*modalState.qty))+'</button>'+
+   '<button class="btn ghost" type="button" onclick="toggleWishlist('+p.id+')">'+(wished?"❤️ Saved":"♡ Wishlist")+'</button>'+
+  '</div>'+
+  '<h3 style="margin-top:1.4rem">Reviews <small style="color:var(--muted);font-weight:600">(sample reviews + yours)</small></h3>'+
+  allReviews.map(function(rv){
+   return '<div class="review"><span class="stars">'+starsText(rv.stars)+'</span> <strong>'+esc(rv.name)+'</strong><p style="color:var(--muted)">'+esc(rv.text)+'</p></div>';
+  }).join("")+
+  '<form id="review-form" novalidate style="margin-top:1rem">'+
+   '<h4 style="margin-bottom:.6rem">Write a review</h4>'+
+   '<div class="row"><label>Your name<input id="rv-name" placeholder="Your name"></label>'+
+   '<label>Rating<select id="rv-stars"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></label></div>'+
+   '<label>Your review<textarea id="rv-text" rows="3" placeholder="What did you think of this sample product?"></textarea></label>'+
+   '<p class="err" id="rv-err"></p>'+
+   '<button class="btn small" type="submit">Submit review</button>'+
+  '</form>';
+ $("review-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("rv-name").value.trim(),text=$("rv-text").value.trim(),stars=Number($("rv-stars").value);
+  if(name.length<2){$("rv-err").textContent="Please enter your name.";return}
+  if(text.length<4){$("rv-err").textContent="Please write a short review (at least 4 characters).";return}
+  if(!userReviews[p.id])userReviews[p.id]=[];
+  userReviews[p.id].unshift({name:name,stars:stars,text:text});
+  save();renderModal();renderShop();toast("Thanks — review published and rating updated ⭐");
+ });
+}
+/* ---------- Multi-step checkout ---------- */
+function renderCheckout(){
+ var empty=!cart.length;
+ $("checkout-empty").hidden=!empty;
+ $("checkout-flow").hidden=empty;
+ if(!empty&&$("confirmation").hidden)goStep(checkoutStep||1);
+}
+function goStep(n){
+ checkoutStep=n;
+ [1,2,3].forEach(function(i){
+  $("step-"+i).hidden=i!==n;
+  var tab=$("step-tab-"+i);
+  tab.classList.toggle("active",i===n);
+  tab.classList.toggle("done",i<n);
+ });
+ $("confirmation").hidden=true;
+ if(n===3)renderReview();
+}
+function setErr(id,msg){$(id).textContent=msg;return !msg}
+$("step-1").addEventListener("submit",function(e){
+ e.preventDefault();
+ var ok=true;
+ ok=setErr("e-name",$("co-name").value.trim().length>=2?"":"Please enter your full name.")&&ok;
+ ok=setErr("e-email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("co-email").value.trim())?"":"Please enter a valid email address.")&&ok;
+ ok=setErr("e-address",$("co-address").value.trim().length>=5?"":"Please enter your street address.")&&ok;
+ ok=setErr("e-city",$("co-city").value.trim().length>=2?"":"Please enter your city.")&&ok;
+ ok=setErr("e-postcode",$("co-postcode").value.trim().length>=3?"":"Please enter your postcode.")&&ok;
+ if(ok)goStep(2);else toast("Please fix the highlighted details");
+});
+document.querySelectorAll('input[name="pay"]').forEach(function(r){
+ r.addEventListener("change",function(){$("card-fields").hidden=r.value!=="Card (demo)"||!r.checked});
+});
+function paymentMethod(){
+ var r=document.querySelector('input[name="pay"]:checked');return r?r.value:"Cash on delivery";
+}
+$("step-2").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(paymentMethod()==="Card (demo)"){
+  var num=$("card-num").value.replace(/[\s-]/g,""),exp=$("card-exp").value.trim(),cvc=$("card-cvc").value.trim(),ok=true;
+  ok=setErr("e-card-num",/^\d{16}$/.test(num)?"":"Enter a 16-digit test card number (e.g. 4242 4242 4242 4242).")&&ok;
+  var m=exp.match(/^(0[1-9]|1[0-2])\/(\d{2})$/);
+  ok=setErr("e-card-exp",m?"":"Use MM/YY format.")&&ok;
+  ok=setErr("e-card-cvc",/^\d{3}$/.test(cvc)?"":"Enter the 3-digit CVC.")&&ok;
+  if(!ok){toast("Please check the demo card fields");return}
+ }
+ goStep(3);
+});
+function renderReview(){
+ $("review-items").innerHTML=cart.map(function(i){
+  var p=byId(i.id);if(!p)return"";
+  return '<div class="rowline" style="padding:.35rem 0;border-bottom:1px solid var(--line)"><span>'+p.icon+' '+esc(p.name)+' <small style="color:var(--muted)">'+esc(i.size)+' · '+esc(i.color)+' × '+i.qty+'</small></span><strong>'+money(p.price*i.qty)+'</strong></div>';
+ }).join("");
+ var t=totals();
+ $("review-totals").innerHTML=
+  '<p><span>Subtotal</span><strong>'+money(t.sub)+'</strong></p>'+
+  '<p><span>Discount'+(coupon?' ('+esc(coupon)+')':'')+'</span><strong>−'+money(t.discount)+'</strong></p>'+
+  '<p><span>Shipping</span><strong>'+(t.shipping===0?"FREE":money(t.shipping))+'</strong></p>'+
+  '<p class="grand"><span>Total</span><span>'+money(t.total)+'</span></p>';
+ $("review-meta").innerHTML="Deliver to <strong>"+esc($("co-name").value.trim())+"</strong>, "+
+  esc($("co-address").value.trim())+", "+esc($("co-city").value.trim())+" "+esc($("co-postcode").value.trim())+
+  "<br>Payment: <strong>"+esc(paymentMethod())+"</strong> · Confirmation would be emailed to "+esc($("co-email").value.trim())+" in a live store.";
+}
+$("place-order").addEventListener("click",function(){
+ if(!cart.length){toast("Your cart is empty");show("shop");return}
+ var counter=load("ss-counter",1000)+1;
+ try{localStorage.setItem("ss-counter",JSON.stringify(counter))}catch(e){}
+ var t=totals();
+ var order={
+  number:"SS-"+counter,
+  date:new Date().toISOString(),
+  items:cart.map(function(i){var p=byId(i.id);return{id:i.id,name:p?p.name:"Item",icon:p?p.icon:"🛍️",size:i.size,color:i.color,qty:i.qty,price:p?p.price:0}}),
+  subtotal:t.sub,discount:t.discount,shipping:t.shipping,total:t.total,coupon:coupon,
+  payment:paymentMethod(),customer:$("co-name").value.trim(),
+  city:$("co-city").value.trim(),status:0
+ };
+ cart.forEach(function(i){var p=byId(i.id);if(p){p.stock=Math.max(0,p.stock-i.qty);stockMap[p.id]=p.stock}});
+ orders.unshift(order);cart=[];coupon=null;$("coupon").value="";$("coupon-msg").textContent="";
+ save();updateCounts();renderShop();
+ [1,2,3].forEach(function(i){$("step-"+i).hidden=true;$("step-tab-"+i).classList.toggle("done",true);$("step-tab-"+i).classList.remove("active")});
+ $("checkout-empty").hidden=true;$("checkout-flow").hidden=false;
+ $("confirmation").hidden=false;
+ $("confirmation-text").innerHTML="Thank you, <strong>"+esc(order.customer)+"</strong>! Your sample order "+
+  "<strong>"+esc(order.number)+"</strong> totalling <strong>"+money(order.total)+"</strong> ("+esc(order.payment)+") is confirmed. "+
+  "This is a fictional demo — nothing will be shipped or charged.";
+ checkoutStep=1;toast("Order "+order.number+" placed 🎉");
+});
+/* ---------- My Orders + timeline ---------- */
+var ORDER_STAGES=["Order placed","Packed","Shipped","Out for delivery","Delivered"];
+function renderOrders(){
+ var box=$("orders-list");
+ $("no-orders").hidden=orders.length>0;
+ box.innerHTML=orders.map(function(o,idx){
+  var delivered=o.status>=ORDER_STAGES.length-1;
+  return '<article class="card" style="margin-bottom:1.2rem">'+
+   '<div class="rowline"><h3>Order '+esc(o.number)+'</h3>'+
+   '<span class="status '+(delivered?"st-green":o.status===0?"st-blue":"st-amber")+'">'+esc(ORDER_STAGES[o.status])+'</span></div>'+
+   '<p style="color:var(--muted)">'+new Date(o.date).toLocaleString()+' · '+esc(o.payment)+' · Deliver to '+esc(o.customer)+', '+esc(o.city)+'</p>'+
+   o.items.map(function(i){return '<p>'+i.icon+' '+esc(i.name)+' <small style="color:var(--muted)">'+esc(i.size)+' · '+esc(i.color)+' × '+i.qty+'</small> — <strong>'+money(i.price*i.qty)+'</strong></p>'}).join("")+
+   '<p style="margin:.5rem 0">Subtotal '+money(o.subtotal)+' · Discount −'+money(o.discount)+' · Shipping '+(o.shipping===0?"FREE":money(o.shipping))+' · <strong>Total '+money(o.total)+'</strong></p>'+
+   '<ul class="timeline">'+ORDER_STAGES.map(function(s,si){
+     return '<li class="'+(si<=o.status?"done":"")+'">'+esc(s)+(si===o.status&&!delivered?" — current status":"")+'</li>';
+   }).join("")+'</ul>'+
+   '<button class="btn ghost small" type="button" '+(delivered?"disabled":"")+' onclick="advanceOrder('+idx+')">'+(delivered?"Delivered ✓":"Simulate next status →")+'</button>'+
+   '</article>';
+ }).join("");
+ updateCounts();
+}
+function advanceOrder(idx){
+ var o=orders[idx];if(!o||o.status>=ORDER_STAGES.length-1)return;
+ o.status++;save();renderOrders();
+ toast("Order "+o.number+": "+ORDER_STAGES[o.status]);
+}
+/* ---------- Admin stats ---------- */
+function renderAdmin(){
+ var demoRevenue=orders.reduce(function(a,o){return a+o.total},0);
+ $("k-revenue").textContent=money(SAMPLE_REVENUE+demoRevenue);
+ $("k-orders").textContent=(SAMPLE_ORDERS+orders.length).toLocaleString();
+ $("k-products").textContent=products.length;
+ var alerts=products.filter(function(p){return p.stock<=5});
+ $("k-low").textContent=alerts.length;
+ var week=SAMPLE_WEEK.slice();week[6]+=demoRevenue;
+ var max=Math.max.apply(null,week),days=["Mon","Tue","Wed","Thu","Fri","Sat","Today"];
+ $("revenue-bars").innerHTML=week.map(function(v,i){
+  return '<div class="bar" style="height:'+Math.max(6,Math.round(v/max*100))+'%" title="'+days[i]+': '+money(v)+'"><em>'+money(v)+'</em><span>'+days[i]+'</span></div>';
+ }).join("");
+ var orderedQty={};
+ orders.forEach(function(o){o.items.forEach(function(i){orderedQty[i.id]=(orderedQty[i.id]||0)+i.qty})});
+ var top=products.slice().sort(function(a,b){
+  return (b.sold+(orderedQty[b.id]||0))-(a.sold+(orderedQty[a.id]||0));
+ }).slice(0,5);
+ $("top-products").innerHTML='<table><thead><tr><th>Product</th><th>Sold</th><th>Revenue</th></tr></thead><tbody>'+
+  top.map(function(p){var sold=p.sold+(orderedQty[p.id]||0);
+   return '<tr><td>'+p.icon+' '+esc(p.name)+'</td><td>'+sold+'</td><td>'+money(sold*p.price)+'</td></tr>'}).join("")+
+  '</tbody></table><p style="color:var(--muted);font-size:.85rem;margin-top:.5rem">Sample sales plus your demo orders.</p>';
+ $("low-stock").innerHTML=alerts.length?alerts.map(function(p){
+   return '<div class="rowline" style="padding:.45rem 0;border-bottom:1px solid var(--line)"><span>'+p.icon+' '+esc(p.name)+'</span>'+stockBadge(p)+'</div>';
+  }).join(""):'<p class="empty">No low-stock alerts. 🎉</p>';
+}
+/* ---------- Init ---------- */
+renderShop();renderCart();renderWishlist();renderOrders();renderAdmin();updateCounts();
+</script>
+</body></html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PropertyNest — Real Estate Platform (Laravel Sample)</title>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<link rel="stylesheet" href="../shared.css?v=20261222-6">
+<style>
+:root{--bg:#EDF3FB;--panel:#F8FAFC;--ink:#0B1220;--muted:#4E6179;--accent:#3978FF;--cyan:#20C5D8;--navy:#111C2E;--line:#D5E1F0}
+.prop-photo{height:130px;border-radius:12px;display:flex;align-items:flex-end;padding:.7rem;color:#fff;font-weight:800;
+ background:linear-gradient(135deg,var(--navy),var(--accent) 60%,var(--cyan))}
+.prop-photo.alt{background:linear-gradient(135deg,var(--accent),var(--cyan))}
+.prop-photo.alt2{background:linear-gradient(135deg,#0B1220,#1D4E89 55%,#3978FF)}
+.price{font-size:1.25rem;font-weight:900;color:var(--accent)}
+.meta{color:var(--muted);font-size:.9rem;margin:.3rem 0}
+.card-actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.fav-btn[aria-pressed="true"]{background:var(--cyan);border-color:var(--cyan);color:#06222a}
+.map-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.zone{border:2px solid var(--line);border-radius:16px;padding:1.4rem 1rem;text-align:left;font:inherit;cursor:pointer;color:#fff;
+ background:linear-gradient(150deg,var(--navy),var(--accent));min-height:120px}
+.zone:nth-child(2n){background:linear-gradient(150deg,#123a6b,var(--cyan))}
+.zone strong{font-size:1.1rem;display:block}
+.zone span{opacity:.9;font-size:.88rem}
+.zone:hover{outline:3px solid var(--cyan);outline-offset:2px}
+.modal-bg{position:fixed;inset:0;background:rgba(11,18,32,.62);z-index:50;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:1rem}
+.modal-bg.open{display:flex}
+.modal{background:var(--panel);border-radius:18px;max-width:820px;width:100%;padding:1.4rem;margin:auto}
+.gallery-main{height:230px;border-radius:14px;display:flex;align-items:flex-end;padding:1rem;color:#fff;font-weight:900;font-size:1.2rem;
+ background:linear-gradient(135deg,var(--navy),var(--accent) 60%,var(--cyan))}
+.thumbs{display:flex;gap:.5rem;margin:.6rem 0;flex-wrap:wrap}
+.thumb{border:2px solid var(--line);border-radius:10px;padding:.45rem .8rem;background:var(--panel);font:inherit;font-weight:700;cursor:pointer}
+.thumb.selected{border-color:var(--cyan);color:var(--accent)}
+.feat-list{columns:2;margin:.6rem 0 .6rem 1.1rem;color:var(--muted)}
+.check-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.check-list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.check-list li::before{content:"✓ ";color:var(--cyan);font-weight:900}
+.agent-avatar{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;
+ background:linear-gradient(135deg,var(--accent),var(--cyan));margin-bottom:.6rem}
+.list-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+@media(max-width:760px){.map-grid,.check-list{grid-template-columns:1fr}.feat-list{columns:1}}
+</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">Property<span>Nest</span><span class="sample-tag">SAMPLE · LARAVEL</span></div>
+  <a class="back" href="../../index.html#portfolio">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="PropertyNest sections">
+    <button class="nav-btn active" data-view="listings">🏠 Listings</button>
+    <button class="nav-btn" data-view="areas">🗺 Browse areas</button>
+    <button class="nav-btn" data-view="favourites">♥ Favourites</button>
+    <button class="nav-btn" data-view="viewings">📅 Viewings</button>
+    <button class="nav-btn" data-view="agents">🧑‍💼 Agents</button>
+    <button class="nav-btn" data-view="mortgage">🧮 Mortgage calculator</button>
+    <button class="nav-btn" data-view="saved">🔖 Saved searches</button>
+    <button class="nav-btn" data-view="inbox">✉ Enquiry inbox</button>
+    <button class="nav-btn" data-view="admin">🛡 Admin approvals</button>
+    <button class="nav-btn" data-view="features">✓ 12 features</button>
+  </nav>
+  <main class="main">
+
+    <section class="view active" id="view-listings">
+      <h1>Find your nest</h1>
+      <p class="sub">Fictional sample listings for demonstration only — every property, price and agent here is invented sample data.</p>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Search keyword or area — e.g. villa, DHA, garden…" aria-label="Search properties">
+        <select id="f-type" aria-label="Property type">
+          <option value="">All types</option><option>House</option><option>Apartment</option><option>Townhouse</option><option>Plot</option>
+        </select>
+        <select id="f-price" aria-label="Price range">
+          <option value="">Any price</option>
+          <option value="0-100">Under Rs 1 crore</option>
+          <option value="100-250">Rs 1–2.5 crore</option>
+          <option value="250-500">Rs 2.5–5 crore</option>
+          <option value="500-99999">Over Rs 5 crore</option>
+        </select>
+        <select id="f-beds" aria-label="Minimum bedrooms">
+          <option value="0">Any beds</option><option value="2">2+ beds</option><option value="3">3+ beds</option><option value="4">4+ beds</option><option value="5">5+ beds</option>
+        </select>
+        <select id="f-sort" aria-label="Sort listings">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: low → high</option>
+          <option value="price-desc">Price: high → low</option>
+          <option value="beds-desc">Most bedrooms</option>
+          <option value="area-desc">Largest area</option>
+        </select>
+        <button class="btn ghost" id="save-search-btn" type="button">🔖 Save search</button>
+      </div>
+      <p id="active-area" hidden style="margin-bottom:1rem">Area filter: <span class="badge" id="active-area-name"></span>
+        <button class="btn ghost small" id="clear-area" type="button">Clear area ✕</button></p>
+      <p class="sub" id="result-count" style="margin-bottom:.8rem"></p>
+      <div class="grid" id="listing-grid"></div>
+      <p class="empty" id="no-listings" hidden>No sample properties match — try widening the filters.</p>
+    </section>
+
+    <section class="view" id="view-areas">
+      <h1>Browse by area</h1>
+      <p class="sub">A map-style panel of sample neighbourhoods. Pick a zone to filter the listings — no external map tiles are loaded.</p>
+      <div class="map-grid" id="area-grid"></div>
+    </section>
+
+    <section class="view" id="view-favourites">
+      <h1>Your favourites</h1>
+      <p class="sub">Saved on this device in your browser (localStorage) — nothing leaves the demo.</p>
+      <div class="grid" id="fav-grid"></div>
+      <p class="empty" id="no-favs" hidden>No favourites yet. Tap ♥ on any listing to save it here.</p>
+    </section>
+
+    <section class="view" id="view-viewings">
+      <h1>Book a viewing</h1>
+      <p class="sub">Pick a sample property, a future date and a time slot. Bookings are stored locally in this demo.</p>
+      <div class="card" style="margin-bottom:1.4rem">
+        <form id="viewing-form" novalidate>
+          <div class="row">
+            <label>Property<select id="v-property"></select></label>
+            <label>Your name<input id="v-name" placeholder="e.g. Sample Visitor"></label>
+          </div>
+          <div class="row">
+            <label>Date<input id="v-date" type="date"></label>
+            <label>Time slot<select id="v-time">
+              <option value="">Choose a time…</option><option>10:00 AM</option><option>12:00 PM</option>
+              <option>2:00 PM</option><option>4:00 PM</option><option>6:00 PM</option>
+            </select></label>
+          </div>
+          <span class="err" id="v-err"></span><br>
+          <button class="btn" type="submit">Book viewing</button>
+        </form>
+      </div>
+      <h3 style="margin-bottom:.8rem">My viewings</h3>
+      <div id="viewing-list"></div>
+      <p class="empty" id="no-viewings" hidden>No viewings booked yet.</p>
+    </section>
+
+    <section class="view" id="view-agents">
+      <h1>Meet the agents</h1>
+      <p class="sub">Fictional sample agents. Send an enquiry and it will appear in your enquiry inbox.</p>
+      <div class="grid" id="agent-grid" style="margin-bottom:1.4rem"></div>
+      <div class="card">
+        <h3 style="margin-bottom:1rem">Contact an agent</h3>
+        <form id="enquiry-form" novalidate>
+          <div class="row">
+            <label>Agent<select id="e-agent"></select></label>
+            <label>About property (optional)<select id="e-property"></select></label>
+          </div>
+          <div class="row">
+            <label>Your name<input id="e-name" placeholder="e.g. Sample Buyer"></label>
+            <label>Topic<select id="e-topic"><option>General question</option><option>Price &amp; negotiation</option><option>Book a viewing</option><option>Sell my property</option></select></label>
+          </div>
+          <label style="margin-bottom:1rem">Message<textarea id="e-message" rows="3" placeholder="Write your enquiry…"></textarea></label>
+          <span class="err" id="e-err"></span><br>
+          <button class="btn" type="submit">Send enquiry</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-mortgage">
+      <h1>Mortgage calculator</h1>
+      <p class="sub">Estimate a monthly payment. Sample figures only — not financial advice or a lending offer.</p>
+      <div class="card">
+        <form id="mortgage-form">
+          <div class="row">
+            <label>Property price (Rs lakh)<input id="m-price" type="number" min="1" value="250"></label>
+            <label>Deposit (%)<input id="m-deposit" type="number" min="0" max="90" value="20"></label>
+          </div>
+          <div class="row">
+            <label>Interest rate (% per year)<input id="m-rate" type="number" min="0" step="0.1" value="12"></label>
+            <label>Term (years)<input id="m-term" type="number" min="1" max="40" value="20"></label>
+          </div>
+        </form>
+        <div class="kpis" style="margin-top:1.2rem">
+          <div class="kpi"><strong id="m-monthly">—</strong><span>Monthly payment</span></div>
+          <div class="kpi"><strong id="m-loan">—</strong><span>Amount borrowed</span></div>
+          <div class="kpi"><strong id="m-interest">—</strong><span>Total interest</span></div>
+          <div class="kpi"><strong id="m-total">—</strong><span>Total repaid</span></div>
+        </div>
+        <p class="err" id="m-err"></p>
+      </div>
+    </section>
+
+    <section class="view" id="view-saved">
+      <h1>Saved searches</h1>
+      <p class="sub">Save the current search and filters from the Listings view, then re-apply them in one tap.</p>
+      <div id="saved-list"></div>
+      <p class="empty" id="no-saved" hidden>No saved searches yet — set filters on Listings and tap “Save search”.</p>
+    </section>
+
+    <section class="view" id="view-inbox">
+      <h1>Enquiry inbox</h1>
+      <p class="sub">Enquiries you send in this demo, with their status. Stored locally in your browser.</p>
+      <div id="inbox-list"></div>
+      <p class="empty" id="no-inbox" hidden>No enquiries sent yet — contact an agent from the Agents view.</p>
+    </section>
+
+    <section class="view" id="view-admin">
+      <h1>Admin approvals</h1>
+      <p class="sub">Sample moderation queue: approve a pending listing to publish it to the grid, or reject it.</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="a-live">0</strong><span>Live listings</span></div>
+        <div class="kpi"><strong id="a-pending">0</strong><span>Pending approval</span></div>
+        <div class="kpi"><strong id="a-favs">0</strong><span>Favourites saved</span></div>
+        <div class="kpi"><strong id="a-viewings">0</strong><span>Viewings booked</span></div>
+      </div>
+      <h3 style="margin-bottom:.8rem">Pending listings</h3>
+      <div id="pending-list"></div>
+      <p class="empty" id="no-pending" hidden>Queue clear — no listings waiting for approval. 🎉</p>
+      <button class="btn ghost small" id="admin-reset" type="button" style="margin-top:1rem">Reset demo decisions</button>
+    </section>
+
+    <section class="view" id="view-features">
+      <h1>12 features in this sample</h1>
+      <p class="sub">Everything below works in this browser demo; the matching Laravel backend lives in <code>projects/propertynest-laravel/</code>.</p>
+      <ul class="check-list">
+        <li>Property listings grid with price, beds/baths, area, type &amp; status badges</li>
+        <li>Keyword / area search</li>
+        <li>Type, price-range &amp; bedroom filters with sorting</li>
+        <li>Map-style area browse with clickable zones</li>
+        <li>Property detail view with gallery, features &amp; agent card</li>
+        <li>Favourites toggle + favourites view</li>
+        <li>Viewing booking with validation, list &amp; cancel</li>
+        <li>Agent profiles with listing counts + contact form</li>
+        <li>Mortgage calculator (monthly payment &amp; total interest)</li>
+        <li>Saved searches — save, re-apply, delete</li>
+        <li>Enquiry inbox with statuses</li>
+        <li>Admin approvals queue with KPI stats</li>
+      </ul>
+    </section>
+
+  </main>
+</div>
+<footer>PropertyNest is a fictional sample project by Taha Solutions, built to demonstrate Laravel development. All properties, prices and agents are invented sample data. Backend code: <code>projects/propertynest-laravel/</code> in the repository.</footer>
+
+<div class="modal-bg" id="modal-bg" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem">
+      <div><h2 id="modal-title"></h2><p class="meta" id="modal-meta"></p></div>
+      <button class="btn ghost small" id="modal-close" type="button">Close ✕</button>
+    </div>
+    <div class="gallery-main" id="gallery-main"></div>
+    <div class="thumbs" id="gallery-thumbs"></div>
+    <p class="price" id="modal-price"></p>
+    <p id="modal-desc" style="color:var(--muted);margin:.5rem 0"></p>
+    <h3>Features</h3>
+    <ul class="feat-list" id="modal-features"></ul>
+    <div class="card" id="modal-agent" style="margin-top:1rem"></div>
+    <div class="card-actions">
+      <button class="btn" id="modal-book" type="button">📅 Book a viewing</button>
+      <button class="btn ghost" id="modal-enquire" type="button">✉ Enquire with agent</button>
+      <button class="btn ghost" id="modal-mortgage" type="button">🧮 Mortgage estimate</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var agents=[
+ {id:1,name:"Ayesha Khan",area:"DHA &amp; Cantt",rating:4.9},
+ {id:2,name:"Bilal Ahmed",area:"Bahria Town",rating:4.8},
+ {id:3,name:"Fatima Noor",area:"Gulberg &amp; Model Town",rating:5.0},
+ {id:4,name:"Omar Farooq",area:"Johar Town &amp; Valencia",rating:4.7}];
+/* price is in Rs lakh (100 lakh = 1 crore); area in sq ft. Fictional sample data. */
+var properties=[
+ {id:1,title:"Sunset Villa with Garden",area:"DHA",type:"House",price:685,beds:5,baths:6,sqft:6750,status:"For sale",agent:1,approval:"approved",features:["Private garden","Home theatre","Servant quarter","Solar panels","Double-height lobby","3-car porch"],desc:"A bright corner villa in the sample DHA zone with a mature garden and open-plan living."},
+ {id:2,title:"Skyline 3-Bed Apartment",area:"Gulberg",type:"Apartment",price:145,beds:3,baths:3,sqft:1850,status:"New",agent:3,approval:"approved",features:["City view balcony","Gym in building","Backup generator","Covered parking"],desc:"High-floor apartment near the sample boulevard, ideal for a small family."},
+ {id:3,title:"Palm Court Townhouse",area:"Bahria Town",type:"Townhouse",price:265,beds:4,baths:4,sqft:2900,status:"For sale",agent:2,approval:"approved",features:["Rooftop terrace","Community park facing","Imported kitchen","Study room"],desc:"A neat townhouse facing a community park in the sample Bahria Town zone."},
+ {id:4,title:"Corner Residential Plot",area:"Valencia Town",type:"Plot",price:118,beds:0,baths:0,sqft:4500,status:"For sale",agent:4,approval:"approved",features:["Corner plot","40 ft road","All utilities available","Clear title (sample)"],desc:"A corner plot ready to build on in the sample Valencia Town zone."},
+ {id:5,title:"Heritage Family House",area:"Model Town",type:"House",price:520,beds:5,baths:5,sqft:5400,status:"Reduced",agent:3,approval:"approved",features:["Old-growth trees","Renovated kitchen","Annexe","Wide front lawn"],desc:"A characterful family house on a leafy sample Model Town street."},
+ {id:6,title:"Compact 2-Bed Flat",area:"Johar Town",type:"Apartment",price:82,beds:2,baths:2,sqft:1050,status:"New",agent:4,approval:"approved",features:["Lift building","Near market","Low maintenance","Fitted wardrobes"],desc:"An easy-maintenance starter flat in the sample Johar Town zone."},
+ {id:7,title:"Lakeview Penthouse",area:"Bahria Town",type:"Apartment",price:390,beds:4,baths:5,sqft:3600,status:"Under offer",agent:2,approval:"approved",features:["Private terrace","Lake view","Smart-home controls","2 parking bays"],desc:"A top-floor penthouse overlooking the sample lake, currently under offer."},
+ {id:8,title:"Courtyard House",area:"DHA",type:"House",price:460,beds:4,baths:5,sqft:4500,status:"For sale",agent:1,approval:"approved",features:["Central courtyard","Basement hall","Rainwater harvesting","Guest suite"],desc:"A calm courtyard layout that keeps every room naturally lit."},
+ {id:9,title:"Boulevard Studio Apartment",area:"Gulberg",type:"Apartment",price:58,beds:1,baths:1,sqft:620,status:"For sale",agent:3,approval:"approved",features:["Furnished (sample)","24/7 security desk","Rooftop cafe access"],desc:"A furnished studio for professionals in the sample Gulberg zone."},
+ {id:10,title:"Green Belt Townhouse",area:"Johar Town",type:"Townhouse",price:198,beds:3,baths:4,sqft:2400,status:"Reduced",agent:4,approval:"approved",features:["Green-belt facing","Solar water heater","Powder room","Store room"],desc:"A family townhouse facing the green belt, recently reduced in this sample."},
+ {id:11,title:"Orchard View House",area:"Valencia Town",type:"House",price:335,beds:4,baths:4,sqft:4050,status:"For sale",agent:4,approval:"approved",features:["Orchard-facing lawn","BBQ deck","Home office","Water filtration"],desc:"Wake up to orchard views in this sample Valencia Town house."},
+ {id:12,title:"Canal Bank Residence",area:"Model Town",type:"House",price:790,beds:6,baths:7,sqft:8100,status:"For sale",agent:3,approval:"approved",features:["Canal-facing","Swimming pool (sample)","Guest wing","Home gym","CCTV throughout"],desc:"The flagship sample listing: a large canal-bank residence with a guest wing."},
+ {id:13,title:"Maple Street House (pending)",area:"DHA",type:"House",price:410,beds:4,baths:4,sqft:4200,status:"For sale",agent:1,approval:"pending",features:["Newly painted","Near park"],desc:"Awaiting admin approval in this sample."},
+ {id:14,title:"Riverside Apartment (pending)",area:"Bahria Town",type:"Apartment",price:132,beds:3,baths:2,sqft:1600,status:"New",agent:2,approval:"pending",features:["River view","Balcony"],desc:"Awaiting admin approval in this sample."},
+ {id:15,title:"Old Town Plot (pending)",area:"Gulberg",type:"Plot",price:240,beds:0,baths:0,sqft:3600,status:"For sale",agent:3,approval:"pending",features:["Main-road frontage"],desc:"Awaiting admin approval in this sample."}];
+var areas=["DHA","Bahria Town","Gulberg","Johar Town","Model Town","Valencia Town"];
+var statusClass={"For sale":"st-green","New":"st-blue","Reduced":"st-amber","Under offer":"st-red"};
+var areaFilter="",currentId=null;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function load(key,fallback){try{var v=localStorage.getItem(key);return v?JSON.parse(v):fallback}catch(e){return fallback}}
+function save(key,v){try{localStorage.setItem(key,JSON.stringify(v))}catch(e){}}
+var favs=load("pn_favs",[]),viewings=load("pn_viewings",[]),enquiries=load("pn_enquiries",[]),
+    savedSearches=load("pn_saved",[]),adminDecisions=load("pn_admin",{});
+function approvalOf(p){return adminDecisions[p.id]||p.approval}
+function liveProps(){return properties.filter(function(p){return approvalOf(p)==="approved"})}
+function byId(id){return properties.filter(function(p){return p.id===id})[0]}
+function agentById(id){return agents.filter(function(a){return a.id===id})[0]}
+function money(lakh){
+ if(lakh>=100){var cr=lakh/100;return "Rs "+(cr%1===0?cr.toFixed(0):cr.toFixed(2))+" crore"}
+ var l=Math.round(lakh*100)/100;
+ return "Rs "+(l%1===0?l.toFixed(0):l.toFixed(2).replace(/0$/,""))+" lakh"}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+function show(v){
+ document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+ document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)});
+ window.scrollTo({top:0})}
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+
+/* ---- 1–3: listings, search, filters, sorting ---- */
+function filtered(){
+ var q=$("search").value.trim().toLowerCase(),type=$("f-type").value,
+     price=$("f-price").value,beds=parseInt($("f-beds").value,10)||0,sort=$("f-sort").value;
+ var list=liveProps().filter(function(p){
+  if(areaFilter&&p.area!==areaFilter)return false;
+  if(type&&p.type!==type)return false;
+  if(p.beds<beds)return false;
+  if(price){var parts=price.split("-");if(p.price<+parts[0]||p.price>+parts[1])return false}
+  if(q&&(p.title+" "+p.area+" "+p.type+" "+p.features.join(" ")).toLowerCase().indexOf(q)===-1)return false;
+  return true});
+ if(sort==="price-asc")list.sort(function(a,b){return a.price-b.price});
+ if(sort==="price-desc")list.sort(function(a,b){return b.price-a.price});
+ if(sort==="beds-desc")list.sort(function(a,b){return b.beds-a.beds});
+ if(sort==="area-desc")list.sort(function(a,b){return b.sqft-a.sqft});
+ return list}
+function cardHtml(p){
+ var fav=favs.indexOf(p.id)>-1;
+ var photoClass=p.id%3===0?" alt":(p.id%3===1?"":" alt2");
+ return '<article class="card"><div class="prop-photo'+photoClass+'">🏠 '+esc(p.area)+'</div>'+
+  '<div style="margin:.7rem 0 .2rem"><span class="status '+(statusClass[p.status]||"st-blue")+'">'+esc(p.status)+'</span> '+
+  '<span class="badge">'+esc(p.type)+'</span></div>'+
+  "<h3>"+esc(p.title)+"</h3>"+
+  '<p class="price">'+money(p.price)+"</p>"+
+  '<p class="meta">🛏 '+(p.beds||"—")+" beds · 🛁 "+(p.baths||"—")+" baths · 📐 "+p.sqft.toLocaleString()+" sq ft · 📍 "+esc(p.area)+"</p>"+
+  '<div class="card-actions"><button class="btn small" onclick="openDetail('+p.id+')">View details</button>'+
+  '<button class="btn ghost small fav-btn" aria-pressed="'+fav+'" onclick="toggleFav('+p.id+')">'+(fav?"♥ Saved":"♡ Favourite")+"</button></div></article>"}
+function renderListings(){
+ var list=filtered();
+ $("listing-grid").innerHTML=list.map(cardHtml).join("");
+ $("no-listings").hidden=list.length>0;
+ $("result-count").textContent=list.length+" sample propert"+(list.length===1?"y":"ies")+" found";
+ $("active-area").hidden=!areaFilter;
+ $("active-area-name").textContent=areaFilter}
+["search","f-type","f-price","f-beds","f-sort"].forEach(function(id){$(id).addEventListener("input",renderListings)});
+$("clear-area").addEventListener("click",function(){areaFilter="";renderListings()});
+
+/* ---- 4: area browse ---- */
+function renderAreas(){
+ $("area-grid").innerHTML=areas.map(function(a){
+  var inArea=liveProps().filter(function(p){return p.area===a});
+  var from=inArea.length?Math.min.apply(null,inArea.map(function(p){return p.price})):null;
+  return '<button class="zone" type="button" onclick="pickArea(\''+a+'\')"><strong>📍 '+a+"</strong>"+
+   "<span>"+inArea.length+" sample listing"+(inArea.length===1?"":"s")+(from?" · from "+money(from):"")+"</span></button>"}).join("")}
+function pickArea(a){areaFilter=a;renderListings();show("listings");toast("📍 Showing sample listings in "+a)}
+
+/* ---- 5: detail modal ---- */
+var galleryLabels=["Exterior","Living room","Kitchen","Bedroom","Garden / view"];
+function openDetail(id){
+ var p=byId(id);if(!p)return;currentId=id;
+ var agent=agentById(p.agent);
+ $("modal-title").textContent=p.title;
+ $("modal-meta").textContent="📍 "+p.area+" · "+p.type+" · 🛏 "+(p.beds||"—")+" beds · 🛁 "+(p.baths||"—")+" baths · 📐 "+p.sqft.toLocaleString()+" sq ft · "+p.status;
+ $("modal-price").textContent=money(p.price);
+ $("modal-desc").textContent=p.desc+" (Fictional sample listing; gallery panels are CSS placeholders.)";
+ $("modal-features").innerHTML=p.features.map(function(f){return "<li>"+esc(f)+"</li>"}).join("");
+ $("gallery-main").textContent="🏠 "+p.title+" — "+galleryLabels[0];
+ $("gallery-thumbs").innerHTML=galleryLabels.map(function(l,i){
+  return '<button class="thumb'+(i===0?" selected":"")+'" type="button" onclick="pickPhoto(this,\''+l+'\')">'+l+"</button>"}).join("");
+ $("modal-agent").innerHTML="<h3>Listed by "+agent.name+"</h3><p>Sample agent for "+agent.area+" · ⭐ "+agent.rating.toFixed(1)+
+  " · "+liveProps().filter(function(x){return x.agent===agent.id}).length+" live sample listings</p>";
+ $("modal-bg").classList.add("open")}
+function pickPhoto(btn,label){
+ document.querySelectorAll(".thumb").forEach(function(t){t.classList.remove("selected")});
+ btn.classList.add("selected");
+ var p=byId(currentId);
+ $("gallery-main").textContent="🏠 "+(p?p.title:"")+" — "+label}
+function closeDetail(){$("modal-bg").classList.remove("open")}
+$("modal-close").addEventListener("click",closeDetail);
+$("modal-bg").addEventListener("click",function(e){if(e.target===this)closeDetail()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail()});
+$("modal-book").addEventListener("click",function(){closeDetail();$("v-property").value=currentId;show("viewings")});
+$("modal-enquire").addEventListener("click",function(){
+ closeDetail();var p=byId(currentId);
+ if(p){$("e-agent").value=p.agent;$("e-property").value=p.id}
+ show("agents")});
+$("modal-mortgage").addEventListener("click",function(){
+ closeDetail();var p=byId(currentId);
+ if(p)$("m-price").value=p.price;
+ calcMortgage();show("mortgage")});
+
+/* ---- 6: favourites ---- */
+function toggleFav(id){
+ var i=favs.indexOf(id);
+ if(i>-1){favs.splice(i,1);toast("Removed from favourites")}else{favs.push(id);toast("♥ Saved to favourites")}
+ save("pn_favs",favs);renderListings();renderFavs();renderAdmin()}
+function renderFavs(){
+ var list=liveProps().filter(function(p){return favs.indexOf(p.id)>-1});
+ $("fav-grid").innerHTML=list.map(cardHtml).join("");
+ $("no-favs").hidden=list.length>0}
+
+/* ---- 7: viewings ---- */
+function fillPropertySelects(){
+ var opts=liveProps().map(function(p){return '<option value="'+p.id+'">'+esc(p.title)+" — "+esc(p.area)+" ("+money(p.price)+")</option>"}).join("");
+ $("v-property").innerHTML=opts;
+ $("e-property").innerHTML='<option value="">No specific property</option>'+opts}
+function renderViewings(){
+ $("viewing-list").innerHTML=viewings.map(function(v,i){
+  var p=byId(v.propertyId);
+  return '<div class="card list-row"><div><strong>'+esc(p?p.title:"Property")+"</strong>"+
+   '<p class="meta">📅 '+esc(v.date)+" at "+esc(v.time)+" · booked for "+esc(v.name)+'</p></div>'+
+   '<span class="status st-green">Confirmed (sample)</span>'+
+   '<button class="btn ghost small" onclick="cancelViewing('+i+')">Cancel</button></div>'}).join("");
+ $("no-viewings").hidden=viewings.length>0}
+function cancelViewing(i){
+ var v=viewings.splice(i,1)[0];save("pn_viewings",viewings);renderViewings();renderAdmin();
+ toast("Viewing cancelled"+(v?" for "+v.date:""))}
+$("viewing-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ var pid=parseInt($("v-property").value,10),name=$("v-name").value.trim(),
+     date=$("v-date").value,time=$("v-time").value,err=$("v-err");
+ if(!pid){err.textContent="Please choose a property.";return}
+ if(name.length<2){err.textContent="Please enter your name.";return}
+ if(!date){err.textContent="Please pick a date.";return}
+ var today=new Date();today.setHours(0,0,0,0);
+ if(new Date(date+"T00:00:00")<today){err.textContent="That date is in the past — pick a future date.";return}
+ if(!time){err.textContent="Please choose a time slot.";return}
+ var clash=viewings.some(function(v){return v.propertyId===pid&&v.date===date&&v.time===time});
+ if(clash){err.textContent="That slot is already booked for this property — pick another time.";return}
+ err.textContent="";
+ viewings.push({propertyId:pid,name:name,date:date,time:time});
+ save("pn_viewings",viewings);renderViewings();renderAdmin();
+ toast("📅 Viewing booked for "+date+" at "+time+" (sample).")});
+
+/* ---- 8: agents + enquiry form ---- */
+function renderAgents(){
+ $("agent-grid").innerHTML=agents.map(function(a){
+  var count=liveProps().filter(function(p){return p.agent===a.id}).length;
+  var initials=a.name.split(" ").map(function(w){return w[0]}).join("");
+  return '<article class="card"><div class="agent-avatar">'+initials+"</div><h3>"+a.name+"</h3>"+
+   "<p>📍 "+a.area+"</p><p>⭐ "+a.rating.toFixed(1)+" · "+count+" live sample listing"+(count===1?"":"s")+"</p>"+
+   '<button class="btn small" style="margin-top:.8rem" onclick="contactAgent('+a.id+')">Contact '+a.name.split(" ")[0]+"</button></article>"}).join("");
+ $("e-agent").innerHTML=agents.map(function(a){return '<option value="'+a.id+'">'+a.name+" — "+a.area.replace(/&amp;/g,"&")+"</option>"}).join("")}
+function contactAgent(id){
+ $("e-agent").value=id;show("agents");
+ $("e-message").focus();toast("✉ Writing to "+agentById(id).name)}
+$("enquiry-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ var agentId=parseInt($("e-agent").value,10),pid=$("e-property").value?parseInt($("e-property").value,10):null,
+     name=$("e-name").value.trim(),topic=$("e-topic").value,msg=$("e-message").value.trim(),err=$("e-err");
+ if(name.length<2){err.textContent="Please enter your name.";return}
+ if(msg.length<5){err.textContent="Please write a short message (at least 5 characters).";return}
+ err.textContent="";
+ enquiries.unshift({agentId:agentId,propertyId:pid,name:name,topic:topic,message:msg,status:"Sent",
+   when:new Date().toLocaleDateString()});
+ save("pn_enquiries",enquiries);renderInbox();$("e-message").value="";
+ toast("✉ Enquiry sent to "+agentById(agentId).name+" — see your inbox.");
+ show("inbox")});
+
+/* ---- 9: mortgage calculator ---- */
+function calcMortgage(){
+ var price=parseFloat($("m-price").value),dep=parseFloat($("m-deposit").value),
+     rate=parseFloat($("m-rate").value),term=parseFloat($("m-term").value),err=$("m-err");
+ if(!(price>0)||isNaN(dep)||dep<0||dep>90||isNaN(rate)||rate<0||!(term>=1)||term>40){
+  err.textContent="Enter a price above 0, deposit 0–90%, rate 0% or more, and a term of 1–40 years.";
+  ["m-monthly","m-loan","m-interest","m-total"].forEach(function(id){$(id).textContent="—"});return}
+ err.textContent="";
+ var loan=price*(1-dep/100),n=Math.round(term*12),r=rate/100/12;
+ var monthly=r===0?loan/n:loan*r/(1-Math.pow(1+r,-n));
+ var total=monthly*n,interest=total-loan;
+ $("m-monthly").textContent=money(monthly);
+ $("m-loan").textContent=money(loan);
+ $("m-interest").textContent=money(interest);
+ $("m-total").textContent=money(total)}
+["m-price","m-deposit","m-rate","m-term"].forEach(function(id){$(id).addEventListener("input",calcMortgage)});
+
+/* ---- 10: saved searches ---- */
+function currentFilters(){
+ return {q:$("search").value.trim(),type:$("f-type").value,price:$("f-price").value,
+         beds:$("f-beds").value,sort:$("f-sort").value,area:areaFilter}}
+function describeSearch(s){
+ var bits=[];
+ if(s.q)bits.push("“"+s.q+"”");
+ if(s.area)bits.push(s.area);
+ if(s.type)bits.push(s.type);
+ if(s.price)bits.push($("f-price").querySelector('option[value="'+s.price+'"]').textContent);
+ if(s.beds&&s.beds!=="0")bits.push(s.beds+"+ beds");
+ return bits.length?bits.join(" · "):"All sample properties"}
+$("save-search-btn").addEventListener("click",function(){
+ var s=currentFilters();
+ savedSearches.unshift(s);save("pn_saved",savedSearches);renderSaved();
+ toast("🔖 Search saved: "+describeSearch(s))});
+function renderSaved(){
+ $("saved-list").innerHTML=savedSearches.map(function(s,i){
+  return '<div class="card list-row"><div><strong>'+esc(describeSearch(s))+"</strong>"+
+   '<p class="meta">Sort: '+esc(s.sort)+'</p></div>'+
+   '<button class="btn small" onclick="applySearch('+i+')">Apply</button>'+
+   '<button class="btn ghost small" onclick="deleteSearch('+i+')">Delete</button></div>'}).join("");
+ $("no-saved").hidden=savedSearches.length>0}
+function applySearch(i){
+ var s=savedSearches[i];if(!s)return;
+ $("search").value=s.q;$("f-type").value=s.type;$("f-price").value=s.price;
+ $("f-beds").value=s.beds;$("f-sort").value=s.sort;areaFilter=s.area||"";
+ renderListings();show("listings");toast("🔖 Saved search applied")}
+function deleteSearch(i){
+ savedSearches.splice(i,1);save("pn_saved",savedSearches);renderSaved();toast("Saved search deleted")}
+
+/* ---- 11: enquiry inbox ---- */
+function renderInbox(){
+ $("inbox-list").innerHTML=enquiries.map(function(en,i){
+  var a=agentById(en.agentId),p=en.propertyId?byId(en.propertyId):null;
+  var cls=en.status==="Replied"?"st-green":"st-amber";
+  return '<div class="card" style="margin-bottom:.8rem"><div class="list-row" style="margin:0">'+
+   "<strong>"+esc(en.topic)+" → "+esc(a?a.name:"Agent")+"</strong>"+
+   '<span class="status '+cls+'">'+esc(en.status)+"</span></div>"+
+   '<p class="meta">'+(p?"About: "+esc(p.title)+" · ":"")+"From "+esc(en.name)+" · "+esc(en.when)+"</p>"+
+   "<p>"+esc(en.message)+"</p>"+
+   (en.status!=="Replied"?'<button class="btn ghost small" style="margin-top:.6rem" onclick="simulateReply('+i+')">Simulate agent reply (demo)</button>':"")+
+   "</div>"}).join("");
+ $("no-inbox").hidden=enquiries.length>0}
+function simulateReply(i){
+ enquiries[i].status="Replied";save("pn_enquiries",enquiries);renderInbox();
+ toast("✉ "+agentById(enquiries[i].agentId).name+" replied (simulated).")}
+
+/* ---- 12: admin approvals ---- */
+function renderAdmin(){
+ var pending=properties.filter(function(p){return approvalOf(p)==="pending"});
+ $("a-live").textContent=liveProps().length;
+ $("a-pending").textContent=pending.length;
+ $("a-favs").textContent=favs.length;
+ $("a-viewings").textContent=viewings.length;
+ $("pending-list").innerHTML=pending.map(function(p){
+  return '<div class="card list-row"><div><strong>'+esc(p.title)+"</strong>"+
+   '<p class="meta">'+esc(p.type)+" · 📍 "+esc(p.area)+" · "+money(p.price)+" · listed by "+esc(agentById(p.agent).name)+'</p></div>'+
+   '<button class="btn small" onclick="decide('+p.id+',\'approved\')">Approve</button>'+
+   '<button class="btn ghost small" onclick="decide('+p.id+',\'rejected\')">Reject</button></div>'}).join("");
+ $("no-pending").hidden=pending.length>0}
+function decide(id,decision){
+ adminDecisions[id]=decision;save("pn_admin",adminDecisions);
+ renderAdmin();renderListings();renderAreas();renderAgents();fillPropertySelects();renderFavs();
+ toast(decision==="approved"?"✅ Listing approved and published (sample).":"Listing rejected (sample).")}
+$("admin-reset").addEventListener("click",function(){
+ adminDecisions={};save("pn_admin",adminDecisions);
+ renderAdmin();renderListings();renderAreas();renderAgents();fillPropertySelects();renderFavs();
+ toast("Demo approval decisions reset.")});
+
+/* ---- init ---- */
+(function(){
+ var d=new Date();d.setDate(d.getDate()+1);
+ $("v-date").min=new Date().toISOString().slice(0,10);
+ $("v-date").value=d.toISOString().slice(0,10);
+ fillPropertySelects();renderListings();renderAreas();renderFavs();
+ renderViewings();renderAgents();calcMortgage();renderSaved();renderInbox();renderAdmin();
+})();
+</script></body></html>

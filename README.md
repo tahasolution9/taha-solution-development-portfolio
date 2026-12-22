@@ -36,7 +36,7 @@ switch re-renders the whole experience for two audiences:
 
 Same projects, same builder — presented the way each visitor thinks.
 
-## Sample projects (8–10 working features each)
+## Sample projects (10–12 working features each)
 
 | Project | Stack | What it is | Features |
 |---|---|---|---|
@@ -44,6 +44,11 @@ Same projects, same builder — presented the way each visitor thinks.
 | [FleetPulse](projects/fleetpulse-laravel/) | Laravel | Logistics & shipment dashboard | 10 |
 | [ScholarPath](projects/scholarpath-django/) | Django | Online learning platform | 10 |
 | [TableTide](projects/tabletide-fullstack/) | Node · Express · PostgreSQL | Restaurant reservations & ordering | 10 |
+| [ShopSphere](projects/shopsphere-woocommerce/) | WordPress · WooCommerce | E-commerce store | 12 |
+| [PropertyNest](projects/propertynest-laravel/) | Laravel | Real estate platform | 12 |
+| [InvoiceFlow](projects/invoiceflow-django/) | Django | SaaS invoicing & billing | 12 |
+| [FitTrack Studio](projects/fittrack-fullstack/) | Node · Express · PostgreSQL | Gym & fitness booking | 12 |
+| [HelpDesk Pro](projects/helpdeskpro-php/) | PHP · MySQL | Customer support ticketing | 12 |
 
 Each project has:
 
@@ -101,6 +106,76 @@ Each project has:
 8. Checkout with order type selection
 9. Live order tracking timeline
 10. Order status simulation (staff-side advancement)
+
+### ShopSphere — WordPress / WooCommerce (12 features)
+1. Product catalogue (14 sample products, categories, ratings)
+2. Live search
+3. Category + price filters and sorting
+4. Quick view with quantity and variant picker
+5. Cart with quantity editing and totals
+6. Coupon codes with validation (`WELCOME10`, `FREESHIP`)
+7. Wishlist
+8. Multi-step checkout with validation
+9. Order placement and confirmation numbering
+10. My orders with status timeline
+11. Product reviews (read + submit)
+12. Stock badges and admin stats with low-stock alerts
+
+### PropertyNest — Laravel (12 features)
+1. Property listings grid with status badges
+2. Keyword / area search
+3. Type, price and beds filters plus sorting
+4. Map-style area browse (clickable zones)
+5. Property detail view with agent card
+6. Favourites
+7. Viewing booking with clash validation and cancellation
+8. Agent profiles
+9. Mortgage calculator
+10. Saved searches
+11. Enquiry inbox
+12. Admin listing approvals with KPIs
+
+### InvoiceFlow — Django (12 features)
+1. Dashboard KPIs (outstanding, paid, overdue, clients)
+2. Clients management with validation
+3. Invoice search and status filtering
+4. Dynamic line items
+5. Tax calculation
+6. PDF-style invoice preview and print
+7. Payment recording (full/partial) and history
+8. Recurring invoices with next-occurrence generation
+9. Expenses tracker
+10. Reports with invoiced-vs-paid chart
+11. Overdue payment reminders log
+12. Roles (Admin/Accountant/Viewer) and business settings
+
+### FitTrack Studio — Full Stack (12 features)
+1. Weekly class schedule with day/type filters
+2. Booking with capacity, spots-left and waitlist
+3. My bookings and cancellation with waitlist promotion
+4. Membership plans and upgrade
+5. Trainer profiles
+6. Goal-based workout plans
+7. Progress tracker with chart
+8. Payments and billing status
+9. Notifications
+10. Class check-in and streaks
+11. Admin occupancy KPIs and add-class
+12. Profile and goals settings
+
+### HelpDesk Pro — PHP (12 features)
+1. Agent dashboard KPIs
+2. Ticket queue with search, filters and sorting
+3. Create ticket with validation
+4. Conversation thread with internal notes
+5. Priority management
+6. Agent assignment and my-tickets filter
+7. SLA timers with breach highlighting
+8. Canned replies with placeholders
+9. Knowledge base with search and helpful votes
+10. Customer portal (own tickets only)
+11. Reports by category and priority
+12. Roles (Admin/Agent/Customer) and team workload
 
 ## Services — the Studio Rooms
 

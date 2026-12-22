@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FitTrack Studio — Gym &amp; Fitness Booking (Full Stack Sample)</title>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<link rel="stylesheet" href="../shared.css?v=20261222-6">
+<style>:root{--bg:#EEF3FB;--panel:#ffffff;--ink:#0B1220;--muted:#51637A;--accent:#0E5FA8;--line:#D8E2F2}
+.checklist{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem 1.2rem;font-size:.9rem;color:var(--muted)}
+@media(max-width:760px){.checklist{grid-template-columns:1fr 1fr}}
+.notif.unread{border-left:5px solid var(--accent)}
+.bars{margin-bottom:1.8rem}</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">FitTrack<span> Studio</span><span class="sample-tag">SAMPLE · FULL STACK</span></div>
+  <a class="back" href="../../index.html#portfolio">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="FitTrack Studio sections">
+    <button class="nav-btn active" data-view="schedule">🗓 Class schedule</button>
+    <button class="nav-btn" data-view="bookings">🎟 My bookings <span id="bk-count"></span></button>
+    <button class="nav-btn" data-view="membership">💳 Membership</button>
+    <button class="nav-btn" data-view="trainers">🏋 Trainers</button>
+    <button class="nav-btn" data-view="workout">📋 Workout plans</button>
+    <button class="nav-btn" data-view="progress">📈 Progress</button>
+    <button class="nav-btn" data-view="billing">🧾 Billing</button>
+    <button class="nav-btn" data-view="notifications">🔔 Notifications <span id="notif-count"></span></button>
+    <button class="nav-btn" data-view="checkin">✅ Check-in</button>
+    <button class="nav-btn" data-view="admin">🛠 Admin</button>
+    <button class="nav-btn" data-view="profile">👤 Profile &amp; goals</button>
+  </nav>
+  <main class="main">
+    <section class="view active" id="view-schedule">
+      <h1>Class schedule</h1><p class="sub">Weekly timetable for this fictional sample gym. Book a spot, or join the waitlist when a class is full. Your demo data is saved in this browser.</p>
+      <div class="card" style="margin-bottom:1.2rem">
+        <h3>12 features in this sample</h3>
+        <div class="checklist" style="margin-top:.6rem">
+          <span>✓ 1. Weekly class schedule with day/type filters</span>
+          <span>✓ 2. Booking with capacity, spots left &amp; waitlist</span>
+          <span>✓ 3. My bookings, cancel &amp; waitlist promotion</span>
+          <span>✓ 4. Membership plans — choose / upgrade</span>
+          <span>✓ 5. Trainer profiles &amp; their classes</span>
+          <span>✓ 6. Goal-based workout plans, mark done</span>
+          <span>✓ 7. Progress tracker with chart</span>
+          <span>✓ 8. Payments &amp; billing status</span>
+          <span>✓ 9. Notifications panel</span>
+          <span>✓ 10. Check-in &amp; streak counter</span>
+          <span>✓ 11. Admin occupancy KPIs &amp; add class</span>
+          <span>✓ 12. Profile &amp; goals settings</span>
+        </div>
+      </div>
+      <div class="toolbar">
+        <select id="f-day" aria-label="Filter by day"><option value="">All days</option></select>
+        <select id="f-type" aria-label="Filter by class type"><option value="">All class types</option></select>
+        <button class="btn ghost small" id="f-today" type="button">Today only</button>
+      </div>
+      <div class="grid" id="class-grid"></div>
+      <p class="empty" id="no-classes" hidden>No classes match those filters.</p>
+    </section>
+
+    <section class="view" id="view-bookings">
+      <h1>My bookings</h1><p class="sub">Cancel a booking to free your spot — the next person on the waitlist is promoted automatically.</p>
+      <div id="booking-list"></div>
+    </section>
+
+    <section class="view" id="view-membership">
+      <h1>Membership plans</h1><p class="sub">Choose or upgrade your plan. A new invoice appears under Billing; your plan activates once it is paid.</p>
+      <div class="card" style="margin-bottom:1.2rem"><h3>Current membership</h3><p id="plan-status" style="margin-top:.4rem"></p></div>
+      <div class="grid" id="plan-grid"></div>
+    </section>
+
+    <section class="view" id="view-trainers">
+      <h1>Our trainers</h1><p class="sub">Sample trainer profiles, specialties and the classes they lead this week.</p>
+      <div class="grid" id="trainer-grid"></div>
+    </section>
+
+    <section class="view" id="view-workout">
+      <h1>Workout plans</h1><p class="sub">Pick a goal and FitTrack generates your weekly plan. Tick workouts off as you complete them.</p>
+      <div class="toolbar">
+        <select id="w-goal" aria-label="Workout goal">
+          <option>Build muscle</option><option>Lose weight</option><option>Improve endurance</option><option>Flexibility &amp; mobility</option>
+        </select>
+        <button class="btn" id="w-generate" type="button">Generate my week</button>
+      </div>
+      <div class="card" style="margin-bottom:1.2rem"><h3 id="w-summary">No plan generated yet</h3>
+        <div class="progress" style="margin-top:.7rem"><i id="w-bar" style="width:0%"></i></div>
+        <p id="w-progress-text" style="margin-top:.5rem"></p></div>
+      <div class="grid" id="workout-grid"></div>
+    </section>
+
+    <section class="view" id="view-progress">
+      <h1>Progress tracker</h1><p class="sub">Log your weight and workouts. The chart and bars update from your saved entries.</p>
+      <div class="kpis" id="progress-kpis"></div>
+      <div class="card" style="margin-bottom:1.2rem"><h3>Weight log (kg)</h3><div class="bars" id="weight-bars"></div>
+        <p id="weight-note"></p></div>
+      <div class="card">
+        <form id="progress-form" novalidate>
+          <div class="row">
+            <label>Weight today (kg)<input id="p-weight" type="number" step="0.1" min="30" max="300" placeholder="e.g. 74.5"><span class="err" id="p-eweight"></span></label>
+            <label>Workouts this week<input id="p-workouts" type="number" min="0" max="14" placeholder="e.g. 4"><span class="err" id="p-eworkouts"></span></label>
+          </div>
+          <button class="btn" type="submit">Log progress</button>
+        </form>
+        <div id="progress-list" style="margin-top:1.2rem"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-billing">
+      <h1>Payments &amp; billing</h1><p class="sub">Sample invoices only — “Pay now” simulates a payment and marks the invoice paid. No real money moves.</p>
+      <div id="invoice-list"></div>
+    </section>
+
+    <section class="view" id="view-notifications">
+      <h1>Notifications</h1><p class="sub">Booking confirmations, reminders and billing updates generated by your actions in this demo.</p>
+      <div class="toolbar"><button class="btn ghost small" id="notif-read-all" type="button">Mark all as read</button></div>
+      <div id="notif-list" style="display:grid;gap:.8rem"></div>
+    </section>
+
+    <section class="view" id="view-checkin">
+      <h1>Check-in</h1><p class="sub">Check in to a class you have booked for today and keep your streak alive.</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="streak-count">0</strong><span>day check-in streak 🔥</span></div>
+        <div class="kpi"><strong id="checkin-total">0</strong><span>total check-ins</span></div>
+        <div class="kpi"><strong id="checkin-today">—</strong><span>today</span></div>
+        <div class="kpi"><strong id="checkin-status">Not yet</strong><span>checked in today?</span></div>
+      </div>
+      <div id="checkin-list" style="display:grid;gap:.8rem"></div>
+    </section>
+
+    <section class="view" id="view-admin">
+      <h1>Admin view</h1><p class="sub">Studio overview for this fictional sample: occupancy, members, revenue and adding new classes to the timetable.</p>
+      <div class="kpis" id="admin-kpis"></div>
+      <div class="card" style="margin-bottom:1.2rem">
+        <h3 style="margin-bottom:.8rem">Add a class</h3>
+        <form id="admin-form" novalidate>
+          <div class="row">
+            <label>Class name<input id="a-name" placeholder="e.g. Sunrise Strength"><span class="err" id="a-ename"></span></label>
+            <label>Type<select id="a-type"><option>Strength</option><option>Cardio</option><option>HIIT</option><option>Yoga</option><option>Spin</option><option>Pilates</option></select></label>
+          </div>
+          <div class="row">
+            <label>Day<select id="a-day"></select></label>
+            <label>Time<input id="a-time" type="time" value="07:00"></label>
+          </div>
+          <div class="row">
+            <label>Trainer<select id="a-trainer"></select></label>
+            <label>Capacity<input id="a-cap" type="number" min="1" max="100" value="16"><span class="err" id="a-ecap"></span></label>
+          </div>
+          <button class="btn" type="submit">Add class to schedule</button>
+        </form>
+      </div>
+      <h3 style="margin-bottom:.7rem">Class occupancy</h3>
+      <div id="admin-table"></div>
+    </section>
+
+    <section class="view" id="view-profile">
+      <h1>Profile &amp; goals</h1><p class="sub">Your settings shape your workout plan and reminders in this sample.</p>
+      <div class="card">
+        <form id="profile-form" novalidate>
+          <div class="row">
+            <label>Full name<input id="pr-name" placeholder="Your name"><span class="err" id="pr-ename"></span></label>
+            <label>Experience level<select id="pr-level"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+          </div>
+          <div class="row">
+            <label>Main goal<select id="pr-goal"><option>Build muscle</option><option>Lose weight</option><option>Improve endurance</option><option>Flexibility &amp; mobility</option></select></label>
+            <label>Target weight (kg)<input id="pr-target" type="number" step="0.1" min="30" max="300" placeholder="e.g. 70"><span class="err" id="pr-etarget"></span></label>
+          </div>
+          <label style="margin-bottom:.5rem">Reminder preferences</label>
+          <div class="chips" style="margin-bottom:1.1rem">
+            <label style="flex-direction:row;align-items:center;gap:.4rem"><input type="checkbox" id="pr-rem-class"> Class reminders</label>
+            <label style="flex-direction:row;align-items:center;gap:.4rem"><input type="checkbox" id="pr-rem-billing"> Billing reminders</label>
+            <label style="flex-direction:row;align-items:center;gap:.4rem"><input type="checkbox" id="pr-rem-streak"> Streak nudges</label>
+          </div>
+          <button class="btn" type="submit">Save profile</button>
+          <p id="profile-saved" style="margin-top:.9rem"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>FitTrack Studio is a fictional sample project by Taha Solutions, built to demonstrate Full Stack development (Node.js, Express, PostgreSQL). All classes, trainers, plans and prices are invented for demonstration. Backend code: <code>projects/fittrack-fullstack/</code> in the repository.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+var TRAINERS=[
+ {id:1,name:"Ayesha Khan",spec:"Strength & conditioning",exp:"8 yrs",rating:4.9},
+ {id:2,name:"Bilal Ahmed",spec:"HIIT & fat loss",exp:"6 yrs",rating:4.8},
+ {id:3,name:"Sara Malik",spec:"Yoga & mobility",exp:"10 yrs",rating:5.0},
+ {id:4,name:"Omar Farooq",spec:"Spin & endurance",exp:"5 yrs",rating:4.7}];
+var SEED_CLASSES=[
+ {id:1,name:"Sunrise Strength",type:"Strength",day:"Monday",time:"07:00",trainer:1,cap:16,booked:11,wait:0},
+ {id:2,name:"Lunch Express HIIT",type:"HIIT",day:"Monday",time:"12:30",trainer:2,cap:20,booked:20,wait:3},
+ {id:3,name:"Evening Yoga Flow",type:"Yoga",day:"Monday",time:"18:00",trainer:3,cap:14,booked:9,wait:0},
+ {id:4,name:"Power Spin",type:"Spin",day:"Tuesday",time:"07:30",trainer:4,cap:18,booked:13,wait:0},
+ {id:5,name:"Upper Body Strength",type:"Strength",day:"Tuesday",time:"17:30",trainer:1,cap:16,booked:15,wait:0},
+ {id:6,name:"Core Pilates",type:"Pilates",day:"Wednesday",time:"08:00",trainer:3,cap:12,booked:7,wait:0},
+ {id:7,name:"Fat-Burn Circuit",type:"Cardio",day:"Wednesday",time:"18:30",trainer:2,cap:22,booked:17,wait:0},
+ {id:8,name:"Leg Day Strength",type:"Strength",day:"Thursday",time:"07:00",trainer:1,cap:16,booked:12,wait:0},
+ {id:9,name:"Sunset Spin",type:"Spin",day:"Thursday",time:"18:00",trainer:4,cap:18,booked:18,wait:2},
+ {id:10,name:"Morning Mobility Yoga",type:"Yoga",day:"Friday",time:"07:30",trainer:3,cap:14,booked:6,wait:0},
+ {id:11,name:"Weekend Warrior HIIT",type:"HIIT",day:"Saturday",time:"10:00",trainer:2,cap:24,booked:19,wait:0},
+ {id:12,name:"Full-Body Strength",type:"Strength",day:"Saturday",time:"12:00",trainer:1,cap:16,booked:10,wait:0},
+ {id:13,name:"Recovery Pilates",type:"Pilates",day:"Sunday",time:"11:00",trainer:3,cap:12,booked:5,wait:0},
+ {id:14,name:"Endurance Ride",type:"Spin",day:"Sunday",time:"09:00",trainer:4,cap:18,booked:8,wait:0}];
+/* one class every weekday evening too, so check-in always has options */
+DAYS.forEach(function(d,i){SEED_CLASSES.push({id:100+i,name:"Daily Conditioning",type:"Cardio",day:d,time:"19:00",trainer:2,cap:20,booked:8+i,wait:0})});
+var PLANS=[
+ {id:"basic",name:"Basic",price:4500,perks:["Gym floor access","2 classes / week","Locker room"]},
+ {id:"pro",name:"Pro",price:7500,perks:["Unlimited classes","Workout plans","Progress tracking","1 guest pass / month"]},
+ {id:"elite",name:"Elite",price:12000,perks:["Everything in Pro","Personal trainer session weekly","Priority class booking","Nutrition check-ins"]}];
+var WORKOUTS={
+ "Build muscle":[["Mon","Chest & triceps","Bench press, incline dumbbell press, dips — 4 sets each"],["Tue","Back & biceps","Deadlift, rows, lat pulldown, curls"],["Wed","Rest / mobility","Light stretching and a walk"],["Thu","Legs","Squats, leg press, Romanian deadlift, calf raises"],["Fri","Shoulders & arms","Overhead press, lateral raises, superset arms"],["Sat","Full-body pump","Compound circuit at moderate weight"]],
+ "Lose weight":[["Mon","HIIT circuit","40s on / 20s off × 6 rounds, bodyweight moves"],["Tue","Steady cardio","35 min incline walk or cycle"],["Wed","Strength basics","Goblet squats, push-ups, rows — 3 rounds"],["Thu","HIIT circuit","Kettlebell swings, burpees, mountain climbers"],["Fri","Steady cardio","40 min swim or cycle"],["Sat","Active recovery","Long walk + mobility work"]],
+ "Improve endurance":[["Mon","Easy run","30 min conversational pace"],["Tue","Intervals","8 × 400 m fast with 90 s recovery"],["Wed","Cross-training","30 min spin or row"],["Thu","Tempo run","20 min comfortably hard"],["Fri","Rest","Stretching only"],["Sat","Long session","60–75 min easy run or ride"]],
+ "Flexibility & mobility":[["Mon","Hip openers","Pigeon, 90/90, deep squat holds"],["Tue","Spine & shoulders","Cat-cow, thoracic rotations, wall slides"],["Wed","Full-body flow","20 min guided yoga flow"],["Thu","Hamstrings & calves","Forward folds, calf stretches"],["Fri","Balance work","Single-leg drills, ankle mobility"],["Sat","Yin session","Long passive holds, 45 min"]]};
+function seed(){return {
+ bookings:{}, plan:"pro", planActive:true,
+ invoices:[
+  {id:"INV-1001",label:"Pro membership — last month",amount:7500,status:"paid",date:"Last month"},
+  {id:"INV-1002",label:"Pro membership — this month",amount:7500,status:"paid",date:"This month"},
+  {id:"INV-1003",label:"Guest pass top-up",amount:1000,status:"unpaid",date:"This week"}],
+ notifs:[{id:1,title:"Welcome to FitTrack Studio 👋",body:"Book your first class from the schedule to get started.",read:false,when:"Just now"}],
+ progress:[{date:"Week 1",weight:78.2,workouts:3},{date:"Week 2",weight:77.6,workouts:4},{date:"Week 3",weight:77.1,workouts:4},{date:"Week 4",weight:76.4,workouts:5}],
+ workoutGoal:"",doneWorkouts:{},extraClasses:[],capBonus:{},waitDelta:{},promoted:{},
+ streak:0,totalCheckins:0,lastCheckin:"",
+ profile:{name:"",level:"Beginner",goal:"Build muscle",target:"",remClass:true,remBilling:true,remStreak:false}
+}}
+var S;
+try{S=JSON.parse(localStorage.getItem("ft-state-v1"))||seed()}catch(e){S=seed()}
+S.promoted=S.promoted||{};S.capBonus=S.capBonus||{};S.waitDelta=S.waitDelta||{};
+function save(){try{localStorage.setItem("ft-state-v1",JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function money(n){return "Rs "+n.toLocaleString()}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3400)}
+function todayName(){return DAYS[(new Date().getDay()+6)%7]}
+function allClasses(){return SEED_CLASSES.concat(S.extraClasses)}
+function cls(id){return allClasses().filter(function(c){return c.id===id})[0]}
+function trainerName(id){var t=TRAINERS.filter(function(x){return x.id===id})[0];return t?t.name:"—"}
+function capacity(c){return c.cap+(S.capBonus[c.id]||0)}
+function taken(c){return c.booked+(S.promoted[c.id]||0)+(S.bookings[c.id]==="booked"?1:0)}
+function spotsLeft(c){return Math.max(0,capacity(c)-taken(c))}
+function waitCount(c){return Math.max(0,c.wait+(S.waitDelta[c.id]||0))}
+function notify(title,body){S.notifs.unshift({id:Date.now()+Math.random(),title:title,body:body,read:false,when:"Just now"})}
+
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+function show(v){document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+ document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)});renderAll()}
+
+/* ---------- 1 & 2: schedule + booking ---------- */
+DAYS.forEach(function(d){$("f-day").innerHTML+="<option>"+d+"</option>";$("a-day").innerHTML+="<option>"+d+"</option>"});
+["Strength","Cardio","HIIT","Yoga","Spin","Pilates"].forEach(function(t){$("f-type").innerHTML+="<option>"+t+"</option>"});
+TRAINERS.forEach(function(t){$("a-trainer").innerHTML+='<option value="'+t.id+'">'+esc(t.name)+"</option>"});
+$("f-day").addEventListener("change",renderSchedule);
+$("f-type").addEventListener("change",renderSchedule);
+$("f-today").addEventListener("click",function(){$("f-day").value=todayName();renderSchedule()});
+function classCard(c){
+ var st=S.bookings[c.id],left=spotsLeft(c),pct=Math.round(taken(c)/capacity(c)*100);
+ var btn;
+ if(st==="booked")btn='<button class="btn ghost small" onclick="cancelBooking('+c.id+')">Cancel booking</button>';
+ else if(st==="waitlist")btn='<button class="btn ghost small" onclick="cancelBooking('+c.id+')">Leave waitlist</button>';
+ else if(left>0)btn='<button class="btn small" onclick="bookClass('+c.id+')">Book spot</button>';
+ else btn='<button class="btn small" onclick="bookClass('+c.id+')">Join waitlist</button>';
+ var status=st==="booked"?'<span class="status st-green">Booked ✓</span>':st==="waitlist"?'<span class="status st-amber">Waitlisted</span>':
+   left>0?'<span class="status st-blue">'+left+" spots left</span>":'<span class="status st-red">Full · '+waitCount(c)+" waiting</span>";
+ return '<article class="card"><span class="badge">'+c.type+"</span> "+status+
+  '<h3 style="margin-top:.5rem">'+esc(c.name)+"</h3><p>"+c.day+" · "+c.time+" · with "+esc(trainerName(c.trainer))+"</p>"+
+  "<p>"+taken(c)+" / "+capacity(c)+" booked</p>"+
+  '<div class="progress" style="margin:.6rem 0 .9rem"><i style="width:'+pct+'%"></i></div>'+btn+"</article>";
+}
+function renderSchedule(){
+ var day=$("f-day").value,type=$("f-type").value;
+ var list=allClasses().filter(function(c){return(!day||c.day===day)&&(!type||c.type===type)})
+  .sort(function(a,b){return DAYS.indexOf(a.day)-DAYS.indexOf(b.day)||a.time.localeCompare(b.time)});
+ $("class-grid").innerHTML=list.map(classCard).join("");
+ $("no-classes").hidden=list.length>0;
+}
+function bookClass(id){
+ var c=cls(id);if(!c||S.bookings[id])return;
+ if(spotsLeft(c)>0){S.bookings[id]="booked";
+  notify("Booking confirmed 🎟",c.name+" on "+c.day+" at "+c.time+" with "+trainerName(c.trainer)+". See you there!");
+  if(S.profile.remClass)notify("Reminder set ⏰","We will remind you before "+c.name+" ("+c.day+" "+c.time+").");
+  toast("Booked: "+c.name+" ("+c.day+" "+c.time+") ✓");
+ }else{S.bookings[id]="waitlist";
+  notify("You are on the waitlist",c.name+" ("+c.day+" "+c.time+") is full. You are position "+(waitCount(c)+1)+"; we will promote you if a spot opens.");
+  toast(c.name+" is full — you joined the waitlist at position "+(waitCount(c)+1)+".");}
+ save();renderAll();
+}
+/* ---------- 3: my bookings + cancel/promotion ---------- */
+function cancelBooking(id){
+ var c=cls(id),st=S.bookings[id];if(!c||!st)return;
+ delete S.bookings[id];
+ if(st==="booked"&&waitCount(c)>0){
+  S.waitDelta[id]=(S.waitDelta[id]||0)-1; /* next waitlisted member takes the freed spot */
+  notify("Spot freed & waitlist promoted", "You cancelled "+c.name+"; the next member on the waitlist was promoted into your spot.");
+  toast("Cancelled "+c.name+" — waitlist member promoted into your spot ✓");
+ }else{
+  notify(st==="booked"?"Booking cancelled":"Left the waitlist",c.name+" on "+c.day+" at "+c.time+".");
+  toast((st==="booked"?"Booking cancelled: ":"Left waitlist: ")+c.name);
+ }
+ save();renderAll();
+}
+function renderBookings(){
+ var ids=Object.keys(S.bookings);
+ $("bk-count").textContent=ids.length?"("+ids.length+")":"";
+ if(!ids.length){$("booking-list").innerHTML='<p class="empty">No bookings yet — pick a class from the schedule.</p>';return}
+ $("booking-list").innerHTML='<div style="display:grid;gap:.8rem">'+ids.map(function(id){
+  var c=cls(+id),st=S.bookings[id];if(!c)return"";
+  return '<div class="card" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div>'+
+   "<h3>"+esc(c.name)+'</h3><p>'+c.day+" · "+c.time+" · "+esc(trainerName(c.trainer))+" · "+c.type+"</p></div>"+
+   (st==="booked"?'<span class="status st-green">Booked ✓</span>':'<span class="status st-amber">Waitlist position '+(waitCount(c)+1)+"</span>")+
+   '<button class="btn ghost small" onclick="cancelBooking('+c.id+')">'+(st==="booked"?"Cancel booking":"Leave waitlist")+"</button></div>";
+ }).join("")+"</div>";
+}
+/* ---------- 4: membership ---------- */
+function renderMembership(){
+ var cur=PLANS.filter(function(p){return p.id===S.plan})[0];
+ $("plan-status").innerHTML="<strong>"+cur.name+"</strong> · "+money(cur.price)+"/month · "+
+  (S.planActive?'<span class="status st-green">Active</span>':'<span class="status st-amber">Pending payment — see Billing</span>');
+ $("plan-grid").innerHTML=PLANS.map(function(p){
+  var isCur=p.id===S.plan;
+  return '<article class="card"><span class="badge">'+p.name+"</span>"+
+   '<h3 style="margin-top:.5rem">'+money(p.price)+' <small style="color:var(--muted)">/ month</small></h3>'+
+   "<p>"+p.perks.map(function(x){return "✓ "+x}).join("<br>")+"</p>"+
+   '<button class="btn small" style="margin-top:.9rem" '+(isCur?"disabled":"")+' onclick="choosePlan(\''+p.id+'\')">'+
+   (isCur?"Current plan":(p.price>cur.price?"Upgrade to ":"Switch to ")+p.name)+"</button></article>";
+ }).join("");
+}
+function choosePlan(id){
+ var p=PLANS.filter(function(x){return x.id===id})[0];if(!p||id===S.plan)return;
+ S.plan=id;S.planActive=false;
+ S.invoices.unshift({id:"INV-"+(1004+S.invoices.length),label:p.name+" membership — first month",amount:p.price,status:"unpaid",date:"Today"});
+ notify("Membership updated 💳","You chose the "+p.name+" plan ("+money(p.price)+"/month). Pay the new invoice under Billing to activate it.");
+ toast(p.name+" plan selected — pay the invoice in Billing to activate.");
+ save();renderAll();
+}
+/* ---------- 5: trainers ---------- */
+function renderTrainers(){
+ $("trainer-grid").innerHTML=TRAINERS.map(function(t){
+  var mine=allClasses().filter(function(c){return c.trainer===t.id});
+  return '<article class="card"><span class="badge">'+esc(t.spec)+"</span>"+
+   '<h3 style="margin-top:.5rem">'+esc(t.name)+"</h3><p>⭐ "+t.rating.toFixed(1)+" · "+t.exp+" experience</p>"+
+   "<p style='margin-top:.5rem'><strong>Classes this week:</strong><br>"+
+   (mine.length?mine.map(function(c){return "• "+esc(c.name)+" ("+c.day+" "+c.time+")"}).join("<br>"):"None scheduled")+"</p></article>";
+ }).join("");
+}
+/* ---------- 6: workout plans ---------- */
+$("w-generate").addEventListener("click",function(){
+ S.workoutGoal=$("w-goal").value;
+ notify("Workout plan generated 📋","Your "+S.workoutGoal.toLowerCase()+" week is ready under Workout plans.");
+ toast("Weekly plan generated for: "+S.workoutGoal);save();renderWorkout();
+});
+function toggleWorkout(key,box){S.doneWorkouts[key]=box.checked;save();renderWorkout();
+ if(box.checked)toast("Workout marked done 💪")}
+function renderWorkout(){
+ var goal=S.workoutGoal;
+ if(!goal){$("workout-grid").innerHTML='<p class="empty">Choose a goal above and generate your week.</p>';return}
+ $("w-goal").value=goal;
+ var plan=WORKOUTS[goal],done=0;
+ $("workout-grid").innerHTML=plan.map(function(w,i){
+  var key=goal+"|"+i,isDone=!!S.doneWorkouts[key];if(isDone)done++;
+  return '<article class="card"><span class="badge">'+w[0]+"</span>"+
+   '<h3 style="margin-top:.5rem">'+esc(w[1])+"</h3><p>"+esc(w[2])+"</p>"+
+   '<label style="flex-direction:row;align-items:center;gap:.45rem;margin-top:.8rem"><input type="checkbox" '+(isDone?"checked":"")+
+   ' onchange="toggleWorkout(\''+key+'\',this)"> Mark done</label></article>';
+ }).join("");
+ $("w-summary").textContent=goal+" — your week";
+ $("w-bar").style.width=Math.round(done/plan.length*100)+"%";
+ $("w-progress-text").textContent=done+" of "+plan.length+" workouts done ("+Math.round(done/plan.length*100)+"%)";
+}
+/* ---------- 7: progress ---------- */
+$("progress-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ var w=parseFloat($("p-weight").value),n=parseInt($("p-workouts").value,10),ok=true;
+ $("p-eweight").textContent="";$("p-eworkouts").textContent="";
+ if(!(w>=30&&w<=300)){$("p-eweight").textContent="Enter a weight between 30 and 300 kg.";ok=false}
+ if(!(n>=0&&n<=14)){$("p-eworkouts").textContent="Enter 0–14 workouts.";ok=false}
+ if(!ok)return;
+ S.progress.push({date:"Today",weight:w,workouts:n});
+ notify("Progress logged 📈","Weight "+w+" kg, "+n+" workouts this week. Keep going!");
+ toast("Progress logged: "+w+" kg ✓");$("p-weight").value="";$("p-workouts").value="";
+ save();renderAll();
+});
+function renderProgress(){
+ var logs=S.progress,last=logs[logs.length-1],first=logs[0];
+ var change=last&&first?(last.weight-first.weight):0;
+ var totalWorkouts=logs.reduce(function(a,l){return a+l.workouts},0);
+ var target=parseFloat(S.profile.target);
+ var goalPct=target&&first&&last?Math.max(0,Math.min(100,Math.round((first.weight-last.weight)/Math.max(0.1,(first.weight-target))*100))):0;
+ $("progress-kpis").innerHTML=
+  '<div class="kpi"><strong>'+(last?last.weight+" kg":"—")+"</strong><span>latest weight</span></div>"+
+  '<div class="kpi"><strong>'+(change>0?"+":"")+change.toFixed(1)+' kg</strong><span>change since first log</span></div>'+
+  '<div class="kpi"><strong>'+totalWorkouts+"</strong><span>workouts logged</span></div>"+
+  '<div class="kpi"><strong>'+(target?goalPct+"%":"—")+"</strong><span>"+(target?"towards "+target+" kg goal":"set a target in Profile")+"</span></div>";
+ var recent=logs.slice(-7),max=Math.max.apply(null,recent.map(function(l){return l.weight}).concat([1]));
+ var min=Math.min.apply(null,recent.map(function(l){return l.weight}).concat([max]));
+ $("weight-bars").innerHTML=recent.map(function(l){
+  var h=25+Math.round((l.weight-min)/Math.max(0.5,(max-min))*75);
+  return '<div class="bar" style="height:'+h+'%" title="'+l.weight+' kg"><span>'+l.weight+"</span></div>";
+ }).join("");
+ $("weight-note").textContent=logs.length?"Showing your last "+recent.length+" entries. Latest: "+last.weight+" kg ("+last.date+").":"No entries yet.";
+ $("progress-list").innerHTML=logs.length?("<h3 style='margin-bottom:.6rem'>Recent entries</h3>"+logs.slice(-5).reverse().map(function(l){
+  return "<p>• "+esc(l.date)+" — <strong>"+l.weight+" kg</strong>, "+l.workouts+" workouts</p>"}).join("")):"";
+}
+/* ---------- 8: billing ---------- */
+function renderBilling(){
+ $("invoice-list").innerHTML='<div style="display:grid;gap:.8rem">'+S.invoices.map(function(inv){
+  return '<div class="card" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div>'+
+   "<h3>"+esc(inv.label)+"</h3><p>"+inv.id+" · "+esc(inv.date)+" · <strong>"+money(inv.amount)+"</strong></p></div>"+
+   (inv.status==="paid"?'<span class="status st-green">Paid ✓</span>':'<span class="status st-amber">Unpaid</span>')+
+   (inv.status==="paid"?"":'<button class="btn small" onclick="payInvoice(\''+inv.id+'\')">Pay now (simulated)</button>')+"</div>";
+ }).join("")+"</div>";
+}
+function payInvoice(id){
+ var inv=S.invoices.filter(function(i){return i.id===id})[0];if(!inv||inv.status==="paid")return;
+ inv.status="paid";
+ var plan=PLANS.filter(function(p){return p.id===S.plan})[0];
+ if(!S.planActive&&inv.label.indexOf(plan.name+" membership")===0)S.planActive=true;
+ notify("Payment received 🧾",inv.label+" ("+money(inv.amount)+") is now marked paid."+(S.planActive?" Your "+plan.name+" membership is active.":""));
+ toast("Paid (simulated): "+inv.label+" ✓");save();renderAll();
+}
+/* ---------- 9: notifications ---------- */
+function renderNotifs(){
+ var unread=S.notifs.filter(function(n){return !n.read}).length;
+ $("notif-count").textContent=unread?"("+unread+")":"";
+ $("notif-list").innerHTML=S.notifs.length?S.notifs.map(function(n){
+  return '<div class="card notif'+(n.read?"":" unread")+'" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div>'+
+   "<h3>"+esc(n.title)+"</h3><p>"+esc(n.body)+"</p><p>"+esc(n.when)+(n.read?"":" · <strong>Unread</strong>")+"</p></div>"+
+   (n.read?"":'<button class="btn ghost small" onclick="markRead('+n.id+')">Mark read</button>')+"</div>";
+ }).join(""):'<p class="empty">No notifications yet.</p>';
+}
+function markRead(id){S.notifs.forEach(function(n){if(n.id===id)n.read=true});save();renderNotifs()}
+$("notif-read-all").addEventListener("click",function(){S.notifs.forEach(function(n){n.read=true});save();renderNotifs();toast("All notifications marked read ✓")});
+/* ---------- 10: check-in ---------- */
+function renderCheckin(){
+ var today=todayName(),todayStr=new Date().toDateString();
+ $("streak-count").textContent=S.streak;
+ $("checkin-total").textContent=S.totalCheckins;
+ $("checkin-today").textContent=today;
+ $("checkin-status").textContent=S.lastCheckin===todayStr?"Yes ✓":"Not yet";
+ var mine=allClasses().filter(function(c){return c.day===today&&S.bookings[c.id]==="booked"});
+ var others=allClasses().filter(function(c){return c.day===today&&S.bookings[c.id]!=="booked"});
+ var html="";
+ if(mine.length)html+=mine.map(function(c){
+  var done=S.lastCheckin===todayStr;
+  return '<div class="card" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div>'+
+   "<h3>"+esc(c.name)+"</h3><p>Today · "+c.time+" · "+esc(trainerName(c.trainer))+"</p></div>"+
+   '<button class="btn small" '+(done?"disabled":"")+' onclick="checkIn('+c.id+')">'+(done?"Checked in ✓":"Check in")+"</button></div>";
+ }).join("");
+ else html+='<p class="empty">No booked class for today ('+today+') yet. Book one below, then check in.</p>';
+ if(others.length)html+='<h3 style="margin-top:.6rem">Today\'s classes you can still book</h3>'+others.map(function(c){
+  return '<div class="card" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between"><div>'+
+   "<h3>"+esc(c.name)+"</h3><p>Today · "+c.time+" · "+spotsLeft(c)+" spots left</p></div>"+
+   '<button class="btn ghost small" onclick="bookClass('+c.id+')">'+(spotsLeft(c)>0?"Book spot":"Join waitlist")+"</button></div>";
+ }).join("");
+ $("checkin-list").innerHTML=html;
+}
+function checkIn(id){
+ var c=cls(id),todayStr=new Date().toDateString();
+ if(!c||S.bookings[id]!=="booked"||S.lastCheckin===todayStr)return;
+ var yesterday=new Date(Date.now()-864e5).toDateString();
+ S.streak=(S.lastCheckin===yesterday)?S.streak+1:1;
+ S.lastCheckin=todayStr;S.totalCheckins++;
+ notify("Checked in ✅","You checked in to "+c.name+". Streak: "+S.streak+" day"+(S.streak===1?"":"s")+" 🔥");
+ toast("Checked in to "+c.name+" — streak "+S.streak+" day(s) 🔥");save();renderAll();
+}
+/* ---------- 11: admin ---------- */
+$("admin-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("a-name").value.trim(),cap=parseInt($("a-cap").value,10),ok=true;
+ $("a-ename").textContent="";$("a-ecap").textContent="";
+ if(name.length<3){$("a-ename").textContent="Give the class a name (3+ characters).";ok=false}
+ if(!(cap>=1&&cap<=100)){$("a-ecap").textContent="Capacity must be 1–100.";ok=false}
+ if(!ok)return;
+ var c={id:Date.now(),name:name,type:$("a-type").value,day:$("a-day").value,time:$("a-time").value||"07:00",
+        trainer:+$("a-trainer").value,cap:cap,booked:0,wait:0};
+ S.extraClasses.push(c);
+ notify("New class added (admin) 🛠",c.name+" on "+c.day+" at "+c.time+" is now on the schedule.");
+ toast("Class added: "+c.name+" ("+c.day+" "+c.time+") ✓");$("a-name").value="";
+ save();renderAll();
+});
+function addSpot(id){
+ var c=cls(id);if(!c)return;
+ S.capBonus[id]=(S.capBonus[id]||0)+1;
+ if(S.bookings[id]==="waitlist"){ /* freed capacity promotes you first in this demo */
+  S.bookings[id]="booked";
+  notify("Waitlist promotion 🎉","A spot opened in "+c.name+" ("+c.day+" "+c.time+") and you were promoted from the waitlist.");
+  toast("Capacity increased — you were promoted into "+c.name+" 🎉");
+ }else if(waitCount(c)>0){
+  S.waitDelta[id]=(S.waitDelta[id]||0)-1;S.promoted[id]=(S.promoted[id]||0)+1;
+  toast("Capacity increased — a waitlisted member was promoted into "+c.name+".");
+ }else toast("Capacity increased for "+c.name+" ("+capacity(c)+" spots).");
+ save();renderAll();
+}
+function renderAdmin(){
+ var classes=allClasses();
+ var totalCap=classes.reduce(function(a,c){return a+capacity(c)},0);
+ var totalBooked=classes.reduce(function(a,c){return a+taken(c)},0);
+ var occ=totalCap?Math.round(totalBooked/totalCap*100):0;
+ var revenue=S.invoices.filter(function(i){return i.status==="paid"}).reduce(function(a,i){return a+i.amount},0);
+ var members=248+Object.keys(S.bookings).length;
+ $("admin-kpis").innerHTML=
+  '<div class="kpi"><strong>'+occ+'%</strong><span>class occupancy ('+totalBooked+"/"+totalCap+")</span></div>"+
+  '<div class="kpi"><strong>'+members+"</strong><span>active members (sample)</span></div>"+
+  '<div class="kpi"><strong>'+classes.length+"</strong><span>classes this week</span></div>"+
+  '<div class="kpi"><strong>'+money(revenue)+"</strong><span>collected (your invoices, sample)</span></div>";
+ $("admin-table").innerHTML="<table><thead><tr><th>Class</th><th>Day</th><th>Booked</th><th>Occupancy</th><th>Waitlist</th><th></th></tr></thead><tbody>"+
+  classes.slice().sort(function(a,b){return taken(b)/capacity(b)-taken(a)/capacity(a)}).map(function(c){
+   var pct=Math.round(taken(c)/capacity(c)*100);
+   return "<tr><td><strong>"+esc(c.name)+"</strong><br>"+esc(trainerName(c.trainer))+"</td><td>"+c.day+" "+c.time+"</td>"+
+    "<td>"+taken(c)+" / "+capacity(c)+'</td><td><div class="progress" style="min-width:90px"><i style="width:'+pct+'%"></i></div>'+pct+"%</td>"+
+    "<td>"+(waitCount(c)+(S.bookings[c.id]==="waitlist"?1:0))+"</td>"+
+    '<td><button class="btn ghost small" onclick="addSpot('+c.id+')">+1 spot</button></td></tr>';
+  }).join("")+"</tbody></table>"+
+  '<p style="color:var(--muted);margin-top:.7rem;font-size:.9rem">Tip: “+1 spot” simulates added capacity and promotes the waitlist.</p>';
+}
+/* ---------- 12: profile ---------- */
+function renderProfile(){
+ var p=S.profile;
+ if(document.activeElement!==$("pr-name"))$("pr-name").value=p.name||"";
+ $("pr-level").value=p.level;$("pr-goal").value=p.goal;
+ if(document.activeElement!==$("pr-target"))$("pr-target").value=p.target||"";
+ $("pr-rem-class").checked=!!p.remClass;$("pr-rem-billing").checked=!!p.remBilling;$("pr-rem-streak").checked=!!p.remStreak;
+}
+$("profile-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("pr-name").value.trim(),target=$("pr-target").value,ok=true;
+ $("pr-ename").textContent="";$("pr-etarget").textContent="";
+ if(name.length<3){$("pr-ename").textContent="Please enter your name (3+ characters).";ok=false}
+ if(target!==""&&!(parseFloat(target)>=30&&parseFloat(target)<=300)){$("pr-etarget").textContent="Target must be 30–300 kg, or leave blank.";ok=false}
+ if(!ok)return;
+ S.profile={name:name,level:$("pr-level").value,goal:$("pr-goal").value,target:target,
+  remClass:$("pr-rem-class").checked,remBilling:$("pr-rem-billing").checked,remStreak:$("pr-rem-streak").checked};
+ S.workoutGoal=S.profile.goal;
+ $("profile-saved").innerHTML='<span class="status st-green">Saved ✓</span> Goal: <strong>'+esc(S.profile.goal)+"</strong> · Level: "+esc(S.profile.level)+
+  (target?" · Target: "+target+" kg":"")+". Your workout plan now matches your goal.";
+ notify("Profile updated 👤","Goal set to "+S.profile.goal+" ("+S.profile.level+").");
+ toast("Profile saved ✓");save();renderAll();
+});
+function renderAll(){renderSchedule();renderBookings();renderMembership();renderTrainers();renderWorkout();
+ renderProgress();renderBilling();renderNotifs();renderCheckin();renderAdmin();renderProfile()}
+renderAll();
+</script>
+</body></html>

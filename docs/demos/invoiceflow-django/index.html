@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InvoiceFlow — SaaS Invoicing &amp; Billing (Django Sample)</title>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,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">
+<link rel="stylesheet" href="../shared.css?v=20261222-6">
+<style>
+:root{--bg:#EEF3FB;--panel:#ffffff;--ink:#0E1E3A;--muted:#51637A;--accent:#2563EB;--line:#D8E2F2}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2rem;max-width:760px}
+.sheet-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-bottom:3px solid var(--accent);padding-bottom:1rem;margin-bottom:1rem}
+.totals{margin-left:auto;width:min(300px,100%)}.totals div{display:flex;justify-content:space-between;padding:.35rem 0}
+.totals .grand{font-weight:900;font-size:1.15rem;color:var(--accent);border-top:2px solid var(--line)}
+.item-row{display:grid;grid-template-columns:2fr .7fr 1fr 1fr auto;gap:.6rem;margin-bottom:.6rem;align-items:end}
+.checklist{columns:2;column-gap:2rem;list-style:none}.checklist li{padding:.35rem 0;break-inside:avoid}
+.legend{display:flex;gap:1.2rem;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin:.5rem 0 0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:.35rem}
+.month-group{flex:1;display:flex;align-items:flex-end;gap:3px;height:100%;position:relative}
+.month-group span{position:absolute;bottom:-1.5rem;left:50%;transform:translateX(-50%);font-size:.75rem;color:var(--muted);white-space:nowrap}
+.month-group .bar{flex:1}.bar.paid-bar{background:#06B6D4}
+@media(max-width:760px){.item-row{grid-template-columns:1fr 1fr}.checklist{columns:1}}
+@media print{body{background:#fff}.topbar,.sidebar,footer,.no-print,.toast{display:none!important}
+.layout{display:block}.main{padding:0;max-width:none}.view{display:none!important}#view-preview{display:block!important}
+.sheet{border:0;max-width:none}}
+</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">Invoice<span>Flow</span><span class="sample-tag">SAMPLE · DJANGO</span></div>
+  <a class="back" href="../../index.html#portfolio">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="InvoiceFlow sections">
+    <button class="nav-btn active" data-view="dashboard">📊 Dashboard</button>
+    <button class="nav-btn" data-view="clients">👥 Clients</button>
+    <button class="nav-btn" data-view="invoices">🧾 Invoices</button>
+    <button class="nav-btn" data-view="create">➕ Create invoice</button>
+    <button class="nav-btn" data-view="preview">🖨 Invoice preview</button>
+    <button class="nav-btn" data-view="payments">💳 Payments</button>
+    <button class="nav-btn" data-view="recurring">🔁 Recurring</button>
+    <button class="nav-btn" data-view="expenses">🧮 Expenses</button>
+    <button class="nav-btn" data-view="reports">📈 Reports</button>
+    <button class="nav-btn" data-view="reminders">⏰ Reminders</button>
+    <button class="nav-btn" data-view="settings">⚙ Roles &amp; settings</button>
+  </nav>
+  <main class="main">
+    <section class="view active" id="view-dashboard">
+      <h1>Dashboard</h1><p class="sub">SaaS invoicing &amp; billing — fictional sample data, saved in your browser. Signed in as <strong id="role-label">Admin</strong> (demo role).</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="k-outstanding">$0</strong><span>Outstanding balance</span></div>
+        <div class="kpi"><strong id="k-paid-month">$0</strong><span>Paid this month</span></div>
+        <div class="kpi"><strong id="k-overdue">0</strong><span>Overdue invoices</span></div>
+        <div class="kpi"><strong id="k-clients">0</strong><span>Active clients</span></div>
+      </div>
+      <div class="card" style="margin-bottom:1.2rem">
+        <h3>✅ 12 features in this sample</h3>
+        <ul class="checklist">
+          <li>✓ 1. Dashboard KPIs</li><li>✓ 2. Clients + add/edit with validation</li>
+          <li>✓ 3. Invoices search + status filter</li><li>✓ 4. Create invoice, dynamic line items</li>
+          <li>✓ 5. Selectable tax % with live totals</li><li>✓ 6. PDF-style printable preview</li>
+          <li>✓ 7. Payment recording + history</li><li>✓ 8. Recurring invoices</li>
+          <li>✓ 9. Expenses tracker + category totals</li><li>✓ 10. Reports chart + top clients</li>
+          <li>✓ 11. Overdue payment reminders log</li><li>✓ 12. Roles &amp; business settings</li>
+        </ul>
+      </div>
+      <h3 style="margin-bottom:.7rem">Recent invoices</h3>
+      <div id="recent-invoices"></div>
+    </section>
+
+    <section class="view" id="view-clients">
+      <h1>Clients</h1><p class="sub">Add or edit clients. Name and a valid email are required.</p>
+      <div id="client-list" style="margin-bottom:1.2rem"></div>
+      <div class="card"><h3 style="margin-bottom:1rem" id="client-form-title">Add client</h3>
+        <form id="client-form" novalidate>
+          <div class="row">
+            <label>Client name *<input id="c-name" placeholder="e.g. Ayesha Khan"></label>
+            <label>Email *<input id="c-email" type="email" placeholder="name@company.example"></label>
+          </div>
+          <div class="row">
+            <label>Company<input id="c-company" placeholder="Company (optional)"></label>
+            <label>Phone<input id="c-phone" placeholder="Phone (optional)"></label>
+          </div>
+          <span class="err" id="c-err"></span><br>
+          <button class="btn" type="submit" data-perm="edit">Save client</button>
+          <button class="btn ghost" type="button" id="c-cancel" hidden>Cancel edit</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-invoices">
+      <h1>Invoices</h1><p class="sub">Search by number or client, filter by status.</p>
+      <div class="toolbar">
+        <input class="search" id="inv-search" type="search" placeholder="Search INV-… or client…" aria-label="Search invoices">
+        <select id="inv-status" aria-label="Filter by status">
+          <option value="">All statuses</option><option value="draft">Draft</option>
+          <option value="sent">Sent</option><option value="paid">Paid</option><option value="overdue">Overdue</option>
+        </select>
+        <button class="btn" id="inv-new" data-perm="edit">+ New invoice</button>
+      </div>
+      <div id="invoice-list"></div>
+    </section>
+
+    <section class="view" id="view-create">
+      <h1>Create invoice</h1><p class="sub">Add line items — quantity × rate, tax and totals update live.</p>
+      <div class="card"><form id="invoice-form" novalidate>
+        <div class="row">
+          <label>Client *<select id="i-client"></select></label>
+          <label>Tax rate
+            <select id="i-tax"><option value="0">0% (no tax)</option><option value="5">5%</option>
+            <option value="10">10%</option><option value="16">16%</option><option value="18">18%</option></select></label>
+        </div>
+        <div class="row">
+          <label>Issue date<input id="i-issue" type="date"></label>
+          <label>Due date<input id="i-due" type="date"></label>
+        </div>
+        <h3 style="margin:.5rem 0 .7rem">Line items</h3>
+        <div id="item-rows"></div>
+        <button class="btn ghost small" type="button" id="add-item" data-perm="edit">+ Add line item</button>
+        <div class="totals" style="margin-top:1.2rem">
+          <div><span>Subtotal</span><strong id="t-sub">$0.00</strong></div>
+          <div><span id="t-tax-label">Tax (0%)</span><strong id="t-tax">$0.00</strong></div>
+          <div class="grand"><span>Total</span><span id="t-total">$0.00</span></div>
+        </div>
+        <span class="err" id="i-err"></span><br>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn" type="submit" data-perm="edit">Save &amp; mark sent</button>
+          <button class="btn ghost" type="button" id="save-draft" data-perm="edit">Save as draft</button>
+        </div>
+      </form></div>
+    </section>
+
+    <section class="view" id="view-preview">
+      <h1 class="no-print">Invoice preview</h1><p class="sub no-print">PDF-style preview — use Print to save as PDF from your browser.</p>
+      <div class="toolbar no-print">
+        <select id="p-select" aria-label="Choose invoice to preview"></select>
+        <button class="btn" id="print-btn">🖨 Print / save as PDF</button>
+      </div>
+      <div class="sheet" id="preview-sheet"></div>
+    </section>
+
+    <section class="view" id="view-payments">
+      <h1>Payments</h1><p class="sub">Record a full or partial payment; history is kept per invoice.</p>
+      <div class="card" style="margin-bottom:1.2rem"><form id="pay-form" novalidate>
+        <div class="row">
+          <label>Invoice<select id="pay-invoice"></select></label>
+          <label>Amount *<input id="pay-amount" type="number" min="0" step="0.01" placeholder="0.00"></label>
+        </div>
+        <div class="row">
+          <label>Method<select id="pay-method"><option>Bank transfer</option><option>Card</option><option>Cash</option><option>Cheque</option></select></label>
+          <label>Date<input id="pay-date" type="date"></label>
+        </div>
+        <p id="pay-balance" style="color:var(--muted);margin-bottom:.8rem"></p>
+        <span class="err" id="pay-err"></span><br>
+        <button class="btn" type="submit" data-perm="edit">Record payment</button>
+        <button class="btn ghost" type="button" id="pay-full" data-perm="edit">Mark paid in full</button>
+      </form></div>
+      <h3 style="margin-bottom:.7rem">Payment history</h3>
+      <div id="payment-history"></div>
+    </section>
+
+    <section class="view" id="view-recurring">
+      <h1>Recurring invoices</h1><p class="sub">Set a schedule, then generate the next occurrence as a real invoice.</p>
+      <div id="recurring-list" style="margin-bottom:1.2rem"></div>
+      <div class="card"><h3 style="margin-bottom:1rem">New recurring schedule</h3>
+        <form id="rec-form" novalidate>
+          <div class="row">
+            <label>Client *<select id="r-client"></select></label>
+            <label>Description *<input id="r-desc" placeholder="e.g. Monthly hosting &amp; support"></label>
+          </div>
+          <div class="row">
+            <label>Amount *<input id="r-amount" type="number" min="0" step="0.01" placeholder="0.00"></label>
+            <label>Frequency<select id="r-freq"><option value="weekly">Weekly</option><option value="monthly" selected>Monthly</option><option value="quarterly">Quarterly</option></select></label>
+          </div>
+          <div class="row">
+            <label>Next issue date<input id="r-next" type="date"></label>
+            <label>Tax rate<select id="r-tax"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="16">16%</option><option value="18">18%</option></select></label>
+          </div>
+          <span class="err" id="r-err"></span><br>
+          <button class="btn" type="submit" data-perm="edit">Add schedule</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-expenses">
+      <h1>Expenses</h1><p class="sub">Track spending by category.</p>
+      <div class="kpis" id="expense-totals"></div>
+      <div class="card" style="margin-bottom:1.2rem"><h3 style="margin-bottom:1rem">Add expense</h3>
+        <form id="exp-form" novalidate>
+          <div class="row">
+            <label>Description *<input id="e-desc" placeholder="e.g. Cloud hosting"></label>
+            <label>Amount *<input id="e-amount" type="number" min="0" step="0.01" placeholder="0.00"></label>
+          </div>
+          <div class="row">
+            <label>Category<select id="e-cat"><option>Software</option><option>Hosting</option><option>Marketing</option><option>Office</option><option>Travel</option><option>Other</option></select></label>
+            <label>Date<input id="e-date" type="date"></label>
+          </div>
+          <span class="err" id="e-err"></span><br>
+          <button class="btn" type="submit" data-perm="edit">Add expense</button>
+        </form>
+      </div>
+      <div id="expense-list"></div>
+    </section>
+
+    <section class="view" id="view-reports">
+      <h1>Reports</h1><p class="sub">Monthly invoiced vs paid (last 6 months, sample data).</p>
+      <div class="card" style="margin-bottom:1.2rem">
+        <h3>Invoiced vs paid</h3>
+        <div class="bars" id="report-bars" style="margin-bottom:1.8rem"></div>
+        <p class="legend"><span><span class="sw" style="background:#2563EB"></span>Invoiced</span>
+        <span><span class="sw" style="background:#06B6D4"></span>Paid</span></p>
+        <p id="report-summary" style="margin-top:.8rem;color:var(--muted)"></p>
+      </div>
+      <h3 style="margin-bottom:.7rem">Top clients by invoiced total</h3>
+      <div id="top-clients"></div>
+    </section>
+
+    <section class="view" id="view-reminders">
+      <h1>Payment reminders</h1><p class="sub">Overdue invoices. “Send reminder” logs the reminder in this demo — nothing is actually sent.</p>
+      <div id="overdue-list" style="margin-bottom:1.2rem"></div>
+      <h3 style="margin-bottom:.7rem">Reminder log</h3>
+      <div id="reminder-log"></div>
+    </section>
+
+    <section class="view" id="view-settings">
+      <h1>Roles &amp; settings</h1><p class="sub">Switch role to see what becomes read-only, and edit business details (Admin only).</p>
+      <div class="card" style="margin-bottom:1.2rem">
+        <h3 style="margin-bottom:.8rem">Current role</h3>
+        <div class="chips" id="role-chips">
+          <button type="button" class="chip" data-role="Admin">Admin — full access</button>
+          <button type="button" class="chip" data-role="Accountant">Accountant — billing edits, no settings</button>
+          <button type="button" class="chip" data-role="Viewer">Viewer — read-only</button>
+        </div>
+        <p id="role-note" style="color:var(--muted)"></p>
+      </div>
+      <div class="card"><h3 style="margin-bottom:1rem">Business settings</h3>
+        <form id="settings-form" novalidate>
+          <div class="row">
+            <label>Business name *<input id="s-biz"></label>
+            <label>Billing email<input id="s-email" type="email"></label>
+          </div>
+          <div class="row">
+            <label>Address<input id="s-address"></label>
+            <label>Default tax rate<select id="s-tax"><option value="0">0%</option><option value="5">5%</option><option value="10">10%</option><option value="16">16%</option><option value="18">18%</option></select></label>
+          </div>
+          <span class="err" id="s-err"></span><br>
+          <button class="btn" type="submit" data-perm="admin">Save settings</button>
+          <button class="btn ghost" type="button" id="reset-demo" data-perm="admin">Reset sample data</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>InvoiceFlow is a fictional sample project by Taha Solutions, built to demonstrate Django development. All clients, invoices and figures are demo data stored only in your browser. Backend code: <code>projects/invoiceflow-django/</code> in the repository.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function money(n){return "$"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function iso(d){return d.toISOString().slice(0,10)}
+function daysFromNow(n){var d=new Date();d.setDate(d.getDate()+n);return iso(d)}
+function monthsAgo(n,day){var d=new Date();d.setMonth(d.getMonth()-n);d.setDate(Math.min(day||10,28));return iso(d)}
+function today(){return iso(new Date())}
+function seed(){
+  var clients=[
+    {id:1,name:"Ayesha Khan",email:"ayesha@brightretail.example",company:"Bright Retail Co.",phone:"+92 300 0000001",active:true},
+    {id:2,name:"Daniel Brooks",email:"daniel@northwind.example",company:"Northwind Studio",phone:"+1 555 0102",active:true},
+    {id:3,name:"Maria Garcia",email:"maria@garcialegal.example",company:"Garcia Legal",phone:"+34 600 000003",active:true},
+    {id:4,name:"Omar Farooq",email:"omar@farooqlogistics.example",company:"Farooq Logistics",phone:"+92 321 0000004",active:true}];
+  function inv(id,clientId,issue,due,status,tax,items){return{id:id,number:"INV-"+(1000+id),clientId:clientId,issue:issue,due:due,status:status,taxRate:tax,items:items}}
+  var invoices=[
+    inv(1,2,monthsAgo(5,8),monthsAgo(5,22),"paid",10,[{desc:"Website redesign",qty:1,rate:2400}]),
+    inv(2,1,monthsAgo(4,6),monthsAgo(4,20),"paid",5,[{desc:"E-commerce setup",qty:1,rate:1800},{desc:"Product photography",qty:4,rate:120}]),
+    inv(3,3,monthsAgo(3,9),monthsAgo(3,23),"paid",10,[{desc:"Client portal (Django)",qty:1,rate:3200}]),
+    inv(4,4,monthsAgo(2,7),monthsAgo(2,21),"paid",5,[{desc:"Fleet dashboard",qty:1,rate:2100}]),
+    inv(5,2,monthsAgo(1,10),monthsAgo(1,24),"paid",10,[{desc:"Monthly support retainer",qty:1,rate:900}]),
+    inv(6,1,daysFromNow(-20),daysFromNow(-6),"sent",5,[{desc:"Seasonal campaign landing pages",qty:3,rate:450}]),
+    inv(7,3,daysFromNow(-26),daysFromNow(-12),"sent",10,[{desc:"Document workflow module",qty:1,rate:2600}]),
+    inv(8,4,daysFromNow(-9),daysFromNow(12),"sent",5,[{desc:"Route reporting add-on",qty:1,rate:1400},{desc:"Training session",qty:2,rate:200}]),
+    inv(9,2,daysFromNow(-3),daysFromNow(18),"sent",10,[{desc:"Monthly support retainer",qty:1,rate:900}]),
+    inv(10,1,daysFromNow(-1),daysFromNow(20),"draft",5,[{desc:"Loyalty program scoping",qty:1,rate:750}])];
+  function totalOf(v){var sub=v.items.reduce(function(s,i){return s+i.qty*i.rate},0);return sub*(1+v.taxRate/100)}
+  var payments=invoices.filter(function(v){return v.status==="paid"}).map(function(v,i){
+    return{id:i+1,invoiceId:v.id,amount:Math.round(totalOf(v)*100)/100,date:v.due,method:"Bank transfer"}});
+  /* one payment this month so the KPI is alive */
+  payments.push({id:payments.length+1,invoiceId:8,amount:500,date:daysFromNow(-2),method:"Card"});
+  return{clients:clients,invoices:invoices,payments:payments,
+    recurring:[{id:1,clientId:2,desc:"Monthly support retainer",amount:900,taxRate:10,freq:"monthly",next:daysFromNow(9),active:true},
+               {id:2,clientId:1,desc:"Hosting & maintenance",amount:180,taxRate:5,freq:"monthly",next:daysFromNow(4),active:true}],
+    expenses:[{id:1,desc:"Cloud hosting",amount:145,cat:"Hosting",date:daysFromNow(-8)},
+              {id:2,desc:"Design software seats",amount:90,cat:"Software",date:daysFromNow(-15)},
+              {id:3,desc:"Office supplies",amount:64,cat:"Office",date:daysFromNow(-4)},
+              {id:4,desc:"Ad campaign test",amount:220,cat:"Marketing",date:daysFromNow(-18)}],
+    reminders:[{id:1,invoiceId:7,date:daysFromNow(-3)}],
+    settings:{biz:"InvoiceFlow Demo Studio",email:"billing@invoiceflow.example",address:"12 Sample Street, Lahore",tax:10},
+    role:"Admin",seq:{client:5,invoice:11,payment:payments.length+1,recurring:3,expense:5,reminder:2}};
+}
+var state=seed();
+try{var saved=JSON.parse(localStorage.getItem("invoiceflow-state")||"null");if(saved&&saved.invoices)state=saved}catch(e){}
+function save(){try{localStorage.setItem("invoiceflow-state",JSON.stringify(state))}catch(e){}}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+function clientById(id){return state.clients.filter(function(c){return c.id==id})[0]||{name:"(removed client)",company:"",email:""}}
+function subtotal(v){return v.items.reduce(function(s,i){return s+Number(i.qty)*Number(i.rate)},0)}
+function taxAmt(v){return subtotal(v)*Number(v.taxRate)/100}
+function total(v){return subtotal(v)+taxAmt(v)}
+function paidAmt(v){return state.payments.filter(function(p){return p.invoiceId===v.id}).reduce(function(s,p){return s+Number(p.amount)},0)}
+function balance(v){return Math.max(0,Math.round((total(v)-paidAmt(v))*100)/100)}
+function displayStatus(v){
+  if(v.status==="paid"||balance(v)<=0&&v.status!=="draft")return"paid";
+  if(v.status==="sent"&&v.due<today())return"overdue";
+  return v.status}
+function statusBadge(v){var s=displayStatus(v),cls={paid:"st-green",sent:"st-blue",overdue:"st-red",draft:"st-amber"}[s];
+  var label=s.charAt(0).toUpperCase()+s.slice(1);
+  if(s==="sent"&&paidAmt(v)>0)label="Sent · partial";
+  return '<span class="status '+cls+'">'+label+"</span>"}
+function canEdit(){return state.role!=="Viewer"}
+function canAdmin(){return state.role==="Admin"}
+function applyRole(){
+  $("role-label").textContent=state.role;
+  document.querySelectorAll("[data-perm]").forEach(function(el){
+    el.disabled=el.dataset.perm==="admin"?!canAdmin():!canEdit()});
+  document.querySelectorAll("#role-chips .chip").forEach(function(ch){
+    ch.classList.toggle("selected",ch.dataset.role===state.role)});
+  $("role-note").textContent={Admin:"Admin can edit everything, including business settings.",
+    Accountant:"Accountant can manage clients, invoices, payments, recurring schedules and expenses — business settings are locked.",
+    Viewer:"Viewer is read-only: every edit control is disabled."}[state.role];
+  ["s-biz","s-email","s-address","s-tax"].forEach(function(id){$(id).disabled=!canAdmin()});
+}
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+function show(v){document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+  document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)})}
+
+function invoiceTable(list,actions){
+  if(!list.length)return '<p class="empty">No invoices found.</p>';
+  return "<table><thead><tr><th>Number</th><th>Client</th><th>Due</th><th>Total</th><th>Balance</th><th>Status</th>"+(actions?"<th>Actions</th>":"")+"</tr></thead><tbody>"+
+   list.map(function(v){return "<tr><td><strong>"+v.number+"</strong></td><td>"+esc(clientById(v.clientId).name)+"</td><td>"+v.due+"</td><td>"+money(total(v))+"</td><td>"+money(balance(v))+"</td><td>"+statusBadge(v)+"</td>"+
+    (actions?'<td style="white-space:nowrap"><button class="btn ghost small" onclick="openPreview('+v.id+')">Preview</button> '+
+      (displayStatus(v)!=="paid"?'<button class="btn ghost small" onclick="openPay('+v.id+')" '+(canEdit()?"":"disabled")+">Record payment</button> ":"")+
+      (v.status==="draft"?'<button class="btn small" onclick="markSent('+v.id+')" '+(canEdit()?"":"disabled")+">Mark sent</button>":"")+"</td>":"")+"</tr>"}).join("")+"</tbody></table>"}
+function renderDashboard(){
+  var outstanding=state.invoices.filter(function(v){return["sent","overdue"].indexOf(displayStatus(v))>-1})
+    .reduce(function(s,v){return s+balance(v)},0);
+  var ym=today().slice(0,7);
+  var paidMonth=state.payments.filter(function(p){return p.date.slice(0,7)===ym})
+    .reduce(function(s,p){return s+Number(p.amount)},0);
+  $("k-outstanding").textContent=money(outstanding);
+  $("k-paid-month").textContent=money(paidMonth);
+  $("k-overdue").textContent=state.invoices.filter(function(v){return displayStatus(v)==="overdue"}).length;
+  $("k-clients").textContent=state.clients.filter(function(c){return c.active}).length;
+  var recent=state.invoices.slice().sort(function(a,b){return b.id-a.id}).slice(0,5);
+  $("recent-invoices").innerHTML=invoiceTable(recent,false);
+}
+var editingClient=null;
+function renderClients(){
+  $("client-list").innerHTML=state.clients.length?
+   "<table><thead><tr><th>Name</th><th>Company</th><th>Email</th><th>Phone</th><th>Outstanding</th><th></th></tr></thead><tbody>"+
+   state.clients.map(function(c){
+     var out=state.invoices.filter(function(v){return v.clientId===c.id&&["sent","overdue"].indexOf(displayStatus(v))>-1})
+       .reduce(function(s,v){return s+balance(v)},0);
+     return "<tr><td><strong>"+esc(c.name)+"</strong></td><td>"+esc(c.company||"—")+"</td><td>"+esc(c.email)+"</td><td>"+esc(c.phone||"—")+"</td><td>"+money(out)+'</td><td><button class="btn ghost small" onclick="editClient('+c.id+')" '+(canEdit()?"":"disabled")+">Edit</button></td></tr>"}).join("")+"</tbody></table>"
+   :'<p class="empty">No clients yet.</p>';
+}
+function editClient(id){var c=clientById(id);editingClient=id;
+  $("c-name").value=c.name;$("c-email").value=c.email;$("c-company").value=c.company||"";$("c-phone").value=c.phone||"";
+  $("client-form-title").textContent="Edit client — "+c.name;$("c-cancel").hidden=false;$("c-name").focus()}
+$("c-cancel").addEventListener("click",function(){editingClient=null;$("client-form").reset();
+  $("client-form-title").textContent="Add client";$("c-cancel").hidden=true;$("c-err").textContent=""});
+$("client-form").addEventListener("submit",function(e){e.preventDefault();
+  if(!canEdit()){toast("Viewer role is read-only.");return}
+  var name=$("c-name").value.trim(),email=$("c-email").value.trim();
+  if(name.length<2){$("c-err").textContent="Please enter the client name.";return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("c-err").textContent="Please enter a valid email address.";return}
+  $("c-err").textContent="";
+  if(editingClient){var c=clientById(editingClient);c.name=name;c.email=email;c.company=$("c-company").value.trim();c.phone=$("c-phone").value.trim();
+    toast("✅ Client updated.");editingClient=null;$("client-form-title").textContent="Add client";$("c-cancel").hidden=true}
+  else{state.clients.push({id:state.seq.client++,name:name,email:email,company:$("c-company").value.trim(),phone:$("c-phone").value.trim(),active:true});
+    toast("✅ Client added.")}
+  e.target.reset();save();renderAll()});
+function renderInvoices(){
+  var q=$("inv-search").value.toLowerCase(),st=$("inv-status").value;
+  var list=state.invoices.filter(function(v){
+    return(!st||displayStatus(v)===st)&&
+      (v.number.toLowerCase().indexOf(q)>-1||clientById(v.clientId).name.toLowerCase().indexOf(q)>-1)})
+    .sort(function(a,b){return b.id-a.id});
+  $("invoice-list").innerHTML=invoiceTable(list,true);
+}
+["inv-search","inv-status"].forEach(function(id){$(id).addEventListener("input",renderInvoices)});
+$("inv-new").addEventListener("click",function(){show("create")});
+function markSent(id){if(!canEdit())return;var v=state.invoices.filter(function(x){return x.id===id})[0];
+  v.status="sent";save();renderAll();toast("🧾 "+v.number+" marked as sent (demo).")}
+
+/* --- Create invoice: dynamic line items + live tax totals --- */
+function addItemRow(desc,qty,rate){
+  var row=document.createElement("div");row.className="item-row";
+  row.innerHTML='<label>Description<input class="it-desc" placeholder="Service / item" value="'+esc(desc||"")+'"></label>'+
+   '<label>Qty<input class="it-qty" type="number" min="0" step="1" value="'+(qty||1)+'"></label>'+
+   '<label>Rate<input class="it-rate" type="number" min="0" step="0.01" value="'+(rate||"")+'" placeholder="0.00"></label>'+
+   '<label>Amount<input class="it-amt" readonly value="$0.00"></label>'+
+   '<button type="button" class="btn ghost small it-remove" '+(canEdit()?"":"disabled")+'>Remove</button>';
+  $("item-rows").appendChild(row);
+  row.querySelectorAll("input").forEach(function(inp){inp.addEventListener("input",recalc)});
+  row.querySelector(".it-remove").addEventListener("click",function(){
+    if(document.querySelectorAll(".item-row").length<=1){toast("An invoice needs at least one line item.");return}
+    row.remove();recalc()});
+  recalc();
+}
+function readItems(){return Array.prototype.map.call(document.querySelectorAll(".item-row"),function(r){
+  return{desc:r.querySelector(".it-desc").value.trim(),
+         qty:Number(r.querySelector(".it-qty").value)||0,
+         rate:Number(r.querySelector(".it-rate").value)||0}})}
+function recalc(){
+  var items=readItems(),sub=0;
+  document.querySelectorAll(".item-row").forEach(function(r,i){
+    var amt=items[i].qty*items[i].rate;sub+=amt;r.querySelector(".it-amt").value=money(amt)});
+  var rate=Number($("i-tax").value),tax=sub*rate/100;
+  $("t-sub").textContent=money(sub);
+  $("t-tax-label").textContent="Tax ("+rate+"%)";$("t-tax").textContent=money(tax);
+  $("t-total").textContent=money(sub+tax);
+}
+$("add-item").addEventListener("click",function(){addItemRow("",1,"")});
+$("i-tax").addEventListener("change",recalc);
+function saveInvoice(status){
+  if(!canEdit()){toast("Viewer role is read-only.");return}
+  var items=readItems().filter(function(i){return i.desc&&i.qty>0});
+  if(!$("i-client").value){$("i-err").textContent="Please choose a client.";return}
+  if(!items.length){$("i-err").textContent="Add at least one line item with a description and quantity.";return}
+  if(items.some(function(i){return i.rate<0})){$("i-err").textContent="Rates cannot be negative.";return}
+  $("i-err").textContent="";
+  var id=state.seq.invoice++;
+  state.invoices.push({id:id,number:"INV-"+(1000+id),clientId:Number($("i-client").value),
+    issue:$("i-issue").value||today(),due:$("i-due").value||daysFromNow(14),
+    status:status,taxRate:Number($("i-tax").value),items:items});
+  save();renderAll();
+  $("item-rows").innerHTML="";addItemRow("",1,"");
+  toast("🧾 Invoice INV-"+(1000+id)+" saved as "+status+".");show("invoices");
+}
+$("invoice-form").addEventListener("submit",function(e){e.preventDefault();saveInvoice("sent")});
+$("save-draft").addEventListener("click",function(){saveInvoice("draft")});
+
+/* --- Preview / print --- */
+function openPreview(id){$("p-select").value=id;renderPreview();show("preview")}
+function renderPreview(){
+  var v=state.invoices.filter(function(x){return x.id==$("p-select").value})[0]||state.invoices[0];
+  if(!v){$("preview-sheet").innerHTML='<p class="empty">No invoices yet.</p>';return}
+  var c=clientById(v.clientId),s=state.settings;
+  $("preview-sheet").innerHTML=
+   '<div class="sheet-head"><div><div class="logo">'+esc(s.biz)+'</div><p style="color:var(--muted)">'+esc(s.address)+"<br>"+esc(s.email)+"</p></div>"+
+   '<div style="text-align:right"><h2 style="color:var(--accent)">INVOICE</h2><p><strong>'+v.number+"</strong><br>Issued "+v.issue+"<br>Due "+v.due+"<br>"+statusBadge(v)+"</p></div></div>"+
+   '<p style="margin-bottom:1rem"><strong>Billed to:</strong><br>'+esc(c.name)+(c.company?"<br>"+esc(c.company):"")+"<br>"+esc(c.email)+"</p>"+
+   "<table><thead><tr><th>Description</th><th>Qty</th><th>Rate</th><th>Amount</th></tr></thead><tbody>"+
+   v.items.map(function(i){return "<tr><td>"+esc(i.desc)+"</td><td>"+i.qty+"</td><td>"+money(i.rate)+"</td><td>"+money(i.qty*i.rate)+"</td></tr>"}).join("")+
+   '</tbody></table><div class="totals" style="margin-top:1rem">'+
+   "<div><span>Subtotal</span><strong>"+money(subtotal(v))+"</strong></div>"+
+   "<div><span>Tax ("+v.taxRate+"%)</span><strong>"+money(taxAmt(v))+"</strong></div>"+
+   "<div><span>Paid</span><strong>"+money(paidAmt(v))+"</strong></div>"+
+   '<div class="grand"><span>Balance due</span><span>'+money(balance(v))+"</span></div></div>"+
+   '<p style="color:var(--muted);margin-top:1.4rem;font-size:.88rem">Sample invoice from a fictional demo — not a real bill.</p>';
+}
+$("p-select").addEventListener("change",renderPreview);
+$("print-btn").addEventListener("click",function(){window.print()});
+
+/* --- Payments --- */
+function openPay(id){$("pay-invoice").value=id;renderPayBalance();show("payments")}
+function payTarget(){return state.invoices.filter(function(x){return x.id==$("pay-invoice").value})[0]}
+function renderPayBalance(){var v=payTarget();
+  $("pay-balance").textContent=v?("Balance due on "+v.number+": "+money(balance(v))+" of "+money(total(v))):""}
+function renderPayments(){
+  renderPayBalance();
+  var rows=state.payments.slice().sort(function(a,b){return b.id-a.id});
+  $("payment-history").innerHTML=rows.length?
+   "<table><thead><tr><th>Date</th><th>Invoice</th><th>Client</th><th>Method</th><th>Amount</th></tr></thead><tbody>"+
+   rows.map(function(p){var v=state.invoices.filter(function(x){return x.id===p.invoiceId})[0];
+     return "<tr><td>"+p.date+"</td><td>"+(v?v.number:"—")+"</td><td>"+esc(v?clientById(v.clientId).name:"—")+"</td><td>"+esc(p.method)+"</td><td>"+money(p.amount)+"</td></tr>"}).join("")+"</tbody></table>"
+   :'<p class="empty">No payments recorded yet.</p>';
+}
+$("pay-invoice").addEventListener("change",renderPayBalance);
+function recordPayment(amount){
+  if(!canEdit()){toast("Viewer role is read-only.");return}
+  var v=payTarget();
+  if(!v){$("pay-err").textContent="Choose an invoice.";return}
+  if(!(amount>0)){$("pay-err").textContent="Enter an amount greater than zero.";return}
+  if(amount>balance(v)+0.001){$("pay-err").textContent="Amount is more than the balance due ("+money(balance(v))+").";return}
+  $("pay-err").textContent="";
+  state.payments.push({id:state.seq.payment++,invoiceId:v.id,amount:Math.round(amount*100)/100,
+    date:$("pay-date").value||today(),method:$("pay-method").value});
+  if(balance(v)<=0)v.status="paid";else if(v.status==="draft")v.status="sent";
+  save();renderAll();$("pay-amount").value="";
+  toast(balance(v)<=0?"✅ "+v.number+" paid in full.":"💳 Partial payment recorded on "+v.number+".");
+}
+$("pay-form").addEventListener("submit",function(e){e.preventDefault();recordPayment(Number($("pay-amount").value))});
+$("pay-full").addEventListener("click",function(){var v=payTarget();if(v)recordPayment(balance(v))});
+
+/* --- Recurring --- */
+function advance(dateStr,freq){var d=new Date(dateStr+"T00:00:00");
+  if(freq==="weekly")d.setDate(d.getDate()+7);
+  else if(freq==="quarterly")d.setMonth(d.getMonth()+3);
+  else d.setMonth(d.getMonth()+1);
+  return iso(d)}
+function renderRecurring(){
+  $("recurring-list").innerHTML=state.recurring.length?
+   "<table><thead><tr><th>Client</th><th>Description</th><th>Amount</th><th>Frequency</th><th>Next issue</th><th></th></tr></thead><tbody>"+
+   state.recurring.map(function(r){return "<tr><td>"+esc(clientById(r.clientId).name)+"</td><td>"+esc(r.desc)+"</td><td>"+money(r.amount*(1+r.taxRate/100))+' <span style="color:var(--muted)">(incl. '+r.taxRate+'% tax)</span></td><td style="text-transform:capitalize">'+r.freq+"</td><td>"+r.next+'</td><td><button class="btn small" onclick="generateRecurring('+r.id+')" '+(canEdit()?"":"disabled")+">Generate next invoice</button></td></tr>"}).join("")+"</tbody></table>"
+   :'<p class="empty">No recurring schedules yet.</p>';
+}
+function generateRecurring(id){
+  if(!canEdit())return;
+  var r=state.recurring.filter(function(x){return x.id===id})[0];
+  var invId=state.seq.invoice++;
+  state.invoices.push({id:invId,number:"INV-"+(1000+invId),clientId:r.clientId,
+    issue:r.next,due:advance(r.next,"monthly"),status:"sent",taxRate:r.taxRate,
+    items:[{desc:r.desc,qty:1,rate:r.amount}]});
+  r.next=advance(r.next,r.freq);
+  save();renderAll();toast("🔁 Generated INV-"+(1000+invId)+"; next occurrence "+r.next+".");
+}
+$("rec-form").addEventListener("submit",function(e){e.preventDefault();
+  if(!canEdit()){toast("Viewer role is read-only.");return}
+  if(!$("r-client").value||!$("r-desc").value.trim()||!(Number($("r-amount").value)>0)){
+    $("r-err").textContent="Choose a client, add a description and an amount above zero.";return}
+  $("r-err").textContent="";
+  state.recurring.push({id:state.seq.recurring++,clientId:Number($("r-client").value),
+    desc:$("r-desc").value.trim(),amount:Number($("r-amount").value),taxRate:Number($("r-tax").value),
+    freq:$("r-freq").value,next:$("r-next").value||daysFromNow(30),active:true});
+  e.target.reset();save();renderAll();toast("🔁 Recurring schedule added.")});
+
+/* --- Expenses --- */
+function renderExpenses(){
+  var cats={};state.expenses.forEach(function(x){cats[x.cat]=(cats[x.cat]||0)+Number(x.amount)});
+  var keys=Object.keys(cats).sort(function(a,b){return cats[b]-cats[a]}).slice(0,4);
+  $("expense-totals").innerHTML=keys.length?keys.map(function(k){
+    return '<div class="kpi"><strong>'+money(cats[k])+"</strong><span>"+esc(k)+" total</span></div>"}).join("")
+    :'<div class="kpi"><strong>$0</strong><span>No expenses yet</span></div>';
+  var rows=state.expenses.slice().sort(function(a,b){return b.id-a.id});
+  $("expense-list").innerHTML=rows.length?
+   "<table><thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th></tr></thead><tbody>"+
+   rows.map(function(x){return "<tr><td>"+x.date+"</td><td>"+esc(x.desc)+'</td><td><span class="badge">'+esc(x.cat)+"</span></td><td>"+money(x.amount)+"</td></tr>"}).join("")+"</tbody></table>"
+   :'<p class="empty">No expenses yet.</p>';
+}
+$("exp-form").addEventListener("submit",function(e){e.preventDefault();
+  if(!canEdit()){toast("Viewer role is read-only.");return}
+  if(!$("e-desc").value.trim()||!(Number($("e-amount").value)>0)){
+    $("e-err").textContent="Add a description and an amount above zero.";return}
+  $("e-err").textContent="";
+  state.expenses.push({id:state.seq.expense++,desc:$("e-desc").value.trim(),
+    amount:Number($("e-amount").value),cat:$("e-cat").value,date:$("e-date").value||today()});
+  e.target.reset();save();renderAll();toast("🧮 Expense added.")});
+
+/* --- Reports --- */
+function renderReports(){
+  var months=[],now=new Date();
+  for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    months.push({key:iso(d).slice(0,7),label:d.toLocaleString("en",{month:"short"}),invoiced:0,paid:0})}
+  state.invoices.forEach(function(v){if(v.status==="draft")return;
+    var m=months.filter(function(x){return x.key===v.issue.slice(0,7)})[0];if(m)m.invoiced+=total(v)});
+  state.payments.forEach(function(p){
+    var m=months.filter(function(x){return x.key===p.date.slice(0,7)})[0];if(m)m.paid+=Number(p.amount)});
+  var max=Math.max.apply(null,months.map(function(m){return Math.max(m.invoiced,m.paid)}).concat([1]));
+  $("report-bars").innerHTML=months.map(function(m){
+    return '<div class="month-group" title="'+m.label+": invoiced "+money(m.invoiced)+", paid "+money(m.paid)+'">'+
+     '<div class="bar" style="height:'+Math.max(4,Math.round(m.invoiced/max*100))+'%"></div>'+
+     '<div class="bar paid-bar" style="height:'+Math.max(4,Math.round(m.paid/max*100))+'%"></div>'+
+     "<span>"+m.label+"</span></div>"}).join("");
+  var ti=months.reduce(function(s,m){return s+m.invoiced},0),tp=months.reduce(function(s,m){return s+m.paid},0);
+  $("report-summary").textContent="Last 6 months: "+money(ti)+" invoiced, "+money(tp)+" collected (sample figures).";
+  var byClient={};
+  state.invoices.forEach(function(v){if(v.status==="draft")return;
+    byClient[v.clientId]=(byClient[v.clientId]||0)+total(v)});
+  var top=Object.keys(byClient).map(function(id){return{name:clientById(Number(id)).name,total:byClient[id]}})
+    .sort(function(a,b){return b.total-a.total}).slice(0,5);
+  $("top-clients").innerHTML=top.length?
+   "<table><thead><tr><th>Client</th><th>Invoiced total</th></tr></thead><tbody>"+
+   top.map(function(t){return "<tr><td>"+esc(t.name)+"</td><td>"+money(t.total)+"</td></tr>"}).join("")+"</tbody></table>"
+   :'<p class="empty">No invoiced clients yet.</p>';
+}
+
+/* --- Reminders --- */
+function renderReminders(){
+  var overdue=state.invoices.filter(function(v){return displayStatus(v)==="overdue"});
+  $("overdue-list").innerHTML=overdue.length?
+   "<table><thead><tr><th>Number</th><th>Client</th><th>Due</th><th>Balance</th><th>Reminders sent</th><th></th></tr></thead><tbody>"+
+   overdue.map(function(v){var n=state.reminders.filter(function(r){return r.invoiceId===v.id}).length;
+     return "<tr><td><strong>"+v.number+"</strong></td><td>"+esc(clientById(v.clientId).name)+"</td><td>"+v.due+"</td><td>"+money(balance(v))+"</td><td>"+n+'</td><td><button class="btn small" onclick="sendReminder('+v.id+')" '+(canEdit()?"":"disabled")+">Send reminder</button></td></tr>"}).join("")+"</tbody></table>"
+   :'<p class="empty">🎉 No overdue invoices.</p>';
+  var log=state.reminders.slice().sort(function(a,b){return b.id-a.id});
+  $("reminder-log").innerHTML=log.length?
+   "<table><thead><tr><th>Date</th><th>Invoice</th><th>Client</th><th>Status</th></tr></thead><tbody>"+
+   log.map(function(r){var v=state.invoices.filter(function(x){return x.id===r.invoiceId})[0];
+     return "<tr><td>"+r.date+"</td><td>"+(v?v.number:"—")+"</td><td>"+esc(v?clientById(v.clientId).name:"—")+'</td><td><span class="status st-blue">Reminder logged (demo)</span></td></tr>'}).join("")+"</tbody></table>"
+   :'<p class="empty">No reminders logged yet.</p>';
+}
+function sendReminder(id){
+  if(!canEdit())return;
+  state.reminders.push({id:state.seq.reminder++,invoiceId:id,date:today()});
+  save();renderAll();
+  var v=state.invoices.filter(function(x){return x.id===id})[0];
+  toast("⏰ Reminder for "+v.number+" logged (demo — nothing was sent).");
+}
+
+/* --- Roles & settings --- */
+document.querySelectorAll("#role-chips .chip").forEach(function(ch){
+  ch.addEventListener("click",function(){state.role=ch.dataset.role;save();renderAll();
+    toast("⚙ Role switched to "+state.role+".")})});
+function renderSettings(){
+  $("s-biz").value=state.settings.biz;$("s-email").value=state.settings.email;
+  $("s-address").value=state.settings.address;$("s-tax").value=String(state.settings.tax);
+}
+$("settings-form").addEventListener("submit",function(e){e.preventDefault();
+  if(!canAdmin()){toast("Only Admin can change business settings.");return}
+  if($("s-biz").value.trim().length<2){$("s-err").textContent="Business name is required.";return}
+  $("s-err").textContent="";
+  state.settings={biz:$("s-biz").value.trim(),email:$("s-email").value.trim(),
+    address:$("s-address").value.trim(),tax:Number($("s-tax").value)};
+  $("i-tax").value=String(state.settings.tax);recalc();
+  save();renderAll();toast("⚙ Settings saved — preview header updated.")});
+$("reset-demo").addEventListener("click",function(){
+  if(!canAdmin())return;
+  state=seed();save();
+  $("item-rows").innerHTML="";addItemRow("",1,"");
+  initDates();renderAll();toast("↺ Sample data reset.")});
+
+function fillSelects(){
+  var clientOpts=state.clients.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+(c.company?" — "+esc(c.company):"")+"</option>"}).join("");
+  ["i-client","r-client"].forEach(function(id){var cur=$(id).value;$(id).innerHTML=clientOpts;if(cur)$(id).value=cur});
+  var invOpts=state.invoices.slice().sort(function(a,b){return b.id-a.id}).map(function(v){
+    return '<option value="'+v.id+'">'+v.number+" — "+esc(clientById(v.clientId).name)+" ("+displayStatus(v)+", "+money(balance(v))+" due)</option>"}).join("");
+  ["p-select","pay-invoice"].forEach(function(id){var cur=$(id).value;$(id).innerHTML=invOpts;if(cur)$(id).value=cur});
+}
+function initDates(){
+  $("i-issue").value=today();$("i-due").value=daysFromNow(14);
+  $("pay-date").value=today();$("r-next").value=daysFromNow(30);$("e-date").value=today();
+  $("i-tax").value=String(state.settings.tax);
+}
+function renderAll(){
+  fillSelects();renderDashboard();renderClients();renderInvoices();renderPreview();
+  renderPayments();renderRecurring();renderExpenses();renderReports();renderReminders();
+  renderSettings();applyRole();
+}
+initDates();
+addItemRow("Consulting services",1,500);
+renderAll();
+</script></body></html>

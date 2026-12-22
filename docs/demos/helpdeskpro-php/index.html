@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HelpDesk Pro — Customer Support Ticketing (PHP Sample)</title>
+<link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRi4OAABXRUJQVlA4ICIOAACQPgCdASqAAIAAPjEUiEKiISEVys8EIAMEswBlHRK/jOvg632j8mfZ3rf9a++fO2nX69f0n9m/IX4E/4D2dfdV7gH6S/5b7ce6x+KvsA/ln9g/3/+D96r+0+qL9hvYA/sX92///YH/qr7EHleftv8JH7ifsv7Rn/muxXTI+svYn9y+jhEm7K/wP9V/Z7lL4AX41/Lf77+UX5dc4oAL6s/6n8p/6X8cfynmN4gH6k/3z8o+bYoB/yr+p/7r+1/kB8jH/B/qfyq9zH0b/1PcM/l39Z/3P92/en/I/Nl7DvRP/bRTtPbk2Vv/92I++Ntxqr8X61qjI7R1op66KE7DyLfLCSiOCDvyUALVt54BZRncrrn6U231Fdi2esOORXNeYZpDojLvhAvfbpNn9iSTbnaYTZ5u1KR2nR+qaWzqdpKBoW2xwg6MTUuALpjCF01koxteK3vYoi74ZYk/FoO7IW9W58JQPjzKLJu3J0MRoaCtjM0UgQ2m3Dcmwl9Z+fYmVXX/uz91YpTtKwBODhLKkZ4f+kGhYBcnucfTZn7DsD9t5h69ATx1AzrEARy526xZDP1ynssqVJ6/z5k8VEDQou0NnIjl2dGd4WjbueU1KXQBhdpSxw7CNV5KWmpf43mUH6qc+lEO/C6IaJtyWnH59xS3tARKV8WC637glbu3wAD+/toM4v8n2ucqSd77paRb1L8FBPSpQbfMfeApwmJS1gO3qJRnBAs5rqW3taZfMS6PJe3PPp5xZ7EWOo7gVZsKfMF7MCqoLZgD4EW40pIAqKzsFlfp6EOvuFge3QVf/uJtZ0iKcYGtFF/6GqwannQzqHxvQUdbHKBwW7hMIORjEI9B5kgPyWct8mYiKgTycVPKyhH3OPQVsRgIsuHR5hiaF6Mv+UvTXvnEgme7aYPwoaV4pFhpBolTZ5QIQhD+ZpZfu7guTtEtV9h1WgGs6PiRFXw2FTq3POfn16JYBWTGN58QxgilGlNX4RwmHYrYvGkljo/aEbXAPtrcXqQZgmap1F18HmNM7C4ZD+06g2RRR5tIDFFnQZpLIgA/HgK3PhGBxZiTwCKzArXr4tVrnUiQxLnnh/Hv4oZCNs5yeeg8ZAb+gajRAnHJjWmFH5y7dTcGLX/oxmYfGNddjL/7XAn4WUyLx+cyMQ2yQuA2sOwPFxDA/YdQk4X61PUPvjKvkcUGxOjZ+mKfOj6C+Kqx6G9y5k+kUDROKt0WnbPzNLK9om8hRK+j3HsTIfbZ3PFMZrW/Vvh5czizJtrVddmAuZNdZzStDbMICioIykmqkm3Rn47hUxVwx4usw2HydH2GxHom250K2XBgHFsh1f6HubuFQ3rYWitp07QHA7dpquU7XdcfYmh8uiu2oih4cWfH+EzE6cincBZh64y7cVxp7Gz/tBeKKRrtNlnNxkZyTolusnZ72zbUnDBy3UkA7wQaOX43F++xdl0eHg3901KP5XIB49fVsHLzhfqM2L4o0zWiGnr8AngCs11OO+UDvzYA1HeMrhiz290usDDUmhOEZf/sQBTksFrxUidJQTnYVxi8ICTHZe/m2c6ETmjvb4veCsm06athwdprP3h5uwkuJaCeitd9OnjQ5eCxfOvFvpkBxzvMfFAbRO27mRRK/D46wth1XZ4Bky1FtJM/JQbBbaLiMESpm1ekn3YZ3356IPfQVdKPbiIGkluSJxxuOXlFYsu8hj36cFLvvrieKcRgws1O8eqSFePPrErvFHku5peBWA1JCjXQAXT7fxrA7AAlAnVJBPUPFXcVfibzEqklywhmfP/q9/Be/hWyG3v6La631n7Kt9AB1PjGlqiHwgJaTdLySCOKuyOHmvvTHkcEtzvzAuHGix/W/XOIJ9jFfQSnxx8rviixFyEoOtf/5GhOUs33/qORTrykOh9eQQYzUfPa8trz6G47rSKsLRfxfOgaZjegUEB//jVvJdRuQufpC994Empea5xuaoNWx27ZfHfMpYHsyKBsvl09c0iQnwVGpv+RkaAW8k9GG+j07f8VrKPqajQ3/q0VnPu4NxOlOTf0Hdcz+r9nF+iBY2Sh/pBZ804LJPit7kvGde+/03RxGqlG/5QdC6Sj4QU+pojwZJPhTKoyoiq5gp9jZu62LLaf2qgKAhsDeCWbRemROmP5Ey2K0g4wXLAntYk+XqEWh/sLlXlLsQcGkTfF+RDmnKpqvKjysbogrSym516NwUj0xB6Y41sHfdY3gfc+xlde/olAyfUlS7WB2qkevGeJlJOF3pz5T8qW8DfsdcBn/Rb4TBoR/4pYTeXee7/u+iv0q2Ej+mb+Ckr9wVLobPYTuSqp/ve9J5nRhN7iENnqOKvvay2VwzIxfV+S2nM0ORN+sqs/C+r3kIxGL0RDUUgvYKrLqvuABNx74qrnjGJrLiY4JsLa/bA7pHWOytO1WF0nCWGVJnJLNvpSLwxHZOI0xyWBRo4fcKntHddcozxjs/+jBb5T1EIfKANW6x+wtUDlyVJdOslRMmP5uF7N3OGXzR2e8YiMGl7a2olTXQsjLwfxI7fn4lHPXhT/r2UMgUdk2Ml6BmqNpei9bWlNfZSJIzVVPWkADuMdqI64er0jYYn9U9NdzMZJUqad097pfsynIh53NIyoHMxPAPWdptH3Qk+h8MqVGVOg1ivYTxN7b5cxjfVfEd66oJnX1I5baGcwdQ1K2xOH1LFI7Nkdi2nMGiODW8mv2Vj2ox7k1b1LwVwFZk+DMsQ0RI2Krv8FgDq6Qz8IIRUvgsgfmgG9F5d3xBSHw/LfCLHrQn22beZIEnnNhPd/uWglWETFGCCn+l/7D4Dld1/GbL7hgCQjqjP8TJXjI3Zr4X+AFWoFND+UEsM94UZYeorlfqeGK9DRqBdn1nEn6/SUhvzNvfZLpgllUwpMN2MPwaqwA8VRSjSrr9+URf9+brroJ97UgSZLM9QobGRXJVOo4pw01f9G9y1+Xur1n+my8S9NSq0C7LrJxf17HsUZcKh/klviSu8agf5XfgMdkllUipdUiib1cN5Z8NfRb6A0oXvHo0g2De5gn9RQent26YJa3RL2KvDvkcHHv4quCifzkjYx/cxFATJFmbNqOpHKubIBGSeJ3qpITZdQ3tcg7Qig2Lr/DQ7TYTFk5i5EdwRp+b86s4Qfho3XMIJ74RWDex3ZnKfQOLJ9e+07pG4ZGfbOUC7ftwJYeT0LUh2e+8S9LHfg7N2+9AkMVgBmpOTwJcPSfRX0Ijec/bbHg3rvDKBykDNt4OTkYlaw+x7Pi7ZQ+j4shYykGnfJfEM06Wyyvi/mCxKkbcHUrKxJ6+w+YoQ5P8exGivF7tbvWaUsrcnkydaczn80XZH56wgaACxXlIeBpqYutw+xth0neMTNXCPJE3yiXJLUyLpXnktEm4jHA2/77NKfP4CZIjGeMoKb42nAsSKebnzwIWiLKdSBZErHSuezphMvUV6m9JyACJJ3hlDCHt4Y1ivuaLyD2tPh16gBvna4XrUaPiNYsnmysFeWsG+gZegsAEuP+X+NOzFjEGSXSxxc4oYe2Z7c7Jji6//3/vRtPO7tAdAT7E6/roUU31hXBLjpUq7fyc5+vZ+yWbHXEZTGNu45x1Geya4S4h8zvZKj/d3+FlBX4v/6qqBD5y9qLibB7HPHp8/V8nMm1++53hvMH5rtHaOYGlW6lvwpwB0db/eNN4cy5L/h/VGovPkP33e01LsYKjn4mreom/o4SDotBbUwiN0n48OvW3t1/+WmL+XUqhcdWgM5n3BQGuZdIjNSbFKUzcrFFCLFdg6dbta3zBiA51ER/hBVnCbhqJHvSPhllCA9VdxrOr/EOjsuUNHn9oQMDGAZfQ6AXO7ggX1N0ZSEKTBrml6rAFKAKZMT99r1Uy6wo2iUtwud6SaRrX6TDzRyhyhuGTj2RvHgOwAZqQxNp2SGlQUisPNHFbsigR/tPa0CtbJydHJe1SNGGnQ3daSWGHxMV0sToOKpOoBPvlE3+4pVcPNFPBC3lONSN/q1qckhUSMuWIbf1IrcJpaitWi1XQ8QyOk0FeNaU5y2Gybq4mtQe+fDBDe0+goy5k0S+z7cZUNpJTzgGzcS4J08cyLx6XZD651YRX2VsC+yToJrLlBnyZxRSqMoCSXvZY0H/Nceqb4ekpjaR0zxlAx4av/MgaHX0Gv/UFXbXRw3m9MpkCQ0fCnyNINC7E6wO57lHdx4F1mtOmEu1Q6Z31EjbC6D+vZQq/hy/ZY0CAQqb8YTcf7+uo1D0rARNK7Suh+tnKGMPbquWJe7xyRp/ykYMcI7fllAEDYX+Niv0T/WTkF5UDoPLi17oRs7ze4Lp1PkN5BaOZw2sGe1Dv7tz9kk9l27qz8dDhNjg6dmCOrTBDvVfgMC8AVpSsDoxNsFZNW24upOrh5G4buTr0jQvvWtZ/0MDvLwYFIso8k7wgcJXxkBNVhz9Fy5jovoDfOT++7YaBr4xycKrwjsJWG73u/EXOGI9o64Bn4nO+K42DOsDDoXJ195U+ZmR85YnZYSevE594dcrz8IXCeCcdQXdpXF4e5MySxiLKwTZUNPvvt2W8gCP6YloSvSVJrUpzY/fAKlGPM/ZIsNBPn/e5+stDoh5lNoy1adDtMJ8hxQcvwvfRHAPSWFVKRr3yv//bvivOqDlIpav7QBlV1ISpsOS5YRCsMS428QFsA46IvPle+RHTkjxr32V8hPDPI9S/h0JdpkCkSCm8ZyaCAnC2PSiomaHtDSINxYHdklGOVqeHkAFMFYfueeY4Ge+TxiiRyQH50xn2IMDqSu0DrR88gaNjCKdEWFZESfKYswAummjQiNOIFEEYsAOjYAAAA=">
+<link rel="stylesheet" href="../shared.css">
+<style>
+:root{--bg:#EEF4FB;--panel:#ffffff;--ink:#0A1F44;--muted:#4A6285;--accent:#0284C7;--line:#D3E2F2}
+.detail-grid{display:grid;grid-template-columns:2fr 1fr;gap:1rem;align-items:start}
+.msg{border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;margin-bottom:.8rem;background:var(--panel)}
+.msg.agent{background:#E0F2FE;border-color:#BAE6FD}
+.msg.internal{background:#ECFEFF;border:1.5px dashed #06B6D4}
+.msg .meta{font-size:.8rem;color:var(--muted);font-weight:700;margin-bottom:.3rem}
+.msg p{white-space:pre-wrap}
+tr.breach td{background:#FEF2F2}
+.sla-breach{color:#B91C1C;font-weight:800}
+.sla-ok{color:#0369A1;font-weight:700}
+.checklist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.45rem 1.4rem}
+.checklist li{font-size:.94rem}
+.checklist li::before{content:"✓ ";color:#06B6D4;font-weight:900}
+.stack{display:grid;gap:1rem}
+.meta-list{list-style:none;display:grid;gap:.55rem;font-size:.93rem}
+.meta-list b{color:var(--ink)}
+.role-note{background:#E0F2FE;border:1px solid #BAE6FD;border-radius:14px;padding:.8rem 1rem;margin-bottom:1.2rem;font-size:.93rem}
+.workload{margin:.45rem 0 .2rem}
+@media(max-width:900px){.detail-grid{grid-template-columns:1fr}.checklist{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">HelpDesk<span>Pro</span><span class="sample-tag">SAMPLE · PHP</span></div>
+  <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap">
+    <span class="badge" id="role-badge">Viewing as: Admin</span>
+    <a class="back" href="../../index.html#portfolio">← Taha Solutions portfolio</a>
+  </div>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="HelpDesk Pro sections">
+    <button class="nav-btn active" data-view="dashboard">📊 Agent dashboard</button>
+    <button class="nav-btn" data-view="queue">🎫 Ticket queue <span id="queue-count"></span></button>
+    <button class="nav-btn" data-view="create">➕ New ticket</button>
+    <button class="nav-btn" data-view="detail">💬 Ticket detail</button>
+    <button class="nav-btn" data-view="kb">📚 Knowledge base</button>
+    <button class="nav-btn" data-view="portal">🙋 Customer portal</button>
+    <button class="nav-btn" data-view="reports">📈 Reports</button>
+    <button class="nav-btn" data-view="team">👥 Roles &amp; team</button>
+  </nav>
+  <main class="main">
+
+    <section class="view active" id="view-dashboard">
+      <h1>Agent dashboard</h1>
+      <p class="sub">Live support overview. Fictional sample data — everything you change is saved in your browser (localStorage).</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="k-open">0</strong><span>Open tickets</span></div>
+        <div class="kpi"><strong id="k-pending">0</strong><span>Pending (awaiting customer)</span></div>
+        <div class="kpi"><strong id="k-resolved">0</strong><span>Resolved today</span></div>
+        <div class="kpi"><strong id="k-response">—</strong><span>Avg. first response</span></div>
+      </div>
+      <div class="card" style="margin-bottom:1rem">
+        <h3>⚠️ SLA attention needed</h3>
+        <p style="margin-bottom:.8rem">Tickets breaching, or within 2 hours of, their resolution SLA.</p>
+        <div id="sla-alerts"></div>
+      </div>
+      <div class="card">
+        <h3>✅ 12 features in this sample</h3>
+        <p style="margin-bottom:.8rem">Every feature below works in this demo — try them from the sidebar.</p>
+        <ul class="checklist">
+          <li>1. Agent dashboard KPIs</li>
+          <li>2. Ticket queue: search, filters &amp; sorting</li>
+          <li>3. Create ticket form with validation</li>
+          <li>4. Ticket detail with conversation thread</li>
+          <li>5. Priority management with colour badges</li>
+          <li>6. Agent assignment &amp; “my tickets” filter</li>
+          <li>7. SLA timers with breach highlighting</li>
+          <li>8. Canned replies (+ add your own)</li>
+          <li>9. Searchable knowledge base with helpful votes</li>
+          <li>10. Customer portal (own tickets only)</li>
+          <li>11. Reports by category &amp; priority</li>
+          <li>12. Roles &amp; team workload</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="view" id="view-queue">
+      <h1>Ticket queue</h1>
+      <p class="sub">Search, filter and sort the shared support queue. Breached SLA rows are highlighted.</p>
+      <div class="toolbar">
+        <input class="search" id="q-search" type="search" placeholder="Search subject, customer or ticket #…" aria-label="Search tickets">
+        <select id="q-status" aria-label="Filter by status">
+          <option value="">All statuses</option><option>Open</option><option>Pending</option><option>Resolved</option><option>Closed</option>
+        </select>
+        <select id="q-priority" aria-label="Filter by priority">
+          <option value="">All priorities</option><option>Urgent</option><option>High</option><option>Medium</option><option>Low</option>
+        </select>
+        <select id="q-sort" aria-label="Sort tickets">
+          <option value="sla">Sort: SLA deadline</option>
+          <option value="priority">Sort: priority (high → low)</option>
+          <option value="newest">Sort: newest first</option>
+          <option value="oldest">Sort: oldest first</option>
+        </select>
+        <label style="flex-direction:row;align-items:center;gap:.45rem"><input type="checkbox" id="q-mine"> My tickets only</label>
+      </div>
+      <table>
+        <thead><tr><th>Ticket</th><th>Subject</th><th>Customer</th><th>Priority</th><th>Status</th><th>Agent</th><th>Resolution SLA</th><th></th></tr></thead>
+        <tbody id="queue-body"></tbody>
+      </table>
+      <p class="empty" id="queue-empty" hidden>No tickets match these filters.</p>
+    </section>
+
+    <section class="view" id="view-create">
+      <h1>Create a ticket</h1>
+      <p class="sub">Log a new support request on behalf of a customer. All fields are validated.</p>
+      <div class="card">
+        <form id="create-form" novalidate>
+          <div class="row">
+            <label>Customer name<input id="c-customer" placeholder="e.g. Sara Malik"><span class="err" id="e-customer"></span></label>
+            <label>Category
+              <select id="c-category">
+                <option value="">Choose a category…</option>
+                <option>Billing</option><option>Technical</option><option>Account Access</option>
+                <option>Bug Report</option><option>Feature Request</option><option>General</option>
+              </select><span class="err" id="e-category"></span>
+            </label>
+          </div>
+          <div class="row">
+            <label>Subject<input id="c-subject" placeholder="Short summary of the issue"><span class="err" id="e-subject"></span></label>
+            <label>Priority
+              <select id="c-priority">
+                <option value="">Choose a priority…</option>
+                <option>Urgent</option><option>High</option><option>Medium</option><option>Low</option>
+              </select><span class="err" id="e-priority"></span>
+            </label>
+          </div>
+          <label style="margin-bottom:1rem">Description
+            <textarea id="c-description" rows="4" placeholder="What happened? Steps to reproduce, error messages, etc."></textarea>
+            <span class="err" id="e-description"></span>
+          </label>
+          <button class="btn" type="submit">Create ticket</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-detail">
+      <div id="detail-wrap"></div>
+    </section>
+
+    <section class="view" id="view-kb">
+      <h1>Knowledge base</h1>
+      <p class="sub">Self-service help articles. Search, read, and vote on whether an article helped.</p>
+      <div class="toolbar">
+        <input class="search" id="kb-search" type="search" placeholder="Search articles…" aria-label="Search knowledge base">
+        <select id="kb-category" aria-label="Filter articles by category">
+          <option value="">All categories</option>
+          <option>Billing</option><option>Technical</option><option>Account Access</option><option>General</option>
+        </select>
+      </div>
+      <div class="grid" id="kb-grid"></div>
+      <p class="empty" id="kb-empty" hidden>No articles match your search.</p>
+      <div id="kb-reader" style="margin-top:1.2rem"></div>
+    </section>
+
+    <section class="view" id="view-portal">
+      <h1>Customer portal</h1>
+      <p class="sub">What a customer sees: only their own tickets. Signed in (demo) as <strong>Sara Malik</strong>.</p>
+      <div class="card" style="margin-bottom:1rem">
+        <h3>Open a new request</h3>
+        <form id="portal-form" novalidate style="margin-top:.8rem">
+          <div class="row">
+            <label>Subject<input id="p-subject" placeholder="e.g. Invoice download not working"><span class="err" id="e-p-subject"></span></label>
+            <label>Category
+              <select id="p-category">
+                <option value="">Choose a category…</option>
+                <option>Billing</option><option>Technical</option><option>Account Access</option>
+                <option>Bug Report</option><option>Feature Request</option><option>General</option>
+              </select><span class="err" id="e-p-category"></span>
+            </label>
+          </div>
+          <label style="margin-bottom:1rem">How can we help?
+            <textarea id="p-description" rows="3" placeholder="Describe your issue…"></textarea>
+            <span class="err" id="e-p-description"></span>
+          </label>
+          <button class="btn" type="submit">Submit request</button>
+        </form>
+      </div>
+      <h3 style="margin-bottom:.7rem">My tickets</h3>
+      <div id="portal-list" class="stack"></div>
+    </section>
+
+    <section class="view" id="view-reports">
+      <h1>Reports</h1>
+      <p class="sub">Support volume and resolution performance, computed live from the ticket data.</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="r-total">0</strong><span>Total tickets</span></div>
+        <div class="kpi"><strong id="r-resolved">0</strong><span>Resolved / closed</span></div>
+        <div class="kpi"><strong id="r-avg-resolution">—</strong><span>Avg. resolution time</span></div>
+        <div class="kpi"><strong id="r-breaches">0</strong><span>SLA breaches (open)</span></div>
+      </div>
+      <div class="detail-grid">
+        <div class="card"><h3>Tickets by category</h3><div class="bars" id="bars-category"></div><div style="height:1.8rem"></div></div>
+        <div class="card"><h3>Tickets by priority</h3><div class="bars" id="bars-priority"></div><div style="height:1.8rem"></div></div>
+      </div>
+      <div class="card" style="margin-top:1rem"><h3>Resolution summary</h3><p id="r-summary" style="margin-top:.4rem"></p></div>
+    </section>
+
+    <section class="view" id="view-team">
+      <h1>Roles &amp; team</h1>
+      <p class="sub">Switch role to see how permissions change across the whole demo.</p>
+      <div class="role-note" id="role-note"></div>
+      <div class="toolbar" role="group" aria-label="Switch role">
+        <button class="chip role-chip" data-role="Admin" onclick="setRole('Admin')">🛡️ Admin — Ayesha Khan</button>
+        <button class="chip role-chip" data-role="Agent" onclick="setRole('Agent')">🎧 Agent — Bilal Ahmed</button>
+        <button class="chip role-chip" data-role="Customer" onclick="setRole('Customer')">🙋 Customer — Sara Malik</button>
+      </div>
+      <table style="margin-bottom:1.2rem">
+        <thead><tr><th>Permission</th><th>Admin</th><th>Agent</th><th>Customer</th></tr></thead>
+        <tbody>
+          <tr><td>View full ticket queue &amp; reports</td><td>✓</td><td>✓</td><td>— own tickets only</td></tr>
+          <tr><td>Reply to tickets</td><td>✓</td><td>✓</td><td>✓ own tickets</td></tr>
+          <tr><td>Change priority &amp; status</td><td>✓</td><td>✓</td><td>—</td></tr>
+          <tr><td>Assign / reassign any agent</td><td>✓</td><td>— self-assign only</td><td>—</td></tr>
+          <tr><td>Add canned replies</td><td>✓</td><td>✓</td><td>—</td></tr>
+          <tr><td>Internal notes</td><td>✓</td><td>✓</td><td>— never visible</td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-bottom:.7rem">Team workload</h3>
+      <div class="grid" id="team-grid"></div>
+    </section>
+
+  </main>
+</div>
+<footer>HelpDesk Pro is a fictional sample project by Taha Solutions, built to demonstrate PHP/MySQL development. All customers, agents and tickets are invented; demo data is stored only in your browser. Backend code: <code>projects/helpdeskpro-php/</code> in the repository.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+var AGENTS=["Ayesha Khan","Bilal Ahmed","Fatima Noor","Usman Tariq"];
+var ROLE_USER={Admin:"Ayesha Khan",Agent:"Bilal Ahmed",Customer:"Sara Malik"};
+var CATEGORIES=["Billing","Technical","Account Access","Bug Report","Feature Request","General"];
+var PRIORITIES=["Urgent","High","Medium","Low"];
+var PRIO_CLASS={Urgent:"st-red",High:"st-amber",Medium:"st-blue",Low:"st-green"};
+var PRIO_WEIGHT={Urgent:4,High:3,Medium:2,Low:1};
+var STATUS_CLASS={Open:"st-blue",Pending:"st-amber",Resolved:"st-green",Closed:"st-green"};
+/* SLA targets in hours, by priority: first response / resolution */
+var SLA={Urgent:{response:1,resolution:4},High:{response:4,resolution:24},Medium:{response:8,resolution:48},Low:{response:24,resolution:72}};
+var HOUR=3600000;
+var ARTICLES=[
+ {id:1,title:"How to download your invoice",category:"Billing",helpful:42,body:"Open Settings → Billing and choose the month you need. Invoices are generated on the 1st of each month as PDF files. If a download fails, clear your browser cache and try again, or ask support and we will re-issue the invoice."},
+ {id:2,title:"Resetting a forgotten password",category:"Account Access",helpful:87,body:"Use the “Forgot password” link on the sign-in page. The reset link is valid for 30 minutes and can be used once. If the email does not arrive within five minutes, check spam, then contact support so we can verify your account manually."},
+ {id:3,title:"Why is my dashboard loading slowly?",category:"Technical",helpful:31,body:"Slow dashboards are usually caused by very large date ranges or an outdated browser. Try narrowing the date range to 30 days, disable heavy browser extensions, and reload. If it persists, note the exact time and send it to support so we can check server logs."},
+ {id:4,title:"Updating your billing email address",category:"Billing",helpful:25,body:"Only account admins can change the billing email, under Settings → Billing → Billing contact. The new address receives a confirmation link; invoices keep going to the old address until that link is confirmed."},
+ {id:5,title:"Setting up two-factor authentication",category:"Account Access",helpful:58,body:"Go to Settings → Security → Two-factor authentication and scan the QR code with your authenticator app. Save the recovery codes somewhere safe — support cannot bypass two-factor authentication without them."},
+ {id:6,title:"What do ticket priorities mean?",category:"General",helpful:19,body:"Urgent means the service is unusable; High means a key feature is broken; Medium is a problem with a workaround; Low covers questions and small requests. Priority sets the SLA targets shown on every ticket."}];
+var DEFAULT_CANNED=[
+ {id:1,title:"Greeting + looking into it",body:"Hi {customer}, thanks for reaching out about ticket {ticket}. I am looking into this now and will update you shortly. — {agent}"},
+ {id:2,title:"Ask for more details",body:"Hi {customer}, to help us investigate ticket {ticket}, could you share the exact error message and the time it happened? A screenshot would help too."},
+ {id:3,title:"Resolved — please confirm",body:"Hi {customer}, we believe ticket {ticket} is now fixed. Could you please confirm everything works on your side? If not, just reply here and we will reopen it."},
+ {id:4,title:"Billing clarification",body:"Hi {customer}, I have reviewed the charge on ticket {ticket}. The amount covers your current plan period; a detailed breakdown is attached to your latest invoice."}];
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+function fmtDate(ts){return new Date(ts).toLocaleString([],{day:"numeric",month:"short",hour:"numeric",minute:"2-digit"})}
+function fmtHours(h){if(h<1)return Math.max(1,Math.round(h*60))+" min";if(h<48)return (Math.round(h*10)/10)+" hrs";return (Math.round(h/24*10)/10)+" days"}
+
+function seed(){
+ var now=Date.now();
+ function t(id,subject,customer,category,priority,status,agent,createdH,firstRespH,resolvedH,msgs){
+  return {id:id,code:"HD-"+(1000+id),subject:subject,customer:customer,category:category,priority:priority,
+   status:status,agent:agent,createdAt:now-createdH*HOUR,
+   firstResponseAt:firstRespH==null?null:now-(createdH-firstRespH)*HOUR,
+   resolvedAt:resolvedH==null?null:now-resolvedH*HOUR,
+   messages:msgs.map(function(m){return{author:m[0],role:m[1],text:m[2],at:now-m[3]*HOUR,internal:!!m[4]}})}}
+ return {
+  role:"Admin",nextId:11,votes:{},canned:JSON.parse(JSON.stringify(DEFAULT_CANNED)),
+  tickets:[
+   t(1,"Checkout page returns 500 error","Sara Malik","Bug Report","Urgent","Open","Bilal Ahmed",6,0.5,null,[
+     ["Sara Malik","Customer","Since this morning the checkout page shows a 500 error after I click Pay. Customers cannot complete orders.",6],
+     ["Bilal Ahmed","Agent","Thanks Sara — I can reproduce it and have escalated it to engineering. I will update you within the hour.",5.5]]),
+   t(2,"Charged twice for March invoice","Ahmed Raza","Billing","High","Pending","Fatima Noor",30,2,null,[
+     ["Ahmed Raza","Customer","My card was charged twice for the March invoice. Please refund the duplicate.",30],
+     ["Fatima Noor","Agent","I can see both charges. Could you confirm the last four digits of the card so finance can process the refund?",28]]),
+   t(3,"Cannot reset password — link expired","Sara Malik","Account Access","Medium","Open","Unassigned",3,null,null,[
+     ["Sara Malik","Customer","The password reset link says expired even though I clicked it straight away. I am locked out.",3]]),
+   t(4,"Add export to CSV for reports","Maryam Iqbal","Feature Request","Low","Open","Usman Tariq",50,10,null,[
+     ["Maryam Iqbal","Customer","It would help our team if reports could be exported to CSV.",50],
+     ["Usman Tariq","Agent","Thanks for the suggestion — I have logged it with the product team and linked it to this ticket.",40]]),
+   t(5,"Dashboard charts not loading","Hassan Sheikh","Technical","High","Open","Bilal Ahmed",10,1,null,[
+     ["Hassan Sheikh","Customer","The dashboard charts spin forever and never load, on Chrome and Edge.",10],
+     ["Bilal Ahmed","Agent","We found a caching issue affecting some accounts. A fix is being deployed today.",9]]),
+   t(6,"Invoice download button does nothing","Sara Malik","Billing","Medium","Resolved","Ayesha Khan",26,3,2,[
+     ["Sara Malik","Customer","Clicking Download on my invoice does nothing at all.",26],
+     ["Ayesha Khan","Agent","That was a broken link on our side — it is fixed now. Please try again.",23],
+     ["Sara Malik","Customer","Works now, thank you!",2.2],
+     ["Ayesha Khan","Agent","Glad to hear it — marking this resolved.",2]]),
+   t(7,"Two-factor codes rejected","Zara Ahmed","Account Access","Urgent","Pending","Ayesha Khan",2,0.25,null,[
+     ["Zara Ahmed","Customer","My authenticator codes are being rejected and I cannot sign in.",2],
+     ["Ayesha Khan","Agent","This is usually clock drift on the phone. Please enable automatic time and try a fresh code.",1.75],
+     ["Ayesha Khan","Agent","Internal: if still failing, verify identity and reset 2FA manually.",1.7,true]]),
+   t(8,"Slow report generation on large accounts","Omar Farooq","Technical","Medium","Open","Fatima Noor",60,6,null,[
+     ["Omar Farooq","Customer","Monthly reports take over ten minutes to generate for our account.",60],
+     ["Fatima Noor","Agent","We are profiling the report query; large accounts are hitting an unindexed table.",54]]),
+   t(9,"Wrong company name on invoice","Maryam Iqbal","Billing","Low","Resolved","Usman Tariq",96,12,30,[
+     ["Maryam Iqbal","Customer","Our invoice shows the old company name. Can it be corrected?",96],
+     ["Usman Tariq","Agent","Updated and re-issued — the corrected invoice is in your billing section.",30]]),
+   t(10,"Mobile app crashes on login","Hassan Sheikh","Bug Report","High","Resolved","Bilal Ahmed",20,1.5,1,[
+     ["Hassan Sheikh","Customer","The mobile app crashes immediately after login since the last update.",20],
+     ["Bilal Ahmed","Agent","Version 4.2.1 fixes the crash — please update and let us know.",1.2],
+     ["Hassan Sheikh","Customer","Updated and working. Thanks!",1.05]])
+  ]};
+}
+var state;
+try{state=JSON.parse(localStorage.getItem("hdpro-v1")||"null")}catch(e){state=null}
+if(!state||!state.tickets){state=seed();save()}
+function save(){try{localStorage.setItem("hdpro-v1",JSON.stringify(state))}catch(e){}}
+var selectedId=state.tickets.length?state.tickets[0].id:null;
+var openArticleId=null;
+
+function role(){return state.role}
+function me(){return ROLE_USER[state.role]}
+function isStaff(){return state.role!=="Customer"}
+function visibleTickets(){return isStaff()?state.tickets:state.tickets.filter(function(t){return t.customer===me()})}
+function byId(id){return state.tickets.filter(function(t){return t.id===id})[0]}
+
+function slaDeadline(t,type){return t.createdAt+SLA[t.priority][type]*HOUR}
+function slaState(t,type){
+ var doneAt=type==="response"?t.firstResponseAt:t.resolvedAt;
+ var deadline=slaDeadline(t,type);
+ if(doneAt)return{breached:doneAt>deadline,done:true,ms:deadline-doneAt};
+ return{breached:Date.now()>deadline,done:false,ms:deadline-Date.now()};
+}
+function slaText(t,type){
+ var s=slaState(t,type),label=type==="response"?"First response":"Resolution";
+ if(s.done)return label+(s.breached?" SLA breached":" SLA met")+" ("+fmtHours(Math.abs(s.ms)/HOUR)+(s.breached?" late":" to spare")+")";
+ return label+" SLA: "+(s.breached?"breached by ":"")+fmtHours(Math.abs(s.ms)/HOUR)+(s.breached?"":" left");
+}
+function slaSpan(t,type){
+ var s=slaState(t,type);
+ return '<span class="sla-live '+(s.breached?"sla-breach":"sla-ok")+'" data-id="'+t.id+'" data-type="'+type+'">'+esc(slaText(t,type))+"</span>";
+}
+function prioBadge(p){return '<span class="status '+PRIO_CLASS[p]+'">'+esc(p)+"</span>"}
+function statusBadge(s){return '<span class="status '+STATUS_CLASS[s]+'">'+esc(s)+"</span>"}
+
+/* ---------- navigation & roles ---------- */
+var STAFF_VIEWS=["dashboard","queue","reports"];
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+function show(v){
+ if(!isStaff()&&STAFF_VIEWS.indexOf(v)>-1){toast("🔒 The "+v+" view is staff-only. As a customer you see your own tickets in the portal.");v="portal"}
+ document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+ document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)});
+}
+function setRole(r){
+ state.role=r;save();
+ if(!isStaff()){var mine=visibleTickets();if(mine.length&&!byId(selectedId))selectedId=mine[0].id;
+  if(selectedId&&byId(selectedId).customer!==me())selectedId=mine.length?mine[0].id:null;}
+ renderAll();
+ var active=document.querySelector(".view.active").id.replace("view-","");
+ show(active);
+ toast("👤 Now viewing as "+r+" ("+me()+"). Permissions updated across the demo.");
+}
+
+/* ---------- dashboard ---------- */
+function renderDashboard(){
+ var ts=state.tickets,today=new Date().toDateString();
+ $("k-open").textContent=ts.filter(function(t){return t.status==="Open"}).length;
+ $("k-pending").textContent=ts.filter(function(t){return t.status==="Pending"}).length;
+ $("k-resolved").textContent=ts.filter(function(t){return t.resolvedAt&&new Date(t.resolvedAt).toDateString()===today}).length;
+ var responded=ts.filter(function(t){return t.firstResponseAt});
+ $("k-response").textContent=responded.length?fmtHours(responded.reduce(function(a,t){return a+(t.firstResponseAt-t.createdAt)/HOUR},0)/responded.length):"—";
+ var alerts=ts.filter(function(t){return t.status==="Open"||t.status==="Pending"})
+  .filter(function(t){return slaState(t,"resolution").ms<2*HOUR})
+  .sort(function(a,b){return slaDeadline(a,"resolution")-slaDeadline(b,"resolution")});
+ $("sla-alerts").innerHTML=alerts.length?alerts.map(function(t){
+  return '<p style="margin-bottom:.5rem"><strong>'+esc(t.code)+"</strong> "+esc(t.subject)+" "+prioBadge(t.priority)+" — "+slaSpan(t,"resolution")+
+   ' <button class="btn ghost small" onclick="openTicket('+t.id+')">Open</button></p>'}).join("")
+  :'<p>No tickets are near their resolution SLA. 🎉</p>';
+}
+
+/* ---------- queue ---------- */
+function renderQueue(){
+ var q=$("q-search").value.toLowerCase(),st=$("q-status").value,pr=$("q-priority").value,
+     sort=$("q-sort").value,mine=$("q-mine").checked;
+ var list=visibleTickets().filter(function(t){
+  return(!st||t.status===st)&&(!pr||t.priority===pr)&&(!mine||t.agent===me())&&
+   (t.subject.toLowerCase().indexOf(q)>-1||t.customer.toLowerCase().indexOf(q)>-1||t.code.toLowerCase().indexOf(q)>-1)});
+ if(sort==="priority")list.sort(function(a,b){return PRIO_WEIGHT[b.priority]-PRIO_WEIGHT[a.priority]||a.createdAt-b.createdAt});
+ if(sort==="newest")list.sort(function(a,b){return b.createdAt-a.createdAt});
+ if(sort==="oldest")list.sort(function(a,b){return a.createdAt-b.createdAt});
+ if(sort==="sla")list.sort(function(a,b){return slaDeadline(a,"resolution")-slaDeadline(b,"resolution")});
+ $("queue-body").innerHTML=list.map(function(t){
+  var breached=slaState(t,"resolution").breached&&!slaState(t,"resolution").done;
+  return '<tr class="'+(breached?"breach":"")+'"><td><strong>'+esc(t.code)+"</strong></td><td>"+esc(t.subject)+
+   '<br><span style="color:var(--muted);font-size:.85rem">'+esc(t.category)+" · "+fmtDate(t.createdAt)+"</span></td><td>"+esc(t.customer)+
+   "</td><td>"+prioBadge(t.priority)+"</td><td>"+statusBadge(t.status)+"</td><td>"+esc(t.agent)+"</td><td>"+slaSpan(t,"resolution")+
+   '</td><td><button class="btn small" onclick="openTicket('+t.id+')">Open</button></td></tr>'}).join("");
+ $("queue-empty").hidden=list.length>0;
+ var openCount=visibleTickets().filter(function(t){return t.status==="Open"}).length;
+ $("queue-count").textContent=openCount?"("+openCount+" open)":"";
+}
+["q-search","q-status","q-priority","q-sort","q-mine"].forEach(function(id){$(id).addEventListener("input",renderQueue)});
+
+/* ---------- create ticket ---------- */
+function addTicket(customer,category,subject,priority,description){
+ var t={id:state.nextId,code:"HD-"+(1000+state.nextId),subject:subject,customer:customer,category:category,
+  priority:priority,status:"Open",agent:"Unassigned",createdAt:Date.now(),firstResponseAt:null,resolvedAt:null,
+  messages:[{author:customer,role:"Customer",text:description,at:Date.now(),internal:false}]};
+ state.nextId++;state.tickets.unshift(t);save();return t;
+}
+$("create-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ if(!isStaff()){toast("🔒 Customers create tickets from the customer portal.");show("portal");return}
+ var customer=$("c-customer").value.trim(),category=$("c-category").value,
+     subject=$("c-subject").value.trim(),priority=$("c-priority").value,desc=$("c-description").value.trim(),ok=true;
+ function check(id,bad,msg){$(id).textContent=bad?msg:"";if(bad)ok=false}
+ check("e-customer",customer.length<3,"Enter the customer's name.");
+ check("e-category",!category,"Choose a category.");
+ check("e-subject",subject.length<8,"Subject needs at least 8 characters.");
+ check("e-priority",!priority,"Choose a priority — it sets the SLA.");
+ check("e-description",desc.length<20,"Describe the issue in at least 20 characters.");
+ if(!ok)return;
+ var t=addTicket(customer,category,subject,priority,desc);
+ e.target.reset();renderAll();openTicket(t.id);
+ toast("🎫 Ticket "+t.code+" created ("+priority+" priority, resolution SLA "+SLA[priority].resolution+" hrs).");
+});
+
+/* ---------- ticket detail ---------- */
+function openTicket(id){selectedId=id;renderDetail();show("detail")}
+function renderDetail(preserve){
+ var wrap=$("detail-wrap"),t=byId(selectedId);
+ var prevReply="",prevTitle="",prevBody="";
+ if(preserve!==false){
+  if($("reply-box"))prevReply=$("reply-box").value;
+  if($("canned-title"))prevTitle=$("canned-title").value;
+  if($("canned-body"))prevBody=$("canned-body").value;
+ }
+ if(!t){wrap.innerHTML='<p class="empty">Select a ticket from the queue first.</p>';return}
+ if(!isStaff()&&t.customer!==me()){wrap.innerHTML='<p class="empty">🔒 That ticket belongs to another customer.</p>';return}
+ var staff=isStaff(),admin=role()==="Admin";
+ var msgs=t.messages.filter(function(m){return staff||!m.internal}).map(function(m){
+  var cls=m.internal?"internal":(m.role==="Customer"?"":"agent");
+  return '<div class="msg '+cls+'"><div class="meta">'+esc(m.author)+" · "+esc(m.role)+
+   (m.internal?" · 🔒 internal note":"")+" · "+fmtDate(m.at)+"</div><p>"+esc(m.text)+"</p></div>"}).join("");
+ var agentOptions=["Unassigned"].concat(AGENTS).map(function(a){
+  var disabled=!admin&&a!==me()&&a!=="Unassigned";
+  return '<option '+(a===t.agent?"selected":"")+(disabled?" disabled":"")+">"+esc(a)+"</option>"}).join("");
+ var cannedOptions='<option value="">Insert a canned reply…</option>'+state.canned.map(function(c){
+  return '<option value="'+c.id+'">'+esc(c.title)+"</option>"}).join("");
+ wrap.innerHTML=
+  "<h1>"+esc(t.code)+" — "+esc(t.subject)+"</h1>"+
+  '<p class="sub">'+esc(t.category)+" · opened by "+esc(t.customer)+" · "+fmtDate(t.createdAt)+"</p>"+
+  '<div class="detail-grid"><div class="card"><h3 style="margin-bottom:.9rem">Conversation</h3>'+msgs+
+   '<label style="margin-top:.6rem">Reply<textarea id="reply-box" rows="4" placeholder="Write a reply…"></textarea><span class="err" id="e-reply"></span></label>'+
+   (staff?'<div class="toolbar" style="margin:.4rem 0"><select id="canned-select" aria-label="Canned replies" onchange="insertCanned(this.value)">'+cannedOptions+"</select>"+
+    '<label style="flex-direction:row;align-items:center;gap:.45rem"><input type="checkbox" id="reply-internal"> Internal note (staff only)</label></div>':"")+
+   '<button class="btn" onclick="sendReply()">'+(staff?"Send reply":"Reply")+"</button></div>"+
+  '<div class="stack"><div class="card"><h3 style="margin-bottom:.7rem">Ticket controls</h3><ul class="meta-list">'+
+   "<li>Status: "+statusBadge(t.status)+"</li>"+
+   "<li>Priority: "+prioBadge(t.priority)+"</li>"+
+   "<li>Assigned agent: <b>"+esc(t.agent)+"</b></li>"+
+   "<li>"+slaSpan(t,"response")+"</li>"+
+   "<li>"+slaSpan(t,"resolution")+"</li></ul>"+
+   (staff?
+    '<label style="margin-top:.9rem">Change priority<select id="d-priority" onchange="changePriority(this.value)">'+
+     PRIORITIES.map(function(p){return '<option '+(p===t.priority?"selected":"")+">"+p+"</option>"}).join("")+"</select></label>"+
+    '<label style="margin-top:.7rem">Assign agent'+(admin?"":" (agents can self-assign only)")+
+     '<select id="d-agent" onchange="assignAgent(this.value)">'+agentOptions+"</select></label>"+
+    '<label style="margin-top:.7rem">Change status<select id="d-status" onchange="changeStatus(this.value)">'+
+     ["Open","Pending","Resolved","Closed"].map(function(s){return '<option '+(s===t.status?"selected":"")+">"+s+"</option>"}).join("")+"</select></label>"
+    :'<p style="margin-top:.9rem;color:var(--muted);font-size:.92rem">Priority, assignment and status are managed by the support team.</p>')+
+   "</div>"+
+   (staff?'<div class="card"><h3>Add a canned reply</h3><p style="margin-bottom:.7rem">Use {customer}, {ticket} and {agent} placeholders.</p>'+
+    '<label>Title<input id="canned-title" placeholder="e.g. Password reset steps"><span class="err" id="e-canned-title"></span></label>'+
+    '<label style="margin:.7rem 0">Template<textarea id="canned-body" rows="3" placeholder="Hi {customer}, …"></textarea><span class="err" id="e-canned-body"></span></label>'+
+    '<button class="btn ghost small" onclick="addCanned()">Save template</button></div>':"")+
+  "</div></div>";
+ if(prevReply)$("reply-box").value=prevReply;
+ if(prevTitle&&$("canned-title"))$("canned-title").value=prevTitle;
+ if(prevBody&&$("canned-body"))$("canned-body").value=prevBody;
+}
+function sendReply(){
+ var t=byId(selectedId),text=$("reply-box").value.trim();
+ if(text.length<2){$("e-reply").textContent="Write a reply first.";return}
+ var internal=isStaff()&&$("reply-internal")&&$("reply-internal").checked;
+ t.messages.push({author:me(),role:role(),text:text,at:Date.now(),internal:!!internal});
+ if(isStaff()&&!internal){
+  if(!t.firstResponseAt)t.firstResponseAt=Date.now();
+  if(t.status==="Open")t.status="Pending";
+  if(t.status==="Resolved"||t.status==="Closed"){t.status="Pending";t.resolvedAt=null}
+ }else if(!isStaff()){
+  if(t.status==="Pending"||t.status==="Resolved"||t.status==="Closed"){t.status="Open";t.resolvedAt=null}
+ }
+ save();renderAll(false);
+ toast(internal?"🔒 Internal note saved (customers never see it).":"💬 Reply sent on "+t.code+" (demo).");
+}
+function changePriority(p){
+ var t=byId(selectedId);if(!isStaff())return;
+ t.priority=p;save();renderAll();
+ toast("🚦 "+t.code+" priority set to "+p+" — SLA targets updated ("+SLA[p].response+"h response / "+SLA[p].resolution+"h resolution).");
+}
+function assignAgent(a){
+ var t=byId(selectedId);if(!isStaff())return;
+ if(role()!=="Admin"&&a!==me()&&a!=="Unassigned"){toast("🔒 Agents can only self-assign. Ask an admin to reassign.");renderDetail();return}
+ t.agent=a;save();renderAll();
+ toast(a==="Unassigned"?"👤 "+t.code+" unassigned.":"👤 "+t.code+" assigned to "+a+".");
+}
+function changeStatus(s){
+ var t=byId(selectedId);if(!isStaff())return;
+ t.status=s;
+ if(s==="Resolved"||s==="Closed"){if(!t.resolvedAt)t.resolvedAt=Date.now()}
+ else t.resolvedAt=null;
+ save();renderAll();
+ toast("🎫 "+t.code+" is now "+s+".");
+}
+function insertCanned(id){
+ if(!id)return;
+ var c=state.canned.filter(function(x){return x.id===Number(id)})[0],t=byId(selectedId);
+ if(!c||!t)return;
+ var text=c.body.split("{customer}").join(t.customer.split(" ")[0]).split("{ticket}").join(t.code).split("{agent}").join(me());
+ var box=$("reply-box");
+ box.value=box.value.trim()?box.value.trim()+"\n\n"+text:text;
+ box.focus();toast("📋 Canned reply inserted — edit before sending.");
+}
+function addCanned(){
+ var title=$("canned-title").value.trim(),body=$("canned-body").value.trim(),ok=true;
+ $("e-canned-title").textContent=title.length<3?"Give the template a title.":"";if(title.length<3)ok=false;
+ $("e-canned-body").textContent=body.length<10?"Template needs at least 10 characters.":"";if(body.length<10)ok=false;
+ if(!ok)return;
+ var next=state.canned.reduce(function(a,c){return Math.max(a,c.id)},0)+1;
+ state.canned.push({id:next,title:title,body:body});save();renderDetail(false);
+ toast("📋 Canned reply “"+title+"” saved — it is now in the insert list.");
+}
+
+/* ---------- knowledge base ---------- */
+function renderKb(){
+ var q=$("kb-search").value.toLowerCase(),cat=$("kb-category").value;
+ var list=ARTICLES.filter(function(a){return(!cat||a.category===cat)&&
+  (a.title.toLowerCase().indexOf(q)>-1||a.body.toLowerCase().indexOf(q)>-1)});
+ $("kb-grid").innerHTML=list.map(function(a){
+  return '<article class="card"><span class="badge">'+esc(a.category)+'</span><h3 style="margin-top:.5rem">'+esc(a.title)+
+   "</h3><p>"+esc(a.body.slice(0,90))+'…</p><p style="margin-top:.4rem">👍 '+helpfulCount(a)+' found this helpful</p>'+
+   '<button class="btn small" style="margin-top:.7rem" onclick="readArticle('+a.id+')">Read article</button></article>'}).join("");
+ $("kb-empty").hidden=list.length>0;
+ renderReader();
+}
+function helpfulCount(a){return a.helpful+(state.votes[a.id]==="yes"?1:0)}
+function readArticle(id){openArticleId=id;renderReader();
+ var r=$("kb-reader");if(r.scrollIntoView)r.scrollIntoView({behavior:"smooth",block:"nearest"})}
+function renderReader(){
+ var a=ARTICLES.filter(function(x){return x.id===openArticleId})[0];
+ if(!a){$("kb-reader").innerHTML="";return}
+ var vote=state.votes[a.id];
+ $("kb-reader").innerHTML='<article class="card"><span class="badge">'+esc(a.category)+'</span><h3 style="margin:.5rem 0">'+esc(a.title)+
+  "</h3><p>"+esc(a.body)+'</p><p style="margin-top:1rem;font-weight:700">Was this article helpful?</p>'+
+  '<div class="chips"><button class="chip '+(vote==="yes"?"selected":"")+'" onclick="voteKb('+a.id+',\'yes\')">👍 Yes ('+helpfulCount(a)+')</button>'+
+  '<button class="chip '+(vote==="no"?"selected":"")+'" onclick="voteKb('+a.id+',\'no\')">👎 No</button></div>'+
+  (vote?'<p style="color:var(--muted)">Thanks for your feedback.</p>':"")+"</article>";
+}
+function voteKb(id,v){
+ if(state.votes[id]===v){toast("You already voted on this article.");return}
+ state.votes[id]=v;save();renderKb();
+ toast(v==="yes"?"👍 Thanks — glad it helped!":"👎 Thanks — we will improve this article.");
+}
+["kb-search","kb-category"].forEach(function(id){$(id).addEventListener("input",renderKb)});
+
+/* ---------- customer portal ---------- */
+function renderPortal(){
+ var mine=state.tickets.filter(function(t){return t.customer==="Sara Malik"});
+ $("portal-list").innerHTML=mine.length?mine.map(function(t){
+  var last=t.messages.filter(function(m){return!m.internal}).slice(-1)[0];
+  return '<div class="card"><span class="badge">'+esc(t.code)+'</span> '+prioBadge(t.priority)+" "+statusBadge(t.status)+
+   '<h3 style="margin-top:.45rem">'+esc(t.subject)+'</h3><p>'+esc(t.category)+" · agent: "+esc(t.agent)+" · opened "+fmtDate(t.createdAt)+"</p>"+
+   (last?'<p style="margin-top:.4rem">Latest: <strong>'+esc(last.author)+":</strong> "+esc(last.text.slice(0,120))+(last.text.length>120?"…":"")+"</p>":"")+
+   '<button class="btn ghost small" style="margin-top:.7rem" onclick="openTicket('+t.id+')">View &amp; reply</button></div>'}).join("")
+  :'<p class="empty">You have no tickets yet — open a request above.</p>';
+}
+$("portal-form").addEventListener("submit",function(e){
+ e.preventDefault();
+ var subject=$("p-subject").value.trim(),category=$("p-category").value,desc=$("p-description").value.trim(),ok=true;
+ function check(id,bad,msg){$(id).textContent=bad?msg:"";if(bad)ok=false}
+ check("e-p-subject",subject.length<8,"Subject needs at least 8 characters.");
+ check("e-p-category",!category,"Choose a category.");
+ check("e-p-description",desc.length<20,"Describe the issue in at least 20 characters.");
+ if(!ok)return;
+ var t=addTicket("Sara Malik",category,subject,"Medium",desc);
+ e.target.reset();renderAll();
+ toast("🙋 Request "+t.code+" submitted. Our team will reply here (demo).");
+});
+
+/* ---------- reports ---------- */
+function bars(elId,labels,counts){
+ var max=Math.max.apply(null,counts.concat([1]));
+ $(elId).innerHTML=labels.map(function(l,i){
+  return '<div class="bar" style="height:'+Math.max(8,counts[i]/max*100)+'%"><span>'+esc(l)+" "+counts[i]+"</span></div>"}).join("");
+}
+function renderReports(){
+ var ts=state.tickets;
+ $("r-total").textContent=ts.length;
+ var done=ts.filter(function(t){return t.resolvedAt});
+ $("r-resolved").textContent=done.length;
+ $("r-avg-resolution").textContent=done.length?fmtHours(done.reduce(function(a,t){return a+(t.resolvedAt-t.createdAt)/HOUR},0)/done.length):"—";
+ $("r-breaches").textContent=ts.filter(function(t){return(t.status==="Open"||t.status==="Pending")&&slaState(t,"resolution").breached}).length;
+ bars("bars-category",CATEGORIES.map(function(c){return c.replace("Account Access","Account").replace("Feature Request","Feature").replace("Bug Report","Bugs")}),
+  CATEGORIES.map(function(c){return ts.filter(function(t){return t.category===c}).length}));
+ bars("bars-priority",PRIORITIES,PRIORITIES.map(function(p){return ts.filter(function(t){return t.priority===p}).length}));
+ var responded=ts.filter(function(t){return t.firstResponseAt});
+ var metResponse=responded.filter(function(t){return!slaState(t,"response").breached}).length;
+ $("r-summary").textContent=done.length+" of "+ts.length+" tickets are resolved or closed. "+
+  (responded.length?metResponse+" of "+responded.length+" first responses met their SLA target. ":"")+
+  "Resolution SLA targets: Urgent "+SLA.Urgent.resolution+"h · High "+SLA.High.resolution+"h · Medium "+SLA.Medium.resolution+"h · Low "+SLA.Low.resolution+"h.";
+}
+
+/* ---------- roles & team ---------- */
+function renderTeam(){
+ document.querySelectorAll(".role-chip").forEach(function(c){c.classList.toggle("selected",c.dataset.role===role())});
+ $("role-badge").textContent="Viewing as: "+role()+" · "+me();
+ $("role-note").innerHTML=role()==="Admin"
+  ?"🛡️ <strong>Admin (Ayesha Khan):</strong> full access — queue, reports, priority, status, assigning any agent, canned replies and internal notes."
+  :role()==="Agent"
+  ?"🎧 <strong>Agent (Bilal Ahmed):</strong> queue, replies, priority and status — but assignment is self-assign only; reassigning others needs an admin."
+  :"🙋 <strong>Customer (Sara Malik):</strong> portal and knowledge base only. Dashboard, queue and reports are staff-only, and other customers' tickets and internal notes are never visible.";
+ var maxOpen=Math.max.apply(null,AGENTS.map(function(a){
+  return state.tickets.filter(function(t){return t.agent===a&&(t.status==="Open"||t.status==="Pending")}).length}).concat([1]));
+ $("team-grid").innerHTML=AGENTS.map(function(a){
+  var open=state.tickets.filter(function(t){return t.agent===a&&(t.status==="Open"||t.status==="Pending")}).length;
+  var resolved=state.tickets.filter(function(t){return t.agent===a&&t.resolvedAt}).length;
+  var roleLabel=a==="Ayesha Khan"?"Admin":"Agent";
+  return '<article class="card"><span class="badge">'+roleLabel+'</span><h3 style="margin-top:.5rem">'+esc(a)+"</h3>"+
+   "<p>"+open+" active ticket"+(open===1?"":"s")+" · "+resolved+" resolved</p>"+
+   '<div class="progress workload"><i style="width:'+(open/maxOpen*100)+'%"></i></div>'+
+   '<p style="font-size:.85rem">Workload vs. busiest teammate</p></article>'}).join("");
+}
+
+function renderAll(preserveDetail){
+ renderDashboard();renderQueue();renderDetail(preserveDetail);renderKb();renderPortal();renderReports();renderTeam();
+}
+/* live SLA countdowns, refreshed every 30 seconds without wiping any typing */
+setInterval(function(){
+ document.querySelectorAll(".sla-live").forEach(function(el){
+  var t=byId(Number(el.dataset.id));if(!t)return;
+  el.textContent=slaText(t,el.dataset.type);
+  el.className="sla-live "+(slaState(t,el.dataset.type).breached?"sla-breach":"sla-ok");
+ });
+},30000);
+renderAll();
+</script></body></html>
