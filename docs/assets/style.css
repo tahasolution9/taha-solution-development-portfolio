@@ -514,3 +514,21 @@ h1{font-size:3.9rem}@media(max-width:860px){h1{font-size:2.5rem}}
 .hero-copy,.hero-visual{min-width:0}
 .hero-ceo-card img{max-width:100%;height:auto}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)!important}.hero-visual{width:100%;max-width:400px}}
+
+/* ===== TS emblem logo + fixed footer (2026-12-22) ===== */
+.header-logo,.footer-logo{display:inline-flex;flex:0 0 auto;line-height:0;text-decoration:none}
+.ts-emblem{display:block;border-radius:50%;object-fit:cover}
+.header-logo .ts-emblem{width:44px;height:44px}
+.footer-logo .ts-emblem{width:76px;height:76px}
+.site-footer{box-sizing:border-box}
+.footer-grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.8rem,3.5vw,3rem);align-items:start}
+.footer-brand{display:block;min-width:0;color:#F8FAFC}
+.footer-brand .footer-logo{margin-bottom:1.1rem}
+.footer-note{max-width:34ch;margin:0;line-height:1.65;overflow-wrap:normal;word-break:normal}
+.footer-col{min-width:0}
+.footer-col a{line-height:1.5;overflow-wrap:anywhere}
+.footer-meta{text-align:left}
+
+@media(max-width:900px){.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2rem 1.6rem}.footer-brand{grid-column:1/-1}.footer-note{max-width:52ch}}
+@media(max-width:560px){.footer-grid{grid-template-columns:minmax(0,1fr)}.footer-brand{grid-column:auto}}
+@media(max-width:460px){.footer-meta{flex-direction:column;gap:.5rem}}
