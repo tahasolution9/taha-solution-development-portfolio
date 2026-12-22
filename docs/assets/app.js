@@ -1,25 +1,420 @@
-// Taha Solutions — Two-Door Studio mode switch + services
+// Taha Solutions — Two-Door Studio mode switch + Studio Rooms services
 (function () {
-  var services = [
-    ["🐘", "PHP Development", "Fast, affordable custom websites and booking systems that just work.", "PHP 8, MySQL, PDO, MVC structure, REST endpoints, secure sessions."],
-    ["🧱", "Laravel", "Dashboards and business systems your team will actually enjoy using.", "Eloquent, Blade, queues, policies, form requests, API resources."],
-    ["🐍", "Django", "Secure platforms for courses, members and content-heavy ideas.", "Django ORM, class-based views, auth, admin, forms & validation."],
-    ["⚡", "Full Stack", "One builder for the whole product — screens, server and database.", "Node/Express, PostgreSQL, JWT auth, REST APIs, responsive front end."],
-    ["📝", "WordPress", "A website you can update yourself, without calling a developer.", "Custom themes, WooCommerce, speed & security hardening."],
-    ["🛍️", "Shopify", "A store that looks premium and makes checkout effortless.", "Theme customisation, product setup, conversion-focused layout."],
-    ["🎨", "Webflow", "Pixel-perfect marketing sites with smooth animations, fast.", "CMS collections, interactions, responsive design system."],
-    ["🧭", "UI/UX Design", "Screens designed around your customer, not around a template.", "Wireframes, design systems, accessible components, prototypes."],
-    ["🔍", "QA / Software Testing", "3 years of testing experience: I find bugs before your users do.", "Functional & regression testing, cross-device, detailed bug reports."]
-  ];
-  var grid = document.getElementById("service-grid");
-  services.forEach(function (s) {
-    var el = document.createElement("article");
-    el.className = "service";
-    el.innerHTML = '<div class="icon" aria-hidden="true">' + s[0] + "</div><h3>" + s[1] +
-      '</h3><p class="only-lounge">' + s[2] + '</p><p class="only-workshop">' + s[3] + "</p>";
-    grid.appendChild(el);
-  });
+  "use strict";
 
+  /* ---------- Studio Rooms data ----------
+     Service titles are taken exactly from Taha's Guru profile snapshot
+     (2026-12-22). QA Testing is added on top: 3 years of QA experience,
+     it simply was not listed as a Guru service yet.
+     Fields: [category, icon, title, lounge benefit, workshop tools,
+              [3 tags], deliverables, proof link or null] */
+  var CATEGORIES = [
+    ["web", "Web Development"],
+    ["design", "Graphic Design"],
+    ["uiux", "UI/UX"],
+    ["video", "Video & Animation"],
+    ["writing", "Writing & Documents"],
+    ["marketing", "Marketing & Data"],
+    ["qa", "QA Testing"]
+  ];
+
+  var ICONS = {
+    code: '<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',
+    cart: '<circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.4 12.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 7H6"/>',
+    layout: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',
+    gauge: '<path d="M4 14a8 8 0 1 1 16 0"/><path d="M12 14l4-4"/><path d="M2 20h20"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+    image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m4 18 5-5 3 3 3-3 5 5"/>',
+    layers: '<path d="m12 3 9 5-9 5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+    box: '<path d="M12 3 3 8v8l9 5 9-5V8Z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+    play: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/>',
+    film: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+    spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',
+    doc: '<path d="M6 2h8l5 5v15H6Z"/><path d="M14 2v5h5M9 13h7M9 17h7"/>',
+    chart: '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/>',
+    slides: '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v3M8 21l4-2 4 2M7 12l3-3 3 2 4-4"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+    phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'
+  };
+
+  var SERVICES = [
+    /* ---- Web Development ---- */
+    ["web", "code", "PHP Website Design & Development",
+      "A fast, affordable custom website or booking system that just works for your business.",
+      "PHP 8 · MySQL · PDO prepared statements · MVC structure · CSRF · REST endpoints",
+      ["Custom websites", "Booking systems", "Admin panels"],
+      "Responsive custom website · Database-backed features · Secure forms & logins · Handover walkthrough",
+      ["demos/mediqueue-php/", "See it live: MediQueue demo"]],
+    ["web", "layers", "Laravel Web Development",
+      "Dashboards and business systems your team will actually enjoy using every day.",
+      "Laravel · Eloquent · Blade · Queues · Policies · Form requests · API resources",
+      ["Dashboards", "SaaS platforms", "Business systems"],
+      "Custom web application · Roles & permissions · Reports & exports · API endpoints",
+      ["demos/fleetpulse-laravel/", "See it live: FleetPulse demo"]],
+    ["web", "code", "Django Web Development",
+      "Secure platforms for courses, members and content-heavy ideas, built to grow.",
+      "Django · ORM · Class-based views · Auth · Admin · Forms & validation",
+      ["Learning platforms", "Member sites", "Content systems"],
+      "Custom web platform · User accounts & permissions · Admin panel · Progress / content management",
+      ["demos/scholarpath-django/", "See it live: ScholarPath demo"]],
+    ["web", "layers", "Full Stack Web Development",
+      "One builder for the whole product — the screens your customers see and the engine behind them.",
+      "Node / Express · PostgreSQL · JWT auth · REST APIs · Responsive front end",
+      ["Complete products", "APIs", "Databases"],
+      "Front end + backend + database · Authentication · Payments-ready checkout flows · Deployment support",
+      ["demos/tabletide-fullstack/", "See it live: TableTide demo"]],
+    ["web", "code", "Python Development",
+      "Reliable backends and automations that quietly save your team hours every week.",
+      "Python · Backend development · Automation scripts · APIs · Data handling",
+      ["Automation", "Backend", "Scripts & tools"],
+      "Backend services · Automation workflows · API integrations · Clean, documented code", null],
+    ["web", "layout", "Web Developer | Modern & Responsive",
+      "A modern website that looks sharp on every phone, tablet and computer your customers use.",
+      "HTML · CSS · JavaScript · Responsive design · Front-end development · PHP",
+      ["Responsive sites", "Landing pages", "Business websites"],
+      "Responsive website · Mobile-first layouts · Fast-loading pages · Cross-browser checks", null],
+    ["web", "doc", "WordPress Website Development",
+      "A website you can update yourself — new pages, photos and offers, without calling a developer.",
+      "WordPress · Custom themes · WooCommerce · Elementor · Speed & security hardening",
+      ["Business sites", "WooCommerce", "Easy to update"],
+      "WordPress website · Theme setup & customisation · Essential plugins · Training handover", null],
+    ["web", "cart", "Shopify Store Design & Development",
+      "A store that looks premium and makes checkout effortless, so browsers become buyers.",
+      "Shopify · Theme customisation · Product setup · Conversion-focused layout",
+      ["Online stores", "Product pages", "Checkout"],
+      "Shopify store design · Product & collection setup · Payment / shipping setup guidance · Launch checklist", null],
+    ["web", "spark", "Webflow Website Design & Development",
+      "Pixel-perfect marketing sites with smooth animations, delivered fast.",
+      "Webflow CMS · Interactions · Responsive design system · Custom embeds",
+      ["Marketing sites", "CMS", "Animations"],
+      "Webflow website · CMS collections · Responsive pages · Editor handover", null],
+    ["web", "gauge", "Website Speed Optimization",
+      "A slow site loses customers. I make yours load fast so visitors stay and buy.",
+      "Caching · Image optimisation (WebP) · CSS/JS minification · Lazy loading · PageSpeed audits",
+      ["Faster loading", "Core Web Vitals", "Audits"],
+      "Speed audit report · Optimisation fixes · Before/after measurements · Recommendations list", null],
+
+    /* ---- Graphic Design ---- */
+    ["design", "pen", "Creative Graphic Designer | Logos, Brand",
+      "One designer for your whole visual identity, so everything you publish looks like one brand.",
+      "Adobe Photoshop · Adobe Illustrator · Branding · Motion graphics",
+      ["Brand identity", "Logos", "Social creatives"],
+      "Logo & brand visuals · Social media creatives · Print-ready files · Source files", null],
+    ["design", "pen", "Modern Minimalist Logo Design",
+      "A clean, memorable logo that makes your business look established from day one.",
+      "Adobe Illustrator · Adobe Photoshop · Branding · Vector delivery",
+      ["Logo design", "Brand mark", "Vector files"],
+      "Logo concepts · Revisions · Vector + PNG/JPG files · Brand colour guidance", null],
+    ["design", "image", "Background Removal & Image Editing",
+      "Clean product photos with tidy backgrounds that make your store look professional.",
+      "Adobe Photoshop · Background removal · Beauty retouching · Colour correction",
+      ["Product photos", "Retouching", "E-commerce"],
+      "Background-removed images · Retouching & cleanup · Transparent PNGs · Bulk batches", null],
+    ["design", "layout", "Business Banner Design and Magazine Ad",
+      "Eye-catching banners and magazine ads that stop the scroll and the page-turn.",
+      "Adobe Photoshop · Adobe Illustrator · Layout design · Print & digital sizes",
+      ["Banners", "Magazine ads", "Promotions"],
+      "Banner / ad design · Print & digital sizes · Source files · Revisions", null],
+    ["design", "phone", "Social Media Post Design",
+      "Scroll-stopping posts that keep your brand looking active and professional.",
+      "Adobe Photoshop · Adobe Illustrator · Layout design · Ad design",
+      ["Post creatives", "Campaigns", "Brand consistency"],
+      "Post designs in platform sizes · Campaign sets · Editable source files", null],
+    ["design", "phone", "Instagram Post Design",
+      "A feed that looks intentional — posts designed to match your brand, not random templates.",
+      "Adobe Photoshop · Adobe Illustrator · Layout design · Ad design",
+      ["Instagram posts", "Stories", "Campaigns"],
+      "Instagram post designs · Story formats · Consistent brand styling", null],
+    ["design", "phone", "Facebook Post Design",
+      "Facebook posts and ad creatives that present your offer clearly and professionally.",
+      "Adobe Photoshop · Adobe Illustrator · Branding · Layout design",
+      ["Facebook posts", "Ad creatives", "Promotions"],
+      "Facebook post designs · Ad creative sizes · Source files", null],
+    ["design", "play", "YouTube Thumbnail Design",
+      "Thumbnails that earn the click, so your videos get the views they deserve.",
+      "Adobe Photoshop · Adobe Illustrator · Branding · Layout design",
+      ["Thumbnails", "Channel branding", "High CTR"],
+      "Thumbnail designs · Channel-consistent style · Source files", null],
+    ["design", "card", "Business Card Design",
+      "A card people keep — clean, modern and unmistakably your brand.",
+      "Adobe Photoshop · Adobe Illustrator · Print-ready CMYK · Layout design",
+      ["Print design", "Branding", "Stationery"],
+      "Front & back card design · Print-ready files · Source files", null],
+    ["design", "doc", "Flyer Design",
+      "Flyers that communicate your offer in three seconds, for events and promotions.",
+      "Adobe Illustrator · Adobe Photoshop · Branding · Layout design",
+      ["Events", "Promotions", "Print & digital"],
+      "Flyer design · Print-ready + digital versions · Source files", null],
+    ["design", "doc", "Professional Brochure Design",
+      "Brochures that explain your products and services clearly, page by page.",
+      "Adobe Illustrator · Adobe Photoshop · Branding · Layout design",
+      ["Brochures", "Company literature", "Print"],
+      "Multi-page brochure · Print-ready PDF · Source files", null],
+    ["design", "doc", "Company Profile Design",
+      "A company profile that presents your business with confidence to clients and partners.",
+      "Adobe Illustrator · Adobe Photoshop · Branding · Layout design",
+      ["Company profiles", "Corporate", "Print & PDF"],
+      "Company profile design · Print-ready PDF · Source files", null],
+    ["design", "box", "Professional Packaging Design",
+      "Shelf-ready packaging that combines strong branding with clear product information.",
+      "Adobe Photoshop · Adobe Illustrator · Print design · Branding",
+      ["Packaging", "Labels", "Print-ready"],
+      "Packaging design · Print-ready files with dielines · Mockup previews", null],
+    ["design", "box", "Product Label Design",
+      "Labels that look premium on the shelf and communicate clearly at a glance.",
+      "Adobe Photoshop · Adobe Illustrator · Print design · Branding",
+      ["Labels", "Products", "Print-ready"],
+      "Label design · Print-ready files · Mockup previews", null],
+    ["design", "doc", "Book Cover Design",
+      "A cover that captures your book's genre and makes readers pick it up.",
+      "Adobe Photoshop · Adobe Illustrator · Layout design · Typography",
+      ["Book covers", "Authors", "Print & eBook"],
+      "Front cover (+ spine/back for print) · eBook version · Source files", null],
+    ["design", "box", "Professional 3D Modeling, Product Design",
+      "See your product before it exists — realistic 3D models and renders for presentations and stores.",
+      "Blender 3D · SolidWorks · Product mockups · Rendering",
+      ["3D models", "Product renders", "Prototypes"],
+      "3D model · Realistic renders · Mockup views · Source files", null],
+
+    /* ---- UI/UX ---- */
+    ["uiux", "layout", "Modern UI/UX Design",
+      "Screens designed around your customer, so using your product feels effortless.",
+      "UX flows · Design systems · Conversion optimisation · Responsive UI",
+      ["Websites", "Mobile apps", "SaaS"],
+      "Wireframes · UI screens · Design system · Developer-ready handoff", null],
+    ["uiux", "layout", "Figma UI/UX Design & Prototyping",
+      "Clickable prototypes you can test with real users before spending on development.",
+      "Figma · Interactive prototypes · Design systems · Typography",
+      ["Figma", "Prototypes", "App design"],
+      "Figma design files · Clickable prototype · Component library · Handoff notes", null],
+
+    /* ---- Video & Animation ---- */
+    ["video", "spark", "AI Video Creation | Professional AI Ads",
+      "Professional AI-powered ads and short videos that help your brand attract customers.",
+      "AI video tools · Script-to-video · Voiceover · Subtitles & effects",
+      ["AI ads", "Short videos", "Social media"],
+      "AI ad / short video · Subtitles · Platform-ready formats", null],
+    ["video", "film", "Professional Video Editing",
+      "Polished videos for YouTube, reels and ads — smooth, engaging and ready to publish.",
+      "Adobe Premiere Pro · Adobe After Effects · Motion graphics · Colour grading",
+      ["YouTube", "Reels & ads", "Subtitles"],
+      "Edited video · Transitions & effects · Subtitles · Export in your formats", null],
+    ["video", "cart", "E-commerce Product Video Creation",
+      "Product videos that show features clearly and build the trust that leads to sales.",
+      "Motion graphics · Video editing · 3D animation · Social media formats",
+      ["Product videos", "E-commerce", "Ads"],
+      "Product showcase video · Feature highlights · Social-ready cuts", null],
+    ["video", "film", "Professional Wedding Video Editing",
+      "Beautiful, emotional wedding films your couples will rewatch for years.",
+      "Adobe Premiere Pro · Adobe After Effects · Colour grading · Video production",
+      ["Wedding films", "Highlights", "Cinematic"],
+      "Wedding film edit · Highlight reel · Colour grading · Music sync", null],
+    ["video", "play", "2D & 3D Animation for Explainer Videos",
+      "Explainer animations that make complex ideas simple and memorable.",
+      "2D animation · 3D animation · Motion graphics · Adobe After Effects",
+      ["Explainers", "2D & 3D", "Brand videos"],
+      "Animated explainer video · Storyboard · Voiceover-ready timing · Final exports", null],
+
+    /* ---- Writing & Documents ---- */
+    ["writing", "doc", "SEO Article, Blog Posts & Blog Customize",
+      "Articles and blog posts written to rank on Google and actually get read.",
+      "SEO writing · Article editing · Blog customisation · Content structure",
+      ["SEO articles", "Blog posts", "Content"],
+      "SEO article / blog post · Headings & meta suggestions · Blog setup help", null],
+    ["writing", "globe", "Language Translation",
+      "Accurate, natural translation that respects tone and culture, not just words.",
+      "Document translation · Website translation · Marketing translation · Subtitling",
+      ["Documents", "Websites", "Subtitles"],
+      "Translated documents · Website / marketing copy · Subtitle files", null],
+    ["writing", "doc", "PDF Editing & Document Management",
+      "Documents edited, converted and organised to a clean professional standard.",
+      "PDF editing · OCR · Image-to-PDF · Microsoft Word · Typing",
+      ["PDF editing", "Conversion", "Formatting"],
+      "Edited PDFs · Converted documents · Organised file sets", null],
+    ["writing", "doc", "Professional Resume Writing",
+      "A resume that presents your experience clearly and helps you stand out to employers.",
+      "Resume writing · Cover letters · Career development · Technical writing",
+      ["Resumes", "Cover letters", "LinkedIn"],
+      "Professional resume · Cover letter · Editable Word + PDF files", null],
+    ["writing", "slides", "Professional PowerPoint Presentation",
+      "Presentations that communicate your ideas with confidence — pitches, reports and decks.",
+      "PowerPoint · Presentation design · Infographics · Animation",
+      ["Pitch decks", "Business decks", "Infographics"],
+      "Designed presentation · Charts & infographics · Editable PowerPoint file", null],
+
+    /* ---- Marketing & Data ---- */
+    ["marketing", "target", "Digital Marketing Expert Facebook|TikTok",
+      "Facebook and TikTok campaigns aimed at real leads and sales, not just likes.",
+      "Facebook Ads · TikTok Ads · Social media marketing · Lead generation",
+      ["Facebook ads", "TikTok ads", "Lead generation"],
+      "Campaign setup · Ad creatives guidance · Audience targeting · Performance reporting", null],
+    ["marketing", "search", "Lead Generation & Data Scraping Expert",
+      "Accurate, targeted lead lists so your outreach reaches the right people.",
+      "Web scraping · Lead generation · Data entry · Data management",
+      ["B2B leads", "Email lists", "Data scraping"],
+      "Targeted lead list · Verified contact data · Clean spreadsheet delivery", null],
+    ["marketing", "chart", "R&D of Small Animal Veterinarians",
+      "Research and data support tailored to small-animal veterinary services.",
+      "Web scraping · Data extraction · Data mining · Automation",
+      ["Market research", "Data extraction", "Veterinary"],
+      "Research findings · Extracted datasets · Organised reports", null],
+
+    /* ---- QA Testing (added: 3 years of QA experience) ---- */
+    ["qa", "check", "QA / Software Testing",
+      "3 years of testing experience: I find the bugs before your users do, on real devices.",
+      "Functional & regression testing · Cross-device (Windows, Android, iPhone, Mac) · Bug reports with repro steps",
+      ["3 years experience", "Web & mobile", "Bug reports"],
+      "Test execution · Detailed bug reports · Regression checks · Release-readiness summary", null]
+  ];
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function icon(name) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" ' +
+      'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+      (ICONS[name] || ICONS.spark) + "</svg>";
+  }
+  function catLabel(key) {
+    for (var i = 0; i < CATEGORIES.length; i++) if (CATEGORIES[i][0] === key) return CATEGORIES[i][1];
+    return key;
+  }
+
+  var tabsEl = document.getElementById("room-tabs");
+  var gridEl = document.getElementById("service-grid");
+  var searchEl = document.getElementById("service-search");
+  var countEl = document.getElementById("service-count");
+  var emptyEl = document.getElementById("service-empty");
+  var clearEl = document.getElementById("service-clear");
+
+  var state = { room: "all", query: "" };
+
+  function counts() {
+    var c = { all: SERVICES.length };
+    SERVICES.forEach(function (s) { c[s[0]] = (c[s[0]] || 0) + 1; });
+    return c;
+  }
+
+  function buildTabs() {
+    var c = counts();
+    var defs = [["all", "All Rooms"]].concat(CATEGORIES);
+    tabsEl.innerHTML = defs.map(function (d) {
+      var active = state.room === d[0];
+      return '<button type="button" role="tab" id="tab-' + d[0] + '" data-room="' + d[0] + '"' +
+        ' aria-selected="' + active + '" tabindex="' + (active ? "0" : "-1") + '"' +
+        ' class="room-tab' + (active ? " active" : "") + '">' + esc(d[1]) +
+        ' <span class="room-count">' + (c[d[0]] || 0) + "</span></button>";
+    }).join("");
+  }
+
+  function matches(s) {
+    if (state.room !== "all" && s[0] !== state.room) return false;
+    if (!state.query) return true;
+    var hay = (s[2] + " " + catLabel(s[0]) + " " + s[3] + " " + s[4] + " " + s[5].join(" ")).toLowerCase();
+    return state.query.toLowerCase().split(/\s+/).every(function (w) { return hay.indexOf(w) !== -1; });
+  }
+
+  function cardHTML(s, i) {
+    var detailId = "svc-detail-" + i;
+    var tags = s[5].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
+    var deliver = s[6].split(" · ").map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("");
+    var proof = s[7] ? '<a class="svc-proof" href="' + esc(s[7][0]) + '">' + esc(s[7][1]) + " →</a>" : "";
+    return '<article class="service" data-room="' + s[0] + '">' +
+      '<div class="svc-top"><span class="svc-icon">' + icon(s[1]) + "</span>" +
+      '<span class="svc-room">' + esc(catLabel(s[0])) + "</span></div>" +
+      "<h3>" + esc(s[2]) + "</h3>" +
+      '<p class="only-lounge">' + esc(s[3]) + "</p>" +
+      '<p class="only-workshop">' + esc(s[4]) + "</p>" +
+      '<ul class="svc-tags">' + tags + "</ul>" +
+      '<div class="svc-actions">' +
+        '<button type="button" class="svc-toggle" aria-expanded="false" aria-controls="' + detailId + '">' +
+          '<span class="only-lounge">What you get</span><span class="only-workshop">Deliverables</span>' +
+          '<span class="svc-chevron" aria-hidden="true">▾</span></button>' + proof +
+      "</div>" +
+      '<div class="svc-detail" id="' + detailId + '" hidden>' +
+        '<p class="svc-detail-head only-lounge">What you receive:</p>' +
+        '<p class="svc-detail-head only-workshop">// deliverables</p>' +
+        "<ul>" + deliver + "</ul></div>" +
+      "</article>";
+  }
+
+  function render() {
+    var list = SERVICES.filter(matches);
+    gridEl.innerHTML = list.map(function (s) { return cardHTML(s, SERVICES.indexOf(s)); }).join("");
+    emptyEl.hidden = list.length !== 0;
+    gridEl.hidden = list.length === 0;
+    var roomName = state.room === "all" ? "all rooms" : catLabel(state.room);
+    countEl.textContent = "Showing " + list.length + " of " + SERVICES.length + " services" +
+      (state.query ? ' matching “' + state.query + '”' : "") + " · " + roomName;
+    gridEl.classList.remove("svc-in");
+    void gridEl.offsetWidth; /* restart entry animation */
+    gridEl.classList.add("svc-in");
+  }
+
+  function selectRoom(room, focus) {
+    state.room = room;
+    Array.prototype.forEach.call(tabsEl.querySelectorAll("[data-room]"), function (t) {
+      var active = t.getAttribute("data-room") === room;
+      t.classList.toggle("active", active);
+      t.setAttribute("aria-selected", String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    render();
+    if (focus) {
+      var t = document.getElementById("tab-" + room);
+      if (t) t.focus();
+    }
+  }
+
+  if (tabsEl && gridEl) {
+    buildTabs();
+    render();
+
+    tabsEl.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest("[data-room]") : null;
+      if (btn) selectRoom(btn.getAttribute("data-room"), false);
+    });
+    tabsEl.addEventListener("keydown", function (e) {
+      var keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+      if (keys.indexOf(e.key) === -1) return;
+      var tabs = Array.prototype.slice.call(tabsEl.querySelectorAll("[data-room]"));
+      var idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      e.preventDefault();
+      var next = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 :
+        (idx + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+      selectRoom(tabs[next].getAttribute("data-room"), true);
+    });
+
+    if (searchEl) {
+      searchEl.addEventListener("input", function () {
+        state.query = searchEl.value.trim();
+        render();
+      });
+    }
+    if (clearEl) {
+      clearEl.addEventListener("click", function () {
+        state.query = "";
+        if (searchEl) searchEl.value = "";
+        selectRoom("all", false);
+        if (searchEl) searchEl.focus();
+      });
+    }
+    gridEl.addEventListener("click", function (e) {
+      var btn = e.target.closest ? e.target.closest(".svc-toggle") : null;
+      if (!btn) return;
+      var panel = document.getElementById(btn.getAttribute("aria-controls"));
+      var open = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!open));
+      if (panel) panel.hidden = open;
+    });
+  }
+
+  /* ---------- Two-door mode switch ---------- */
   var btnL = document.getElementById("btn-lounge");
   var btnW = document.getElementById("btn-workshop");
   function setMode(mode) {
@@ -28,6 +423,11 @@
     btnW.classList.toggle("active", mode === "workshop");
     btnL.setAttribute("aria-pressed", mode === "lounge");
     btnW.setAttribute("aria-pressed", mode === "workshop");
+    if (searchEl) {
+      searchEl.placeholder = mode === "workshop"
+        ? "Search stack or service — e.g. Laravel, Figma, scraping…"
+        : "Search a service — e.g. logo, Shopify, video…";
+    }
     try { localStorage.setItem("ts-mode", mode); } catch (e) {}
   }
   btnL.addEventListener("click", function () { setMode("lounge"); });

@@ -86,11 +86,38 @@ Each project has:
 9. Live order tracking timeline
 10. Order status simulation (staff-side advancement)
 
-## Services
+## Services — the Studio Rooms
 
-PHP · Laravel · Django · Full Stack · WordPress · Shopify · Webflow ·
-UI/UX · QA / Software Testing (functional & regression testing,
-cross-device checks on Windows, Android, iPhone and Mac).
+The site's services section ("Studio Rooms") lists 42 services in 7 rooms:
+the 41 services from Taha's Guru profile (snapshot 2026-12-22) plus QA
+testing (3 years of experience; not yet listed on Guru). Visitors can
+filter by room or search; Client Lounge shows plain-language benefits,
+Developer Workshop shows tools/stack, and development cards link to the
+live sample demos above where one exists.
+
+- **Web Development (10):** PHP Website Design & Development · Laravel Web
+  Development · Django Web Development · Full Stack Web Development ·
+  Python Development · Web Developer | Modern & Responsive · WordPress
+  Website Development · Shopify Store Design & Development · Webflow
+  Website Design & Development · Website Speed Optimization
+- **Graphic Design (16):** Creative Graphic Designer | Logos, Brand ·
+  Modern Minimalist Logo Design · Background Removal & Image Editing ·
+  Business Banner Design and Magazine Ad · Social Media Post Design ·
+  Instagram Post Design · Facebook Post Design · YouTube Thumbnail Design ·
+  Business Card Design · Flyer Design · Professional Brochure Design ·
+  Company Profile Design · Professional Packaging Design · Product Label
+  Design · Book Cover Design · Professional 3D Modeling, Product Design
+- **UI/UX (2):** Modern UI/UX Design · Figma UI/UX Design & Prototyping
+- **Video & Animation (5):** AI Video Creation | Professional AI Ads ·
+  Professional Video Editing · E-commerce Product Video Creation ·
+  Professional Wedding Video Editing · 2D & 3D Animation for Explainer Videos
+- **Writing & Documents (5):** SEO Article, Blog Posts & Blog Customize ·
+  Language Translation · PDF Editing & Document Management · Professional
+  Resume Writing · Professional PowerPoint Presentation
+- **Marketing & Data (3):** Digital Marketing Expert Facebook|TikTok ·
+  Lead Generation & Data Scraping Expert · R&D of Small Animal Veterinarians
+- **QA Testing (1):** QA / Software Testing (functional & regression
+  testing, cross-device checks on Windows, Android, iPhone and Mac)
 
 ## Repository structure
 
