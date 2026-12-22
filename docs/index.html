@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taha Solutions — The Two-Door Studio</title>
+<meta name="description" content="Taha Solutions development portfolio: complete sample web projects in PHP, Laravel, Django and Full Stack, presented for business owners and technical reviewers.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-mode="lounge">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#" aria-label="Taha Solutions home">
+    <span class="brand-mark" aria-hidden="true">T<span>/</span>S</span>
+    <span class="brand-name">TAHA SOLUTIONS<small>Lahore · Web Development &amp; QA</small></span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#projects">Projects</a><a href="#services">Services</a><a href="#process">Process</a><a href="#qa">QA</a>
+  </nav>
+  <div class="door-switch" role="group" aria-label="Choose how to view this portfolio">
+    <button id="btn-lounge" class="door active" aria-pressed="true">🚪 Client Lounge</button>
+    <button id="btn-workshop" class="door" aria-pressed="false">⚙ Developer Workshop</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow only-lounge">Welcome in — pick a door, same builder inside.</p>
+      <p class="eyebrow only-workshop">// portfolio.runtime — two render modes, one codebase</p>
+      <h1 class="only-lounge">Websites that feel <em>built for your business,</em> not borrowed from a template.</h1>
+      <h1 class="only-workshop">Full-stack systems,<br><em>engineered &amp; tested</em><br>end to end.</h1>
+      <p class="lede only-lounge">I'm Taha. I build complete websites and web apps — bookings, dashboards, stores, learning platforms — and I test them like a QA engineer before they ever reach your customers. Every project below is a working sample you can click through.</p>
+      <p class="lede only-workshop">PHP · Laravel · Django · Full Stack (Node/PostgreSQL) · WordPress · Shopify · Webflow · UI/UX · QA with 3 years of software-testing experience. Each sample below ships an interactive front end plus representative, reviewable backend code in the repository.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#projects">Walk through the projects ↓</a>
+        <a class="btn ghost only-lounge" href="#services">What I can build for you</a>
+        <a class="btn ghost only-workshop" href="#services">Capability matrix</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>4</strong><span>complete sample builds</span></li>
+        <li><strong>8–10</strong><span>working features each</span></li>
+        <li><strong>3 yrs</strong><span>QA / testing experience</span></li>
+        <li><strong>2</strong><span>doors: client &amp; technical</span></li>
+      </ul>
+    </div>
+    <div class="hero-doors" aria-hidden="true">
+      <div class="door-panel lounge-panel"><span class="door-sign">CLIENT<br>LOUNGE</span><span class="door-knob"></span><span class="door-note">plain language · benefits · outcomes</span></div>
+      <div class="door-panel workshop-panel"><span class="door-sign">DEV<br>WORKSHOP</span><span class="door-knob"></span><span class="door-note">stack · architecture · code structure</span></div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>PHP ✦ Laravel ✦ Django ✦ Full Stack ✦ WordPress ✦ Shopify ✦ Webflow ✦ UI/UX ✦ QA Testing ✦&nbsp;</span>
+    <span>PHP ✦ Laravel ✦ Django ✦ Full Stack ✦ WordPress ✦ Shopify ✦ Webflow ✦ UI/UX ✦ QA Testing ✦&nbsp;</span>
+  </div></div>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="section-head">
+      <h2 class="only-lounge">Four complete builds, ready to explore</h2>
+      <h2 class="only-workshop">Sample systems — feature-complete demos</h2>
+      <p class="only-lounge">Each one is a fictional brand built from scratch to show exactly what you'd get: real screens, real interactions, nothing staged. Open a demo and try it.</p>
+      <p class="only-workshop">Fictional brands, clearly labelled sample/concept work. Interactive front-end demos run in the browser; the repo contains the matching backend layer (routing, models, migrations, validation, auth) for code review.</p>
+    </div>
+
+    <div class="project-grid">
+      <article class="project-card" style="--accent:#0e7c86">
+        <div class="pc-top"><span class="pc-num">01</span><span class="pc-stack">PHP · MySQL</span><span class="pc-badge">10 features</span></div>
+        <h3>MediQueue</h3>
+        <p class="pc-kind">Clinic appointment system</p>
+        <p class="only-lounge">Patients find a doctor, pick a time slot and book in under a minute — no phone tag. The clinic sees the day's queue at a glance.</p>
+        <p class="only-workshop">Vanilla PHP 8 MVC-style app: PDO prepared statements, session auth, CSRF tokens, slot-conflict prevention, role-based dashboards.</p>
+        <ul class="pc-features only-workshop"><li>Doctor search &amp; specialty filter</li><li>Live slot availability</li><li>Booking + cancellation</li><li>Patient queue dashboard</li><li>Reminder preferences</li></ul>
+        <a class="btn primary small" href="demos/mediqueue-php/">Open live demo →</a>
+      </article>
+
+      <article class="project-card" style="--accent:#e4572e">
+        <div class="pc-top"><span class="pc-num">02</span><span class="pc-stack">Laravel</span><span class="pc-badge">10 features</span></div>
+        <h3>FleetPulse</h3>
+        <p class="pc-kind">Logistics &amp; shipment dashboard</p>
+        <p class="only-lounge">A control room for deliveries: every shipment, driver and delay visible on one screen, so nothing quietly goes missing.</p>
+        <p class="only-workshop">Laravel architecture: Eloquent models &amp; relationships, form requests, policies, queues for notifications, Blade + REST endpoints.</p>
+        <ul class="pc-features only-workshop"><li>Shipment CRUD + status pipeline</li><li>Driver assignment</li><li>Route cost estimator</li><li>KPI charts &amp; alerts</li><li>CSV export</li></ul>
+        <a class="btn primary small" href="demos/fleetpulse-laravel/">Open live demo →</a>
+      </article>
+
+      <article class="project-card" style="--accent:#5b5bd6">
+        <div class="pc-top"><span class="pc-num">03</span><span class="pc-stack">Django</span><span class="pc-badge">10 features</span></div>
+        <h3>ScholarPath</h3>
+        <p class="pc-kind">Online learning platform</p>
+        <p class="only-lounge">Students browse courses, watch lessons, take quizzes and watch their progress grow — a classroom that fits in a browser.</p>
+        <p class="only-workshop">Django MTV: ORM models, class-based views, forms &amp; validation, auth, progress tracking, quiz grading logic, admin.</p>
+        <ul class="pc-features only-workshop"><li>Course catalog &amp; search</li><li>Lesson player + progress</li><li>Auto-graded quizzes</li><li>Assignments &amp; deadlines</li><li>Bookmarks &amp; certificates</li></ul>
+        <a class="btn primary small" href="demos/scholarpath-django/">Open live demo →</a>
+      </article>
+
+      <article class="project-card" style="--accent:#c2185b">
+        <div class="pc-top"><span class="pc-num">04</span><span class="pc-stack">Full Stack · Node</span><span class="pc-badge">10 features</span></div>
+        <h3>TableTide</h3>
+        <p class="pc-kind">Restaurant reservations &amp; ordering</p>
+        <p class="only-lounge">Guests reserve a table, browse the menu and order ahead — the restaurant gets calmer evenings and fewer no-shows.</p>
+        <p class="only-workshop">Node/Express REST API + PostgreSQL schema, JWT auth, transactional order flow, validation middleware, status webhooks design.</p>
+        <ul class="pc-features only-workshop"><li>Table &amp; time-slot booking</li><li>Menu, cart &amp; promo codes</li><li>Checkout flow</li><li>Live order tracking</li><li>Favourites</li></ul>
+        <a class="btn primary small" href="demos/tabletide-fullstack/">Open live demo →</a>
+      </article>
+    </div>
+    <p class="fineprint">All four are fictional sample/concept builds created for this portfolio. No client work is shown.</p>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section alt">
+    <div class="section-head">
+      <h2 class="only-lounge">What I can build for you</h2>
+      <h2 class="only-workshop">Capability matrix</h2>
+      <p class="only-lounge">One person for design, development and testing — fewer hand-offs, fewer surprises.</p>
+      <p class="only-workshop">Design → build → test, single accountable engineer across the stack.</p>
+    </div>
+    <div class="service-grid" id="service-grid"></div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process" class="section">
+    <div class="section-head">
+      <h2 class="only-lounge">How working together feels</h2>
+      <h2 class="only-workshop">Delivery pipeline</h2>
+    </div>
+    <ol class="process">
+      <li><span>1</span><h3 class="only-lounge">We talk it through</h3><h3 class="only-workshop">Discovery &amp; spec</h3><p class="only-lounge">You describe the goal in plain words; I turn it into a clear plan with screens you can approve.</p><p class="only-workshop">Requirements, data model, API surface and acceptance criteria agreed before code.</p></li>
+      <li><span>2</span><h3 class="only-lounge">You see it early</h3><h3 class="only-workshop">UI build</h3><p class="only-lounge">Clickable screens first, so there are no expensive surprises at the end.</p><p class="only-workshop">Responsive, accessible front end; component structure matched to the backend.</p></li>
+      <li><span>3</span><h3 class="only-lounge">It gets built properly</h3><h3 class="only-workshop">Backend &amp; integration</h3><p class="only-lounge">Bookings, payments, logins, dashboards — the working machinery behind the screens.</p><p class="only-workshop">Auth, validation, migrations, queues, third-party APIs, error handling.</p></li>
+      <li><span>4</span><h3 class="only-lounge">Tested before launch</h3><h3 class="only-workshop">QA pass</h3><p class="only-lounge">3 years of QA experience means I hunt the bugs your customers would have found.</p><p class="only-workshop">Functional, regression and cross-device testing: Windows, Android, iPhone, Mac.</p></li>
+      <li><span>5</span><h3 class="only-lounge">Launch &amp; support</h3><h3 class="only-workshop">Deploy &amp; handover</h3><p class="only-lounge">Your site goes live with a walkthrough, and I'm around for fixes and improvements.</p><p class="only-workshop">Deployment, documentation, repo handover and post-launch iteration.</p></li>
+    </ol>
+  </section>
+
+  <!-- QA -->
+  <section id="qa" class="section alt qa-band">
+    <div>
+      <h2 class="only-lounge">Built by a developer. <em>Checked by a tester.</em></h2>
+      <h2 class="only-workshop">QA is not an afterthought here</h2>
+      <p class="only-lounge">With 3 years in QA / software testing, I test every build on Windows, Android, iPhone and Mac before delivery — forms, logins, payments, edge cases and all.</p>
+      <p class="only-workshop">3 years QA: test planning, functional &amp; regression suites, bug reporting with repro steps, cross-platform verification (Windows / Android / iOS / macOS).</p>
+    </div>
+    <ul class="qa-list">
+      <li>✓ Functional testing</li><li>✓ Regression testing</li><li>✓ Cross-device checks</li>
+      <li>✓ Form &amp; payment flows</li><li>✓ Bug reports that developers love</li><li>✓ Usability review</li>
+    </ul>
+  </section>
+
+  <section class="closing">
+    <h2 class="only-lounge">Have an idea? Let's build the version your customers will love.</h2>
+    <h2 class="only-workshop">Next build: yours. Spec it, I'll ship it tested.</h2>
+    <p>Available for freelance projects via Guru — search <strong>Taha Solutions</strong>.</p>
+  </section>
+</main>
+
+<footer>
+  <span>© Taha Solutions · Lahore</span>
+  <span class="only-lounge">Sample projects are fictional concept builds.</span>
+  <span class="only-workshop">// no client code in this repo — samples only</span>
+</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TableTide — Reservations & Ordering (Full Stack Sample)</title>
+<link rel="stylesheet" href="../shared.css">
+<style>:root{--bg:#fdf0f4;--panel:#ffffff;--ink:#33101f;--muted:#7d5a68;--accent:#c2185b;--line:#f2d7e1}</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">Table<span>Tide</span><span class="sample-tag">SAMPLE · FULL STACK</span></div>
+  <a class="back" href="../../">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="TableTide sections">
+    <button class="nav-btn active" data-view="menu">🍽 Menu</button>
+    <button class="nav-btn" data-view="reserve">🪑 Reserve a table</button>
+    <button class="nav-btn" data-view="cart">🛒 Cart <span id="cart-count"></span></button>
+    <button class="nav-btn" data-view="track">📍 Track order</button>
+    <button class="nav-btn" data-view="favs">❤ Favourites</button>
+  </nav>
+  <main class="main">
+    <section class="view active" id="view-menu">
+      <h1>Menu</h1><p class="sub">Browse, filter and add to cart. Sample menu &amp; prices.</p>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Search dishes…" aria-label="Search dishes">
+        <select id="cat" aria-label="Filter by category"><option value="">All</option><option>Starters</option><option>Mains</option><option>Grill</option><option>Desserts</option><option>Drinks</option></select>
+        <label style="flex-direction:row;align-items:center;gap:.45rem"><input type="checkbox" id="veg"> Vegetarian only</label>
+      </div>
+      <div class="grid" id="menu-grid"></div>
+      <p class="empty" id="no-menu" hidden>No dishes match.</p>
+    </section>
+
+    <section class="view" id="view-reserve">
+      <h1>Reserve a table</h1><p class="sub">Pick a date, time and party size — instant confirmation.</p>
+      <div class="card">
+        <form id="reserve-form" novalidate>
+          <div class="row">
+            <label>Date<input type="date" id="r-date"></label>
+            <label>Guests<select id="r-guests"><option>2</option><option>3</option><option>4</option><option>6</option><option>8</option><option>10+</option></select></label>
+          </div>
+          <label style="margin-bottom:.4rem">Time slots</label>
+          <div class="chips" id="r-slots"></div>
+          <div class="row">
+            <label>Name<input id="r-name" placeholder="Your name"><span class="err" id="r-ename"></span></label>
+            <label>Phone<input id="r-phone" placeholder="03xx-xxxxxxx"><span class="err" id="r-ephone"></span></label>
+          </div>
+          <label style="margin-bottom:1rem">Seating preference<select id="r-seat"><option>Indoor</option><option>Outdoor / terrace</option><option>Family hall</option><option>Window seat</option></select></label>
+          <button class="btn" type="submit">Confirm reservation</button>
+          <span class="err" id="r-eslot"></span>
+        </form>
+        <div id="reserve-result" style="margin-top:1.2rem"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-cart">
+      <h1>Your cart</h1><p class="sub">Review items, apply a promo, check out.</p>
+      <div id="cart-list"></div>
+      <div class="card" style="margin-top:1.2rem">
+        <div class="toolbar" style="margin-bottom:1rem">
+          <input id="promo" placeholder="Promo code (try TIDE10)" aria-label="Promo code">
+          <button class="btn ghost" id="promo-btn" type="button">Apply</button>
+        </div>
+        <p>Subtotal: <strong id="c-sub">Rs 0</strong></p>
+        <p>Discount: <strong id="c-disc">Rs 0</strong></p>
+        <p style="font-size:1.15rem;margin:.5rem 0 1rem">Total: <strong id="c-total">Rs 0</strong></p>
+        <form id="checkout-form" novalidate>
+          <div class="row">
+            <label>Name<input id="co-name" placeholder="Your name"></label>
+            <label>Order type<select id="co-type"><option>Dine-in (with reservation)</option><option>Takeaway</option><option>Home delivery</option></select></label>
+          </div>
+          <span class="err" id="co-err"></span><br>
+          <button class="btn" type="submit">Place order</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-track">
+      <h1>Track your order</h1><p class="sub" id="track-sub">Place an order to see live status here.</p>
+      <div class="card">
+        <ul class="timeline" id="track-steps">
+          <li>Order received</li><li>Kitchen is preparing</li><li>Quality check</li><li>Ready / on its way</li><li>Delivered — enjoy!</li>
+        </ul>
+        <button class="btn ghost" id="advance-btn" style="margin-top:1rem" disabled>Simulate next status →</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-favs">
+      <h1>Favourites</h1><p class="sub">Dishes you loved, one tap to re-order.</p>
+      <div id="fav-list"><p class="empty">No favourites yet — tap ❤ on any dish.</p></div>
+    </section>
+  </main>
+</div>
+<footer>TableTide is a fictional sample project by Taha Solutions, built to demonstrate Full Stack development. Backend code: <code>projects/tabletide-fullstack/</code> in the repository.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var menu=[
+ {id:1,name:"Crispy Calamari",cat:"Starters",price:950,veg:false,rating:4.8,desc:"Golden calamari, lemon aioli."},
+ {id:2,name:"Garden Bruschetta",cat:"Starters",price:650,veg:true,rating:4.6,desc:"Tomato, basil, grilled sourdough."},
+ {id:3,name:"Chicken Alfredo Pasta",cat:"Mains",price:1450,veg:false,rating:4.9,desc:"Creamy parmesan, grilled chicken."},
+ {id:4,name:"Paneer Tikka Masala",cat:"Mains",price:1250,veg:true,rating:4.7,desc:"Smoky tomato gravy, naan."},
+ {id:5,name:"Charcoal Beef Burger",cat:"Grill",price:1150,veg:false,rating:4.8,desc:"Smashed patty, cheddar, fries."},
+ {id:6,name:"Grilled Fish Platter",cat:"Grill",price:1850,veg:false,rating:4.9,desc:"Herb butter, seasonal vegetables."},
+ {id:7,name:"Molten Lava Cake",cat:"Desserts",price:550,veg:true,rating:5.0,desc:"Warm chocolate centre, vanilla scoop."},
+ {id:8,name:"Mint Cooler",cat:"Drinks",price:350,veg:true,rating:4.6,desc:"Fresh mint, lime, soda."}];
+var cart={},favs=[],promoApplied=false,orderStage=-1,selectedSlot=null;
+try{favs=JSON.parse(localStorage.getItem("tt-favs")||"[]")}catch(e){}
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+function money(n){return "Rs "+n.toLocaleString()}
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+function show(v){document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+ document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)})}
+function dishCard(d){
+ var fav=favs.indexOf(d.id)>-1;
+ return '<article class="card"><span class="badge">'+d.cat+(d.veg?" · Veg":"")+'</span><h3 style="margin-top:.5rem">'+d.name+"</h3>"+
+ "<p>"+d.desc+"</p><p>⭐ "+d.rating.toFixed(1)+" · <strong>"+money(d.price)+"</strong></p>"+
+ '<div style="display:flex;gap:.5rem;margin-top:.9rem"><button class="btn small" onclick="addToCart('+d.id+')">Add to cart</button>'+
+ '<button class="btn ghost small" aria-label="Favourite" onclick="toggleFav('+d.id+')">'+(fav?"❤ Saved":"🤍")+"</button></div></article>";
+}
+function renderMenu(){
+ var q=$("search").value.toLowerCase(),cat=$("cat").value,veg=$("veg").checked;
+ var list=menu.filter(function(d){return(!cat||d.cat===cat)&&(!veg||d.veg)&&d.name.toLowerCase().indexOf(q)>-1});
+ $("menu-grid").innerHTML=list.map(dishCard).join("");
+ $("no-menu").hidden=list.length>0;renderFavs();
+}
+["search","cat","veg"].forEach(function(id){$(id).addEventListener("input",renderMenu)});
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();
+ var d=menu.filter(function(x){return x.id===id})[0];toast("🛒 "+d.name+" added to cart.")}
+function toggleFav(id){var i=favs.indexOf(id);if(i>-1)favs.splice(i,1);else favs.push(id);
+ try{localStorage.setItem("tt-favs",JSON.stringify(favs))}catch(e){}renderMenu()}
+function renderFavs(){
+ var list=menu.filter(function(d){return favs.indexOf(d.id)>-1});
+ $("fav-list").innerHTML=list.length?'<div class="grid">'+list.map(dishCard).join("")+"</div>"
+  :'<p class="empty">No favourites yet — tap ❤ on any dish.</p>';
+}
+function cartItems(){return Object.keys(cart).map(function(id){
+ var d=menu.filter(function(x){return x.id==id})[0];return{dish:d,qty:cart[id]}})}
+function renderCart(){
+ var items=cartItems(),count=items.reduce(function(a,i){return a+i.qty},0);
+ $("cart-count").textContent=count?"("+count+")":"";
+ $("cart-list").innerHTML=items.length?items.map(function(i){
+  return '<div class="card" style="margin-bottom:.8rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between">'+
+  "<div><strong>"+i.dish.name+"</strong><p>"+money(i.dish.price)+" each</p></div>"+
+  '<div style="display:flex;gap:.5rem;align-items:center"><button class="btn ghost small" onclick="changeQty('+i.dish.id+',-1)">−</button><strong>'+i.qty+
+  '</strong><button class="btn ghost small" onclick="changeQty('+i.dish.id+',1)">+</button></div>'+
+  "<strong>"+money(i.dish.price*i.qty)+"</strong></div>"}).join("")
+  :'<p class="empty">Your cart is empty. <a href="#" onclick="show(\'menu\');return false">Browse the menu →</a></p>';
+ var sub=items.reduce(function(a,i){return a+i.dish.price*i.qty},0);
+ var disc=promoApplied?Math.round(sub*.10):0;
+ $("c-sub").textContent=money(sub);$("c-disc").textContent="− "+money(disc);$("c-total").textContent=money(sub-disc);
+}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
+$("promo-btn").addEventListener("click",function(){
+ if($("promo").value.trim().toUpperCase()==="TIDE10"){promoApplied=true;renderCart();toast("🎉 TIDE10 applied — 10% off!")}
+ else toast("That promo code isn't valid. Try TIDE10.")});
+$("checkout-form").addEventListener("submit",function(e){e.preventDefault();
+ if(!cartItems().length){$("co-err").textContent="Your cart is empty.";return}
+ if($("co-name").value.trim().length<3){$("co-err").textContent="Please enter your name.";return}
+ $("co-err").textContent="";orderStage=0;renderTrack();
+ toast("✅ Order placed! Track it live in the Track tab.");show("track")});
+function renderTrack(){
+ var steps=document.querySelectorAll("#track-steps li");
+ steps.forEach(function(li,i){li.classList.toggle("done",i<=orderStage)});
+ $("advance-btn").disabled=orderStage<0||orderStage>=steps.length-1;
+ $("track-sub").textContent=orderStage<0?"Place an order to see live status here.":
+  "Order TT-2048 · "+$("co-type").value+" · Status: "+steps[orderStage].textContent;
+}
+$("advance-btn").addEventListener("click",function(){if(orderStage<4){orderStage++;renderTrack();
+ if(orderStage===4)toast("🍽 Delivered — enjoy your meal!")}});
+var slots=["12:30 PM","01:00 PM","01:30 PM","07:00 PM","07:30 PM","08:00 PM","08:30 PM","09:00 PM"];
+var takenSlots=["07:30 PM","08:30 PM"];
+$("r-slots").innerHTML=slots.map(function(s){
+ var taken=takenSlots.indexOf(s)>-1;
+ return '<button type="button" class="chip" '+(taken?"disabled":"")+' data-slot="'+s+'">'+s+(taken?" · full":"")+"</button>"}).join("");
+document.querySelectorAll("#r-slots .chip:not(:disabled)").forEach(function(c){c.addEventListener("click",function(){
+ document.querySelectorAll("#r-slots .chip").forEach(function(x){x.classList.remove("selected")});
+ c.classList.add("selected");selectedSlot=c.dataset.slot;$("r-eslot").textContent=""})});
+var today=new Date();$("r-date").value=today.toISOString().slice(0,10);$("r-date").min=$("r-date").value;
+$("reserve-form").addEventListener("submit",function(e){e.preventDefault();var ok=true;
+ var name=$("r-name").value.trim(),phone=$("r-phone").value.trim();
+ $("r-ename").textContent=name.length<3?"Please enter your name.":"";if(name.length<3)ok=false;
+ $("r-ephone").textContent=/^0\d{3}-?\d{7}$/.test(phone)?"":"Enter a valid mobile number.";if($("r-ephone").textContent)ok=false;
+ $("r-eslot").textContent=selectedSlot?"":"Please pick a time slot.";if(!selectedSlot)ok=false;
+ if(!ok)return;
+ $("reserve-result").innerHTML='<div class="card" style="border-left:6px solid var(--accent)"><span class="badge">RES-TT-118</span>'+
+ '<h3 style="margin-top:.4rem">Table reserved for '+name+"</h3><p>"+$("r-date").value+" at "+selectedSlot+" · "+$("r-guests").value+
+ " guests · "+$("r-seat").value+"</p><p>A confirmation SMS would be sent to "+phone+" (demo).</p></div>";
+ toast("🪑 Reservation confirmed for "+selectedSlot+".")});
+renderMenu();renderCart();renderTrack();
+</script></body></html>

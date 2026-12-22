@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FleetPulse — Logistics Dashboard (Laravel Sample)</title>
+<link rel="stylesheet" href="../shared.css">
+<style>:root{--bg:#fdf3ee;--panel:#ffffff;--ink:#2b1a12;--muted:#7d665a;--accent:#e4572e;--line:#f0ddd2}</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">Fleet<span>Pulse</span><span class="sample-tag">SAMPLE · LARAVEL</span></div>
+  <a class="back" href="../../">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="FleetPulse sections">
+    <button class="nav-btn active" data-view="overview">📈 Overview</button>
+    <button class="nav-btn" data-view="shipments">📦 Shipments</button>
+    <button class="nav-btn" data-view="planner">🗺 Route planner</button>
+    <button class="nav-btn" data-view="drivers">🚚 Drivers</button>
+    <button class="nav-btn" data-view="alerts">🚨 Alerts &amp; export</button>
+  </nav>
+  <main class="main">
+    <section class="view active" id="view-overview">
+      <h1>Operations overview</h1><p class="sub">Every delivery, driver and delay on one screen. Sample data.</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="k-total">0</strong><span>Active shipments</span></div>
+        <div class="kpi"><strong id="k-ontime">0%</strong><span>On-time rate</span></div>
+        <div class="kpi"><strong id="k-drivers">0</strong><span>Drivers on road</span></div>
+        <div class="kpi"><strong id="k-delayed">0</strong><span>Delayed shipments</span></div>
+      </div>
+      <div class="card"><h3>Deliveries completed — last 7 days</h3><div class="bars" id="week-bars"></div><div style="height:1.8rem"></div></div>
+      <h3 style="margin:1.4rem 0 .7rem">Needs attention</h3>
+      <div id="attention"></div>
+    </section>
+
+    <section class="view" id="view-shipments">
+      <h1>Shipments</h1><p class="sub">Search, filter and move shipments through the pipeline.</p>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Search ID, city or customer…" aria-label="Search shipments">
+        <select id="status-filter" aria-label="Filter by status">
+          <option value="">All statuses</option><option>Pending</option><option>In transit</option><option>Out for delivery</option><option>Delivered</option><option>Delayed</option>
+        </select>
+        <button class="btn" id="add-btn">+ New shipment</button>
+      </div>
+      <table><thead><tr><th>ID</th><th>Route</th><th>Customer</th><th>Driver</th><th>ETA</th><th>Status</th><th></th></tr></thead>
+      <tbody id="ship-body"></tbody></table>
+      <p class="empty" id="no-ship" hidden>No shipments match.</p>
+      <div class="card" id="add-card" hidden style="margin-top:1.2rem">
+        <h3 style="margin-bottom:1rem">Create shipment</h3>
+        <form id="add-form" novalidate>
+          <div class="row">
+            <label>From city<input id="a-from" placeholder="Lahore"></label>
+            <label>To city<input id="a-to" placeholder="Karachi"></label>
+          </div>
+          <div class="row">
+            <label>Customer<input id="a-customer" placeholder="Customer name"></label>
+            <label>Weight (kg)<input id="a-weight" type="number" min="1" value="10"></label>
+          </div>
+          <span class="err" id="a-err"></span><br>
+          <button class="btn" type="submit">Create shipment</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-planner">
+      <h1>Route cost planner</h1><p class="sub">Estimate distance, fuel and delivery cost before dispatch.</p>
+      <div class="card">
+        <form id="plan-form">
+          <div class="row">
+            <label>From<select id="p-from"></select></label>
+            <label>To<select id="p-to"></select></label>
+          </div>
+          <div class="row">
+            <label>Vehicle<select id="p-vehicle"><option value="12">Suzuki pickup — 12 km/l</option><option value="8">Shehzore truck — 8 km/l</option><option value="5">10-wheeler — 5 km/l</option></select></label>
+            <label>Load (kg)<input id="p-load" type="number" min="1" value="500"></label>
+          </div>
+          <button class="btn" type="submit">Calculate route</button>
+        </form>
+        <div id="plan-result" style="margin-top:1.2rem"></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-drivers">
+      <h1>Drivers</h1><p class="sub">Assign available drivers to pending shipments.</p>
+      <div class="grid" id="driver-grid"></div>
+    </section>
+
+    <section class="view" id="view-alerts">
+      <h1>Alerts &amp; export</h1><p class="sub">Delays surface here automatically; export for reporting.</p>
+      <div id="alert-list"></div>
+      <div class="card" style="margin-top:1.2rem">
+        <h3>Export shipments</h3>
+        <p style="margin:.5rem 0 1rem">Download the current shipment list as CSV (works in this demo).</p>
+        <button class="btn" id="export-btn">⬇ Download CSV</button>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>FleetPulse is a fictional sample project by Taha Solutions, built to demonstrate Laravel development. Backend code: <code>projects/fleetpulse-laravel/</code> in the repository.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var drivers=[
+ {id:1,name:"Imran Sheikh",vehicle:"Shehzore · LEA-4821",rating:4.9,trips:312,available:true},
+ {id:2,name:"Shahid Mehmood",vehicle:"Suzuki · LEB-1190",rating:4.8,trips:268,available:true},
+ {id:3,name:"Asif Raza",vehicle:"10-wheeler · LEC-7745",rating:4.7,trips:401,available:false},
+ {id:4,name:"Naveed Iqbal",vehicle:"Suzuki · LED-3318",rating:5.0,trips:190,available:true}];
+var shipments=[
+ {id:"FP-1042",from:"Lahore",to:"Karachi",customer:"Sample Textiles",driver:"Imran Sheikh",eta:"Today 8 PM",status:"In transit"},
+ {id:"FP-1043",from:"Lahore",to:"Islamabad",customer:"Sample Electronics",driver:"Shahid Mehmood",eta:"Today 4 PM",status:"Out for delivery"},
+ {id:"FP-1044",from:"Faisalabad",to:"Multan",customer:"Sample Foods",driver:"—",eta:"Tomorrow 9 AM",status:"Pending"},
+ {id:"FP-1045",from:"Karachi",to:"Hyderabad",customer:"Sample Pharma",driver:"Asif Raza",eta:"Was due 11 AM",status:"Delayed"},
+ {id:"FP-1046",from:"Lahore",to:"Peshawar",customer:"Sample Furniture",driver:"Naveed Iqbal",eta:"Delivered 10:20 AM",status:"Delivered"},
+ {id:"FP-1047",from:"Rawalpindi",to:"Lahore",customer:"Sample Auto Parts",driver:"—",eta:"Tomorrow 6 PM",status:"Pending"}];
+var nextStatus={"Pending":"In transit","In transit":"Out for delivery","Out for delivery":"Delivered","Delayed":"In transit"};
+var statusClass={"Pending":"st-amber","In transit":"st-blue","Out for delivery":"st-blue","Delivered":"st-green","Delayed":"st-red"};
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+function show(v){document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+ document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)})}
+function renderShipments(){
+ var q=$("search").value.toLowerCase(),st=$("status-filter").value;
+ var list=shipments.filter(function(s){return(!st||s.status===st)&&((s.id+" "+s.from+" "+s.to+" "+s.customer).toLowerCase().indexOf(q)>-1)});
+ $("ship-body").innerHTML=list.map(function(s){
+  var adv=nextStatus[s.status]?'<button class="btn ghost small" onclick="advance(\''+s.id+'\')">→ '+nextStatus[s.status]+"</button>":"✓";
+  return "<tr><td><strong>"+s.id+"</strong></td><td>"+s.from+" → "+s.to+"</td><td>"+s.customer+"</td><td>"+s.driver+"</td><td>"+s.eta+
+  '</td><td><span class="status '+statusClass[s.status]+'">'+s.status+"</span></td><td>"+adv+"</td></tr>"}).join("");
+ $("no-ship").hidden=list.length>0;renderKpis();renderAlerts();
+}
+function advance(id){var s=shipments.filter(function(x){return x.id===id})[0];s.status=nextStatus[s.status];
+ if(s.status==="Delivered")s.eta="Delivered just now";renderShipments();toast("📦 "+id+" is now: "+s.status)}
+["search","status-filter"].forEach(function(id){$(id).addEventListener("input",renderShipments)});
+$("add-btn").addEventListener("click",function(){$("add-card").hidden=!$("add-card").hidden});
+$("add-form").addEventListener("submit",function(e){e.preventDefault();
+ var f=$("a-from").value.trim(),t=$("a-to").value.trim(),c=$("a-customer").value.trim();
+ if(!f||!t||!c){$("a-err").textContent="Please fill from, to and customer.";return}
+ $("a-err").textContent="";
+ var id="FP-"+(1048+shipments.length);
+ shipments.unshift({id:id,from:f,to:t,customer:c,driver:"—",eta:"To be scheduled",status:"Pending"});
+ $("add-card").hidden=true;renderShipments();toast("✅ Shipment "+id+" created (demo).")});
+function renderKpis(){
+ var active=shipments.filter(function(s){return s.status!=="Delivered"});
+ var delayed=shipments.filter(function(s){return s.status==="Delayed"});
+ $("k-total").textContent=active.length;$("k-delayed").textContent=delayed.length;
+ $("k-drivers").textContent=drivers.filter(function(d){return d.available}).length;
+ $("k-ontime").textContent=Math.round((shipments.length-delayed.length)/shipments.length*100)+"%";
+ $("attention").innerHTML=delayed.length?delayed.map(function(s){
+  return '<div class="card" style="margin-bottom:.8rem;border-left:6px solid #dc2626"><strong>'+s.id+"</strong> · "+s.from+" → "+s.to+
+  " · "+s.customer+'<p>ETA missed: '+s.eta+'. Driver: '+s.driver+"</p></div>"}).join("")
+  :'<p class="empty">All shipments on schedule 🎉</p>';
+}
+function renderAlerts(){
+ var delayed=shipments.filter(function(s){return s.status==="Delayed"});
+ var pending=shipments.filter(function(s){return s.status==="Pending"});
+ var html=delayed.map(function(s){return '<div class="card" style="margin-bottom:.8rem;border-left:6px solid #dc2626">🚨 <strong>'+s.id+"</strong> delayed on "+s.from+" → "+s.to+"</div>"}).join("")+
+  pending.map(function(s){return '<div class="card" style="margin-bottom:.8rem;border-left:6px solid #f59e0b">⏳ <strong>'+s.id+"</strong> is pending driver assignment ("+s.from+" → "+s.to+")</div>"}).join("");
+ $("alert-list").innerHTML=html||'<p class="empty">No alerts right now.</p>';
+}
+function renderDrivers(){
+ $("driver-grid").innerHTML=drivers.map(function(d){
+  return '<article class="card"><span class="badge">'+(d.available?"Available":"On trip")+"</span><h3 style='margin-top:.5rem'>"+d.name+"</h3>"+
+  "<p>"+d.vehicle+"</p><p>⭐ "+d.rating.toFixed(1)+" · "+d.trips+" trips</p>"+
+  (d.available?'<button class="btn small" style="margin-top:.8rem" onclick="assignDriver('+d.id+')">Assign to pending shipment</button>':"")+"</article>"}).join("");
+}
+function assignDriver(id){
+ var d=drivers.filter(function(x){return x.id===id})[0];
+ var p=shipments.filter(function(s){return s.status==="Pending"})[0];
+ if(!p){toast("No pending shipments to assign.");return}
+ p.driver=d.name;p.status="In transit";d.available=false;
+ renderDrivers();renderShipments();toast("🚚 "+d.name+" assigned to "+p.id+" ("+p.from+" → "+p.to+")");
+}
+var cities={"Lahore":0,"Islamabad":375,"Karachi":1210,"Faisalabad":130,"Multan":340,"Peshawar":490,"Rawalpindi":360,"Hyderabad":1050};
+var cityNames=Object.keys(cities);
+$("p-from").innerHTML=cityNames.map(function(c){return "<option>"+c+"</option>"}).join("");
+$("p-to").innerHTML=cityNames.map(function(c){return "<option"+(c==="Karachi"?" selected":"")+">"+c+"</option>"}).join("");
+$("plan-form").addEventListener("submit",function(e){e.preventDefault();
+ var f=$("p-from").value,t=$("p-to").value;
+ if(f===t){$("plan-result").innerHTML='<p class="err">Pick two different cities.</p>';return}
+ var dist=Math.abs(cities[t]-cities[f])+40;
+ var kmpl=parseFloat($("p-vehicle").value),load=parseFloat($("p-load").value)||0;
+ var fuel=dist/kmpl,fuelCost=Math.round(fuel*280),tolls=Math.round(dist*4),handling=Math.round(load*2);
+ var total=fuelCost+tolls+handling,hours=(dist/55).toFixed(1);
+ $("plan-result").innerHTML='<div class="kpis"><div class="kpi"><strong>'+dist+' km</strong><span>Estimated distance</span></div>'+
+ '<div class="kpi"><strong>'+hours+' hrs</strong><span>Drive time</span></div>'+
+ '<div class="kpi"><strong>'+fuel.toFixed(0)+' L</strong><span>Fuel needed</span></div>'+
+ '<div class="kpi"><strong>Rs '+total.toLocaleString()+'</strong><span>Total est. cost</span></div></div>'+
+ '<p style="color:var(--muted)">Fuel Rs '+fuelCost.toLocaleString()+" · Tolls Rs "+tolls.toLocaleString()+" · Handling Rs "+handling.toLocaleString()+" (sample rates)</p>"});
+$("export-btn").addEventListener("click",function(){
+ var csv="ID,From,To,Customer,Driver,ETA,Status\n"+shipments.map(function(s){
+  return [s.id,s.from,s.to,s.customer,s.driver,s.eta,s.status].join(",")}).join("\n");
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="fleetpulse-shipments.csv";a.click();toast("⬇ CSV downloaded.")});
+var week=[["Mon",42],["Tue",55],["Wed",48],["Thu",63],["Fri",71],["Sat",58],["Sun",35]];
+$("week-bars").innerHTML=week.map(function(d){return '<div class="bar" style="height:'+(d[1]/71*100)+'%"><span>'+d[0]+" "+d[1]+"</span></div>"}).join("");
+renderShipments();renderDrivers();
+</script></body></html>

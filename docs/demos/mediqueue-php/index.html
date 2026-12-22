@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediQueue — Clinic Appointments (PHP Sample)</title>
+<link rel="stylesheet" href="../shared.css">
+<style>:root{--bg:#eef7f7;--panel:#ffffff;--ink:#12333a;--muted:#5b7a80;--accent:#0e7c86;--line:#d3e6e8}</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">Medi<span>Queue</span><span class="sample-tag">SAMPLE · PHP</span></div>
+  <a class="back" href="../../">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="MediQueue sections">
+    <button class="nav-btn active" data-view="doctors">🩺 Find a doctor</button>
+    <button class="nav-btn" data-view="book">📅 Book appointment</button>
+    <button class="nav-btn" data-view="mine">🗂 My appointments <span id="mine-count"></span></button>
+    <button class="nav-btn" data-view="queue">📊 Clinic queue &amp; stats</button>
+    <button class="nav-btn" data-view="settings">🔔 Reminders</button>
+  </nav>
+  <main class="main">
+    <section class="view active" id="view-doctors">
+      <h1>Find a doctor</h1><p class="sub">Search by name or filter by specialty. Sample data — fictional clinic.</p>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Search doctors…" aria-label="Search doctors">
+        <select id="specialty" aria-label="Filter by specialty">
+          <option value="">All specialties</option><option>Cardiology</option><option>Dermatology</option>
+          <option>Pediatrics</option><option>General Medicine</option><option>Dentistry</option>
+        </select>
+        <select id="sort" aria-label="Sort doctors">
+          <option value="rating">Top rated</option><option value="fee-low">Fee: low → high</option><option value="fee-high">Fee: high → low</option>
+        </select>
+      </div>
+      <div class="grid" id="doctor-grid"></div>
+      <p class="empty" id="no-doctors" hidden>No doctors match your search.</p>
+    </section>
+
+    <section class="view" id="view-book">
+      <h1>Book an appointment</h1><p class="sub" id="book-sub">Choose a doctor to see available time slots.</p>
+      <div class="card" id="book-card">
+        <form id="book-form" novalidate>
+          <div class="row">
+            <label>Doctor<select id="f-doctor"></select></label>
+            <label>Date<input type="date" id="f-date"></label>
+          </div>
+          <label style="margin-bottom:.4rem">Available slots</label>
+          <div class="chips" id="slots"></div>
+          <div class="row">
+            <label>Your name<input id="f-name" placeholder="e.g. Ali Raza"><span class="err" id="e-name"></span></label>
+            <label>Phone<input id="f-phone" placeholder="03xx-xxxxxxx"><span class="err" id="e-phone"></span></label>
+          </div>
+          <label style="margin-bottom:1rem">Reason for visit (optional)<textarea id="f-reason" rows="2" placeholder="Briefly describe…"></textarea></label>
+          <button class="btn" type="submit">Confirm booking</button>
+          <span class="err" id="e-slot"></span>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-mine">
+      <h1>My appointments</h1><p class="sub">Saved in your browser for this demo. Cancel anytime.</p>
+      <div id="mine-list"></div>
+    </section>
+
+    <section class="view" id="view-queue">
+      <h1>Clinic queue &amp; stats</h1><p class="sub">What the front desk sees each morning.</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="k-today">0</strong><span>Appointments today</span></div>
+        <div class="kpi"><strong id="k-doctors">0</strong><span>Doctors on duty</span></div>
+        <div class="kpi"><strong id="k-wait">12 min</strong><span>Average wait</span></div>
+        <div class="kpi"><strong id="k-noshow">4%</strong><span>No-show rate</span></div>
+      </div>
+      <div class="card"><h3>Bookings this week</h3><div class="bars" id="week-bars"></div><div style="height:1.8rem"></div></div>
+      <h3 style="margin:1.4rem 0 .7rem">Today's queue</h3>
+      <table><thead><tr><th>Token</th><th>Patient</th><th>Doctor</th><th>Time</th><th>Status</th></tr></thead><tbody id="queue-body"></tbody></table>
+    </section>
+
+    <section class="view" id="view-settings">
+      <h1>Reminder preferences</h1><p class="sub">Choose how MediQueue reminds you before a visit.</p>
+      <div class="card">
+        <label style="flex-direction:row;align-items:center;gap:.6rem;margin-bottom:1rem"><input type="checkbox" id="r-sms" checked> SMS reminder (2 hours before)</label>
+        <label style="flex-direction:row;align-items:center;gap:.6rem;margin-bottom:1rem"><input type="checkbox" id="r-email"> Email reminder (1 day before)</label>
+        <label style="flex-direction:row;align-items:center;gap:.6rem;margin-bottom:1.2rem"><input type="checkbox" id="r-call"> Confirmation call from front desk</label>
+        <button class="btn" id="r-save">Save preferences</button>
+      </div>
+    </section>
+  </main>
+</div>
+<footer>MediQueue is a fictional sample project by Taha Solutions, built to demonstrate PHP development. Backend code: <code>projects/mediqueue-php/</code> in the repository.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var doctors=[
+ {id:1,name:"Dr. Ayesha Khan",spec:"Cardiology",fee:3500,rating:4.9,exp:12,next:"Today 4:30 PM"},
+ {id:2,name:"Dr. Bilal Ahmed",spec:"Dermatology",fee:2500,rating:4.8,exp:8,next:"Today 6:00 PM"},
+ {id:3,name:"Dr. Fatima Noor",spec:"Pediatrics",fee:2000,rating:5.0,exp:10,next:"Tomorrow 10:00 AM"},
+ {id:4,name:"Dr. Usman Tariq",spec:"General Medicine",fee:1500,rating:4.7,exp:6,next:"Today 5:15 PM"},
+ {id:5,name:"Dr. Hira Shahid",spec:"Dentistry",fee:3000,rating:4.9,exp:9,next:"Tomorrow 12:30 PM"},
+ {id:6,name:"Dr. Omar Farooq",spec:"Cardiology",fee:4000,rating:4.6,exp:15,next:"Tomorrow 3:00 PM"}];
+var allSlots=["09:00 AM","09:45 AM","10:30 AM","11:15 AM","12:00 PM","02:00 PM","03:30 PM","04:30 PM","05:15 PM","06:00 PM"];
+var taken={"1":["09:00 AM","04:30 PM"],"3":["10:30 AM"],"5":["12:00 PM","03:30 PM"]};
+var selectedSlot=null;
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+function money(n){return "Rs "+n.toLocaleString()}
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+function show(v){document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+ document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)})}
+function renderDoctors(){
+ var q=$("search").value.toLowerCase(),sp=$("specialty").value,sort=$("sort").value;
+ var list=doctors.filter(function(d){return(!sp||d.spec===sp)&&(d.name.toLowerCase().indexOf(q)>-1||d.spec.toLowerCase().indexOf(q)>-1)});
+ if(sort==="rating")list.sort(function(a,b){return b.rating-a.rating});
+ if(sort==="fee-low")list.sort(function(a,b){return a.fee-b.fee});
+ if(sort==="fee-high")list.sort(function(a,b){return b.fee-a.fee});
+ $("doctor-grid").innerHTML=list.map(function(d){
+  return '<article class="card"><span class="badge">'+d.spec+'</span><h3 style="margin-top:.5rem">'+d.name+'</h3>'+
+  '<p>⭐ '+d.rating.toFixed(1)+' · '+d.exp+' yrs experience</p><p>Consultation: <strong>'+money(d.fee)+'</strong></p>'+
+  '<p>Next available: '+d.next+'</p><button class="btn small" style="margin-top:.8rem" onclick="bookWith('+d.id+')">Book appointment</button></article>'}).join("");
+ $("no-doctors").hidden=list.length>0;
+}
+["search","specialty","sort"].forEach(function(id){$(id).addEventListener("input",renderDoctors)});
+function bookWith(id){$("f-doctor").value=id;renderSlots();show("book")}
+function renderSlots(){
+ var id=$("f-doctor").value;selectedSlot=null;
+ $("slots").innerHTML=allSlots.map(function(s){
+  var isTaken=(taken[id]||[]).indexOf(s)>-1;
+  return '<button type="button" class="chip" '+(isTaken?"disabled":"")+' data-slot="'+s+'">'+s+(isTaken?" · booked":"")+"</button>"}).join("");
+ document.querySelectorAll("#slots .chip:not(:disabled)").forEach(function(c){c.addEventListener("click",function(){
+  document.querySelectorAll("#slots .chip").forEach(function(x){x.classList.remove("selected")});
+  c.classList.add("selected");selectedSlot=c.dataset.slot;$("e-slot").textContent=""})});
+}
+$("f-doctor").innerHTML=doctors.map(function(d){return '<option value="'+d.id+'">'+d.name+" — "+d.spec+"</option>"}).join("");
+$("f-doctor").addEventListener("change",renderSlots);
+var today=new Date();$("f-date").value=today.toISOString().slice(0,10);$("f-date").min=$("f-date").value;
+function loadMine(){try{return JSON.parse(localStorage.getItem("mq-appts")||"[]")}catch(e){return[]}}
+function saveMine(a){try{localStorage.setItem("mq-appts",JSON.stringify(a))}catch(e){}}
+$("book-form").addEventListener("submit",function(e){e.preventDefault();
+ var name=$("f-name").value.trim(),phone=$("f-phone").value.trim(),ok=true;
+ $("e-name").textContent=name.length<3?"Please enter your name.":"";if(name.length<3)ok=false;
+ $("e-phone").textContent=/^0\d{3}-?\d{7}$/.test(phone)?"":"Enter a valid mobile number (03xx-xxxxxxx).";if($("e-phone").textContent)ok=false;
+ $("e-slot").textContent=selectedSlot?"":"Please pick a time slot.";if(!selectedSlot)ok=false;
+ if(!ok)return;
+ var doc=doctors.filter(function(d){return d.id==$("f-doctor").value})[0];
+ var appts=loadMine();
+ appts.push({id:Date.now(),doctor:doc.name,spec:doc.spec,date:$("f-date").value,slot:selectedSlot,name:name,fee:doc.fee,token:"MQ-"+(100+appts.length+1)});
+ saveMine(appts);toast("✅ Booked with "+doc.name+" at "+selectedSlot+". Token sent by SMS (demo).");
+ renderMine();show("mine")});
+function renderMine(){
+ var appts=loadMine();$("mine-count").textContent=appts.length?"("+appts.length+")":"";
+ $("mine-list").innerHTML=appts.length?appts.map(function(a){
+  return '<div class="card" style="margin-bottom:1rem"><span class="badge">'+a.token+'</span><h3 style="margin-top:.4rem">'+a.doctor+'</h3>'+
+  '<p>'+a.spec+" · "+a.date+" at "+a.slot+'</p><p>Patient: '+a.name+" · Fee: "+money(a.fee)+'</p>'+
+  '<button class="btn ghost small" style="margin-top:.7rem" onclick="cancelAppt('+a.id+')">Cancel appointment</button></div>'}).join("")
+  :'<p class="empty">No appointments yet. <a href="#" onclick="show(\'doctors\');return false">Find a doctor →</a></p>';
+}
+function cancelAppt(id){saveMine(loadMine().filter(function(a){return a.id!==id}));renderMine();toast("Appointment cancelled.")}
+var queue=[["MQ-101","Sample Patient A","Dr. Ayesha Khan","09:00 AM","Completed","st-green"],
+["MQ-102","Sample Patient B","Dr. Usman Tariq","09:45 AM","In room","st-blue"],
+["MQ-103","Sample Patient C","Dr. Fatima Noor","10:30 AM","Waiting","st-amber"],
+["MQ-104","Sample Patient D","Dr. Bilal Ahmed","11:15 AM","Waiting","st-amber"]];
+$("queue-body").innerHTML=queue.map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td><td>"+r[3]+'</td><td><span class="status '+r[5]+'">'+r[4]+"</span></td></tr>"}).join("");
+$("k-today").textContent=queue.length+loadMine().length;$("k-doctors").textContent=doctors.length;
+var week=[["Mon",18],["Tue",24],["Wed",21],["Thu",29],["Fri",26],["Sat",34],["Sun",12]];
+$("week-bars").innerHTML=week.map(function(d){return '<div class="bar" style="height:'+(d[1]/34*100)+'%"><span>'+d[0]+" "+d[1]+"</span></div>"}).join("");
+$("r-save").addEventListener("click",function(){toast("🔔 Reminder preferences saved (demo).")});
+renderDoctors();renderSlots();renderMine();
+</script></body></html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ScholarPath — Online Learning (Django Sample)</title>
+<link rel="stylesheet" href="../shared.css">
+<style>:root{--bg:#eef0fd;--panel:#ffffff;--ink:#1e2145;--muted:#656a96;--accent:#5b5bd6;--line:#d9dcf5}</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">Scholar<span>Path</span><span class="sample-tag">SAMPLE · DJANGO</span></div>
+  <a class="back" href="../../">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="ScholarPath sections">
+    <button class="nav-btn active" data-view="catalog">📚 Course catalog</button>
+    <button class="nav-btn" data-view="learn">▶ My learning</button>
+    <button class="nav-btn" data-view="quiz">📝 Quiz</button>
+    <button class="nav-btn" data-view="assignments">🗓 Assignments</button>
+    <button class="nav-btn" data-view="progress">🏆 Progress &amp; certificates</button>
+  </nav>
+  <main class="main">
+    <section class="view active" id="view-catalog">
+      <h1>Course catalog</h1><p class="sub">Search, filter by level, bookmark and enrol. Sample courses.</p>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Search courses…" aria-label="Search courses">
+        <select id="level" aria-label="Filter by level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        <select id="category" aria-label="Filter by category"><option value="">All categories</option><option>Programming</option><option>Design</option><option>Business</option><option>Languages</option></select>
+      </div>
+      <div class="grid" id="course-grid"></div>
+      <p class="empty" id="no-courses" hidden>No courses match your filters.</p>
+    </section>
+
+    <section class="view" id="view-learn">
+      <h1>My learning</h1><p class="sub">Pick a lesson, mark it complete, watch progress grow.</p>
+      <div class="card" style="margin-bottom:1.2rem">
+        <span class="badge">Now learning</span>
+        <h3 style="margin:.5rem 0" id="lesson-title">Python Foundations — Lesson 1: Variables &amp; Types</h3>
+        <div style="background:linear-gradient(135deg,#5b5bd6,#8b5cf6);border-radius:14px;color:#fff;padding:2.6rem 1.5rem;text-align:center;font-size:2.4rem" aria-hidden="true">▶</div>
+        <p style="margin-top:1rem;color:var(--muted)" id="lesson-text">In this lesson you will store values, name them well, and print your first results.</p>
+        <div class="chips" id="lesson-chips"></div>
+        <button class="btn" id="complete-btn">Mark lesson complete ✓</button>
+      </div>
+      <div class="card">
+        <h3>Course progress</h3>
+        <p style="margin:.5rem 0"><span id="progress-label">0 of 6 lessons</span></p>
+        <div class="progress"><i id="progress-bar" style="width:0%"></i></div>
+      </div>
+    </section>
+
+    <section class="view" id="view-quiz">
+      <h1>Quick quiz</h1><p class="sub">Python Foundations · auto-graded instantly.</p>
+      <div class="card"><form id="quiz-form"><div id="quiz-qs"></div>
+        <button class="btn" type="submit" style="margin-top:1rem">Submit answers</button>
+        <p id="quiz-result" style="margin-top:1rem;font-weight:800"></p>
+      </form></div>
+    </section>
+
+    <section class="view" id="view-assignments">
+      <h1>Assignments &amp; deadlines</h1><p class="sub">Submit work and track what's due.</p>
+      <div id="assignment-list"></div>
+      <div class="card" style="margin-top:1.2rem">
+        <h3 style="margin-bottom:1rem">Submit assignment</h3>
+        <form id="submit-form" novalidate>
+          <div class="row">
+            <label>Assignment<select id="s-assignment"></select></label>
+            <label>Your name<input id="s-name" placeholder="Student name"></label>
+          </div>
+          <label style="margin-bottom:1rem">Your answer<textarea id="s-answer" rows="3" placeholder="Paste your work or a link…"></textarea></label>
+          <span class="err" id="s-err"></span><br>
+          <button class="btn" type="submit">Submit</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="view" id="view-progress">
+      <h1>Progress &amp; certificates</h1><p class="sub">Your learning at a glance.</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="k-enrolled">0</strong><span>Courses enrolled</span></div>
+        <div class="kpi"><strong id="k-lessons">0</strong><span>Lessons completed</span></div>
+        <div class="kpi"><strong id="k-quiz">—</strong><span>Best quiz score</span></div>
+        <div class="kpi"><strong id="k-streak">5 days</strong><span>Learning streak</span></div>
+      </div>
+      <div class="card" id="cert-card">
+        <h3>🎓 Certificate</h3>
+        <p style="margin:.5rem 0 1rem" id="cert-text">Complete all 6 Python Foundations lessons to unlock your certificate.</p>
+        <button class="btn" id="cert-btn" disabled>Download certificate</button>
+      </div>
+      <h3 style="margin:1.4rem 0 .7rem">Bookmarked courses</h3>
+      <div id="bookmark-list"><p class="empty">No bookmarks yet — tap 🔖 on any course.</p></div>
+    </section>
+  </main>
+</div>
+<footer>ScholarPath is a fictional sample project by Taha Solutions, built to demonstrate Django development. Backend code: <code>projects/scholarpath-django/</code> in the repository.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var courses=[
+ {id:1,title:"Python Foundations",cat:"Programming",level:"Beginner",lessons:24,hours:6,rating:4.9},
+ {id:2,title:"Web Design Essentials",cat:"Design",level:"Beginner",lessons:18,hours:4,rating:4.8},
+ {id:3,title:"Django for Web Apps",cat:"Programming",level:"Intermediate",lessons:32,hours:9,rating:4.9},
+ {id:4,title:"Freelancing Business Basics",cat:"Business",level:"Beginner",lessons:12,hours:3,rating:4.7},
+ {id:5,title:"Advanced JavaScript Patterns",cat:"Programming",level:"Advanced",lessons:28,hours:8,rating:4.8},
+ {id:6,title:"English Communication Skills",cat:"Languages",level:"Intermediate",lessons:20,hours:5,rating:4.9}];
+var lessons=["Variables & Types","Loops & Conditions","Functions","Lists & Dictionaries","Files & Errors","Mini Project: Grade Calculator"];
+var lessonText=["Store values, name them well, and print your first results.","Repeat work with loops and make decisions with conditions.","Package logic into reusable functions with parameters.","Organise data with lists and dictionaries.","Read files safely and handle errors gracefully.","Build a complete grade calculator from scratch."];
+var state={enrolled:[],bookmarks:[],done:[],current:0,bestQuiz:null};
+try{var saved=JSON.parse(localStorage.getItem("sp-state")||"null");if(saved)state=saved}catch(e){}
+function save(){try{localStorage.setItem("sp-state",JSON.stringify(state))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+function show(v){document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+ document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)})}
+function renderCourses(){
+ var q=$("search").value.toLowerCase(),lv=$("level").value,cat=$("category").value;
+ var list=courses.filter(function(c){return(!lv||c.level===lv)&&(!cat||c.cat===cat)&&c.title.toLowerCase().indexOf(q)>-1});
+ $("course-grid").innerHTML=list.map(function(c){
+  var enr=state.enrolled.indexOf(c.id)>-1,bm=state.bookmarks.indexOf(c.id)>-1;
+  return '<article class="card"><span class="badge">'+c.cat+" · "+c.level+'</span><h3 style="margin-top:.5rem">'+c.title+"</h3>"+
+  "<p>"+c.lessons+" lessons · "+c.hours+" hrs · ⭐ "+c.rating.toFixed(1)+"</p>"+
+  '<div style="display:flex;gap:.5rem;margin-top:.9rem"><button class="btn small" onclick="enrol('+c.id+')" '+(enr?"disabled":"")+">"+(enr?"Enrolled ✓":"Enrol free")+"</button>"+
+  '<button class="btn ghost small" aria-label="Bookmark" onclick="bookmark('+c.id+')">'+(bm?"🔖 Saved":"🔖")+"</button></div></article>"}).join("");
+ $("no-courses").hidden=list.length>0;renderProgress();
+}
+["search","level","category"].forEach(function(id){$(id).addEventListener("input",renderCourses)});
+function enrol(id){if(state.enrolled.indexOf(id)<0)state.enrolled.push(id);save();renderCourses();toast("🎓 Enrolled! Find it under My learning.")}
+function bookmark(id){var i=state.bookmarks.indexOf(id);if(i>-1)state.bookmarks.splice(i,1);else state.bookmarks.push(id);save();renderCourses()}
+function renderLessons(){
+ $("lesson-chips").innerHTML=lessons.map(function(l,i){
+  return '<button type="button" class="chip'+(i===state.current?" selected":"")+'" onclick="openLesson('+i+')">'+(state.done.indexOf(i)>-1?"✓ ":"")+(i+1)+". "+l+"</button>"}).join("");
+ $("lesson-title").textContent="Python Foundations — Lesson "+(state.current+1)+": "+lessons[state.current];
+ $("lesson-text").textContent=lessonText[state.current];
+ var pct=Math.round(state.done.length/lessons.length*100);
+ $("progress-label").textContent=state.done.length+" of "+lessons.length+" lessons ("+pct+"%)";
+ $("progress-bar").style.width=pct+"%";renderProgress();
+}
+function openLesson(i){state.current=i;save();renderLessons()}
+$("complete-btn").addEventListener("click",function(){
+ if(state.done.indexOf(state.current)<0)state.done.push(state.current);
+ if(state.current<lessons.length-1)state.current++;
+ save();renderLessons();toast("✅ Lesson complete — progress saved.")});
+var quiz=[
+ {q:"Which symbol starts a comment in Python?",opts:["//","#","&lt;!--"],a:1},
+ {q:"What does len([1,2,3]) return?",opts:["2","3","Error"],a:1},
+ {q:"Which keyword defines a function?",opts:["func","def","function"],a:1}];
+$("quiz-qs").innerHTML=quiz.map(function(item,qi){
+ return "<fieldset style='border:0;margin-bottom:1.2rem'><legend style='font-weight:800;margin-bottom:.5rem'>"+(qi+1)+". "+item.q+"</legend>"+
+ item.opts.map(function(o,oi){return '<label style="flex-direction:row;gap:.5rem;align-items:center;font-weight:500;margin-bottom:.35rem"><input type="radio" name="q'+qi+'" value="'+oi+'"> '+o+"</label>"}).join("")+"</fieldset>"}).join("");
+$("quiz-form").addEventListener("submit",function(e){e.preventDefault();var score=0,answered=0;
+ quiz.forEach(function(item,qi){var sel=document.querySelector('input[name="q'+qi+'"]:checked');
+  if(sel){answered++;if(parseInt(sel.value)===item.a)score++}});
+ if(answered<quiz.length){$("quiz-result").textContent="Please answer all questions.";return}
+ $("quiz-result").textContent="You scored "+score+" / "+quiz.length+(score===quiz.length?" — perfect! 🎉":" — keep practising!");
+ if(state.bestQuiz===null||score>state.bestQuiz)state.bestQuiz=score;save();renderProgress()});
+var assignments=[
+ {id:1,title:"Variables worksheet",course:"Python Foundations",due:"Friday",status:"Open"},
+ {id:2,title:"Landing page sketch",course:"Web Design Essentials",due:"Sunday",status:"Open"},
+ {id:3,title:"Loops challenge",course:"Python Foundations",due:"Next Tuesday",status:"Open"}];
+function renderAssignments(){
+ $("assignment-list").innerHTML=assignments.map(function(a){
+  return '<div class="card" style="margin-bottom:.9rem"><span class="badge">Due '+a.due+'</span><h3 style="margin-top:.4rem">'+a.title+"</h3>"+
+  "<p>"+a.course+'</p><p>Status: <span class="status '+(a.status==="Submitted"?"st-green":"st-amber")+'">'+a.status+"</span></p></div>"}).join("");
+ $("s-assignment").innerHTML=assignments.map(function(a){return '<option value="'+a.id+'">'+a.title+"</option>"}).join("");
+}
+$("submit-form").addEventListener("submit",function(e){e.preventDefault();
+ if(!$("s-name").value.trim()||$("s-answer").value.trim().length<5){$("s-err").textContent="Add your name and a short answer.";return}
+ $("s-err").textContent="";
+ var a=assignments.filter(function(x){return x.id==$("s-assignment").value})[0];a.status="Submitted";
+ renderAssignments();toast("📨 Assignment submitted (demo).")});
+function renderProgress(){
+ $("k-enrolled").textContent=state.enrolled.length;
+ $("k-lessons").textContent=state.done.length;
+ $("k-quiz").textContent=state.bestQuiz===null?"—":state.bestQuiz+" / "+quiz.length;
+ var unlocked=state.done.length>=lessons.length;
+ $("cert-btn").disabled=!unlocked;
+ $("cert-text").textContent=unlocked?"Congratulations! Your Python Foundations certificate is ready.":"Complete all 6 Python Foundations lessons to unlock your certificate ("+state.done.length+"/6 done).";
+ var bm=courses.filter(function(c){return state.bookmarks.indexOf(c.id)>-1});
+ $("bookmark-list").innerHTML=bm.length?bm.map(function(c){return '<div class="card" style="margin-bottom:.8rem">🔖 <strong>'+c.title+"</strong> · "+c.cat+" · "+c.level+"</div>"}).join("")
+  :'<p class="empty">No bookmarks yet — tap 🔖 on any course.</p>';
+}
+$("cert-btn").addEventListener("click",function(){
+ var text="ScholarPath Certificate (Sample)\n\nThis certifies completion of Python Foundations.\nIssued by ScholarPath — a fictional sample project by Taha Solutions.";
+ var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));
+ a.download="scholarpath-certificate.txt";a.click();toast("🎓 Certificate downloaded.")});
+renderCourses();renderLessons();renderAssignments();renderProgress();
+</script></body></html>
