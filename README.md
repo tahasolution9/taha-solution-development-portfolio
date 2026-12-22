@@ -229,7 +229,9 @@ with the full MP4 available on request and in the Guru portfolio.
   English to Urdu Translation · PDF Editing & Document Formatting ·
   Professional Resume Writing · Pitch Deck & Presentation Design
 - **Marketing & Video:** Facebook, Instagram & TikTok Ad Creative +
-  Campaign Plan · E-commerce Product Video (18-second vertical film) ·
+  Campaign Plan · E-commerce Product Videos (3 vertical films:
+  sneaker and perfume presenter films, playable on the site, plus an
+  18-second animated film) ·
   Small-Animal Veterinary Research Report
 
 ## Repository structure

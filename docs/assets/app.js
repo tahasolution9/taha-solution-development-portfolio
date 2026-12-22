@@ -284,11 +284,41 @@
     "Modern UI/UX Design": "ui-ux-design",
     "Figma UI/UX Design & Prototyping": "ui-ux-design",
     "Modern Minimalist Logo Design": "logo-graphic-design",
-    "Creative Graphic Designer | Logos, Brand": "logo-graphic-design"
+    "Creative Graphic Designer | Logos, Brand": "logo-graphic-design",
+    "Python Development": "python-development",
+    "Web Developer | Modern & Responsive": "web-developer-responsive",
+    "Website Speed Optimization": "website-speed-optimization",
+    "Background Removal & Image Editing": "background-removal-image-editing",
+    "Business Banner Design and Magazine Ad": "business-banner-magazine-ad",
+    "Social Media Post Design": "social-media-design",
+    "Instagram Post Design": "social-media-design",
+    "Facebook Post Design": "social-media-design",
+    "YouTube Thumbnail Design": "youtube-thumbnail-design",
+    "Business Card Design": "business-card-design",
+    "Flyer Design": "flyer-design",
+    "Professional Brochure Design": "brochure-company-profile",
+    "Company Profile Design": "brochure-company-profile",
+    "Professional Packaging Design": "packaging-label-design",
+    "Product Label Design": "packaging-label-design",
+    "Book Cover Design": "book-cover-design",
+    "Professional 3D Modeling, Product Design": "3d-modeling-product-design",
+    "AI Video Creation | Professional AI Ads": "ai-video-creation",
+    "Professional Video Editing": "video-editing",
+    "E-commerce Product Video Creation": "ecommerce-product-video",
+    "Professional Wedding Video Editing": "wedding-video-editing",
+    "2D & 3D Animation for Explainer Videos": "animation-explainer-videos",
+    "SEO Article, Blog Posts & Blog Customize": "seo-article-writing",
+    "Language Translation": "language-translation",
+    "PDF Editing & Document Management": "pdf-editing",
+    "Professional Resume Writing": "resume-writing",
+    "Professional PowerPoint Presentation": "powerpoint-presentation",
+    "Digital Marketing Expert Facebook|TikTok": "digital-marketing",
+    "Lead Generation & Data Scraping Expert": "lead-generation-data-scraping",
+    "R&D of Small Animal Veterinarians": "veterinary-research-support"
   };
 
   /* Creative Work gallery categories, keyed by exact service title.
-     These 13 services link to their gallery category as proof of work. */
+     These 14 services link to their gallery category as proof of work. */
   var CREATIVE_LINKS = {
     "Background Removal & Image Editing": "background-removal-image-editing",
     "Business Banner Design and Magazine Ad": "business-banner-magazine-ad",
@@ -302,7 +332,8 @@
     "Professional PowerPoint Presentation": "professional-powerpoint-presentation",
     "Digital Marketing Expert Facebook|TikTok": "digital-marketing-facebook-tiktok",
     "E-commerce Product Video Creation": "ecommerce-product-video-creation",
-    "R&D of Small Animal Veterinarians": "rd-small-animal-veterinarians"
+    "R&D of Small Animal Veterinarians": "rd-small-animal-veterinarians",
+    "QA / Software Testing": "qa-software-testing"
   };
 
   function esc(s) {
