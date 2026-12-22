@@ -357,6 +357,10 @@
   var clearEl = document.getElementById("service-clear");
 
   var state = { room: "all", query: "" };
+  try {
+    var roomParam = new URLSearchParams(window.location.search).get("room");
+    if (roomParam && CATEGORIES.some(function (c) { return c[0] === roomParam; })) state.room = roomParam;
+  } catch (e) { /* older browser: default to all rooms */ }
 
   function counts() {
     var c = { all: SERVICES.length };
