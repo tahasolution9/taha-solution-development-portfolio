@@ -553,4 +553,11 @@
     var emBtn = document.getElementById("quote-email");
     if (emBtn) emBtn.addEventListener("click", function () { sendEnquiry("email"); });
   }
+  /* Service Array nodes filter the catalogue below */
+  document.addEventListener("click", function (e) {
+    var node = e.target.closest ? e.target.closest("[data-room-link]") : null;
+    if (!node) return;
+    var tab = document.getElementById("tab-" + node.getAttribute("data-room-link"));
+    if (tab) tab.click();
+  });
 })();
