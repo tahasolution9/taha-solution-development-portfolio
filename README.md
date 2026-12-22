@@ -210,6 +210,28 @@ live sample demos above where one exists.
 - **QA Testing (1):** QA / Software Testing (functional & regression
   testing, cross-device checks on Windows, Android, iPhone and Mac)
 
+## Creative Work gallery
+
+`docs/creative-work.html` is a gallery of design, writing and marketing
+work — 13 categories, each opening a detail view with the finished pieces
+at full size and a deliverables list. Filter tabs split the gallery into
+Design (5), Writing & Documents (5) and Marketing & Video (3), and the
+matching Studio Rooms service cards link straight to their category
+(`creative-work.html#<slug>`). Images are optimised WebP data URIs in
+`docs/assets/creative-data.js`, so the site stays fully static and
+text-only; the product-video category shows an animated key-frame preview,
+with the full MP4 available on request and in the Guru portfolio.
+
+- **Design:** Background Removal & Product Image Editing ·
+  Business Banner & Magazine Ad Design · YouTube Thumbnail Design ·
+  Business Card Design (front & back) · Flyer Design
+- **Writing & Documents:** SEO Article Writing with Meta & Keyword Sheet ·
+  English to Urdu Translation · PDF Editing & Document Formatting ·
+  Professional Resume Writing · Pitch Deck & Presentation Design
+- **Marketing & Video:** Facebook, Instagram & TikTok Ad Creative +
+  Campaign Plan · E-commerce Product Video (18-second vertical film) ·
+  Small-Animal Veterinary Research Report
+
 ## Repository structure
 
 ```
@@ -218,11 +240,14 @@ docs/                    Portfolio website (GitHub Pages root)
                          about, process, insights teaser, FAQ, quote form
   about.html             Personal introduction — Tanseer Nasir, Founder & CEO of Taha Solutions
   insights.html          Original articles (QA, speed, choosing a stack)
+  creative-work.html     Creative Work gallery — 13 design/writing/marketing
+                         categories with full pieces in a detail view
   services/              Individual service pages (PHP, Laravel, Django,
                          Full Stack, WordPress, Shopify, Webflow, QA,
                          UI/UX, Logo & Graphic Design)
   sitemap.xml, robots.txt
-  assets/                Styles + mode-switch / rooms / form logic
+  assets/                Styles + mode-switch / rooms / form logic +
+                         creative-data.js (gallery images as WebP data URIs)
   demos/                 Interactive demo for each sample project
 projects/                Backend code for each sample project
   mediqueue-php/         PHP: PDO, services, front controller

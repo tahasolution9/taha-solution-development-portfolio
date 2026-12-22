@@ -287,6 +287,24 @@
     "Creative Graphic Designer | Logos, Brand": "logo-graphic-design"
   };
 
+  /* Creative Work gallery categories, keyed by exact service title.
+     These 13 services link to their gallery category as proof of work. */
+  var CREATIVE_LINKS = {
+    "Background Removal & Image Editing": "background-removal-image-editing",
+    "Business Banner Design and Magazine Ad": "business-banner-magazine-ad",
+    "YouTube Thumbnail Design": "youtube-thumbnail-design",
+    "Business Card Design": "business-card-design",
+    "Flyer Design": "flyer-design",
+    "SEO Article, Blog Posts & Blog Customize": "seo-article-blog-posts",
+    "Language Translation": "language-translation",
+    "PDF Editing & Document Management": "pdf-editing-document-management",
+    "Professional Resume Writing": "professional-resume-writing",
+    "Professional PowerPoint Presentation": "professional-powerpoint-presentation",
+    "Digital Marketing Expert Facebook|TikTok": "digital-marketing-facebook-tiktok",
+    "E-commerce Product Video Creation": "ecommerce-product-video-creation",
+    "R&D of Small Animal Veterinarians": "rd-small-animal-veterinarians"
+  };
+
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
@@ -338,7 +356,8 @@
     var detailId = "svc-detail-" + i;
     var tags = s[5].map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("");
     var deliver = s[6].split(" · ").map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("");
-    var proof = s[7] ? '<a class="svc-proof" href="' + esc(s[7][0]) + '">' + esc(s[7][1]) + " →</a>" : "";
+    var proof = s[7] ? '<a class="svc-proof" href="' + esc(s[7][0]) + '">' + esc(s[7][1]) + " →</a>"
+      : (CREATIVE_LINKS[s[2]] ? '<a class="svc-proof" href="creative-work.html#' + CREATIVE_LINKS[s[2]] + '">See creative work →</a>' : "");
     var page = SERVICE_PAGES[s[2]] ? '<a class="svc-proof" href="services/' + SERVICE_PAGES[s[2]] + '.html">Service page →</a>' : "";
     return '<article class="service" data-room="' + s[0] + '">' +
       '<div class="svc-top"><span class="svc-icon">' + icon(s[1]) + "</span>" +
