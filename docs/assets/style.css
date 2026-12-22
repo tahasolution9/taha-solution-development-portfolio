@@ -641,3 +641,7 @@ body[data-mode="workshop"] .price-pkg li{font-family:ui-monospace,Consolas,monos
 .article ul,.article ol{margin:0 0 1rem 1.2rem;color:var(--muted);line-height:1.65}
 .article li{margin-bottom:.35rem}
 @media(max-width:560px){.price-pkg h4{flex-direction:column;gap:.15rem}}
+
+/* nav with Home + Pricing */
+.topnav{gap:.85rem;font-size:.92rem}
+.topnav a{white-space:nowrap}
