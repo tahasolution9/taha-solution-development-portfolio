@@ -665,7 +665,7 @@
   if (!reduced && "IntersectionObserver" in window) {
     var targets = document.querySelectorAll(
       ".section-head,.project-card,.info-card,.service,.array-node,.stack-group," +
-      ".process li,.faq-item,.cw-card,.cw-teaser-card,.stat-strip,.trust-strip,.final-cta,.quote-form"
+      ".process li,.faq-item,.cw-card,.cw-teaser-card,.stat-strip,.final-cta,.quote-form"
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -717,7 +717,7 @@
   try { dismissed = sessionStorage.getItem("ts-mobile-cta-dismissed") === "1"; } catch (e) {}
   if (!dismissed && !document.querySelector(".mobile-cta")) {
     var inSub = /\/services\//.test(window.location.pathname);
-    var quoteHref = inSub ? "../index.html#contact" : "index.html#contact";
+    var quoteHref = inSub ? "../contact.html" : "contact.html";
     var bar = document.createElement("div");
     bar.className = "mobile-cta";
     bar.setAttribute("role", "region");
