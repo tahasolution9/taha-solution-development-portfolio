@@ -735,3 +735,7 @@
     });
   }
 })();
+
+/* Service orbit detail label */
+(function(){var d=document.getElementById("orbit-detail");if(!d)return;var nodes=document.querySelectorAll(".orbit-node");function show(n){nodes.forEach(function(x){x.classList.toggle("active",x===n)});d.textContent=n.getAttribute("data-name");}
+nodes.forEach(function(n){n.addEventListener("mouseenter",function(){show(n)});n.addEventListener("focus",function(){show(n)});n.addEventListener("click",function(){show(n)});});})();

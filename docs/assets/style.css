@@ -969,3 +969,34 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
 @media(max-width:480px){.ahp-chip{offset-path:circle(128px at 50% 50%)}}
 @media (prefers-reduced-motion:reduce){.ahp-chip{animation:none}}
 }
+
+/* Euro-style service orbit (original TS version) */
+.about-hero-panel{background:transparent;border:none;box-shadow:none;padding:0}
+.orbit2{--r:150px;position:relative;width:min(380px,88vw);aspect-ratio:1;margin:0 auto}
+.orbit-ring{position:absolute;inset:0;animation:orbit-spin 70s linear infinite}
+.orbit-svg{position:absolute;inset:0;width:100%;height:100%}
+.orbit-dash{fill:none;stroke:rgba(32,197,216,.35);stroke-dasharray:3 7}
+.orbit-dash2{fill:none;stroke:rgba(248,250,252,.10)}
+.spoke{stroke:rgba(248,250,252,.16);stroke-width:1;transition:stroke .25s,stroke-width .25s}
+.orbit-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:128px;height:128px;border-radius:50%;background:radial-gradient(circle at 50% 35%,#173a63,#0B1220 72%);border:1px solid rgba(32,197,216,.55);display:grid;place-items:center;z-index:3;box-shadow:0 0 44px rgba(32,197,216,.18)}
+.orbit-core .ahp-emblem{width:82px;height:82px;object-fit:contain;border-radius:50%;filter:saturate(.45) brightness(.95);opacity:.9}
+.orbit-core span{position:absolute;bottom:14px;font-size:.55rem;letter-spacing:.32em;color:#20C5D8;font-weight:800}
+.orbit-node{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;border:1px solid rgba(32,197,216,.4);background:#101b2e;color:#C7D2E0;cursor:pointer;z-index:4;transform:rotate(var(--a)) translateY(calc(var(--r) * -1)) rotate(calc(var(--a) * -1));transition:background .25s,color .25s,box-shadow .25s;padding:0}
+.orbit-node-in{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;height:100%;animation:orbit-counter 70s linear infinite;position:relative}
+.orbit-node svg{width:21px;height:21px}
+.orbit-short{font-size:.58rem;font-weight:900;letter-spacing:.04em;line-height:1}
+.orbit-num{position:absolute;bottom:-17px;font-size:.58rem;color:rgba(199,210,224,.65);font-family:ui-monospace,monospace}
+.orbit-node:hover,.orbit-node:focus-visible,.orbit-node.active{background:#20C5D8;color:#06202b;box-shadow:0 0 28px rgba(32,197,216,.65);outline:none}
+.orbit2:hover .orbit-ring,.orbit2:hover .orbit-node-in,.orbit2:focus-within .orbit-ring,.orbit2:focus-within .orbit-node-in{animation-play-state:paused}
+.orbit2:has(.n1:hover) .s1,.orbit2:has(.n1.active) .s1{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n2:hover) .s2,.orbit2:has(.n2.active) .s2{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n3:hover) .s3,.orbit2:has(.n3.active) .s3{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n4:hover) .s4,.orbit2:has(.n4.active) .s4{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n5:hover) .s5,.orbit2:has(.n5.active) .s5{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n6:hover) .s6,.orbit2:has(.n6.active) .s6{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n7:hover) .s7,.orbit2:has(.n7.active) .s7{stroke:#20C5D8;stroke-width:2.5}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+@keyframes orbit-counter{to{transform:rotate(-360deg)}}
+.orbit-detail{text-align:center;color:#20C5D8;font-weight:800;font-size:.9rem;margin:.9rem 0 .4rem;min-height:1.3em}
+@media(max-width:480px){.orbit2{--r:118px}.orbit-node{width:50px;height:50px;margin:-25px}.orbit-core{width:104px;height:104px}.orbit-core .ahp-emblem{width:66px;height:66px}}
+@media (prefers-reduced-motion:reduce){.orbit-ring,.orbit-node-in{animation:none}}
