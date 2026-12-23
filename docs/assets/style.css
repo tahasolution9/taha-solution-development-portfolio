@@ -302,7 +302,7 @@ body[data-mode="lounge"] .intro-hero h1{font-family:Georgia,serif}
 
 /* ---- Business About page ---- */
 .about-hero{margin:clamp(.8rem,2vw,1.6rem);border-radius:calc(var(--radius)*1.4);background:linear-gradient(120deg,#0B1220 0%,#111C2E 55%,#173a63 100%);color:#F8FAFC;padding:clamp(2.5rem,6vw,4.5rem) clamp(1.4rem,5vw,4rem);border:1px solid #22334d;position:relative;overflow:hidden}
-.about-hero::after{content:"TAHA SOLUTIONS";position:absolute;right:-.5rem;bottom:-1.2rem;font-weight:900;font-size:clamp(3rem,8vw,6.5rem);letter-spacing:.04em;color:#ffffff10;white-space:nowrap}
+.about-hero::after{content:"";position:absolute;right:-.5rem;bottom:-1.2rem;font-weight:900;font-size:clamp(3rem,8vw,6.5rem);letter-spacing:.04em;color:#ffffff10;white-space:nowrap}
 .about-hero-inner{position:relative;z-index:1;max-width:820px}
 .about-hero h1{font-size:3.8rem;line-height:1.08}
 .about-hero h1 em{color:#20C5D8}
@@ -912,3 +912,23 @@ body[data-mode="lounge"] .premium-cta h2{font-family:Georgia,serif}
 .premium-cta .btn.ghost{color:#F8FAFC;border-color:rgba(32,197,216,.7);background:rgba(11,18,32,.35)}
 body[data-mode="workshop"] .premium-cta{border-radius:8px}
 @media(max-width:820px){.premium-cta{text-align:center}.premium-cta-emblem{position:static;transform:none;display:block;width:150px;margin:0 auto 1.4rem}.premium-cta-inner{max-width:100%}.premium-cta p{margin:0 auto}.premium-cta-actions{justify-content:center}}@media(max-width:640px){.premium-cta-actions .btn{width:100%;justify-content:center}}
+
+/* About hero panel (no photo) */
+.about-hero-panel{position:relative;margin:0;background:radial-gradient(420px 320px at 50% 38%,rgba(32,197,216,.20),transparent 65%),linear-gradient(160deg,rgba(57,120,255,.22),rgba(11,18,32,.72));border:1px solid rgba(32,197,216,.45);border-radius:24px;padding:1.6rem 1rem 1.2rem;box-shadow:0 24px 60px rgba(0,0,0,.35),0 0 44px rgba(32,197,216,.14)}
+.ahp-orbit{position:relative;min-height:340px;display:grid;place-items:center}
+.ahp-orbit::before,.ahp-orbit::after{content:"";position:absolute;border:1px dashed rgba(32,197,216,.35);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.ahp-orbit::before{width:250px;height:250px}
+.ahp-orbit::after{width:330px;height:330px;border-color:rgba(57,120,255,.30)}
+.ahp-emblem{width:150px;height:150px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 0 26px rgba(57,120,255,.55));position:relative;z-index:2}
+.ahp-chip{position:absolute;z-index:3;border:1px solid rgba(32,197,216,.5);color:#E6F8FB;border-radius:999px;padding:.38rem .8rem;font-size:.82rem;font-weight:800;background:rgba(11,18,32,.85);white-space:nowrap}
+.ahp-chip.c1{top:2%;left:50%;transform:translateX(-50%)}
+.ahp-chip.c2{top:16%;right:0}
+.ahp-chip.c3{top:44%;right:-2%}
+.ahp-chip.c4{bottom:12%;right:2%}
+.ahp-chip.c5{bottom:0;left:50%;transform:translateX(-50%)}
+.ahp-chip.c6{bottom:12%;left:0}
+.ahp-chip.c7{top:30%;left:-2%}
+body[data-mode="workshop"] .about-hero-panel{border-radius:8px}
+body[data-mode="workshop"] .ahp-chip{border-radius:4px;font-family:ui-monospace,monospace}
+@media(max-width:900px){.about-hero-panel{max-width:520px;width:100%;margin:0 auto}}
+@media(max-width:480px){.ahp-orbit{min-height:300px}.ahp-orbit::after{width:270px;height:270px}.ahp-chip{font-size:.72rem;padding:.3rem .6rem}.ahp-emblem{width:120px;height:120px}}
