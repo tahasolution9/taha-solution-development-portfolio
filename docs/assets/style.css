@@ -942,3 +942,30 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
 .header-logo{gap:.55rem;flex-shrink:0}
 @media(max-width:1180px){.brand-wordmark{font-size:1rem}}
 @media(max-width:480px){.brand-wordmark{font-size:.92rem}}
+
+/* About banner refinements: borderless blended orbit */
+.about-hero-panel{background:transparent;border:none;box-shadow:none}
+.ahp-emblem{filter:saturate(.45) brightness(.92) drop-shadow(0 0 18px rgba(57,120,255,.35));opacity:.88}
+.ahp-orbit::before{animation:ahp-spin 46s linear infinite}
+.ahp-orbit::after{animation:ahp-spin-rev 64s linear infinite}
+@keyframes ahp-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes ahp-spin-rev{to{transform:translate(-50%,-50%) rotate(-360deg)}}
+.ahp-chip{animation:ahp-float 7s ease-in-out infinite}
+.ahp-chip.c2,.ahp-chip.c5{animation-delay:-2s}
+.ahp-chip.c3,.ahp-chip.c6{animation-delay:-4s}
+.ahp-chip.c4,.ahp-chip.c7{animation-delay:-1s}
+@keyframes ahp-float{0%,100%{margin-top:0}50%{margin-top:-8px}}
+@media (prefers-reduced-motion:reduce){.ahp-orbit::before,.ahp-orbit::after,.ahp-chip{animation:none}}
+@supports (offset-path: circle(1px)){
+.ahp-chip{top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);offset-path:circle(158px at 50% 50%);offset-rotate:0deg;animation:ahp-orbit-move 42s linear infinite}
+.ahp-chip.c1{offset-distance:0%;animation-delay:0s}
+.ahp-chip.c2{animation-delay:-6s}
+.ahp-chip.c3{animation-delay:-12s}
+.ahp-chip.c4{animation-delay:-18s}
+.ahp-chip.c5{animation-delay:-24s}
+.ahp-chip.c6{animation-delay:-30s}
+.ahp-chip.c7{animation-delay:-36s}
+@keyframes ahp-orbit-move{from{offset-distance:0%}to{offset-distance:100%}}
+@media(max-width:480px){.ahp-chip{offset-path:circle(128px at 50% 50%)}}
+@media (prefers-reduced-motion:reduce){.ahp-chip{animation:none}}
+}
