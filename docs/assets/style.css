@@ -258,9 +258,10 @@ body[data-mode="workshop"] .field-error{color:#ff8a80}
 .article:first-child{border-top:0;padding-top:0}
 @media (max-width:1100px){.card-grid{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr}.site-footer{grid-template-columns:1fr}.footer-meta{text-align:left}.footer-nav{justify-content:flex-start}}
 @media (max-width:860px){.card-grid,.form-grid{grid-template-columns:1fr}.topnav{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:.3rem}.topnav a{white-space:nowrap}.case-features{columns:1}.hero-visual .hero-doors{min-height:200px}}
-.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;max-width:900px;margin-bottom:1.4rem}
+.contact-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem;max-width:1100px;margin-bottom:1.4rem}
 .contact-card{text-decoration:none}
 .contact-card p{word-break:break-word}
+@media (max-width:1100px){.contact-cards{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){.contact-cards{grid-template-columns:1fr}}
 .brand-name small{white-space:nowrap}
 .door-switch{flex:0 0 auto}
