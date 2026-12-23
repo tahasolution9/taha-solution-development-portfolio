@@ -654,3 +654,84 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
   window.addEventListener('resize',function(){if(window.innerWidth>860) close();});
 })();
+
+/* Premium polish 2026-12-23: reveal-on-scroll, back-to-top, mobile CTA bar.
+   Self-contained; respects prefers-reduced-motion; no markup changes needed. */
+(function () {
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Reveal on scroll */
+  if (!reduced && "IntersectionObserver" in window) {
+    var targets = document.querySelectorAll(
+      ".section-head,.project-card,.info-card,.service,.array-node,.stack-group," +
+      ".process li,.faq-item,.cw-card,.cw-teaser-card,.stat-strip,.trust-strip,.final-cta,.quote-form"
+    );
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("is-visible"); io.unobserve(en.target);
+          /* clear stagger delay so hover transitions stay instant */
+          setTimeout(function () { en.target.style.transitionDelay = ""; }, 900);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    Array.prototype.forEach.call(targets, function (el, i) {
+      el.classList.add("reveal");
+      el.style.transitionDelay = Math.min((i % 4) * 70, 210) + "ms";
+      io.observe(el);
+    });
+    /* Safety: never leave content hidden if observer stalls */
+    setTimeout(function () {
+      document.querySelectorAll(".reveal:not(.is-visible)").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight) el.classList.add("is-visible");
+      });
+    }, 2500);
+  }
+
+  /* Back to top */
+  var topBtn = document.createElement("button");
+  topBtn.type = "button";
+  topBtn.className = "back-to-top";
+  topBtn.textContent = "↑";
+  topBtn.setAttribute("aria-label", "Back to top");
+  document.body.appendChild(topBtn);
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      topBtn.classList.toggle("show", window.scrollY > 600);
+      ticking = false;
+    });
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  topBtn.addEventListener("click", function () {
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+  });
+
+  /* Sticky mobile CTA bar (WhatsApp + Get a Quote, dismissible per session) */
+  var dismissed = false;
+  try { dismissed = sessionStorage.getItem("ts-mobile-cta-dismissed") === "1"; } catch (e) {}
+  if (!dismissed && !document.querySelector(".mobile-cta")) {
+    var inSub = /\/services\//.test(window.location.pathname);
+    var quoteHref = inSub ? "../index.html#contact" : "index.html#contact";
+    var bar = document.createElement("div");
+    bar.className = "mobile-cta";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Quick contact");
+    bar.innerHTML =
+      '<a class="mcta-wa" href="https://wa.me/923241016136" target="_blank" rel="noopener">WhatsApp</a>' +
+      '<a class="mcta-quote" href="' + quoteHref + '">Get a Quote</a>' +
+      '<button type="button" class="mcta-dismiss" aria-label="Dismiss quick contact bar">×</button>';
+    document.body.appendChild(bar);
+    document.body.classList.add("has-mobile-cta");
+    bar.querySelector(".mcta-dismiss").addEventListener("click", function () {
+      bar.remove();
+      document.body.classList.remove("has-mobile-cta");
+      try { sessionStorage.setItem("ts-mobile-cta-dismissed", "1"); } catch (e) {}
+    });
+  }
+})();
