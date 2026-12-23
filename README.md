@@ -12,7 +12,7 @@ The site follows the Taha Solutions Website Improvement Plan: a clear hero
 ("We Build Digital Solutions That Move Businesses Forward") with Get a Free
 Quote / Explore Our Work calls to action, full navigation (Home, Services,
 Industries, Portfolio, About, Process, Insights, FAQ, Contact), industries
-demonstrated by the sample builds, structured case studies, an About teaser plus a separate
+demonstrated by the concept builds, structured case studies, an About teaser plus a separate
 intro page (`docs/about.html`) for Tanseer Nasir, Founder & CEO of Taha Solutions, a
 Why-Choose section, a 5-stage process with client deliverables, FAQs, a
 quote-enquiry form (validates locally and generates a copy-ready summary —
@@ -20,7 +20,7 @@ no data is sent or stored), an Insights page with original articles, and
 individual pages for key services. The Taha Solutions logo is embedded as an
 optimised data URI so the site stays fully static.
 
-> **Every project in this repository is a fictional sample/concept build**
+> **Every project in this repository is a fictional concept/concept build**
 > created from scratch for this portfolio. No client work, client names,
 > testimonials or results are shown.
 
@@ -36,7 +36,7 @@ switch re-renders the whole experience for two audiences:
 
 Same projects, same builder — presented the way each visitor thinks.
 
-## Sample projects (10–18 working features each)
+## Concept projects (10–18 working features each)
 
 | Project | Stack | What it is | Features |
 |---|---|---|---|
@@ -57,7 +57,7 @@ Same projects, same builder — presented the way each visitor thinks.
 Each project has:
 
 - an **interactive front-end demo** in `docs/demos/<project>/` that runs in
-  the browser with sample data (search, filtering, forms with validation,
+  the browser with demo data (search, filtering, forms with validation,
   state saved to `localStorage` where relevant), and
 - **representative backend code** in `projects/<project>/` — routing, models,
   migrations/schema, validation, auth and business rules — written for code
@@ -112,7 +112,7 @@ Each project has:
 10. Order status simulation (staff-side advancement)
 
 ### ShopSphere — WordPress / WooCommerce (12 features)
-1. Product catalogue (14 sample products, categories, ratings)
+1. Product catalogue (14 demo products, categories, ratings)
 2. Live search
 3. Category + price filters and sorting
 4. Quick view with quantity and variant picker
@@ -188,7 +188,7 @@ the 41 services from Taha's Guru profile (snapshot 2026-12-22) plus QA
 testing (3 years of experience; not yet listed on Guru). Visitors can
 filter by room or search; Client Lounge shows plain-language benefits,
 Developer Workshop shows tools/stack, and development cards link to the
-live sample demos above where one exists.
+live concept demos above where one exists.
 
 - **Web Development (10):** PHP Website Design & Development · Laravel Web
   Development · Django Web Development · Full Stack Web Development ·
@@ -254,8 +254,8 @@ docs/                    Portfolio website (GitHub Pages root)
   sitemap.xml, robots.txt
   assets/                Styles + mode-switch / rooms / form logic +
                          creative-data.js (gallery images as WebP data URIs)
-  demos/                 Interactive demo for each sample project
-projects/                Backend code for each sample project
+  demos/                 Interactive demo for each concept project
+projects/                Backend code for each concept project
   mediqueue-php/         PHP: PDO, services, front controller
   fleetpulse-laravel/    Laravel: routes, controller, model, migration
   scholarpath-django/    Django: models, views, urls
@@ -274,7 +274,7 @@ Available for freelance projects via Guru — [Taha Solutions on Guru.com](https
 
 ## Industries page (standing rule)
 
-`docs/industries.html` lists every industry demonstrated by a sample build
+`docs/industries.html` lists every industry demonstrated by a concept build
 (currently 12; homepage shows 3 featured). **Update the Industries page as
 new demos are built daily** — add the new sector card with its demo link,
 keep the homepage at 3 featured, and only list industries backed by a real

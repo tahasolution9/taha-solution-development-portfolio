@@ -635,3 +635,22 @@
     });
   });
 })();
+
+/* Mobile hamburger: inject button, slide-down nav panel on all pages */
+(function(){
+  var bar=document.querySelector('.topbar'), nav=document.querySelector('.topnav');
+  if(!bar||!nav||bar.querySelector('.nav-toggle')) return;
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='nav-toggle'; btn.textContent='☰';
+  btn.setAttribute('aria-label','Open menu'); btn.setAttribute('aria-expanded','false');
+  if(!nav.id) nav.id='main-nav';
+  btn.setAttribute('aria-controls',nav.id);
+  var cta=bar.querySelector('.header-cta');
+  if(cta) bar.insertBefore(btn,cta); else bar.appendChild(btn);
+  function close(){bar.classList.remove('nav-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');btn.textContent='☰';}
+  btn.addEventListener('click',function(e){e.stopPropagation();var open=bar.classList.toggle('nav-open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close menu':'Open menu');btn.textContent=open?'×':'☰';});
+  nav.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')) close();});
+  document.addEventListener('click',function(e){if(!bar.contains(e.target)) close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});
+  window.addEventListener('resize',function(){if(window.innerWidth>860) close();});
+})();
