@@ -665,7 +665,7 @@
   if (!reduced && "IntersectionObserver" in window) {
     var targets = document.querySelectorAll(
       ".section-head,.project-card,.info-card,.service,.array-node,.stack-group," +
-      ".process li,.faq-item,.cw-card,.cw-teaser-card,.stat-strip,.final-cta,.quote-form"
+      ".process li,.faq-item,.cw-card,.cw-teaser-card,.stat-strip,.premium-cta,.quote-form"
     );
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
