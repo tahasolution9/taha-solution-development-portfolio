@@ -738,4 +738,4 @@
 
 /* Service orbit active node (spoke highlight is CSS :has) */
 (function(){var nodes=document.querySelectorAll(".orbit-node");if(!nodes.length)return;function show(n){nodes.forEach(function(x){x.classList.toggle("active",x===n)});}
-nodes.forEach(function(n){n.title=n.getAttribute("data-name")||"";n.addEventListener("mouseenter",function(){show(n)});n.addEventListener("focus",function(){show(n)});n.addEventListener("click",function(){show(n)});});})();
+var orb=document.getElementById("service-orbit");if(orb)orb.addEventListener("mouseleave",function(){nodes.forEach(function(x){x.classList.remove("active")})});nodes.forEach(function(n){n.addEventListener("mouseenter",function(){show(n)});n.addEventListener("focus",function(){show(n)});n.addEventListener("click",function(){show(n)});});})();
