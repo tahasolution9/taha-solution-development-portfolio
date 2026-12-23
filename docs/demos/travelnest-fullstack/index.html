@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TravelNest — Travel Booking (Full Stack Node / PostgreSQL Sample)</title>
+<link rel="stylesheet" href="../shared.css?v=20261222-6">
+<style>
+:root{--bg:#EEF4FC;--panel:#F8FAFC;--ink:#0B1220;--muted:#4B6076;--accent:#3978FF;--line:#D6E4F5;--cyan:#20C5D8;--navy:#0B1220}
+.thumb{height:110px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,var(--navy),var(--accent) 60%,var(--cyan));margin-bottom:.8rem}
+.price{font-size:1.15rem;font-weight:900;color:var(--ink)}
+.stars{color:#3978FF;font-weight:800}
+.rowline{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.card .actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.9rem}
+.side-note{margin-top:auto;padding:.8rem;font-size:.82rem;color:var(--muted);border-top:1px solid var(--line)}
+.side-note strong{color:var(--ink)}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(11,18,32,.62);z-index:60;padding:1rem;overflow:auto}
+.modal-bg.open{display:block}
+.modal{max-width:820px;margin:2rem auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:1.5rem;position:relative}
+.modal .close{position:absolute;top:.8rem;right:.8rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);width:2.2rem;height:2.2rem;border-radius:50%;font:inherit;font-weight:900;cursor:pointer;z-index:2}
+.line-item{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1rem;margin-bottom:.8rem}
+.totals p{display:flex;justify-content:space-between;gap:1rem;padding:.25rem 0}
+.totals .grand{font-size:1.2rem;font-weight:900;border-top:1px solid var(--line);margin-top:.5rem;padding-top:.7rem}
+.steps{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.2rem}
+.step{flex:1;min-width:120px;text-align:center;padding:.6rem;border-radius:12px;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);font-weight:800}
+.step.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step.done{border-color:var(--cyan);color:var(--ink)}
+.review{border-top:1px solid var(--line);padding:.8rem 0}
+.checklist{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.checklist li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem}
+.checklist b{color:var(--accent)}
+.range-wrap{display:flex;align-items:center;gap:.6rem;font-weight:700;color:var(--muted)}
+input[type=range]{accent-color:var(--accent);padding:0}
+.radio-card{display:flex;gap:.7rem;align-items:flex-start;border:1.5px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.8rem;background:var(--panel);cursor:pointer}
+.radio-card input{margin-top:.25rem}
+.radio-card small{color:var(--muted);font-weight:600}
+.err{color:#C0392B;font-size:.85rem;font-weight:700;display:block;margin-top:.25rem}
+.ok{color:#0E7C5B;font-size:.9rem;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{text-align:left;padding:.55rem .5rem;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+.pill{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.78rem;font-weight:800;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}
+.pill.green{background:#D9F2E6;color:#0E7C5B}.pill.red{background:#FBE3E0;color:#C0392B}.pill.amber{background:#FFF1D6;color:#8A5A00}
+#toasts{position:fixed;bottom:1rem;right:1rem;z-index:90;display:flex;flex-direction:column;gap:.5rem;max-width:min(92vw,360px)}
+.toast{background:var(--navy);color:#fff;border-left:5px solid var(--cyan);border-radius:12px;padding:.8rem 1rem;font-weight:700;box-shadow:0 10px 30px rgba(11,18,32,.35);animation:fade .25s}
+.toast.error{border-left-color:#E74C3C}
+.day-col{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1rem}
+.day-col h3{margin-bottom:.6rem}
+.act{display:flex;justify-content:space-between;gap:.6rem;align-items:center;border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem;margin-bottom:.5rem;background:var(--bg)}
+.act button{border:0;background:transparent;color:#C0392B;font-weight:900;cursor:pointer;font:inherit}
+label{display:flex;flex-direction:column;gap:.3rem;font-weight:700;color:var(--muted);font-size:.9rem}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+@media(max-width:760px){.checklist{grid-template-columns:1fr}.side-note{display:none}.row{grid-template-columns:1fr}}
+</style>
+</head><body>
+<header class="topbar">
+  <div class="logo">Travel<span>Nest</span><span class="sample-tag">SAMPLE · FULL STACK</span></div>
+  <a class="back" href="../../index.html#portfolio">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+  <nav class="sidebar" aria-label="TravelNest sections">
+    <button class="nav-btn active" data-view="explore">🧭 Explore</button>
+    <button class="nav-btn" data-view="wishlist">❤️ Wishlist <span id="wish-count"></span></button>
+    <button class="nav-btn" data-view="trips">🧳 My Trips <span id="trip-count"></span></button>
+    <button class="nav-btn" data-view="itinerary">🗓️ Itinerary Builder</button>
+    <button class="nav-btn" data-view="admin">📊 Admin Dashboard</button>
+    <button class="nav-btn" data-view="about">✨ 18 Features</button>
+    <div class="side-note"><strong>18 working features</strong><br>Search, filters, sort, hotels &amp; flights, detail modal, room/seat picker, date validation, price + taxes, coupons, wishlist, checkout, confirmation, my trips, refunds, itinerary, reviews, currency converter &amp; admin. Fictional sample data.</div>
+  </nav>
+  <main class="main">
+
+    <section class="view active" id="view-explore">
+      <h1>Where to next?</h1>
+      <p class="sub">A fictional full-stack travel booking sample (Node.js + PostgreSQL design). All hotels, airlines, prices and reviews are sample data. Try coupons <strong>TRAVEL10</strong> (10% off) and <strong>FREEBAG</strong> (free baggage) at booking.</p>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Search destination, hotel or airline…" aria-label="Search destinations">
+        <select id="type" aria-label="Filter by type">
+          <option value="">Hotels + Flights</option><option value="hotel">🏨 Hotels only</option><option value="flight">✈️ Flights only</option>
+        </select>
+        <select id="min-rating" aria-label="Minimum rating">
+          <option value="0">Any rating</option><option value="4">4.0★ &amp; up</option><option value="4.5">4.5★ &amp; up</option><option value="4.8">4.8★ &amp; up</option>
+        </select>
+        <select id="sort" aria-label="Sort listings">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="name">Name A–Z</option>
+        </select>
+        <span class="range-wrap"><label for="max-price" style="flex-direction:row">Max price</label>
+          <input type="range" id="max-price" min="50" max="600" step="10" value="600">
+          <span id="max-price-label">$600</span></span>
+        <select id="currency" aria-label="Display currency">
+          <option value="USD">💱 USD $</option><option value="PKR">PKR ₨</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option>
+        </select>
+      </div>
+      <div class="card" style="margin-bottom:1.2rem">
+        <h3>💱 Currency converter</h3>
+        <p style="margin-bottom:.7rem">Sample rates: 1 USD = 278 PKR · 0.92 EUR · 0.79 GBP. Changing the currency above re-prices every listing.</p>
+        <div class="toolbar" style="margin:0">
+          <input id="fx-amount" type="number" min="0" value="100" style="max-width:140px" aria-label="Amount to convert">
+          <select id="fx-from" aria-label="Convert from"><option>USD</option><option>PKR</option><option>EUR</option><option>GBP</option></select>
+          <span style="align-self:center;font-weight:900">→</span>
+          <select id="fx-to" aria-label="Convert to"><option>PKR</option><option>USD</option><option>EUR</option><option>GBP</option></select>
+          <strong id="fx-result" style="align-self:center;font-size:1.1rem"></strong>
+        </div>
+      </div>
+      <p class="sub" id="result-count" style="margin-bottom:.8rem"></p>
+      <div class="grid" id="listing-grid"></div>
+      <p class="empty" id="no-listings" hidden>No trips match your search and filters. Try widening the price range or clearing the search.</p>
+    </section>
+
+    <section class="view" id="view-wishlist">
+      <h1>Wishlist</h1><p class="sub">Saved stays and flights live in your browser (localStorage). Book them whenever you are ready.</p>
+      <div class="grid" id="wishlist-grid"></div>
+      <p class="empty" id="no-wishlist" hidden>Your wishlist is empty — tap ♡ Wishlist on any listing.</p>
+    </section>
+
+    <section class="view" id="view-trips">
+      <h1>My Trips</h1><p class="sub">Bookings you make in this demo are saved in your browser. Cancelling shows a refund calculation based on how far away check-in / departure is.</p>
+      <div id="trips-list"></div>
+      <p class="empty" id="no-trips" hidden>No trips yet — book a hotel or flight from Explore and it will appear here.</p>
+    </section>
+
+    <section class="view" id="view-itinerary">
+      <h1>Itinerary Builder</h1>
+      <p class="sub">Plan a 3-day trip: pick an activity, choose a day, and build your plan. Totals update live and your plan is saved in your browser.</p>
+      <div class="card" style="margin-bottom:1.2rem">
+        <h3>Add an activity</h3>
+        <div class="toolbar" style="margin:.7rem 0 0">
+          <select id="act-pick" aria-label="Choose activity" style="flex:1;min-width:220px"></select>
+          <select id="act-day" aria-label="Choose day"><option value="0">Day 1</option><option value="1">Day 2</option><option value="2">Day 3</option></select>
+          <input id="act-time" type="time" value="10:00" aria-label="Start time">
+          <button class="btn small" id="act-add" type="button">+ Add to plan</button>
+        </div>
+        <p class="err" id="act-err"></p>
+      </div>
+      <div class="grid" id="itinerary-grid"></div>
+      <div class="card totals" style="margin-top:1.2rem">
+        <p><span>Activities planned</span><strong id="itin-count">0</strong></p>
+        <p><span>Total activity time</span><strong id="itin-hours">0h</strong></p>
+        <p class="grand"><span>Estimated activity cost</span><span id="itin-cost">$0.00</span></p>
+        <button class="btn ghost small" id="itin-clear" type="button" style="margin-top:.8rem">Clear whole plan</button>
+      </div>
+    </section>
+
+    <section class="view" id="view-admin">
+      <h1>Admin Dashboard</h1><p class="sub">Operations overview. Figures combine fictional sample bookings with bookings you make in this demo. Approve or cancel pending bookings below.</p>
+      <div class="kpis">
+        <div class="kpi"><strong id="k-revenue">$0</strong><span>Confirmed revenue</span></div>
+        <div class="kpi"><strong id="k-bookings">0</strong><span>Total bookings</span></div>
+        <div class="kpi"><strong id="k-pending">0</strong><span>Pending approval</span></div>
+        <div class="kpi"><strong id="k-avg">$0</strong><span>Average booking value</span></div>
+      </div>
+      <div class="card" style="overflow-x:auto">
+        <h3 style="margin-bottom:.8rem">All bookings</h3>
+        <table>
+          <thead><tr><th>Reference</th><th>Guest</th><th>Listing</th><th>Dates</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody id="admin-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="view" id="view-about">
+      <h1>18 Working Features</h1>
+      <p class="sub">Every feature below works in this single-file demo with JavaScript state. The matching Node.js / Express + PostgreSQL backend design ships in <code>projects/travelnest-fullstack/</code> (server.js + schema.sql).</p>
+      <ul class="checklist">
+        <li><b>1.</b> Destination search</li>
+        <li><b>2.</b> Filters — type, price, rating</li>
+        <li><b>3.</b> Sorting — price, rating, name</li>
+        <li><b>4.</b> Hotel + flight cards (14 listings)</li>
+        <li><b>5.</b> Detail modal with amenities</li>
+        <li><b>6.</b> Room / seat-class selection</li>
+        <li><b>7.</b> Date &amp; guest picker with validation</li>
+        <li><b>8.</b> Price calculation with taxes &amp; fees</li>
+        <li><b>9.</b> Coupon codes TRAVEL10 &amp; FREEBAG</li>
+        <li><b>10.</b> Wishlist (saved in browser)</li>
+        <li><b>11.</b> Multi-step booking checkout</li>
+        <li><b>12.</b> Booking confirmation + reference</li>
+        <li><b>13.</b> My Trips list</li>
+        <li><b>14.</b> Cancellation with refund calculation</li>
+        <li><b>15.</b> Itinerary builder — activities &amp; day plan</li>
+        <li><b>16.</b> Reviews + add your own review</li>
+        <li><b>17.</b> Currency converter USD/PKR/EUR/GBP</li>
+        <li><b>18.</b> Admin dashboard — stats, bookings, approve/cancel</li>
+      </ul>
+      <p class="sub" style="margin-top:1.2rem">Plus toast notifications throughout. Fictional sample — no real bookings, payments or data leave your browser.</p>
+    </section>
+  </main>
+</div>
+
+<!-- Detail / booking modal -->
+<div class="modal-bg" id="detail-bg" role="dialog" aria-modal="true" aria-labelledby="d-title">
+  <div class="modal">
+    <button class="close" type="button" onclick="closeModal('detail-bg')" aria-label="Close">✕</button>
+    <div class="thumb" id="d-thumb">🏨</div>
+    <div class="rowline"><h2 id="d-title"></h2><span class="badge" id="d-badge"></span></div>
+    <p class="stars" id="d-stars" style="margin:.3rem 0"></p>
+    <p id="d-desc" style="color:var(--muted)"></p>
+    <p id="d-amenities" style="margin:.7rem 0"></p>
+
+    <h3 style="margin:1.1rem 0 .6rem" id="d-option-label">Choose your room</h3>
+    <div id="d-options"></div>
+
+    <div class="row">
+      <label><span id="d-checkin-label">Check-in date</span><input type="date" id="d-checkin"><span class="err" id="e-checkin"></span></label>
+      <label id="d-checkout-wrap"><span>Check-out date</span><input type="date" id="d-checkout"><span class="err" id="e-checkout"></span></label>
+    </div>
+    <div class="row">
+      <label>Guests / passengers<input type="number" id="d-guests" min="1" max="6" value="2"><span class="err" id="e-guests"></span></label>
+      <label>Coupon code (TRAVEL10 / FREEBAG)
+        <span style="display:flex;gap:.5rem"><input id="d-coupon" placeholder="Coupon code" style="flex:1;text-transform:uppercase">
+        <button class="btn ghost small" type="button" id="d-coupon-btn">Apply</button></span>
+        <span class="err" id="e-coupon"></span><span class="ok" id="ok-coupon"></span></label>
+    </div>
+
+    <div class="card totals" id="d-totals" style="margin:1rem 0"></div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="btn" type="button" id="d-book">Book now →</button>
+      <button class="btn ghost" type="button" id="d-wish">♡ Wishlist</button>
+    </div>
+
+    <h3 style="margin:1.6rem 0 .4rem">Guest reviews</h3>
+    <div id="d-reviews"></div>
+    <form id="review-form" class="card" style="margin-top:1rem" novalidate>
+      <h3 style="margin-bottom:.7rem">Add your review</h3>
+      <div class="row">
+        <label>Your name<input id="r-name" placeholder="e.g. Alex Sample"><span class="err" id="e-rname"></span></label>
+        <label>Rating<select id="r-rating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></label>
+      </div>
+      <label style="margin-bottom:1rem">Your review<textarea id="r-text" rows="3" placeholder="What did you think of this stay / flight?"></textarea><span class="err" id="e-rtext"></span></label>
+      <button class="btn small" type="submit">Post review</button>
+    </form>
+  </div>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal-bg" id="checkout-bg" role="dialog" aria-modal="true" aria-labelledby="co-title">
+  <div class="modal">
+    <button class="close" type="button" onclick="closeModal('checkout-bg')" aria-label="Close">✕</button>
+    <h2 id="co-title">Complete your booking</h2>
+    <p class="sub">Demo checkout only — no real payment is taken and nothing is sent anywhere. Do not enter real card details.</p>
+    <div class="steps" aria-label="Checkout steps">
+      <div class="step active" id="co-tab-1">1 · Traveller details</div>
+      <div class="step" id="co-tab-2">2 · Payment method</div>
+      <div class="step" id="co-tab-3">3 · Review &amp; confirm</div>
+    </div>
+
+    <form id="co-step-1" novalidate>
+      <div class="row">
+        <label>Full name<input id="co-name" autocomplete="name" placeholder="e.g. Alex Sample"><span class="err" id="e-coname"></span></label>
+        <label>Email<input id="co-email" type="email" autocomplete="email" placeholder="you@example.com"><span class="err" id="e-coemail"></span></label>
+      </div>
+      <div class="row">
+        <label>Phone<input id="co-phone" autocomplete="tel" placeholder="+92 3xx xxxxxxx"><span class="err" id="e-cophone"></span></label>
+        <label>Special requests (optional)<input id="co-notes" placeholder="Early check-in, window seat…"></label>
+      </div>
+      <button class="btn" type="submit">Continue to payment →</button>
+    </form>
+
+    <form id="co-step-2" novalidate hidden>
+      <label class="radio-card"><input type="radio" name="pay" value="Card (demo)" checked>
+        <span>💳 Card <small>— demo fields only. Use a test number such as 4242 4242 4242 4242, never a real card.</small></span></label>
+      <div id="card-fields">
+        <div class="row">
+          <label>Test card number<input id="card-num" inputmode="numeric" placeholder="4242 4242 4242 4242"><span class="err" id="e-cardnum"></span></label>
+          <label>Expiry (MM/YY)<input id="card-exp" placeholder="12/28"><span class="err" id="e-cardexp"></span></label>
+        </div>
+        <label style="margin-bottom:1rem;max-width:180px">CVC<input id="card-cvc" inputmode="numeric" placeholder="123"><span class="err" id="e-cardcvc"></span></label>
+      </div>
+      <label class="radio-card"><input type="radio" name="pay" value="Pay at property / airport">
+        <span>🏨 Pay later <small>— pay at the hotel desk or airport counter (sample option).</small></span></label>
+      <label class="radio-card"><input type="radio" name="pay" value="Bank transfer">
+        <span>🏦 Bank transfer <small>— instructions would be emailed in a live system.</small></span></label>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem">
+        <button class="btn ghost" type="button" onclick="goStep(1)">← Back</button>
+        <button class="btn" type="submit">Review booking →</button>
+      </div>
+    </form>
+
+    <div id="co-step-3" hidden>
+      <h3 style="margin-bottom:.8rem">Review your booking</h3>
+      <div id="co-review"></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.2rem">
+        <button class="btn ghost" type="button" onclick="goStep(2)">← Back</button>
+        <button class="btn" type="button" id="co-confirm">Confirm booking ✓</button>
+      </div>
+    </div>
+
+    <div id="co-done" hidden style="text-align:center;padding:1.5rem 0">
+      <div style="font-size:3rem">🎉</div>
+      <h2>Booking confirmed!</h2>
+      <p class="sub" id="co-done-text" style="margin:.6rem 0 1.2rem"></p>
+      <div style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn" type="button" onclick="closeModal('checkout-bg');show('trips')">View in My Trips</button>
+        <button class="btn ghost" type="button" onclick="closeModal('checkout-bg');show('explore')">Keep exploring</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cancel / refund modal -->
+<div class="modal-bg" id="cancel-bg" role="dialog" aria-modal="true" aria-labelledby="cx-title">
+  <div class="modal" style="max-width:560px">
+    <button class="close" type="button" onclick="closeModal('cancel-bg')" aria-label="Close">✕</button>
+    <h2 id="cx-title">Cancel this booking?</h2>
+    <div id="cx-body" style="margin:1rem 0"></div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="btn" type="button" id="cx-confirm" style="background:#C0392B;border-color:#C0392B">Yes, cancel &amp; refund</button>
+      <button class="btn ghost" type="button" onclick="closeModal('cancel-bg')">Keep my booking</button>
+    </div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ============ Data (fictional sample) ============ */
+const LISTINGS=[
+ {id:"h1",type:"hotel",icon:"🏝️",name:"Azure Bay Resort & Spa",place:"Maldives · North Malé Atoll",price:420,rating:4.9,reviews:1284,tag:"Beachfront",desc:"Overwater villas, a private lagoon and sunset dining. Sample resort invented for this demo.",amenities:["🏖️ Private beach","🏊 Infinity pool","🍳 Breakfast included","📶 Free Wi-Fi","🧖 Spa"],options:[{name:"Deluxe King Room",mult:1,cap:2,note:"Garden view · 42 m²"},{name:"Overwater Villa",mult:1.8,cap:3,note:"Lagoon deck · glass floor"},{name:"Family Suite",mult:2.4,cap:5,note:"2 bedrooms · lounge"}]},
+ {id:"h2",type:"hotel",icon:"🏨",name:"The Grand Crescent Hotel",place:"Lahore, Pakistan · Gulberg",price:95,rating:4.7,reviews:862,tag:"City favourite",desc:"A sample five-star city hotel near shopping and food streets, with rooftop dining.",amenities:["🍽️ Rooftop restaurant","🏋️ Gym","📶 Free Wi-Fi","🚗 Free parking","☕ Café"],options:[{name:"Standard Room",mult:1,cap:2,note:"City view · 30 m²"},{name:"Executive Room",mult:1.5,cap:2,note:"Lounge access · late checkout"},{name:"Presidential Suite",mult:3.2,cap:4,note:"Terrace · butler service"}]},
+ {id:"h3",type:"hotel",icon:"🏔️",name:"Pinecrest Mountain Lodge",place:"Hunza Valley, Pakistan",price:68,rating:4.8,reviews:431,tag:"Mountain view",desc:"Wooden lodge facing snow peaks, bonfire nights and guided valley walks. Fictional property.",amenities:["🔥 Bonfire deck","🥾 Guided hikes","🍳 Breakfast included","📶 Wi-Fi in lounge"],options:[{name:"Cozy Double",mult:1,cap:2,note:"Valley view"},{name:"Family Cabin",mult:1.7,cap:5,note:"Fireplace · kitchenette"}]},
+ {id:"h4",type:"hotel",icon:"🌆",name:"Skyline Suites Dubai",place:"Dubai, UAE · Downtown",price:210,rating:4.6,reviews:1930,tag:"Skyline view",desc:"High-rise sample suites minutes from the fountains, with a pool deck on floor 40.",amenities:["🏊 Rooftop pool","🏋️ Gym","🍽️ 3 restaurants","📶 Free Wi-Fi","🛎️ 24h concierge"],options:[{name:"Studio Suite",mult:1,cap:2,note:"Floor 20+"},{name:"Skyline Suite",mult:1.6,cap:3,note:"Fountain view"},{name:"Penthouse",mult:4,cap:6,note:"Private terrace · jacuzzi"}]},
+ {id:"h5",type:"hotel",icon:"🌴",name:"Palm Grove Beach Hotel",place:"Karachi, Pakistan · Clifton",price:74,rating:4.3,reviews:512,tag:"Sea view",desc:"Breezy sample beach hotel with sea-facing balconies and a family pool.",amenities:["🏖️ Beach access","🏊 Family pool","🍳 Breakfast included","🚗 Free parking"],options:[{name:"Sea-View Room",mult:1,cap:2,note:"Balcony"},{name:"Family Room",mult:1.6,cap:4,note:"2 queen beds"}]},
+ {id:"h6",type:"hotel",icon:"🏛️",name:"Heritage Haveli Stay",place:"Istanbul, Türkiye · Sultanahmet",price:132,rating:4.8,reviews:977,tag:"Historic",desc:"Restored sample mansion a short walk from the old-city sights, courtyard breakfast daily.",amenities:["🍳 Courtyard breakfast","🧖 Hammam","📶 Free Wi-Fi","🗺️ Tour desk"],options:[{name:"Classic Room",mult:1,cap:2,note:"Courtyard view"},{name:"Sultan Suite",mult:2.1,cap:3,note:"Dome view · soaking tub"}]},
+ {id:"h7",type:"hotel",icon:"🌿",name:"Rainforest Eco Retreat",place:"Bali, Indonesia · Ubud",price:88,rating:4.9,reviews:654,tag:"Eco stay",desc:"Sample jungle villas with yoga deck, river pool and farm-to-table dinners.",amenities:["🧘 Yoga deck","🏊 River pool","🌱 Organic garden","📶 Wi-Fi"],options:[{name:"Garden Villa",mult:1,cap:2,note:"Outdoor shower"},{name:"River Villa",mult:1.5,cap:3,note:"Private plunge pool"}]},
+ {id:"h8",type:"hotel",icon:"🎡",name:"Harbour Lights Hotel",place:"London, UK · South Bank",price:245,rating:4.5,reviews:2210,tag:"River view",desc:"Sample riverside hotel opposite the big wheel, ideal for theatre weekends.",amenities:["🍽️ Brasserie","🏋️ Gym","📶 Free Wi-Fi","☕ Afternoon tea"],options:[{name:"Cosy Double",mult:1,cap:2,note:"City view"},{name:"River-View King",mult:1.45,cap:2,note:"Wheel view"},{name:"Family Suite",mult:2.2,cap:5,note:"Separate lounge"}]},
+ {id:"f1",type:"flight",icon:"✈️",name:"SkyNest Air SN-204",place:"Lahore (LHE) → Dubai (DXB)",price:189,rating:4.6,reviews:3402,tag:"Non-stop · 3h 25m",desc:"Sample non-stop morning flight with meals and 30 kg baggage options.",amenities:["🍽️ Meal included","🎬 Seatback entertainment","🧳 30 kg baggage option","📶 Wi-Fi on board"],options:[{name:"Economy",mult:1,cap:6,note:"Standard seat · 7 kg cabin bag"},{name:"Premium Economy",mult:1.6,cap:6,note:"Extra legroom · priority boarding"},{name:"Business",mult:3.1,cap:6,note:"Lie-flat · lounge access"}]},
+ {id:"f2",type:"flight",icon:"🛫",name:"Indus Wings IW-118",place:"Karachi (KHI) → Lahore (LHE)",price:62,rating:4.4,reviews:1876,tag:"Non-stop · 1h 45m",desc:"Sample domestic hop with flexible same-day change options.",amenities:["🥤 Snack & drink","🧳 20 kg baggage option"],options:[{name:"Economy Light",mult:1,cap:6,note:"Cabin bag only"},{name:"Economy Flex",mult:1.35,cap:6,note:"Free date change"}]},
+ {id:"f3",type:"flight",icon:"🌍",name:"Crescent Airways CA-77",place:"Islamabad (ISB) → London (LHR)",price:485,rating:4.7,reviews:2950,tag:"Non-stop · 7h 50m",desc:"Sample long-haul service with two meals and generous baggage allowance.",amenities:["🍽️ 2 meals","🎬 1000+ movies","🧳 40 kg baggage option","📶 Wi-Fi"],options:[{name:"Economy",mult:1,cap:6,note:"31-inch seat pitch"},{name:"Premium Economy",mult:1.7,cap:6,note:"Wider seat · amenity kit"},{name:"Business",mult:3.4,cap:6,note:"Lie-flat suite · lounge"}]},
+ {id:"f4",type:"flight",icon:"🛬",name:"SkyNest Air SN-512",place:"Dubai (DXB) → Maldives (MLE)",price:264,rating:4.8,reviews:1120,tag:"Non-stop · 4h 10m",desc:"Sample island route timed for afternoon resort check-ins.",amenities:["🍽️ Meal included","🏝️ Resort transfer desk","🧳 30 kg baggage option"],options:[{name:"Economy",mult:1,cap:6,note:"Standard seat"},{name:"Business",mult:2.8,cap:6,note:"Lie-flat · fast-track"}]},
+ {id:"f5",type:"flight",icon:"🧭",name:"Indus Wings IW-340",place:"Lahore (LHE) → Istanbul (IST)",price:318,rating:4.5,reviews:764,tag:"1 stop · 8h 05m",desc:"Sample one-stop itinerary with a short, protected connection.",amenities:["🍽️ Meals included","🎬 Entertainment","🧳 30 kg baggage option"],options:[{name:"Economy",mult:1,cap:6,note:"Standard seat"},{name:"Premium Economy",mult:1.55,cap:6,note:"Extra legroom"}]},
+ {id:"f6",type:"flight",icon:"🌅",name:"Crescent Airways CA-19",place:"Karachi (KHI) → Bali (DPS)",price:392,rating:4.6,reviews:589,tag:"1 stop · 10h 30m",desc:"Sample leisure route with overnight-friendly timings and surfboard carriage.",amenities:["🍽️ Meals included","🏄 Sports equipment","🧳 35 kg baggage option"],options:[{name:"Economy",mult:1,cap:6,note:"Standard seat"},{name:"Business",mult:3,cap:6,note:"Lie-flat · lounge"}]}
+];
+const ACTIVITIES=[
+ {id:"a1",icon:"🏛️",name:"Old City Heritage Walk",hours:3,cost:25},
+ {id:"a2",icon:"🍜",name:"Street Food Tasting Tour",hours:2.5,cost:35},
+ {id:"a3",icon:"🚤",name:"Sunset Harbour Cruise",hours:2,cost:49},
+ {id:"a4",icon:"🎨",name:"Local Art & Craft Workshop",hours:2,cost:30},
+ {id:"a5",icon:"🌄",name:"Sunrise Viewpoint Hike",hours:4,cost:20},
+ {id:"a6",icon:"🛍️",name:"Grand Bazaar Shopping Trip",hours:3,cost:15},
+ {id:"a7",icon:"🧖",name:"Spa & Hammam Session",hours:1.5,cost:55},
+ {id:"a8",icon:"📸",name:"Photography Walk with Guide",hours:2,cost:40}
+];
+const SEED_REVIEWS={
+ h1:[{name:"Ayesha (sample)",rating:5,text:"Woke up over the lagoon every morning — the villa deck was unreal."},{name:"Mark (sample)",rating:5,text:"Staff remembered our names by day two. Breakfast spread is huge."}],
+ h2:[{name:"Bilal (sample)",rating:5,text:"Rooftop dinner with the city lights — perfect weekend stay."},{name:"Sara (sample)",rating:4,text:"Rooms spotless, check-in took five minutes."}],
+ f1:[{name:"Omar (sample)",rating:5,text:"On time, meal was genuinely good, crew friendly."},{name:"Priya (sample)",rating:4,text:"Smooth flight; Wi-Fi worked the whole way."}],
+ f3:[{name:"Hassan (sample)",rating:5,text:"Landed in London fresh — great legroom for economy."}]
+};
+const RATES={USD:1,PKR:278,EUR:0.92,GBP:0.79};
+const SYMBOLS={USD:"$",PKR:"₨",EUR:"€",GBP:"£"};
+const COUPONS={TRAVEL10:{label:"10% off applied"},FREEBAG:{label:"Free baggage applied"}};
+const BAGGAGE_FEE=35,TAX_RATE=0.12,SERVICE_RATE=0.05;
+
+/* ============ State ============ */
+const store={
+ get(k,f){try{const v=localStorage.getItem("travelnest-"+k);return v?JSON.parse(v):f;}catch(e){return f;}},
+ set(k,v){try{localStorage.setItem("travelnest-"+k,JSON.stringify(v));}catch(e){}}
+};
+let currency="USD";
+let wishlist=store.get("wishlist",[]);
+let myBookings=store.get("bookings",[]);
+let itinerary=store.get("itinerary",[[],[],[]]);
+let userReviews=store.get("reviews",{});
+let adminSeed=[
+ {ref:"TN-SAMPLE1",guest:"Fatima Noor (sample)",listing:"The Grand Crescent Hotel",dates:"2027-01-10 → 2027-01-13",total:342.50,status:"pending"},
+ {ref:"TN-SAMPLE2",guest:"James Carter (sample)",listing:"SkyNest Air SN-204",dates:"2027-01-15",total:428.90,status:"confirmed"},
+ {ref:"TN-SAMPLE3",guest:"Mei Lin (sample)",listing:"Azure Bay Resort & Spa",dates:"2027-02-02 → 2027-02-06",total:1905.60,status:"confirmed"},
+ {ref:"TN-SAMPLE4",guest:"Ali Raza (sample)",listing:"Indus Wings IW-118",dates:"2027-01-08",total:139.20,status:"pending"},
+ {ref:"TN-SAMPLE5",guest:"Emma Wilson (sample)",listing:"Harbour Lights Hotel",dates:"2027-03-01 → 2027-03-04",total:860.40,status:"cancelled"}
+];
+let adminOverrides=store.get("admin-overrides",{});
+let current=null;        // listing open in detail modal
+let appliedCoupons=new Set();
+let pendingBooking=null; // priced booking awaiting checkout
+let cancelTarget=null;
+
+/* ============ Helpers ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function money(usd){const v=usd*RATES[currency];return SYMBOLS[currency]+v.toLocaleString(undefined,{minimumFractionDigits:currency==="PKR"?0:2,maximumFractionDigits:currency==="PKR"?0:2});}
+function stars(r){const full=Math.round(r);return "★".repeat(full)+"☆".repeat(5-full)+" "+r.toFixed(1);}
+function toast(msg,isError){const t=document.createElement("div");t.className="toast"+(isError?" error":"");t.textContent=msg;$("toasts").appendChild(t);setTimeout(()=>t.remove(),3800);}
+function show(view){
+ document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
+ document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ if(view==="wishlist")renderWishlist();
+ if(view==="trips")renderTrips();
+ if(view==="itinerary")renderItinerary();
+ if(view==="admin")renderAdmin();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".nav-btn").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+function closeModal(id){$(id).classList.remove("open");}
+function openModal(id){$(id).classList.add("open");}
+["detail-bg","checkout-bg","cancel-bg"].forEach(id=>{$(id).addEventListener("click",e=>{if(e.target===$(id))closeModal(id);});});
+function updateCounts(){
+ $("wish-count").textContent=wishlist.length?"("+wishlist.length+")":"";
+ const active=myBookings.filter(b=>b.status!=="cancelled").length;
+ $("trip-count").textContent=active?"("+active+")":"";
+}
+function isoDate(d){return d.toISOString().slice(0,10);}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+
+/* ============ Explore: search / filters / sort / cards (features 1-4) ============ */
+function cardHTML(l){
+ const inWish=wishlist.includes(l.id);
+ const unit=l.type==="hotel"?" / night":" / person";
+ return `<article class="card">
+  <div class="thumb">${l.icon}</div>
+  <div class="rowline"><span class="badge">${l.type==="hotel"?"🏨 Hotel":"✈️ Flight"} · ${esc(l.tag)}</span></div>
+  <h3 style="margin-top:.5rem">${esc(l.name)}</h3>
+  <p>📍 ${esc(l.place)}</p>
+  <p class="stars">${stars(l.rating)} <span style="color:var(--muted);font-weight:600">(${l.reviews.toLocaleString()} reviews)</span></p>
+  <div class="rowline" style="margin-top:.6rem"><span class="price">${money(l.price)}<small style="color:var(--muted);font-weight:600">${unit}</small></span></div>
+  <div class="actions">
+    <button class="btn small" type="button" onclick="openDetail('${l.id}')">${l.type==="hotel"?"View & book":"View & book"}</button>
+    <button class="btn ghost small" type="button" onclick="toggleWish('${l.id}')">${inWish?"❤️ Saved":"♡ Wishlist"}</button>
+  </div></article>`;
+}
+function renderListings(){
+ const q=$("search").value.trim().toLowerCase();
+ const type=$("type").value, minR=parseFloat($("min-rating").value), maxP=parseFloat($("max-price").value), sort=$("sort").value;
+ $("max-price-label").textContent="$"+maxP;
+ let list=LISTINGS.filter(l=>
+   (!q||(l.name+" "+l.place+" "+l.tag).toLowerCase().includes(q)) &&
+   (!type||l.type===type) && l.rating>=minR && l.price<=maxP);
+ if(sort==="price-asc")list.sort((a,b)=>a.price-b.price);
+ else if(sort==="price-desc")list.sort((a,b)=>b.price-a.price);
+ else if(sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+ else if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+ $("listing-grid").innerHTML=list.map(cardHTML).join("");
+ $("no-listings").hidden=list.length>0;
+ $("result-count").textContent=list.length+" of "+LISTINGS.length+" sample listings";
+}
+["search","type","min-rating","sort","max-price"].forEach(id=>$(id).addEventListener("input",renderListings));
+
+/* ============ Currency converter (feature 17) ============ */
+function convert(amount,from,to){return amount/RATES[from]*RATES[to];}
+function renderFx(){
+ const amt=parseFloat($("fx-amount").value)||0;
+ const v=convert(amt,$("fx-from").value,$("fx-to").value);
+ $("fx-result").textContent="= "+SYMBOLS[$("fx-to").value]+v.toLocaleString(undefined,{maximumFractionDigits:2});
+}
+["fx-amount","fx-from","fx-to"].forEach(id=>$(id).addEventListener("input",renderFx));
+$("currency").addEventListener("change",e=>{
+ currency=e.target.value;renderListings();renderWishlist();renderTrips();renderItinerary();renderAdmin();
+ if(current)renderTotals();
+ toast("Prices now shown in "+currency);
+});
+
+/* ============ Wishlist (feature 10) ============ */
+function toggleWish(id){
+ const l=LISTINGS.find(x=>x.id===id);
+ if(wishlist.includes(id)){wishlist=wishlist.filter(x=>x!==id);toast("Removed "+l.name+" from wishlist");}
+ else{wishlist.push(id);toast("❤️ Saved "+l.name+" to your wishlist");}
+ store.set("wishlist",wishlist);updateCounts();renderListings();renderWishlist();
+ if(current&&current.id===id)syncWishBtn();
+}
+function renderWishlist(){
+ const items=LISTINGS.filter(l=>wishlist.includes(l.id));
+ $("wishlist-grid").innerHTML=items.map(cardHTML).join("");
+ $("no-wishlist").hidden=items.length>0;
+}
+function syncWishBtn(){$("d-wish").textContent=wishlist.includes(current.id)?"❤️ Saved to wishlist":"♡ Wishlist";}
+
+/* ============ Detail modal, options, dates, pricing, coupons (features 5-9) ============ */
+function openDetail(id){
+ current=LISTINGS.find(l=>l.id===id);
+ appliedCoupons=new Set();
+ $("d-coupon").value="";$("e-coupon").textContent="";$("ok-coupon").textContent="";
+ $("d-thumb").textContent=current.icon;
+ $("d-title").textContent=current.name;
+ $("d-badge").textContent=(current.type==="hotel"?"🏨 Hotel":"✈️ Flight")+" · "+current.tag;
+ const extra=(userReviews[current.id]||[]).length;
+ $("d-stars").textContent=stars(current.rating)+"  ("+(current.reviews+extra).toLocaleString()+" reviews)  ·  📍 "+current.place;
+ $("d-desc").textContent=current.desc;
+ $("d-amenities").innerHTML=current.amenities.map(a=>`<span class="badge" style="margin:0 .3rem .3rem 0">${esc(a)}</span>`).join("");
+ $("d-option-label").textContent=current.type==="hotel"?"Choose your room":"Choose your seat class";
+ $("d-options").innerHTML=current.options.map((o,i)=>`
+  <label class="radio-card"><input type="radio" name="d-option" value="${i}" ${i===0?"checked":""}>
+   <span><strong>${esc(o.name)}</strong> — ${money(current.price*o.mult)}${current.type==="hotel"?" / night":" / person"}<br>
+   <small>${esc(o.note)} · sleeps/seats up to ${o.cap}</small></span></label>`).join("");
+ document.querySelectorAll("input[name=d-option]").forEach(r=>r.addEventListener("change",renderTotals));
+ const today=new Date(), inD=new Date(Date.now()+7*86400000), outD=new Date(Date.now()+10*86400000);
+ $("d-checkin-label").textContent=current.type==="hotel"?"Check-in date":"Departure date";
+ $("d-checkout-wrap").style.display=current.type==="hotel"?"":"none";
+ $("d-checkin").min=isoDate(today);$("d-checkin").value=isoDate(inD);
+ $("d-checkout").min=isoDate(today);$("d-checkout").value=isoDate(outD);
+ $("d-guests").value=2;
+ ["e-checkin","e-checkout","e-guests"].forEach(e=>$(e).textContent="");
+ syncWishBtn();renderReviews();renderTotals();
+ openModal("detail-bg");
+}
+function selectedOption(){const r=document.querySelector("input[name=d-option]:checked");return current.options[r?parseInt(r.value):0];}
+function validateDates(showErrors){
+ const checkin=$("d-checkin").value, checkout=$("d-checkout").value;
+ const guests=parseInt($("d-guests").value);
+ const today=isoDate(new Date());
+ let ok=true;
+ const set=(id,msg)=>{if(showErrors)$(id).textContent=msg;if(msg)ok=false;};
+ set("e-checkin",!checkin?"Please pick a date.":checkin<today?"Date cannot be in the past.":"");
+ if(current.type==="hotel"){
+   set("e-checkout",!checkout?"Please pick a check-out date.":checkout<=checkin?"Check-out must be after check-in.":"");
+ }
+ const cap=selectedOption().cap;
+ set("e-guests",(!guests||guests<1)?"At least 1 guest.":guests>6?"Maximum 6 guests per booking.":guests>cap?"This option fits up to "+cap+" — pick a larger option or fewer guests.":"");
+ return ok?{checkin,checkout:current.type==="hotel"?checkout:checkin,guests,nights:current.type==="hotel"?daysBetween(checkin,checkout):1}:null;
+}
+function priceBreakdown(){
+ const v=validateDates(false);if(!v)return null;
+ const opt=selectedOption();
+ const unit=current.price*opt.mult;
+ const base=current.type==="hotel"?unit*v.nights:unit*v.guests;
+ const baggage=current.type==="flight"?(appliedCoupons.has("FREEBAG")?0:BAGGAGE_FEE*v.guests):0;
+ const discount=appliedCoupons.has("TRAVEL10")?base*0.10:0;
+ const taxable=base-discount+baggage;
+ const taxes=taxable*TAX_RATE, service=taxable*SERVICE_RATE;
+ return {...v,option:opt.name,unit,base,baggage,discount,taxes,service,total:taxable+taxes+service};
+}
+function renderTotals(){
+ const p=priceBreakdown();
+ if(!p){$("d-totals").innerHTML="<p>Pick valid dates and guests to see the full price.</p>";return;}
+ const baseLabel=current.type==="hotel"
+   ?`${money(p.unit)} × ${p.nights} night${p.nights>1?"s":""} (${esc(p.option)})`
+   :`${money(p.unit)} × ${p.guests} passenger${p.guests>1?"s":""} (${esc(p.option)})`;
+ $("d-totals").innerHTML=`
+  <p><span>${baseLabel}</span><strong>${money(p.base)}</strong></p>
+  ${current.type==="flight"?`<p><span>Checked baggage ${appliedCoupons.has("FREEBAG")?"(FREEBAG applied)":""}</span><strong>${p.baggage?money(p.baggage):"FREE"}</strong></p>`:""}
+  ${p.discount?`<p><span>Coupon TRAVEL10 (−10%)</span><strong>−${money(p.discount)}</strong></p>`:""}
+  <p><span>Taxes (12%)</span><strong>${money(p.taxes)}</strong></p>
+  <p><span>Service fee (5%)</span><strong>${money(p.service)}</strong></p>
+  <p class="grand"><span>Total</span><span>${money(p.total)}</span></p>`;
+}
+["d-checkin","d-checkout","d-guests"].forEach(id=>$(id).addEventListener("input",()=>{validateDates(true);renderTotals();}));
+$("d-coupon-btn").addEventListener("click",()=>{
+ const code=$("d-coupon").value.trim().toUpperCase();
+ $("e-coupon").textContent="";$("ok-coupon").textContent="";
+ if(!code){$("e-coupon").textContent="Enter a coupon code first.";return;}
+ if(!COUPONS[code]){$("e-coupon").textContent="That code is not valid. Try TRAVEL10 or FREEBAG.";toast("Invalid coupon code",true);return;}
+ if(appliedCoupons.has(code)){$("e-coupon").textContent=code+" is already applied.";return;}
+ if(code==="FREEBAG"&&current.type!=="flight"){$("e-coupon").textContent="FREEBAG only applies to flights (free baggage).";return;}
+ appliedCoupons.add(code);
+ $("ok-coupon").textContent="✓ "+code+": "+COUPONS[code].label;
+ toast("🎟️ Coupon "+code+" applied");
+ renderTotals();
+});
+$("d-wish").addEventListener("click",()=>toggleWish(current.id));
+
+/* ============ Reviews (feature 16) ============ */
+function renderReviews(){
+ const list=[...(SEED_REVIEWS[current.id]||[]),...(userReviews[current.id]||[])];
+ $("d-reviews").innerHTML=list.length?list.map(r=>`
+  <div class="review"><strong>${esc(r.name)}</strong> <span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>
+  <p style="color:var(--muted)">${esc(r.text)}</p></div>`).join("")
+  :"<p style='color:var(--muted)'>No written reviews yet — be the first below.</p>";
+}
+$("review-form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("r-name").value.trim(), text=$("r-text").value.trim(), rating=parseInt($("r-rating").value);
+ $("e-rname").textContent=name?"":"Please add your name.";
+ $("e-rtext").textContent=text.length>=4?"":"Please write a short review (4+ characters).";
+ if(!name||text.length<4)return;
+ userReviews[current.id]=[...(userReviews[current.id]||[]),{name,rating,text}];
+ store.set("reviews",userReviews);
+ $("r-name").value="";$("r-text").value="";
+ renderReviews();toast("⭐ Thanks! Your review was posted.");
+});
+
+/* ============ Multi-step checkout + confirmation (features 11-12) ============ */
+$("d-book").addEventListener("click",()=>{
+ const v=validateDates(true);
+ if(!v){toast("Please fix the highlighted date / guest fields",true);return;}
+ const p=priceBreakdown();
+ pendingBooking={listingId:current.id,listing:current.name,type:current.type,place:current.place,
+   option:p.option,checkin:p.checkin,checkout:p.checkout,guests:p.guests,nights:p.nights,
+   coupons:[...appliedCoupons],total:Math.round(p.total*100)/100};
+ closeModal("detail-bg");
+ goStep(1);
+ $("co-step-1").hidden=false;$("co-done").hidden=true;
+ openModal("checkout-bg");
+});
+function goStep(n){
+ [1,2,3].forEach(i=>{
+   $("co-step-"+i).hidden=i!==n;
+   $("co-tab-"+i).className="step"+(i===n?" active":i<n?" done":"");
+ });
+ $("co-done").hidden=true;
+}
+$("co-step-1").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("co-name").value.trim(),email=$("co-email").value.trim(),phone=$("co-phone").value.trim();
+ $("e-coname").textContent=name.length>=2?"":"Please enter the lead traveller's name.";
+ $("e-coemail").textContent=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?"":"Please enter a valid email address.";
+ $("e-cophone").textContent=phone.replace(/\D/g,"").length>=7?"":"Please enter a valid phone number.";
+ if(name.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||phone.replace(/\D/g,"").length<7){toast("Please fix the highlighted fields",true);return;}
+ goStep(2);
+});
+document.querySelectorAll("input[name=pay]").forEach(r=>r.addEventListener("change",()=>{
+ $("card-fields").style.display=document.querySelector("input[name=pay]:checked").value==="Card (demo)"?"":"none";
+}));
+$("co-step-2").addEventListener("submit",e=>{
+ e.preventDefault();
+ const method=document.querySelector("input[name=pay]:checked").value;
+ if(method==="Card (demo)"){
+   const num=$("card-num").value.replace(/\D/g,""),exp=$("card-exp").value.trim(),cvc=$("card-cvc").value.trim();
+   $("e-cardnum").textContent=num.length>=15?"":"Enter a test card number (e.g. 4242 4242 4242 4242).";
+   $("e-cardexp").textContent=/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)?"":"Use MM/YY format.";
+   $("e-cardcvc").textContent=/^\d{3,4}$/.test(cvc)?"":"Enter the 3-digit CVC.";
+   if(num.length<15||!/^(0[1-9]|1[0-2])\/\d{2}$/.test(exp)||!/^\d{3,4}$/.test(cvc)){toast("Please fix the payment fields",true);return;}
+ }
+ pendingBooking.payment=method;
+ pendingBooking.guest=$("co-name").value.trim();
+ pendingBooking.email=$("co-email").value.trim();
+ pendingBooking.phone=$("co-phone").value.trim();
+ pendingBooking.notes=$("co-notes").value.trim();
+ const b=pendingBooking;
+ $("co-review").innerHTML=`
+  <div class="line-item"><div><strong>${esc(b.listing)}</strong><br>
+   <span style="color:var(--muted)">${esc(b.place)} · ${esc(b.option)}</span><br>
+   <span style="color:var(--muted)">${b.type==="hotel"?b.checkin+" → "+b.checkout+" ("+b.nights+" nights)":"Departs "+b.checkin} · ${b.guests} guest${b.guests>1?"s":""}</span><br>
+   <span style="color:var(--muted)">Traveller: ${esc(b.guest)} · ${esc(b.email)} · Paying by ${esc(b.payment)}${b.coupons.length?" · Coupons: "+b.coupons.join(", "):""}</span></div>
+   <strong class="price">${money(b.total)}</strong></div>
+  <p style="color:var(--muted)">Total includes taxes and service fee. Free cancellation refund depends on how far away your trip is — see My Trips after booking.</p>`;
+ goStep(3);
+});
+$("co-confirm").addEventListener("click",()=>{
+ const ref="TN-"+Math.random().toString(36).slice(2,8).toUpperCase();
+ const booking={...pendingBooking,ref,status:"confirmed",bookedAt:new Date().toISOString()};
+ myBookings.unshift(booking);
+ store.set("bookings",myBookings);updateCounts();
+ [1,2,3].forEach(i=>{$("co-step-"+i).hidden=true;$("co-tab-"+i).className="step done";});
+ $("co-done").hidden=false;
+ $("co-done-text").innerHTML=`Reference <strong>${ref}</strong> · ${esc(booking.listing)}<br>
+  ${booking.type==="hotel"?booking.checkin+" → "+booking.checkout:"Departs "+booking.checkin} · ${booking.guests} guest${booking.guests>1?"s":""} · Total paid (demo) <strong>${money(booking.total)}</strong><br>
+  A confirmation would be emailed to ${esc(booking.email)} in a live system.`;
+ toast("🎉 Booking "+ref+" confirmed");
+ pendingBooking=null;
+});
+
+/* ============ My Trips + cancel/refund (features 13-14) ============ */
+function refundQuote(b){
+ const days=daysBetween(isoDate(new Date()),b.checkin);
+ const pct=days>=14?90:days>=7?70:days>=3?40:days>=0?10:0;
+ const refund=Math.round(b.total*pct)/100;
+ return {days,pct,refund,fee:Math.round((b.total-refund)*100)/100};
+}
+function statusPill(s){return `<span class="pill ${s==="confirmed"?"green":s==="cancelled"?"red":"amber"}">${s}</span>`;}
+function renderTrips(){
+ $("no-trips").hidden=myBookings.length>0;
+ $("trips-list").innerHTML=myBookings.map(b=>`
+  <div class="line-item"><div>
+    <strong>${b.type==="hotel"?"🏨":"✈️"} ${esc(b.listing)}</strong> ${statusPill(b.status)}<br>
+    <span style="color:var(--muted)">Ref ${b.ref} · ${esc(b.option)} · ${b.type==="hotel"?b.checkin+" → "+b.checkout+" ("+b.nights+" nights)":"Departs "+b.checkin} · ${b.guests} guest${b.guests>1?"s":""}</span>
+    ${b.status==="cancelled"&&b.refund!=null?`<br><span class="ok">Refunded ${money(b.refund)} (${b.refundPct}% of total)</span>`:""}
+  </div><div style="text-align:right">
+    <div class="price">${money(b.total)}</div>
+    ${b.status!=="cancelled"?`<button class="btn ghost small" type="button" onclick="askCancel('${b.ref}')" style="margin-top:.4rem">Cancel booking</button>`:""}
+  </div></div>`).join("");
+}
+function askCancel(ref){
+ cancelTarget=myBookings.find(b=>b.ref===ref);
+ const q=refundQuote(cancelTarget);
+ $("cx-body").innerHTML=`
+  <p><strong>${esc(cancelTarget.listing)}</strong> · Ref ${cancelTarget.ref}</p>
+  <div class="card totals" style="margin-top:.8rem">
+   <p><span>Trip starts</span><strong>${cancelTarget.checkin} (${q.days} day${q.days===1?"":"s"} away)</strong></p>
+   <p><span>Amount paid (demo)</span><strong>${money(cancelTarget.total)}</strong></p>
+   <p><span>Refund policy tier</span><strong>${q.pct}% refund</strong></p>
+   <p><span>Cancellation fee kept</span><strong>${money(q.fee)}</strong></p>
+   <p class="grand"><span>You get back</span><span>${money(q.refund)}</span></p>
+  </div>
+  <p style="color:var(--muted);margin-top:.7rem;font-size:.9rem">Policy: 14+ days before = 90% · 7–13 days = 70% · 3–6 days = 40% · under 3 days = 10%.</p>`;
+ openModal("cancel-bg");
+}
+$("cx-confirm").addEventListener("click",()=>{
+ const q=refundQuote(cancelTarget);
+ cancelTarget.status="cancelled";cancelTarget.refund=q.refund;cancelTarget.refundPct=q.pct;
+ store.set("bookings",myBookings);updateCounts();renderTrips();
+ closeModal("cancel-bg");
+ toast("Booking "+cancelTarget.ref+" cancelled — "+money(q.refund)+" refund on its way (demo)");
+ cancelTarget=null;
+});
+
+/* ============ Itinerary builder (feature 15) ============ */
+$("act-pick").innerHTML=ACTIVITIES.map(a=>`<option value="${a.id}">${a.icon} ${a.name} · ${a.hours}h · $${a.cost}</option>`).join("");
+$("act-add").addEventListener("click",()=>{
+ const act=ACTIVITIES.find(a=>a.id===$("act-pick").value);
+ const day=parseInt($("act-day").value), time=$("act-time").value;
+ $("act-err").textContent=time?"":"Please pick a start time.";
+ if(!time)return;
+ if(itinerary[day].some(x=>x.time===time)){$("act-err").textContent="Something is already planned at "+time+" on Day "+(day+1)+". Pick another time.";toast("Time clash on Day "+(day+1),true);return;}
+ itinerary[day].push({id:act.id,time});
+ itinerary[day].sort((a,b)=>a.time.localeCompare(b.time));
+ store.set("itinerary",itinerary);renderItinerary();
+ toast(act.icon+" Added "+act.name+" to Day "+(day+1)+" at "+time);
+});
+function removeActivity(day,idx){
+ const item=itinerary[day][idx];
+ itinerary[day].splice(idx,1);
+ store.set("itinerary",itinerary);renderItinerary();
+ toast("Removed activity from Day "+(day+1));
+}
+$("itin-clear").addEventListener("click",()=>{
+ itinerary=[[],[],[]];store.set("itinerary",itinerary);renderItinerary();
+ toast("Itinerary cleared");
+});
+function renderItinerary(){
+ let count=0,hours=0,cost=0;
+ $("itinerary-grid").innerHTML=itinerary.map((dayItems,d)=>`
+  <div class="day-col"><h3>Day ${d+1}</h3>
+  ${dayItems.length?dayItems.map((item,i)=>{
+     const a=ACTIVITIES.find(x=>x.id===item.id);count++;hours+=a.hours;cost+=a.cost;
+     return `<div class="act"><span><strong>${item.time}</strong> ${a.icon} ${esc(a.name)}<br><small style="color:var(--muted)">${a.hours}h · ${money(a.cost)}</small></span>
+      <button type="button" onclick="removeActivity(${d},${i})" aria-label="Remove">✕</button></div>`;
+   }).join(""):"<p style='color:var(--muted)'>Nothing planned yet.</p>"}
+  </div>`).join("");
+ $("itin-count").textContent=count;
+ $("itin-hours").textContent=hours+"h";
+ $("itin-cost").textContent=money(cost);
+}
+
+/* ============ Admin dashboard (feature 18) ============ */
+function allAdminBookings(){
+ const seed=adminSeed.map(b=>({...b,status:adminOverrides[b.ref]||b.status,seed:true}));
+ const mine=myBookings.map(b=>({ref:b.ref,guest:b.guest||"You (demo)",listing:b.listing,
+   dates:b.type==="hotel"?b.checkin+" → "+b.checkout:b.checkin,total:b.total,status:b.status,seed:false}));
+ return [...mine,...seed];
+}
+function renderAdmin(){
+ const rows=allAdminBookings();
+ const confirmed=rows.filter(b=>b.status==="confirmed");
+ const revenue=confirmed.reduce((s,b)=>s+b.total,0);
+ $("k-revenue").textContent=money(revenue);
+ $("k-bookings").textContent=rows.length;
+ $("k-pending").textContent=rows.filter(b=>b.status==="pending").length;
+ $("k-avg").textContent=confirmed.length?money(revenue/confirmed.length):money(0);
+ $("admin-rows").innerHTML=rows.map(b=>`<tr>
+   <td><strong>${b.ref}</strong></td><td>${esc(b.guest)}</td><td>${esc(b.listing)}</td>
+   <td>${esc(b.dates)}</td><td>${money(b.total)}</td><td>${statusPill(b.status)}</td>
+   <td>${b.status==="pending"
+      ?`<button class="btn small" type="button" onclick="adminAction('${b.ref}','confirmed')">Approve</button>
+        <button class="btn ghost small" type="button" onclick="adminAction('${b.ref}','cancelled')">Cancel</button>`
+      :b.status==="confirmed"
+      ?`<button class="btn ghost small" type="button" onclick="adminAction('${b.ref}','cancelled')">Cancel</button>`
+      :"<span style='color:var(--muted)'>—</span>"}</td></tr>`).join("");
+}
+function adminAction(ref,status){
+ const mine=myBookings.find(b=>b.ref===ref);
+ if(mine){mine.status=status;store.set("bookings",myBookings);updateCounts();}
+ else{adminOverrides[ref]=status;store.set("admin-overrides",adminOverrides);}
+ renderAdmin();
+ toast("Booking "+ref+" "+(status==="confirmed"?"approved ✓":"cancelled"));
+}
+
+/* ============ Init ============ */
+renderListings();renderFx();renderWishlist();renderTrips();renderItinerary();renderAdmin();updateCounts();
+</script>
+</body></html>

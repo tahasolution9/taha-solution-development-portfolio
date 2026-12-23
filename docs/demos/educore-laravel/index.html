@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduCore — School Management (Laravel Sample)</title>
+<link rel="stylesheet" href="../shared.css?v=20261222-6">
+<style>
+:root{--bg:#EDF3FB;--panel:#F8FAFC;--ink:#0B1220;--muted:#4E6179;--accent:#3978FF;--cyan:#20C5D8;--navy:#111C2E;--line:#D5E1F0}
+.hero{background:linear-gradient(135deg,var(--navy),var(--accent) 60%,var(--cyan));color:#fff;border-radius:18px;padding:1.6rem;margin-bottom:1.4rem}
+.hero p{color:#dbeafe}.avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--cyan));margin-bottom:.6rem}
+.list-row{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.check-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.check-list li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem 1rem}
+.check-list li::before{content:"✓ ";color:var(--cyan);font-weight:900}
+.att-btn{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:.3rem .8rem;font:inherit;font-weight:700;cursor:pointer}
+.att-btn.sel-p{background:#d9f2e2;border-color:#146c36;color:#146c36}.att-btn.sel-a{background:#fbdcdc;border-color:#9b1c1c;color:#9b1c1c}.att-btn.sel-l{background:#fdeecb;border-color:#8a5a00;color:#8a5a00}
+.gsearch{position:relative}.gres{position:absolute;top:110%;left:0;right:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px #0003;z-index:40;overflow:hidden}
+.gres button{display:block;width:100%;text-align:left;border:0;background:transparent;font:inherit;padding:.7rem 1rem;cursor:pointer}.gres button:hover{background:var(--bg)}
+.report-card{border:2px solid var(--accent);border-radius:18px;padding:1.6rem;background:#fff;color:#0B1220}
+canvas{max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.tt td:first-child{font-weight:800;color:var(--accent)}
+@media(max-width:760px){.check-list{grid-template-columns:1fr}}
+@media print{.topbar,.sidebar,footer,.no-print{display:none!important}.layout{grid-template-columns:1fr}.view{display:none!important}#view-report{display:block!important}}
+</style></head><body>
+<header class="topbar">
+ <div class="logo">Edu<span>Core</span><span class="sample-tag">SAMPLE · LARAVEL</span></div>
+ <div class="gsearch" style="flex:1;max-width:380px">
+   <input class="search" id="g-search" type="search" placeholder="🔎 Global search — student, teacher, book, notice…" aria-label="Global search" style="width:100%">
+   <div class="gres" id="g-results" hidden></div>
+ </div>
+ <label style="flex-direction:row;align-items:center">Role
+  <select id="role-sel" aria-label="Switch role"><option value="admin">👑 Admin</option><option value="teacher">🧑‍🏫 Teacher</option><option value="parent">👨‍👩‍👧 Parent</option></select>
+ </label>
+ <a class="back" href="../../index.html#portfolio">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+ <nav class="sidebar" aria-label="EduCore sections" id="sidebar"></nav>
+ <main class="main">
+  <p class="sub" id="role-banner" style="margin-bottom:1rem"></p>
+
+  <section class="view" id="view-dashboard">
+   <div class="hero"><h1>EduCore School — Dashboard</h1><p>Fictional sample school for demonstration only — every student, teacher, fee and grade here is invented sample data.</p></div>
+   <div class="kpis" id="dash-kpis"></div>
+   <div class="grid">
+     <div class="card"><h3>📣 Latest notices</h3><div id="dash-notices"></div></div>
+     <div class="card"><h3>📝 Upcoming exams</h3><div id="dash-exams"></div></div>
+     <div class="card"><h3>💰 Fee collection</h3><div id="dash-fees"></div></div>
+   </div>
+  </section>
+
+  <section class="view" id="view-students">
+   <h1>Students</h1><p class="sub">Search by name/roll, filter by class. Add or edit a student with validation.</p>
+   <div class="toolbar">
+     <input class="search" id="s-search" type="search" placeholder="Search name or roll no…" aria-label="Search students">
+     <select id="s-class" aria-label="Filter by class"><option value="">All classes</option></select>
+     <button class="btn" id="s-add-btn" type="button">＋ Add student</button>
+   </div>
+   <p class="sub" id="s-count" style="margin-bottom:.8rem"></p>
+   <table><thead><tr><th>Roll</th><th>Student</th><th>Class</th><th>Guardian</th><th>Attendance</th><th>GPA</th><th></th></tr></thead><tbody id="s-body"></tbody></table>
+   <p class="empty" id="s-empty" hidden>No sample students match.</p>
+   <div class="card" id="s-form-card" hidden style="margin-top:1.4rem">
+     <h3 id="s-form-title" style="margin-bottom:1rem">Add student</h3>
+     <form id="s-form" novalidate>
+       <div class="row">
+         <label>Full name<input id="sf-name" placeholder="e.g. Sample Student"></label>
+         <label>Class<select id="sf-class"></select></label>
+       </div>
+       <div class="row">
+         <label>Guardian name<input id="sf-guardian" placeholder="e.g. Sample Guardian"></label>
+         <label>Guardian phone<input id="sf-phone" placeholder="03XX-XXXXXXX"></label>
+       </div>
+       <span class="err" id="sf-err"></span><br>
+       <button class="btn" type="submit">Save student</button>
+       <button class="btn ghost" type="button" id="sf-cancel">Cancel</button>
+     </form>
+   </div>
+  </section>
+
+  <section class="view" id="view-teachers">
+   <h1>Teachers directory</h1><p class="sub">Fictional sample faculty — search by name or subject.</p>
+   <div class="toolbar"><input class="search" id="t-search" type="search" placeholder="Search teacher or subject…" aria-label="Search teachers"></div>
+   <div class="grid" id="t-grid"></div><p class="empty" id="t-empty" hidden>No teachers match.</p>
+  </section>
+
+  <section class="view" id="view-classes">
+   <h1>Classes &amp; sections</h1><p class="sub">Enrolment, class teacher and room per section. Tap a class to see its students.</p>
+   <div class="grid" id="c-grid"></div>
+  </section>
+
+  <section class="view" id="view-attendance">
+   <h1>Attendance</h1><p class="sub">Mark each student Present / Absent / Late — the percentage updates live.</p>
+   <div class="toolbar">
+     <select id="a-class" aria-label="Attendance class"></select>
+     <input type="date" id="a-date" aria-label="Attendance date">
+     <button class="btn ghost" id="a-all-p" type="button">Mark all present</button>
+     <button class="btn" id="a-save" type="button">Save attendance</button>
+   </div>
+   <div class="kpis">
+     <div class="kpi"><strong id="a-pct">—</strong><span>Present + late %</span></div>
+     <div class="kpi"><strong id="a-p">0</strong><span>Present</span></div>
+     <div class="kpi"><strong id="a-abs">0</strong><span>Absent</span></div>
+     <div class="kpi"><strong id="a-late">0</strong><span>Late</span></div>
+   </div>
+   <table><thead><tr><th>Roll</th><th>Student</th><th>Mark</th></tr></thead><tbody id="a-body"></tbody></table>
+  </section>
+
+  <section class="view" id="view-timetable">
+   <h1>Timetable</h1><p class="sub">Weekly schedule per class (sample).</p>
+   <div class="toolbar"><select id="tt-class" aria-label="Timetable class"></select></div>
+   <table class="tt"><thead><tr><th>Period</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th></tr></thead><tbody id="tt-body"></tbody></table>
+  </section>
+
+  <section class="view" id="view-grades">
+   <h1>Grades entry</h1><p class="sub">Enter marks (0–100) per subject — GPA (4.0 scale) and grade letters calculate live.</p>
+   <div class="toolbar"><select id="gr-student" aria-label="Student for grades"></select>
+     <button class="btn" id="gr-save" type="button">Save grades</button></div>
+   <div class="kpis">
+     <div class="kpi"><strong id="gr-gpa">—</strong><span>GPA / 4.0</span></div>
+     <div class="kpi"><strong id="gr-avg">—</strong><span>Average %</span></div>
+     <div class="kpi"><strong id="gr-letter">—</strong><span>Overall grade</span></div>
+     <div class="kpi"><strong id="gr-total">—</strong><span>Total marks</span></div>
+   </div>
+   <table><thead><tr><th>Subject</th><th>Marks / 100</th><th>Grade</th><th>GPA points</th></tr></thead><tbody id="gr-body"></tbody></table>
+   <p class="err" id="gr-err"></p>
+  </section>
+
+  <section class="view" id="view-report">
+   <h1 class="no-print">Report card</h1><p class="sub no-print">Pick a student, then print / save as PDF.</p>
+   <div class="toolbar no-print"><select id="rc-student" aria-label="Student for report card"></select>
+     <button class="btn" type="button" onclick="window.print()">🖨 Print report card</button></div>
+   <div class="report-card" id="rc-card"></div>
+  </section>
+
+  <section class="view" id="view-fees">
+   <h1>Fees &amp; invoices</h1><p class="sub">Sample term invoices. Record a payment and balances update everywhere.</p>
+   <div class="kpis" id="fee-kpis"></div>
+   <div class="toolbar"><select id="fee-filter" aria-label="Filter invoices">
+     <option value="">All invoices</option><option value="Paid">Paid</option><option value="Partial">Partial</option><option value="Unpaid">Unpaid</option></select></div>
+   <table><thead><tr><th>Invoice</th><th>Student</th><th>Class</th><th>Amount</th><th>Paid</th><th>Balance</th><th>Status</th><th></th></tr></thead><tbody id="fee-body"></tbody></table>
+   <div class="card" id="pay-card" hidden style="margin-top:1.4rem">
+     <h3 id="pay-title" style="margin-bottom:1rem">Record payment</h3>
+     <form id="pay-form" novalidate><div class="row">
+       <label>Amount (Rs)<input id="pay-amount" type="number" min="1"></label>
+       <label>Method<select id="pay-method"><option>Cash</option><option>Bank transfer</option><option>Card</option><option>Mobile wallet</option></select></label>
+     </div><span class="err" id="pay-err"></span><br>
+     <button class="btn" type="submit">Record payment</button>
+     <button class="btn ghost" type="button" id="pay-cancel">Cancel</button></form>
+   </div>
+  </section>
+
+  <section class="view" id="view-exams">
+   <h1>Exams</h1><p class="sub">Schedule and published results (sample).</p>
+   <h3 style="margin-bottom:.8rem">Schedule</h3>
+   <table><thead><tr><th>Exam</th><th>Class</th><th>Subject</th><th>Date</th><th>Room</th></tr></thead><tbody id="ex-body"></tbody></table>
+   <h3 style="margin:1.4rem 0 .8rem">Top results — Mid-term</h3>
+   <table><thead><tr><th>Rank</th><th>Student</th><th>Class</th><th>Average</th><th>GPA</th></tr></thead><tbody id="ex-results"></tbody></table>
+  </section>
+
+  <section class="view" id="view-library">
+   <h1>Library</h1><p class="sub">Issue and return sample books; availability updates live.</p>
+   <div class="toolbar"><input class="search" id="lib-search" type="search" placeholder="Search title or author…" aria-label="Search books">
+     <select id="lib-student" aria-label="Issue to student"></select></div>
+   <table><thead><tr><th>Book</th><th>Author</th><th>Available</th><th>Issued to</th><th></th></tr></thead><tbody id="lib-body"></tbody></table>
+   <p class="empty" id="lib-empty" hidden>No books match.</p>
+  </section>
+
+  <section class="view" id="view-transport">
+   <h1>Transport routes</h1><p class="sub">Sample bus routes, stops and seats.</p>
+   <div class="grid" id="tr-grid"></div>
+  </section>
+
+  <section class="view" id="view-notices">
+   <h1>Notice board</h1><p class="sub">School announcements. Post a new notice below.</p>
+   <div id="n-list"></div>
+   <div class="card" style="margin-top:1.4rem"><h3 style="margin-bottom:1rem">Post a notice</h3>
+     <form id="n-form" novalidate>
+       <div class="row"><label>Title<input id="n-title" placeholder="e.g. Sports Day"></label>
+       <label>Audience<select id="n-aud"><option>Everyone</option><option>Parents</option><option>Teachers</option><option>Students</option></select></label></div>
+       <label style="margin-bottom:1rem">Message<textarea id="n-msg" rows="3" placeholder="Write the notice…"></textarea></label>
+       <span class="err" id="n-err"></span><br><button class="btn" type="submit">Publish notice</button>
+     </form></div>
+  </section>
+
+  <section class="view" id="view-parent">
+   <h1>Parent portal</h1><p class="sub">What a guardian sees: their child's attendance, grades, fees and notices.</p>
+   <div class="toolbar"><select id="pp-student" aria-label="Child"></select></div>
+   <div class="kpis" id="pp-kpis"></div>
+   <div class="grid">
+     <div class="card"><h3>📚 Subject grades</h3><div id="pp-grades"></div></div>
+     <div class="card"><h3>💰 Fee status</h3><div id="pp-fees"></div></div>
+     <div class="card"><h3>📣 Notices for parents</h3><div id="pp-notices"></div></div>
+   </div>
+  </section>
+
+  <section class="view" id="view-reports">
+   <h1>Reports &amp; charts</h1><p class="sub">Live charts drawn from the sample data in this demo (canvas, no libraries).</p>
+   <div class="grid" style="grid-template-columns:1fr 1fr">
+     <div><h3 style="margin-bottom:.6rem">Attendance % by class</h3><canvas id="ch-att" width="480" height="260"></canvas></div>
+     <div><h3 style="margin-bottom:.6rem">Fee collection (Rs)</h3><canvas id="ch-fee" width="480" height="260"></canvas></div>
+     <div><h3 style="margin-bottom:.6rem">Average GPA by class</h3><canvas id="ch-gpa" width="480" height="260"></canvas></div>
+     <div><h3 style="margin-bottom:.6rem">Students per class</h3><canvas id="ch-enrol" width="480" height="260"></canvas></div>
+   </div>
+  </section>
+
+  <section class="view" id="view-features">
+   <h1>18 features in this sample</h1>
+   <p class="sub">Everything below works in this browser demo; the matching Laravel backend lives in <code>projects/educore-laravel/</code>.</p>
+   <ul class="check-list">
+     <li>Dashboard KPIs (students, teachers, attendance, fees)</li>
+     <li>Student list with search + filter by class</li>
+     <li>Add / edit student with validation</li>
+     <li>Teachers directory with subject search</li>
+     <li>Classes &amp; sections with enrolment</li>
+     <li>Attendance marking (present/absent/late) + % calculation</li>
+     <li>Timetable view per class</li>
+     <li>Grades entry + GPA calculation</li>
+     <li>Report card view + print</li>
+     <li>Fee invoices + record payment</li>
+     <li>Exams schedule + ranked results</li>
+     <li>Library issue / return</li>
+     <li>Transport routes &amp; seats</li>
+     <li>Notice board + post notice</li>
+     <li>Parent portal view</li>
+     <li>Reports charts (canvas)</li>
+     <li>Role switcher — admin / teacher / parent views</li>
+     <li>Global search + toast notifications</li>
+   </ul>
+  </section>
+ </main>
+</div>
+<footer>EduCore is a fictional sample project by Taha Solutions, built to demonstrate Laravel development. All students, teachers, fees and grades are invented sample data. Backend code: <code>projects/educore-laravel/</code> in the repository.</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+var CLASSES=["6-A","7-A","8-B","9-A","10-A"];
+var SUBJECTS=["English","Mathematics","Science","Urdu","Computer Science","Social Studies"];
+var teachers=[
+ {id:1,name:"Ayesha Khan",subject:"Mathematics",cls:"10-A",exp:9},{id:2,name:"Bilal Ahmed",subject:"Science",cls:"9-A",exp:7},
+ {id:3,name:"Fatima Noor",subject:"English",cls:"8-B",exp:11},{id:4,name:"Omar Farooq",subject:"Computer Science",cls:"7-A",exp:6},
+ {id:5,name:"Hira Shahid",subject:"Urdu",cls:"6-A",exp:8},{id:6,name:"Usman Tariq",subject:"Social Studies",cls:"8-B",exp:5},
+ {id:7,name:"Mahnoor Aslam",subject:"Mathematics",cls:"7-A",exp:4},{id:8,name:"Ali Raza",subject:"Science",cls:"10-A",exp:12}];
+var roomOf={"6-A":"Room 4","7-A":"Room 7","8-B":"Room 11","9-A":"Room 14","10-A":"Room 18"};
+var classTeacher={"6-A":"Hira Shahid","7-A":"Omar Farooq","8-B":"Fatima Noor","9-A":"Bilal Ahmed","10-A":"Ayesha Khan"};
+var seedStudents=[
+ ["Zainab Tariq","6-A","Mrs Tariq",94,[88,92,85,90,95,84]],["Ahmed Raza","6-A","Mr Raza",91,[76,81,79,84,88,75]],
+ ["Maryam Siddiqui","7-A","Mrs Siddiqui",96,[93,89,91,94,90,88]],["Hassan Ali","7-A","Mr Ali",87,[68,72,70,78,80,66]],
+ ["Noor Fatima","8-B","Mrs Fatima",98,[95,97,94,92,96,93]],["Ibrahim Khan","8-B","Mr Khan",90,[82,85,80,86,89,81]],
+ ["Areeba Shah","9-A","Mrs Shah",93,[90,94,88,91,93,87]],["Daniyal Aslam","9-A","Mr Aslam",85,[71,76,74,80,83,72]],
+ ["Laiba Noor","10-A","Mrs Noor",97,[94,96,92,95,98,91]],["Hamza Sheikh","10-A","Mr Sheikh",89,[79,84,81,85,87,78]],
+ ["Iqra Bibi","10-A","Mrs Bibi",92,[86,88,90,89,91,85]],["Saad Malik","9-A","Mr Malik",88,[74,79,77,82,85,76]]];
+var students=seedStudents.map(function(s,i){return{id:i+1,roll:"EC-"+(1001+i),name:s[0],cls:s[1],guardian:s[2],phone:"0324-10000"+(10+i),att:s[3],marks:s[4].slice()}});
+var nextId=students.length+1;
+var invoices=students.map(function(s,i){var amt=18000+CLASSES.indexOf(s.cls)*2500;var paid=i%4===0?amt:(i%4===1?Math.round(amt/2):(i%4===2?0:amt));
+ return{id:"INV-2026-"+(501+i),studentId:s.id,amount:amt,paid:paid}});
+var books=[
+ {id:1,title:"The Young Scientist",author:"Sample Author A",copies:4,issuedTo:null},
+ {id:2,title:"Maths Made Easy",author:"Sample Author B",copies:3,issuedTo:9},
+ {id:3,title:"Stories of Lahore",author:"Sample Author C",copies:5,issuedTo:null},
+ {id:4,title:"Computer Basics for Kids",author:"Sample Author D",copies:2,issuedTo:null},
+ {id:5,title:"English Grammar in Use",author:"Sample Author E",copies:4,issuedTo:5},
+ {id:6,title:"Atlas of the World",author:"Sample Author F",copies:2,issuedTo:null}];
+var routes=[
+ {name:"Route 1 — DHA Loop",driver:"Sample Driver A",bus:"Bus EC-01",seats:32,taken:24,stops:["School Gate","DHA Phase 5","DHA Phase 6","Cantt"]},
+ {name:"Route 2 — Gulberg Loop",driver:"Sample Driver B",bus:"Bus EC-02",seats:28,taken:19,stops:["School Gate","Gulberg Main Blvd","Liberty","Model Town"]},
+ {name:"Route 3 — Johar Town Loop",driver:"Sample Driver C",bus:"Bus EC-03",seats:32,taken:31,stops:["School Gate","Johar Town H-Block","Valencia","Wapda Town"]}];
+var notices=[
+ {title:"Mid-term exams begin Monday",aud:"Everyone",msg:"Mid-term exams start Monday. Students must bring their admit cards and arrive 15 minutes early.",when:"Sample date"},
+ {title:"Parent-teacher meeting — Class 10",aud:"Parents",msg:"Class 10 guardians are invited to meet teachers this Saturday, 10 AM in the main hall.",when:"Sample date"},
+ {title:"Library week",aud:"Students",msg:"Return overdue books this week with no fine and join the reading challenge.",when:"Sample date"}];
+var exams=[
+ {name:"Mid-term",cls:"10-A",subject:"Mathematics",date:"Mon 12 Jan",room:"Hall A"},
+ {name:"Mid-term",cls:"10-A",subject:"English",date:"Tue 13 Jan",room:"Hall A"},
+ {name:"Mid-term",cls:"9-A",subject:"Science",date:"Wed 14 Jan",room:"Lab 2"},
+ {name:"Mid-term",cls:"8-B",subject:"Urdu",date:"Thu 15 Jan",room:"Room 11"},
+ {name:"Quiz",cls:"7-A",subject:"Computer Science",date:"Fri 16 Jan",room:"IT Lab"},
+ {name:"Quiz",cls:"6-A",subject:"Social Studies",date:"Fri 16 Jan",room:"Room 4"}];
+var attendance={}; /* studentId -> P/A/L */
+var role="admin",editingId=null,payingInvoice=null;
+
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function rs(n){return "Rs "+Math.round(n).toLocaleString()}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},3200)}
+function stu(id){return students.filter(function(s){return s.id===id})[0]}
+function letter(m){return m>=90?"A+":m>=80?"A":m>=70?"B":m>=60?"C":m>=50?"D":"F"}
+function points(m){return m>=90?4:m>=80?3.7:m>=70?3:m>=60?2.3:m>=50?1.7:0}
+function gpa(s){return s.marks.reduce(function(a,m){return a+points(m)},0)/s.marks.length}
+function avg(s){return s.marks.reduce(function(a,m){return a+m},0)/s.marks.length}
+function invStatus(v){return v.paid>=v.amount?"Paid":v.paid>0?"Partial":"Unpaid"}
+function invOf(sid){return invoices.filter(function(v){return v.studentId===sid})[0]}
+
+/* ---- 17: role switcher + navigation ---- */
+var NAV=[["dashboard","🏠 Dashboard",["admin","teacher","parent"]],["students","🎓 Students",["admin","teacher"]],
+ ["teachers","🧑‍🏫 Teachers",["admin","teacher","parent"]],["classes","🏫 Classes",["admin","teacher"]],
+ ["attendance","✅ Attendance",["admin","teacher"]],["timetable","🗓 Timetable",["admin","teacher","parent"]],
+ ["grades","📊 Grades",["admin","teacher"]],["report","🧾 Report card",["admin","teacher","parent"]],
+ ["fees","💰 Fees",["admin","parent"]],["exams","📝 Exams",["admin","teacher","parent"]],
+ ["library","📚 Library",["admin","teacher","parent"]],["transport","🚌 Transport",["admin","parent"]],
+ ["notices","📣 Notices",["admin","teacher","parent"]],["parent","👨‍👩‍👧 Parent portal",["admin","parent"]],
+ ["reports","📈 Reports",["admin"]],["features","✓ 18 features",["admin","teacher","parent"]]];
+function renderNav(){
+ $("sidebar").innerHTML=NAV.filter(function(n){return n[2].indexOf(role)>-1}).map(function(n){
+  return '<button class="nav-btn" data-view="'+n[0]+'">'+n[1]+"</button>"}).join("");
+ document.querySelectorAll(".nav-btn").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.view)})});
+ $("role-banner").innerHTML="Viewing as <strong>"+role+"</strong> — the menu shows only what this role can access in the sample. Switch roles in the top bar."}
+function show(v){
+ var allowed=NAV.filter(function(n){return n[0]===v&&n[2].indexOf(role)>-1}).length;
+ if(!allowed)v=role==="parent"?"parent":"dashboard";
+ document.querySelectorAll(".nav-btn").forEach(function(b){b.classList.toggle("active",b.dataset.view===v)});
+ document.querySelectorAll(".view").forEach(function(s){s.classList.toggle("active",s.id==="view-"+v)});
+ if(v==="reports")drawCharts();
+ window.scrollTo({top:0})}
+$("role-sel").addEventListener("change",function(){role=this.value;renderNav();show(role==="parent"?"parent":"dashboard");toast("👤 Now viewing as "+role)});
+
+/* ---- 1: dashboard ---- */
+function renderDashboard(){
+ var attAvg=students.reduce(function(a,s){return a+s.att},0)/students.length;
+ var due=invoices.reduce(function(a,v){return a+v.amount},0),col=invoices.reduce(function(a,v){return a+v.paid},0);
+ $("dash-kpis").innerHTML=
+  kpi(students.length,"Students enrolled")+kpi(teachers.length,"Teachers")+
+  kpi(attAvg.toFixed(1)+"%","Average attendance")+kpi(Math.round(col/due*100)+"%","Fees collected");
+ $("dash-notices").innerHTML=notices.slice(0,3).map(function(n){return "<p><strong>"+esc(n.title)+"</strong><br>"+esc(n.msg)+"</p>"}).join("<hr style='border-color:var(--line);margin:.6rem 0'>");
+ $("dash-exams").innerHTML=exams.slice(0,4).map(function(e){return "<p><strong>"+e.subject+"</strong> · "+e.cls+"<br>"+e.date+" · "+e.room+"</p>"}).join("");
+ $("dash-fees").innerHTML="<p>Collected <strong>"+rs(col)+"</strong> of "+rs(due)+"</p>"+
+  '<div class="progress" style="margin:.6rem 0"><i style="width:'+Math.round(col/due*100)+'%"></i></div>'+
+  "<p>"+invoices.filter(function(v){return invStatus(v)!=="Paid"}).length+" invoices still open</p>"}
+function kpi(v,l){return '<div class="kpi"><strong>'+v+"</strong><span>"+l+"</span></div>"}
+
+/* ---- 2 + 3: students ---- */
+function fillClassSelects(){
+ var opts=CLASSES.map(function(c){return "<option>"+c+"</option>"}).join("");
+ $("s-class").innerHTML='<option value="">All classes</option>'+opts;
+ ["sf-class","a-class","tt-class"].forEach(function(id){$(id).innerHTML=opts})}
+function fillStudentSelects(){
+ var opts=students.map(function(s){return '<option value="'+s.id+'">'+esc(s.name)+" ("+s.cls+")</option>"}).join("");
+ ["gr-student","rc-student","lib-student","pp-student"].forEach(function(id){var cur=$(id).value;$(id).innerHTML=opts;if(cur)$(id).value=cur})}
+function renderStudents(){
+ var q=$("s-search").value.trim().toLowerCase(),cls=$("s-class").value;
+ var list=students.filter(function(s){return(!cls||s.cls===cls)&&(!q||(s.name+" "+s.roll).toLowerCase().indexOf(q)>-1)});
+ $("s-body").innerHTML=list.map(function(s){
+  return "<tr><td>"+s.roll+"</td><td><strong>"+esc(s.name)+"</strong></td><td><span class='badge'>"+s.cls+"</span></td><td>"+
+   esc(s.guardian)+"</td><td>"+s.att+"%</td><td>"+gpa(s).toFixed(2)+
+   '</td><td><button class="btn ghost small" onclick="editStudent('+s.id+')">Edit</button> '+
+   '<button class="btn ghost small" onclick="openReport('+s.id+')">Report</button></td></tr>'}).join("");
+ $("s-empty").hidden=list.length>0;
+ $("s-count").textContent=list.length+" sample student"+(list.length===1?"":"s")+" shown"}
+["s-search","s-class"].forEach(function(id){$(id).addEventListener("input",renderStudents)});
+$("s-add-btn").addEventListener("click",function(){editingId=null;$("s-form-title").textContent="Add student";
+ ["sf-name","sf-guardian","sf-phone"].forEach(function(id){$(id).value=""});$("sf-err").textContent="";
+ $("s-form-card").hidden=false;$("sf-name").focus()});
+function editStudent(id){var s=stu(id);if(!s)return;editingId=id;$("s-form-title").textContent="Edit "+s.name;
+ $("sf-name").value=s.name;$("sf-class").value=s.cls;$("sf-guardian").value=s.guardian;$("sf-phone").value=s.phone;
+ $("sf-err").textContent="";$("s-form-card").hidden=false;$("s-form-card").scrollIntoView({behavior:"smooth"})}
+$("sf-cancel").addEventListener("click",function(){$("s-form-card").hidden=true});
+$("s-form").addEventListener("submit",function(e){e.preventDefault();
+ var name=$("sf-name").value.trim(),cls=$("sf-class").value,g=$("sf-guardian").value.trim(),ph=$("sf-phone").value.trim(),err=$("sf-err");
+ if(name.length<3){err.textContent="Student name must be at least 3 characters.";return}
+ if(!cls){err.textContent="Please choose a class.";return}
+ if(g.length<3){err.textContent="Guardian name must be at least 3 characters.";return}
+ if(ph.replace(/\D/g,"").length<10){err.textContent="Enter a valid guardian phone (at least 10 digits).";return}
+ err.textContent="";
+ if(editingId){var s=stu(editingId);s.name=name;s.cls=cls;s.guardian=g;s.phone=ph;toast("✅ "+name+" updated")}
+ else{var ns={id:nextId,roll:"EC-"+(1000+nextId),name:name,cls:cls,guardian:g,phone:ph,att:100,marks:[0,0,0,0,0,0]};
+  nextId++;students.push(ns);
+  invoices.push({id:"INV-2026-"+(500+ns.id),studentId:ns.id,amount:18000+CLASSES.indexOf(cls)*2500,paid:0});
+  toast("🎓 "+name+" enrolled in "+cls+" (sample)")}
+ $("s-form-card").hidden=true;refreshAll()});
+
+/* ---- 4: teachers ---- */
+function renderTeachers(){
+ var q=$("t-search").value.trim().toLowerCase();
+ var list=teachers.filter(function(t){return!q||(t.name+" "+t.subject).toLowerCase().indexOf(q)>-1});
+ $("t-grid").innerHTML=list.map(function(t){
+  var ini=t.name.split(" ").map(function(w){return w[0]}).join("");
+  return '<article class="card"><div class="avatar">'+ini+"</div><h3>"+esc(t.name)+"</h3><p>📖 "+esc(t.subject)+
+   "</p><p>🏫 Class teacher: "+t.cls+" · "+t.exp+" yrs experience (sample)</p></article>"}).join("");
+ $("t-empty").hidden=list.length>0}
+$("t-search").addEventListener("input",renderTeachers);
+
+/* ---- 5: classes ---- */
+function renderClasses(){
+ $("c-grid").innerHTML=CLASSES.map(function(c){
+  var n=students.filter(function(s){return s.cls===c}).length;
+  return '<article class="card"><h3>Class '+c+'</h3><p>🧑‍🏫 '+classTeacher[c]+"</p><p>🚪 "+roomOf[c]+
+   " · 🎓 "+n+" students</p><div class='progress' style='margin:.7rem 0'><i style='width:"+Math.min(100,n*10)+"%'></i></div>"+
+   '<button class="btn small" onclick="viewClass(\''+c+'\')">View students</button></article>'}).join("")}
+function viewClass(c){$("s-class").value=c;renderStudents();show("students")}
+
+/* ---- 6: attendance ---- */
+function renderAttendance(){
+ var cls=$("a-class").value,list=students.filter(function(s){return s.cls===cls});
+ $("a-body").innerHTML=list.map(function(s){
+  var m=attendance[s.id]||"";
+  function btn(v,label,cl){return '<button type="button" class="att-btn'+(m===v?" "+cl:"")+'" onclick="markAtt('+s.id+',\''+v+'\')">'+label+"</button>"}
+  return "<tr><td>"+s.roll+"</td><td><strong>"+esc(s.name)+"</strong></td><td>"+btn("P","Present","sel-p")+" "+btn("A","Absent","sel-a")+" "+btn("L","Late","sel-l")+"</td></tr>"}).join("");
+ var p=list.filter(function(s){return attendance[s.id]==="P"}).length,
+     a=list.filter(function(s){return attendance[s.id]==="A"}).length,
+     l=list.filter(function(s){return attendance[s.id]==="L"}).length,marked=p+a+l;
+ $("a-p").textContent=p;$("a-abs").textContent=a;$("a-late").textContent=l;
+ $("a-pct").textContent=marked?Math.round((p+l)/marked*100)+"%":"—"}
+function markAtt(id,v){attendance[id]=v;renderAttendance()}
+$("a-class").addEventListener("change",renderAttendance);
+$("a-all-p").addEventListener("click",function(){
+ students.filter(function(s){return s.cls===$("a-class").value}).forEach(function(s){attendance[s.id]="P"});
+ renderAttendance();toast("✅ All marked present")});
+$("a-save").addEventListener("click",function(){
+ var cls=$("a-class").value,list=students.filter(function(s){return s.cls===cls});
+ var unmarked=list.filter(function(s){return!attendance[s.id]}).length;
+ if(unmarked){toast("⚠ "+unmarked+" student(s) still unmarked in "+cls);return}
+ toast("✅ Attendance saved for "+cls+" on "+($("a-date").value||"today")+" — "+$("a-pct").textContent+" present (sample)")});
+
+/* ---- 7: timetable ---- */
+var TT=[["8:00","English","Maths","English","Science","Urdu"],["8:50","Maths","Science","Maths","English","Maths"],
+ ["9:40","Science","Urdu","Computer","Maths","English"],["10:30","Break","Break","Break","Break","Break"],
+ ["11:00","Computer","Social St.","Science","Urdu","Computer"],["11:50","Social St.","English","Urdu","Social St.","Sports"]];
+function renderTimetable(){
+ var cls=$("tt-class").value,shift=CLASSES.indexOf(cls);
+ $("tt-body").innerHTML=TT.map(function(r){
+  return "<tr><td>"+r[0]+"</td>"+r.slice(1).map(function(c,i){
+   var cell=c==="Break"||c==="Sports"?c:TT[(TT.indexOf(r)+shift)%5===4?0:(TT.indexOf(r)+shift)%5][i+1];
+   return "<td>"+cell+"</td>"}).join("")+"</tr>"}).join("")}
+$("tt-class").addEventListener("change",renderTimetable);
+
+/* ---- 8: grades + GPA ---- */
+function renderGrades(){
+ var s=stu(+$("gr-student").value);if(!s)return;
+ $("gr-body").innerHTML=SUBJECTS.map(function(sub,i){
+  return "<tr><td><strong>"+sub+'</strong></td><td><input type="number" min="0" max="100" value="'+s.marks[i]+
+   '" data-sub="'+i+'" class="mark-in" style="width:90px" aria-label="'+sub+' marks"></td><td>'+letter(s.marks[i])+
+   "</td><td>"+points(s.marks[i]).toFixed(1)+"</td></tr>"}).join("");
+ document.querySelectorAll(".mark-in").forEach(function(inp){inp.addEventListener("input",function(){
+   var v=parseFloat(this.value);if(isNaN(v)||v<0||v>100){$("gr-err").textContent="Marks must be between 0 and 100.";return}
+   $("gr-err").textContent="";s.marks[+this.dataset.sub]=v;
+   var cells=this.closest("tr").children;cells[2].textContent=letter(v);cells[3].textContent=points(v).toFixed(1);
+   gradeKpis(s);renderStudents()})});
+ gradeKpis(s)}
+function gradeKpis(s){
+ $("gr-gpa").textContent=gpa(s).toFixed(2);$("gr-avg").textContent=avg(s).toFixed(1)+"%";
+ $("gr-letter").textContent=letter(avg(s));
+ $("gr-total").textContent=s.marks.reduce(function(a,m){return a+m},0)+" / 600"}
+$("gr-student").addEventListener("change",renderGrades);
+$("gr-save").addEventListener("click",function(){var s=stu(+$("gr-student").value);
+ toast("📊 Grades saved for "+s.name+" — GPA "+gpa(s).toFixed(2)+" (sample)");refreshAll()});
+
+/* ---- 9: report card ---- */
+function renderReport(){
+ var s=stu(+$("rc-student").value);if(!s)return;
+ var rank=students.slice().sort(function(a,b){return avg(b)-avg(a)}).indexOf(s)+1;
+ $("rc-card").innerHTML="<h2 style='color:var(--accent)'>EduCore School — Report Card</h2>"+
+  "<p style='color:var(--muted)'>Fictional sample · Term 1</p><hr style='margin:.8rem 0;border-color:var(--line)'>"+
+  "<p><strong>"+esc(s.name)+"</strong> · Roll "+s.roll+" · Class "+s.cls+" · Guardian: "+esc(s.guardian)+"</p>"+
+  "<table style='margin:1rem 0'><thead><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead><tbody>"+
+  SUBJECTS.map(function(sub,i){return "<tr><td>"+sub+"</td><td>"+s.marks[i]+" / 100</td><td>"+letter(s.marks[i])+"</td></tr>"}).join("")+
+  "</tbody></table><p>Average: <strong>"+avg(s).toFixed(1)+"%</strong> · GPA: <strong>"+gpa(s).toFixed(2)+
+  "/4.0</strong> · Attendance: <strong>"+s.att+"%</strong> · Class rank (sample): <strong>#"+rank+"</strong></p>"+
+  "<p style='margin-top:.6rem;color:var(--muted)'>Teacher remarks: "+(avg(s)>=85?"Excellent progress — keep it up.":avg(s)>=70?"Good progress with room to grow.":"Needs focused support next term.")+"</p>"}
+$("rc-student").addEventListener("change",renderReport);
+function openReport(id){$("rc-student").value=id;renderReport();show("report")}
+
+/* ---- 10: fees ---- */
+function renderFees(){
+ var due=invoices.reduce(function(a,v){return a+v.amount},0),col=invoices.reduce(function(a,v){return a+v.paid},0);
+ $("fee-kpis").innerHTML=kpi(rs(due),"Total billed")+kpi(rs(col),"Collected")+kpi(rs(due-col),"Outstanding")+
+  kpi(invoices.filter(function(v){return invStatus(v)==="Paid"}).length+" / "+invoices.length,"Invoices paid");
+ var f=$("fee-filter").value;
+ $("fee-body").innerHTML=invoices.filter(function(v){return!f||invStatus(v)===f}).map(function(v){
+  var s=stu(v.studentId),st=invStatus(v),cls=st==="Paid"?"st-green":st==="Partial"?"st-amber":"st-red";
+  return "<tr><td>"+v.id+"</td><td><strong>"+esc(s?s.name:"—")+"</strong></td><td>"+(s?s.cls:"")+"</td><td>"+rs(v.amount)+
+   "</td><td>"+rs(v.paid)+"</td><td>"+rs(v.amount-v.paid)+'</td><td><span class="status '+cls+'">'+st+"</span></td><td>"+
+   (st!=="Paid"?'<button class="btn small" onclick="openPay(\''+v.id+'\')">Record payment</button>':"✓")+"</td></tr>"}).join("")}
+$("fee-filter").addEventListener("change",renderFees);
+function openPay(id){payingInvoice=id;var v=invoices.filter(function(x){return x.id===id})[0];
+ $("pay-title").textContent="Record payment — "+id+" (balance "+rs(v.amount-v.paid)+")";
+ $("pay-amount").value=v.amount-v.paid;$("pay-err").textContent="";$("pay-card").hidden=false;
+ $("pay-card").scrollIntoView({behavior:"smooth"})}
+$("pay-cancel").addEventListener("click",function(){$("pay-card").hidden=true});
+$("pay-form").addEventListener("submit",function(e){e.preventDefault();
+ var v=invoices.filter(function(x){return x.id===payingInvoice})[0],amt=parseFloat($("pay-amount").value);
+ if(!(amt>0)){$("pay-err").textContent="Enter an amount above 0.";return}
+ if(amt>v.amount-v.paid){$("pay-err").textContent="Amount exceeds the balance of "+rs(v.amount-v.paid)+".";return}
+ v.paid+=amt;$("pay-card").hidden=true;refreshAll();
+ toast("💰 "+rs(amt)+" recorded via "+$("pay-method").value+" — "+v.id+" is now "+invStatus(v))});
+
+/* ---- 11: exams ---- */
+function renderExams(){
+ $("ex-body").innerHTML=exams.map(function(e){return "<tr><td>"+e.name+"</td><td><span class='badge'>"+e.cls+"</span></td><td>"+
+  e.subject+"</td><td>"+e.date+"</td><td>"+e.room+"</td></tr>"}).join("");
+ $("ex-results").innerHTML=students.slice().sort(function(a,b){return avg(b)-avg(a)}).slice(0,5).map(function(s,i){
+  return "<tr><td>"+(i===0?"🥇":i===1?"🥈":i===2?"🥉":"#"+(i+1))+"</td><td><strong>"+esc(s.name)+"</strong></td><td>"+s.cls+
+   "</td><td>"+avg(s).toFixed(1)+"%</td><td>"+gpa(s).toFixed(2)+"</td></tr>"}).join("")}
+
+/* ---- 12: library ---- */
+function renderLibrary(){
+ var q=$("lib-search").value.trim().toLowerCase();
+ var list=books.filter(function(b){return!q||(b.title+" "+b.author).toLowerCase().indexOf(q)>-1});
+ $("lib-body").innerHTML=list.map(function(b){
+  var avail=b.copies-(b.issuedTo?1:0),holder=b.issuedTo?stu(b.issuedTo):null;
+  return "<tr><td><strong>"+esc(b.title)+"</strong></td><td>"+esc(b.author)+"</td><td>"+avail+" / "+b.copies+"</td><td>"+
+   (holder?esc(holder.name):"—")+"</td><td>"+
+   (holder?'<button class="btn ghost small" onclick="returnBook('+b.id+')">Return</button>'
+          :'<button class="btn small" onclick="issueBook('+b.id+')">Issue</button>')+"</td></tr>"}).join("");
+ $("lib-empty").hidden=list.length>0}
+$("lib-search").addEventListener("input",renderLibrary);
+function issueBook(id){var b=books.filter(function(x){return x.id===id})[0],s=stu(+$("lib-student").value);
+ b.issuedTo=s.id;renderLibrary();toast("📚 “"+b.title+"” issued to "+s.name+" (sample)")}
+function returnBook(id){var b=books.filter(function(x){return x.id===id})[0];
+ toast("📚 “"+b.title+"” returned — thank you!");b.issuedTo=null;renderLibrary()}
+
+/* ---- 13: transport ---- */
+function renderTransport(){
+ $("tr-grid").innerHTML=routes.map(function(r){
+  return '<article class="card"><h3>🚌 '+esc(r.name)+"</h3><p>"+r.bus+" · Driver: "+esc(r.driver)+"</p><p>Stops: "+
+   r.stops.join(" → ")+"</p><p style='margin-top:.5rem'>Seats: <strong>"+r.taken+" / "+r.seats+"</strong> taken</p>"+
+   "<div class='progress' style='margin:.5rem 0'><i style='width:"+Math.round(r.taken/r.seats*100)+"%'></i></div>"+
+   (r.taken>=r.seats?'<span class="status st-red">Full</span>':'<span class="status st-green">'+(r.seats-r.taken)+" seats free</span>")+"</article>"}).join("")}
+
+/* ---- 14: notices ---- */
+function renderNotices(){
+ $("n-list").innerHTML=notices.map(function(n){
+  return '<div class="card list-row"><div><strong>📣 '+esc(n.title)+'</strong> <span class="badge">'+esc(n.aud)+"</span>"+
+   "<p>"+esc(n.msg)+"</p></div><span class='badge'>"+esc(n.when)+"</span></div>"}).join("")}
+$("n-form").addEventListener("submit",function(e){e.preventDefault();
+ var t=$("n-title").value.trim(),m=$("n-msg").value.trim();
+ if(t.length<3){$("n-err").textContent="Give the notice a title (3+ characters).";return}
+ if(m.length<5){$("n-err").textContent="Write a short message (5+ characters).";return}
+ $("n-err").textContent="";
+ notices.unshift({title:t,aud:$("n-aud").value,msg:m,when:"Just now"});
+ $("n-title").value="";$("n-msg").value="";renderNotices();renderDashboard();renderParent();
+ toast("📣 Notice published to "+$("n-aud").value)});
+
+/* ---- 15: parent portal ---- */
+function renderParent(){
+ var s=stu(+$("pp-student").value);if(!s)return;var v=invOf(s.id);
+ $("pp-kpis").innerHTML=kpi(s.att+"%","Attendance")+kpi(gpa(s).toFixed(2),"GPA / 4.0")+
+  kpi(avg(s).toFixed(1)+"%","Average marks")+kpi(v?invStatus(v):"—","Fee status");
+ $("pp-grades").innerHTML=SUBJECTS.map(function(sub,i){
+  return "<p>"+sub+": <strong>"+s.marks[i]+"</strong> ("+letter(s.marks[i])+")</p>"}).join("");
+ $("pp-fees").innerHTML=v?"<p>Invoice "+v.id+"<br>Amount "+rs(v.amount)+" · Paid "+rs(v.paid)+
+  "<br>Balance <strong>"+rs(v.amount-v.paid)+"</strong></p>":"<p>No invoice.</p>";
+ var rel=notices.filter(function(n){return n.aud==="Everyone"||n.aud==="Parents"});
+ $("pp-notices").innerHTML=rel.length?rel.map(function(n){return "<p><strong>"+esc(n.title)+"</strong><br>"+esc(n.msg)+"</p>"}).join(""):"<p>No notices.</p>"}
+$("pp-student").addEventListener("change",renderParent);
+
+/* ---- 16: charts ---- */
+function barChart(id,labels,values,max,color,fmt){
+ var c=$(id);if(!c)return;var x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+ var bw=(c.width-60)/labels.length;
+ values.forEach(function(v,i){var h=(c.height-70)*(v/max);
+  x.fillStyle=color;x.beginPath();x.roundRect(40+i*bw+8,c.height-40-h,bw-16,h,6);x.fill();
+  x.fillStyle="#0B1220";x.font="bold 13px sans-serif";x.textAlign="center";
+  x.fillText(fmt(v),40+i*bw+bw/2,c.height-48-h);
+  x.fillStyle="#4E6179";x.font="12px sans-serif";x.fillText(labels[i],40+i*bw+bw/2,c.height-18)})}
+function drawCharts(){
+ barChart("ch-att",CLASSES,CLASSES.map(function(c){var l=students.filter(function(s){return s.cls===c});
+  return l.length?Math.round(l.reduce(function(a,s){return a+s.att},0)/l.length):0}),100,"#3978FF",function(v){return v+"%"});
+ var due=invoices.reduce(function(a,v){return a+v.amount},0),col=invoices.reduce(function(a,v){return a+v.paid},0);
+ barChart("ch-fee",["Collected","Outstanding"],[col,due-col],due,"#20C5D8",function(v){return "Rs "+Math.round(v/1000)+"k"});
+ barChart("ch-gpa",CLASSES,CLASSES.map(function(c){var l=students.filter(function(s){return s.cls===c});
+  return l.length?+(l.reduce(function(a,s){return a+gpa(s)},0)/l.length).toFixed(2):0}),4,"#111C2E",function(v){return v.toFixed(2)});
+ barChart("ch-enrol",CLASSES,CLASSES.map(function(c){return students.filter(function(s){return s.cls===c}).length}),
+  Math.max.apply(null,CLASSES.map(function(c){return students.filter(function(s){return s.cls===c}).length}).concat([1])),"#3978FF",function(v){return v})}
+
+/* ---- 18: global search ---- */
+$("g-search").addEventListener("input",function(){
+ var q=this.value.trim().toLowerCase(),box=$("g-results");
+ if(q.length<2){box.hidden=true;return}
+ var hits=[];
+ students.forEach(function(s){if((s.name+" "+s.roll+" "+s.cls).toLowerCase().indexOf(q)>-1)
+  hits.push({label:"🎓 "+s.name+" — Class "+s.cls,go:function(){openReport(s.id)}})});
+ teachers.forEach(function(t){if((t.name+" "+t.subject).toLowerCase().indexOf(q)>-1)
+  hits.push({label:"🧑‍🏫 "+t.name+" — "+t.subject,go:function(){$("t-search").value=t.name;renderTeachers();show("teachers")}})});
+ books.forEach(function(b){if((b.title+" "+b.author).toLowerCase().indexOf(q)>-1)
+  hits.push({label:"📚 "+b.title,go:function(){$("lib-search").value=b.title;renderLibrary();show("library")}})});
+ notices.forEach(function(n){if((n.title+" "+n.msg).toLowerCase().indexOf(q)>-1)
+  hits.push({label:"📣 "+n.title,go:function(){show("notices")}})});
+ hits=hits.slice(0,8);
+ box.innerHTML=hits.length?hits.map(function(h,i){return '<button type="button" data-hit="'+i+'">'+esc(h.label)+"</button>"}).join("")
+  :'<button type="button" disabled>No matches in the sample data</button>';
+ box.hidden=false;
+ box.querySelectorAll("[data-hit]").forEach(function(btn){btn.addEventListener("click",function(){
+  box.hidden=true;$("g-search").value="";hits[+btn.dataset.hit].go()})})});
+document.addEventListener("click",function(e){if(!e.target.closest(".gsearch"))$("g-results").hidden=true});
+
+/* ---- init ---- */
+function refreshAll(){fillStudentSelects();renderDashboard();renderStudents();renderTeachers();renderClasses();
+ renderAttendance();renderTimetable();renderGrades();renderReport();renderFees();renderExams();
+ renderLibrary();renderTransport();renderNotices();renderParent()}
+(function(){fillClassSelects();renderNav();
+ $("a-date").value=new Date().toISOString().slice(0,10);
+ refreshAll();show("dashboard")})();
+</script></body></html>

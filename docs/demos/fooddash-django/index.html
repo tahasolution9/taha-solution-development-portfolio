@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodDash — Food Delivery (Django Sample)</title>
+<link rel="stylesheet" href="../shared.css?v=20261222-6">
+<style>
+:root{--bg:#EEF3FB;--panel:#fff;--ink:#0E1E3A;--muted:#51637A;--accent:#2563EB;--cyan:#06B6D4;--line:#D8E2F2}
+.hero{background:linear-gradient(120deg,#0E1E3A,#1D4ED8 60%,#06B6D4);color:#fff;border-radius:20px;padding:1.6rem;margin-bottom:1.2rem}
+.hero p{opacity:.9}.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.rcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.1rem;position:relative}
+.rcard .emoji{font-size:2.4rem}.fav{position:absolute;top:.7rem;right:.7rem;border:0;background:#EEF3FB;border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer}
+.fav.on{background:#FDE68A}.meta{color:var(--muted);font-size:.9rem}
+.mitem{display:flex;justify-content:space-between;gap:1rem;background:#fff;border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.7rem;align-items:center}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.qty{display:inline-flex;gap:.4rem;align-items:center}.qty button{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--accent);background:#fff;color:var(--accent);font-weight:900;cursor:pointer}
+.timeline{display:flex;justify-content:space-between;margin:1.4rem 0;position:relative}
+.timeline:before{content:"";position:absolute;top:16px;left:4%;right:4%;height:4px;background:var(--line)}
+.step{text-align:center;flex:1;position:relative;font-size:.8rem;color:var(--muted)}
+.step i{display:block;width:34px;height:34px;line-height:34px;border-radius:50%;background:#fff;border:3px solid var(--line);margin:0 auto .35rem;font-style:normal}
+.step.done{color:var(--ink);font-weight:700}.step.done i{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.modal{position:fixed;inset:0;background:rgba(14,30,58,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal.open{display:flex}.modal-box{background:#fff;border-radius:18px;padding:1.5rem;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+#toast{position:fixed;bottom:1.2rem;left:50%;transform:translateX(-50%) translateY(80px);background:#0E1E3A;color:#fff;padding:.8rem 1.3rem;border-radius:999px;font-weight:700;z-index:99;transition:.3s;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%)}
+.star{font-size:1.6rem;background:none;border:0;cursor:pointer;color:#CBD5E1}.star.on{color:#F59E0B}
+.switch{width:48px;height:26px;border-radius:999px;border:0;background:#CBD5E1;cursor:pointer;position:relative}
+.switch:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:var(--cyan)}.switch.on:after{left:25px}
+label{display:block;font-weight:700;margin:.7rem 0 .3rem}form input,form select,form textarea{width:100%}
+.off{border:2px dashed var(--cyan)}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{flex-direction:row;overflow-x:auto}.grid,.kpis{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="topbar">
+ <div class="logo">Food<span>Dash</span><span class="sample-tag">SAMPLE · DJANGO</span></div>
+ <a class="back" href="../../index.html#portfolio">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="FoodDash sections">
+ <button class="nav-btn active" data-view="home">🍔 Restaurants</button>
+ <button class="nav-btn" data-view="offers">🎁 Offers</button>
+ <button class="nav-btn" data-view="favs">⭐ Favourites</button>
+ <button class="nav-btn" data-view="cart">🛒 Cart &amp; checkout <span id="cartCount" class="badge">0</span></button>
+ <button class="nav-btn" data-view="orders">📦 Orders &amp; tracking</button>
+ <button class="nav-btn" data-view="addresses">📍 Address book</button>
+ <button class="nav-btn" data-view="wallet">👛 Wallet <span id="walletBadge" class="badge"></span></button>
+ <button class="nav-btn" data-view="rider">🛵 Rider view</button>
+ <button class="nav-btn" data-view="admin">🛠 Admin &amp; analytics</button>
+</nav>
+<main class="main">
+<p class="sub">Fictional sample project by Taha Solutions, built to demonstrate Django development. All restaurants, orders and figures are demo data in your browser only.</p>
+
+<section class="view active" id="view-home">
+ <div class="hero"><h1>Hot food, delivered fast 🛵</h1><p>Search restaurants, customise your meal, track your rider — try promo <b>FOOD20</b> or <b>FREEDEL</b>.</p></div>
+ <div class="toolbar">
+  <input class="search" id="q" placeholder="🔎 Search restaurants or dishes…" oninput="renderRestaurants()">
+  <select id="sort" onchange="renderRestaurants()"><option value="rating">Sort: Top rated</option><option value="fast">Fastest delivery</option><option value="fee">Lowest delivery fee</option><option value="min">Lowest minimum order</option></select>
+  <label style="margin:0"><input type="checkbox" id="openOnly" onchange="renderRestaurants()"> Open now</label>
+ </div>
+ <div class="chips" id="cuisineChips"></div>
+ <div class="rgrid" id="restaurantGrid"></div>
+</section>
+
+<section class="view" id="view-detail"><div id="detailBox"></div></section>
+
+<section class="view" id="view-offers"><h1>Offers 🎁</h1><p class="sub">Tap “Apply” and the code is added to your cart automatically.</p><div class="grid" id="offerGrid"></div></section>
+
+<section class="view" id="view-favs"><h1>Favourites ⭐</h1><p class="sub">Restaurants you hearted, saved for quick reordering.</p><div class="rgrid" id="favGrid"></div></section>
+
+<section class="view" id="view-cart"><h1>Cart &amp; checkout 🛒</h1><p class="sub">Review items, apply a promo, pick an address and payment method.</p>
+ <div id="cartBox"></div>
+ <div class="card" style="margin-top:1rem"><h3>Promo code</h3><div class="row"><input id="promoInput" class="grow" placeholder="FOOD20 or FREEDEL"><button class="btn ghost" onclick="applyPromo(document.getElementById('promoInput').value)">Apply</button></div><p class="meta" id="promoMsg"></p></div>
+ <div class="card" style="margin-top:1rem"><h3>Checkout</h3>
+  <label>Delivery address</label><select id="checkoutAddress" style="width:100%"></select>
+  <label>Payment method</label>
+  <div class="row" id="payMethods">
+   <label style="margin:0"><input type="radio" name="pay" value="Cash on delivery" checked> 💵 Cash</label>
+   <label style="margin:0"><input type="radio" name="pay" value="Card"> 💳 Card</label>
+   <label style="margin:0"><input type="radio" name="pay" value="FoodDash Wallet"> 👛 Wallet (<span id="walletInPay"></span>)</label>
+  </div>
+  <label>Note for rider (optional)</label><input id="orderNote" style="width:100%" placeholder="Ring the bell twice…">
+  <div id="totalsBox" style="margin:1rem 0"></div>
+  <button class="btn" onclick="placeOrder()">Place order →</button>
+ </div>
+</section>
+
+<section class="view" id="view-orders"><h1>Orders &amp; live tracking 📦</h1><p class="sub">Advance the demo status, reorder a past meal, or rate a delivered order.</p><div id="ordersBox"></div></section>
+
+<section class="view" id="view-addresses"><h1>Address book 📍</h1><p class="sub">Add, edit, delete and set your default delivery address.</p>
+ <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))" id="addressGrid"></div>
+ <form class="card" style="margin-top:1rem" onsubmit="saveAddress(event)"><h3 id="addrFormTitle">Add address</h3>
+  <input type="hidden" id="addrId">
+  <label>Label</label><input id="addrLabel" required placeholder="Home / Office">
+  <label>Street address</label><input id="addrStreet" required placeholder="House 12, Street 4">
+  <label>Area / city</label><input id="addrCity" required placeholder="DHA Phase 5, Lahore">
+  <label>Phone</label><input id="addrPhone" required placeholder="03xx-xxxxxxx">
+  <p style="margin-top:1rem"><button class="btn">Save address</button> <button type="button" class="btn ghost" onclick="resetAddrForm()">Clear</button></p>
+ </form>
+</section>
+
+<section class="view" id="view-wallet"><h1>FoodDash Wallet 👛</h1><p class="sub">Top up once, pay at checkout in one tap.</p>
+ <div class="kpis"><div class="kpi"><strong id="walletBal"></strong><span>Current balance</span></div><div class="kpi"><strong id="walletSpent"></strong><span>Spent via wallet</span></div></div>
+ <div class="card"><h3>Top up</h3><div class="row" id="topupRow"></div>
+ <div class="row" style="margin-top:.8rem"><input id="topupCustom" type="number" min="50" placeholder="Custom amount (Rs)" class="grow"><button class="btn" onclick="topup(+document.getElementById('topupCustom').value)">Top up</button></div></div>
+ <h3 style="margin:1.2rem 0 .6rem">Transactions</h3><div id="walletTxns"></div>
+</section>
+
+<section class="view" id="view-rider"><h1>Rider view 🛵</h1><p class="sub">Signed in as rider <b>Ali Raza</b> (sample). Pick up assigned orders and mark them delivered.</p><div id="riderBox"></div></section>
+
+<section class="view" id="view-admin"><h1>Admin 🛠</h1><p class="sub">Manage orders, toggle menu availability and watch sales.</p>
+ <div class="kpis" id="adminKpis"></div>
+ <div class="card"><h3>Sales — last 7 days (Rs)</h3><canvas id="salesChart" width="900" height="280" style="width:100%"></canvas></div>
+ <h3 style="margin:1.4rem 0 .6rem">Orders management</h3><div style="overflow-x:auto"><table><thead><tr><th>Order</th><th>Restaurant</th><th>Total</th><th>Payment</th><th>Status</th><th>Rider</th></tr></thead><tbody id="adminOrders"></tbody></table></div>
+ <h3 style="margin:1.4rem 0 .6rem">Menu availability</h3>
+ <div class="toolbar"><select id="adminRest" onchange="renderAdminMenu()"></select></div><div id="adminMenu"></div>
+</section>
+
+<footer class="sub" style="margin-top:2rem">FoodDash is a fictional sample project by Taha Solutions demonstrating Django development — no real food, orders or payments. Backend code: <code>projects/fooddash-django/</code></footer>
+</main></div>
+
+<div class="modal" id="itemModal"><div class="modal-box" id="itemModalBox"></div></div>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id), rs=n=>"Rs "+Math.round(n).toLocaleString();
+let toastT;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+const ADDONS=[{id:"cheese",name:"Extra cheese",price:120},{id:"sauce",name:"Extra sauce",price:60},{id:"fries",name:"Add fries",price:180},{id:"drink",name:"Soft drink 345ml",price:90}];
+let uid=100;
+const RESTAURANTS=[
+{id:1,name:"Burger Barn",cuisine:"Burgers",emoji:"🍔",rating:4.8,reviews:1240,eta:25,fee:99,min:499,open:true,offer:"20% off with FOOD20",menu:[["Smash Burger",649,"Double smashed patty, cheddar, house sauce"],["Zinger Burger",549,"Crispy chicken, spicy mayo"],["Cheese Fries",349,"Loaded fries, cheese sauce, jalapeños"],["Chicken Strips",499,"5 pcs with honey mustard"]]},
+{id:2,name:"Pizza Piazza",cuisine:"Pizza",emoji:"🍕",rating:4.7,reviews:980,eta:35,fee:149,min:799,open:true,offer:"Free delivery with FREEDEL",menu:[["Pepperoni Pizza",1299,"Beef pepperoni, mozzarella"],["BBQ Chicken Pizza",1199,"Smoky BBQ base, grilled chicken"],["Garlic Bread",299,"Buttery, herbed, cheesy"],["Stuffed Crust Pizza",1499,"Cheese-filled crust"]]},
+{id:3,name:"Desi Dastarkhwan",cuisine:"Desi",emoji:"🍛",rating:4.9,reviews:2100,eta:40,fee:79,min:599,open:true,offer:"",menu:[["Chicken Biryani",449,"Sindhi style, raita & salad"],["Beef Nihari",899,"Slow-cooked, ginger & lemon"],["Chicken Karahi (Half)",1099,"Desi ghee, green chillies"],["Daal Mash Fry",399,"Tadka daal with naan"]]},
+{id:4,name:"Sushi Sensei",cuisine:"Japanese",emoji:"🍣",rating:4.6,reviews:640,eta:45,fee:199,min:1499,open:true,offer:"",menu:[["Salmon Nigiri (6 pc)",1199,"Fresh salmon, seasoned rice"],["California Roll (8 pc)",999,"Crab, avocado, cucumber"],["Chicken Katsu",899,"Panko chicken, tonkatsu sauce"],["Miso Soup",349,"Tofu, wakame, spring onion"]]},
+{id:5,name:"Green Bowl",cuisine:"Healthy",emoji:"🥗",rating:4.5,reviews:430,eta:20,fee:99,min:449,open:true,offer:"20% off with FOOD20",menu:[["Quinoa Buddha Bowl",799,"Quinoa, chickpeas, tahini"],["Grilled Chicken Salad",699,"Charred chicken, greens"],["Avocado Toast",549,"Sourdough, smashed avocado"],["Berry Smoothie",399,"Mixed berries, yoghurt"]]},
+{id:6,name:"Wok This Way",cuisine:"Chinese",emoji:"🥡",rating:4.4,reviews:870,eta:30,fee:119,min:649,open:true,offer:"",menu:[["Chicken Chow Mein",649,"Wok-tossed noodles"],["Kung Pao Chicken",799,"Peanuts, dried chillies"],["Beef Chilli Dry",949,"Crispy beef, green chillies"],["Hakka Noodles",599,"Street-style, schezwan"]]},
+{id:7,name:"Sweet Tooth",cuisine:"Desserts",emoji:"🍰",rating:4.9,reviews:1500,eta:25,fee:79,min:399,open:false,offer:"Opens 4 PM",menu:[["Molten Lava Cake",449,"Warm chocolate centre"],["Basque Cheesecake",599,"Caramelised top, creamy"],["Brownie Box (4 pc)",699,"Fudge brownies"],["Tiramisu Cup",549,"Espresso-soaked layers"]]},
+{id:8,name:"Taco Fiesta",cuisine:"Mexican",emoji:"🌮",rating:4.3,reviews:520,eta:30,fee:129,min:699,open:true,offer:"Free delivery with FREEDEL",menu:[["Beef Tacos (3 pc)",899,"Seasoned beef, pico de gallo"],["Chicken Burrito",849,"Rice, beans, guacamole"],["Nachos Grande",749,"Cheese, salsa, jalapeños"],["Churros",399,"Cinnamon sugar, chocolate dip"]]}
+];
+RESTAURANTS.forEach(r=>r.menu=r.menu.map((m,i)=>({id:r.id*10+i,name:m[0],price:m[1],desc:m[2],available:true})));
+const OFFERS=[{code:"FOOD20",title:"20% off your order",desc:"Up to Rs 400 off, minimum order applies per restaurant.",emoji:"🎉"},{code:"FREEDEL",title:"Free delivery",desc:"Delivery fee waived on any open restaurant.",emoji:"🛵"},{code:"FOOD20",title:"Weekend treat",desc:"Same FOOD20 code — stack it with wallet payment for speed.",emoji:"🍕"}];
+const STATUSES=["Placed","Confirmed","Preparing","On the way","Delivered"];
+let cuisine="All", favs=new Set([1,3]), cart=[], cartRest=null, promo=null, wallet=1500, walletSpent=0;
+let walletTxns=[{label:"Welcome bonus",amt:500},{label:"Top-up via card",amt:1000}];
+let addresses=[{id:1,label:"Home",street:"House 12, Street 4",city:"DHA Phase 5, Lahore",phone:"0324-1016136",def:true},{id:2,label:"Office",street:"3rd Floor, Tech Tower",city:"Gulberg III, Lahore",phone:"0324-1016136",def:false}];
+let orders=[
+{id:"FD-1042",restId:3,items:[{name:"Chicken Biryani (Regular)",qty:2,price:449}],total:977,status:4,pay:"Cash on delivery",rider:"Ali Raza",addr:"Home — DHA Phase 5, Lahore",when:"Yesterday, 8:15 PM",reviewed:false},
+{id:"FD-1039",restId:1,items:[{name:"Smash Burger (Large) + Extra cheese",qty:1,price:869},{name:"Cheese Fries (Regular)",qty:1,price:349}],total:1317,status:4,pay:"FoodDash Wallet",rider:"Ali Raza",addr:"Home — DHA Phase 5, Lahore",when:"Mon, 7:40 PM",reviewed:true,rating:5,review:"Burgers arrived hot and fresh!"}
+];
+const rest=id=>RESTAURANTS.find(r=>r.id===id);
+function show(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id==="view-"+v));document.querySelectorAll(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===v));window.scrollTo({top:0});
+ if(v==="cart")renderCart(); if(v==="orders")renderOrders(); if(v==="favs")renderFavs(); if(v==="addresses")renderAddresses(); if(v==="wallet")renderWallet(); if(v==="rider")renderRider(); if(v==="admin")renderAdmin(); if(v==="offers")renderOffers(); syncBadges();}
+document.querySelectorAll(".nav-btn").forEach(b=>b.onclick=()=>show(b.dataset.view));
+function syncBadges(){$("cartCount").textContent=cart.reduce((s,c)=>s+c.qty,0);$("walletBadge").textContent=rs(wallet);$("walletInPay").textContent=rs(wallet)}
+/* 1-2 search, cuisine filters, sort */
+function renderChips(){const cs=["All",...new Set(RESTAURANTS.map(r=>r.cuisine))];$("cuisineChips").innerHTML=cs.map(c=>`<button class="chip ${c===cuisine?"selected":""}" onclick="cuisine='${c}';renderChips();renderRestaurants()">${c}</button>`).join("")}
+function cardHTML(r){return `<div class="rcard"><button class="fav ${favs.has(r.id)?"on":""}" title="Favourite" onclick="toggleFav(${r.id})">${favs.has(r.id)?"⭐":"☆"}</button>
+ <div class="emoji">${r.emoji}</div><h3>${r.name}</h3><p class="meta">${r.cuisine} · ⭐ ${r.rating} (${r.reviews.toLocaleString()})</p>
+ <p class="meta">🕐 ${r.eta}–${r.eta+10} min · Delivery ${rs(r.fee)} · Min ${rs(r.min)}</p>
+ ${r.offer?`<p><span class="badge">${r.offer}</span></p>`:""} ${r.open?"":'<p><span class="status st-red">Closed</span></p>'}
+ <p style="margin-top:.7rem"><button class="btn small" ${r.open?"":"disabled"} onclick="openRest(${r.id})">View menu →</button></p></div>`}
+function renderRestaurants(){const q=$("q").value.toLowerCase();let list=RESTAURANTS.filter(r=>(cuisine==="All"||r.cuisine===cuisine)&&(!$("openOnly").checked||r.open)&&(r.name.toLowerCase().includes(q)||r.cuisine.toLowerCase().includes(q)||r.menu.some(m=>m.name.toLowerCase().includes(q))));
+ const s=$("sort").value;list.sort((a,b)=>s==="rating"?b.rating-a.rating:s==="fast"?a.eta-b.eta:s==="fee"?a.fee-b.fee:a.min-b.min);
+ $("restaurantGrid").innerHTML=list.length?list.map(cardHTML).join(""):'<p class="sub">No restaurants match — try another search.</p>'}
+/* 11 favourites */
+function toggleFav(id){favs.has(id)?favs.delete(id):favs.add(id);toast(favs.has(id)?"⭐ Added to favourites":"Removed from favourites");renderRestaurants();renderFavs()}
+function renderFavs(){const l=RESTAURANTS.filter(r=>favs.has(r.id));$("favGrid").innerHTML=l.length?l.map(cardHTML).join(""):'<p class="sub">No favourites yet — tap ☆ on any restaurant.</p>'}
+/* 3 detail + menu */
+function openRest(id){const r=rest(id);$("detailBox").innerHTML=`<button class="btn ghost small" onclick="show('home')">← All restaurants</button>
+ <div class="hero" style="margin-top:1rem"><h1>${r.emoji} ${r.name}</h1><p>${r.cuisine} · ⭐ ${r.rating} (${r.reviews.toLocaleString()} reviews) · 🕐 ${r.eta}–${r.eta+10} min · Delivery ${rs(r.fee)} · Min order ${rs(r.min)}</p>${r.offer?`<p><span class="badge">${r.offer}</span></p>`:""}</div>
+ <h3 style="margin-bottom:.8rem">Menu</h3>`+r.menu.map(m=>`<div class="mitem"><div><b>${m.name}</b> ${m.available?"":'<span class="status st-red">Sold out</span>'}<p class="meta">${m.desc}</p><b style="color:var(--accent)">${rs(m.price)}</b></div>
+ <button class="btn small" ${m.available?"":"disabled"} onclick="openItem(${r.id},${m.id})">Add +</button></div>`).join("");
+ show("detail")}
+/* 4 variants + addons */
+let modalItem=null;
+function openItem(rid,mid){const r=rest(rid),m=r.menu.find(x=>x.id===mid);modalItem={r,m};
+ $("itemModalBox").innerHTML=`<h3>${m.name}</h3><p class="meta">${m.desc} · from ${rs(m.price)}</p>
+ <label>Size</label><div class="row">${[["Regular",0],["Large",+220],["Family",+450]].map((v,i)=>`<label style="margin:0"><input type="radio" name="variant" value="${v[0]}|${v[1]}" ${i===0?"checked":""} onchange="modalPrice()"> ${v[0]} ${v[1]?"(+"+rs(v[1])+")":""}</label>`).join("")}</div>
+ <label>Add-ons</label>${ADDONS.map(a=>`<label style="font-weight:500;margin:.3rem 0"><input type="checkbox" class="addon" value="${a.name}|${a.price}" onchange="modalPrice()"> ${a.name} (+${rs(a.price)})</label>`).join("")}
+ <label>Quantity</label><span class="qty"><button onclick="mq(-1)">−</button><b id="modalQty">1</b><button onclick="mq(1)">+</button></span>
+ <p style="margin-top:1.1rem" class="row"><button class="btn grow" id="modalAdd" onclick="addToCart()"></button><button class="btn ghost" onclick="closeModal()">Cancel</button></p>`;
+ $("itemModal").classList.add("open");modalPrice()}
+function mq(d){const e=$("modalQty");e.textContent=Math.max(1,+e.textContent+d);modalPrice()}
+function modalCalc(){const v=document.querySelector('input[name=variant]:checked').value.split("|");const adds=[...document.querySelectorAll(".addon:checked")].map(a=>a.value.split("|"));
+ const unit=modalItem.m.price+ +v[1]+adds.reduce((s,a)=>s+ +a[1],0);return{variant:v[0],adds:adds.map(a=>a[0]),unit,qty:+$("modalQty").textContent}}
+function modalPrice(){const c=modalCalc();$("modalAdd").textContent=`Add to cart · ${rs(c.unit*c.qty)}`}
+function closeModal(){$("itemModal").classList.remove("open")}
+$("itemModal").onclick=e=>{if(e.target.id==="itemModal")closeModal()};
+/* 5 cart */
+function addToCart(){const c=modalCalc(),r=modalItem.r;
+ if(cartRest&&cartRest!==r.id){cart=[];toast("🛒 Cart switched to "+r.name+" (one restaurant per order)")}
+ cartRest=r.id;const name=`${modalItem.m.name} (${c.variant})${c.adds.length?" + "+c.adds.join(", "):""}`;
+ const ex=cart.find(x=>x.name===name&&x.price===c.unit);ex?ex.qty+=c.qty:cart.push({name,qty:c.qty,price:c.unit});
+ closeModal();syncBadges();toast(`✅ Added ${name} ×${c.qty}`)}
+function cartTotals(){const sub=cart.reduce((s,c)=>s+c.price*c.qty,0);const feeBase=cartRest?rest(cartRest).fee:0;
+ let disc=0,fee=feeBase;if(promo==="FOOD20")disc=Math.min(400,Math.round(sub*.2));if(promo==="FREEDEL")fee=0;
+ return{sub,disc,fee,total:sub-disc+fee}}
+function renderCart(){$("checkoutAddress").innerHTML=addresses.map(a=>`<option ${a.def?"selected":""}>${a.label} — ${a.street}, ${a.city}</option>`).join("");
+ if(!cart.length){$("cartBox").innerHTML='<div class="card">Your cart is empty. <button class="btn small" onclick="show(\'home\')">Browse restaurants</button></div>';$("totalsBox").innerHTML="";syncBadges();return}
+ $("cartBox").innerHTML=`<div class="card"><h3>${rest(cartRest).emoji} ${rest(cartRest).name}</h3>`+cart.map((c,i)=>`<div class="mitem" style="border:0;border-bottom:1px solid var(--line);border-radius:0"><div class="grow"><b>${c.name}</b><p class="meta">${rs(c.price)} each</p></div>
+ <span class="qty"><button onclick="chgQty(${i},-1)">−</button><b>${c.qty}</b><button onclick="chgQty(${i},1)">+</button></span><b>${rs(c.price*c.qty)}</b>
+ <button class="btn ghost small" onclick="cart.splice(${i},1);if(!cart.length)cartRest=null;renderCart()">✕</button></div>`).join("")+"</div>";
+ const t=cartTotals();$("totalsBox").innerHTML=`<p class="row"><span class="grow">Subtotal</span><b>${rs(t.sub)}</b></p>
+ ${t.disc?`<p class="row" style="color:#146c36"><span class="grow">Promo ${promo}</span><b>−${rs(t.disc)}</b></p>`:""}
+ <p class="row"><span class="grow">Delivery fee ${promo==="FREEDEL"?"(FREEDEL applied)":""}</span><b>${t.fee?rs(t.fee):"FREE"}</b></p>
+ <p class="row" style="font-size:1.15rem"><span class="grow">Total</span><b style="color:var(--accent)">${rs(t.total)}</b></p>
+ <p class="meta">Minimum order for ${rest(cartRest).name}: ${rs(rest(cartRest).min)} ${t.sub>=rest(cartRest).min?"✅":"— add "+rs(rest(cartRest).min-t.sub)+" more"}</p>`;syncBadges()}
+function chgQty(i,d){cart[i].qty+=d;if(cart[i].qty<1)cart.splice(i,1);if(!cart.length)cartRest=null;renderCart()}
+/* 6 promos + 10 offers */
+function applyPromo(code){code=(code||"").trim().toUpperCase();
+ if(["FOOD20","FREEDEL"].includes(code)){promo=code;$("promoMsg").textContent="✅ "+code+" applied";toast("🎉 Promo "+code+" applied")}
+ else{promo=null;$("promoMsg").textContent="❌ Invalid code — try FOOD20 or FREEDEL";toast("❌ Invalid promo code")}
+ if($("view-cart").classList.contains("active"))renderCart()}
+function renderOffers(){$("offerGrid").innerHTML=OFFERS.map(o=>`<div class="card off"><div style="font-size:2rem">${o.emoji}</div><h3>${o.title}</h3><p>${o.desc}</p><p style="margin:.6rem 0"><span class="badge">${o.code}</span></p><button class="btn small" onclick="applyPromo('${o.code}');show('cart')">Apply ${o.code}</button></div>`).join("")}
+/* 7-8 checkout + placement */
+function placeOrder(){if(!cart.length)return toast("🛒 Your cart is empty");
+ const t=cartTotals();if(t.sub<rest(cartRest).min)return toast("⚠️ Below minimum order "+rs(rest(cartRest).min));
+ const pay=document.querySelector('input[name=pay]:checked').value;
+ if(pay==="FoodDash Wallet"){if(wallet<t.total)return toast("👛 Insufficient wallet balance — top up first");wallet-=t.total;walletSpent+=t.total;walletTxns.unshift({label:"Order payment",amt:-t.total})}
+ const o={id:"FD-"+(++uid+1000),restId:cartRest,items:cart.map(c=>({...c})),total:t.total,status:0,pay,rider:"Ali Raza",addr:$("checkoutAddress").value,when:"Just now",note:$("orderNote").value,reviewed:false};
+ orders.unshift(o);cart=[];cartRest=null;promo=null;$("promoInput").value="";$("promoMsg").textContent="";syncBadges();
+ toast(`🎉 Order ${o.id} confirmed! ${pay==="Cash on delivery"?"Pay "+rs(o.total)+" on delivery.":"Paid via "+pay+"."}`);show("orders")}
+/* 9 tracking, 12 reorder, 13 ratings */
+function timeline(o){return `<div class="timeline">${STATUSES.map((s,i)=>`<div class="step ${i<=o.status?"done":""}"><i>${i<o.status?"✓":["🧾","✅","👨‍🍳","🛵","🏠"][i]}</i>${s}</div>`).join("")}</div>`}
+function renderOrders(){$("ordersBox").innerHTML=orders.map((o,oi)=>{const r=rest(o.restId);return `<div class="card" style="margin-bottom:1rem">
+ <div class="row"><h3 class="grow">${r.emoji} ${r.name} <span class="badge">${o.id}</span></h3><span class="status ${o.status===4?"st-green":"st-blue"}">${STATUSES[o.status]}</span></div>
+ <p class="meta">${o.when} · ${o.addr} · ${o.pay} · Rider: ${o.rider}${o.note?" · Note: "+o.note:""}</p>
+ <p>${o.items.map(i=>`${i.name} ×${i.qty}`).join(" · ")} — <b>${rs(o.total)}</b></p>${timeline(o)}
+ <div class="row">
+ ${o.status<4?`<button class="btn small" onclick="advance(${oi})">▶ Simulate: mark “${STATUSES[o.status+1]}”</button>`:""}
+ <button class="btn ghost small" onclick="reorder(${oi})">🔁 Reorder</button></div>
+ ${o.status===4?(o.reviewed?`<p style="margin-top:.8rem">${"⭐".repeat(o.rating)} <i>“${o.review}”</i></p>`:`<div style="margin-top:.8rem"><b>Rate this order:</b> <span id="stars-${oi}">${[1,2,3,4,5].map(n=>`<button class="star" onclick="setRating(${oi},${n})">★</button>`).join("")}</span>
+ <div class="row"><input id="review-${oi}" class="grow" placeholder="How was the food?"><button class="btn small" onclick="submitReview(${oi})">Submit review</button></div></div>`):""}
+ </div>`}).join("")}
+function advance(oi){const o=orders[oi];if(o.status<4){o.status++;toast(`📦 ${o.id}: ${STATUSES[o.status]}`);renderOrders()}}
+function reorder(oi){const o=orders[oi];cartRest=o.restId;cart=o.items.map(i=>({...i}));syncBadges();toast("🔁 Past order added to cart");show("cart")}
+let pendingRating={};
+function setRating(oi,n){pendingRating[oi]=n;[...$("stars-"+oi).children].forEach((s,i)=>s.classList.toggle("on",i<n))}
+function submitReview(oi){const o=orders[oi],n=pendingRating[oi];if(!n)return toast("⭐ Pick a star rating first");
+ o.reviewed=true;o.rating=n;o.review=$("review-"+oi).value||"Great experience!";const r=rest(o.restId);
+ r.rating=Math.round(((r.rating*r.reviews+n)/(r.reviews+1))*10)/10;r.reviews++;toast("🙏 Thanks! Review published");renderOrders();renderRestaurants()}
+/* 14 address CRUD */
+function renderAddresses(){$("addressGrid").innerHTML=addresses.map(a=>`<div class="card"><h3>${a.label} ${a.def?'<span class="badge">Default</span>':""}</h3><p>${a.street}<br>${a.city}<br>📞 ${a.phone}</p>
+ <p class="row" style="margin-top:.7rem"><button class="btn ghost small" onclick="editAddress(${a.id})">Edit</button>
+ ${a.def?"":`<button class="btn ghost small" onclick="setDefault(${a.id})">Set default</button>`}
+ <button class="btn ghost small" onclick="delAddress(${a.id})">Delete</button></p></div>`).join("")}
+function saveAddress(e){e.preventDefault();const id=$("addrId").value;
+ const data={label:$("addrLabel").value,street:$("addrStreet").value,city:$("addrCity").value,phone:$("addrPhone").value};
+ if(id){Object.assign(addresses.find(a=>a.id==id),data);toast("📍 Address updated")}
+ else{addresses.push({id:++uid,def:!addresses.length,...data});toast("📍 Address added")}
+ resetAddrForm();renderAddresses()}
+function editAddress(id){const a=addresses.find(x=>x.id===id);$("addrId").value=id;$("addrLabel").value=a.label;$("addrStreet").value=a.street;$("addrCity").value=a.city;$("addrPhone").value=a.phone;$("addrFormTitle").textContent="Edit address";window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+function delAddress(id){if(addresses.length===1)return toast("⚠️ Keep at least one address");const wasDef=addresses.find(a=>a.id===id).def;addresses=addresses.filter(a=>a.id!==id);if(wasDef)addresses[0].def=true;toast("🗑 Address deleted");renderAddresses()}
+function setDefault(id){addresses.forEach(a=>a.def=a.id===id);toast("📍 Default address set");renderAddresses()}
+function resetAddrForm(){$("addrId").value="";["addrLabel","addrStreet","addrCity","addrPhone"].forEach(i=>$(i).value="");$("addrFormTitle").textContent="Add address"}
+/* 15 wallet */
+function renderWallet(){$("walletBal").textContent=rs(wallet);$("walletSpent").textContent=rs(walletSpent);
+ $("topupRow").innerHTML=[500,1000,2000,5000].map(n=>`<button class="btn ghost" onclick="topup(${n})">+ ${rs(n)}</button>`).join("");
+ $("walletTxns").innerHTML="<table><tr><th>Description</th><th>Amount</th></tr>"+walletTxns.map(t=>`<tr><td>${t.label}</td><td style="color:${t.amt<0?"#9b1c1c":"#146c36"};font-weight:800">${t.amt<0?"−":"+"}${rs(Math.abs(t.amt))}</td></tr>`).join("")+"</table>";syncBadges()}
+function topup(n){if(!n||n<50)return toast("👛 Minimum top-up is Rs 50");wallet+=n;walletTxns.unshift({label:"Top-up via card",amt:n});$("topupCustom").value="";toast("👛 Wallet topped up: "+rs(wallet));renderWallet()}
+/* 16 rider */
+function renderRider(){const mine=orders.filter(o=>o.rider==="Ali Raza"&&o.status>=2&&o.status<4);
+ const done=orders.filter(o=>o.rider==="Ali Raza"&&o.status===4).length;
+ $("riderBox").innerHTML=`<div class="kpis"><div class="kpi"><strong>${mine.length}</strong><span>Active deliveries</span></div><div class="kpi"><strong>${done}</strong><span>Completed (sample)</span></div><div class="kpi"><strong>${rs(done*180+mine.length*180)}</strong><span>Estimated earnings</span></div></div>`+
+ (mine.length?mine.map(o=>{const oi=orders.indexOf(o),r=rest(o.restId);return `<div class="card" style="margin-bottom:1rem"><h3>${r.emoji} ${r.name} <span class="badge">${o.id}</span></h3>
+ <p class="meta">Deliver to: ${o.addr} · ${o.pay==="Cash on delivery"?"Collect <b>"+rs(o.total)+"</b> cash":"Prepaid"}</p><p>${o.items.map(i=>i.name+" ×"+i.qty).join(" · ")}</p>${timeline(o)}
+ <button class="btn" onclick="riderAdvance(${oi})">${o.status===2?"🛵 Picked up — start delivery":"🏠 Mark delivered"}</button></div>`}).join("")
+ :'<div class="card">No active deliveries. Place an order and advance it to “Preparing” — it will appear here for the rider.</div>')}
+function riderAdvance(oi){orders[oi].status++;toast(orders[oi].status===4?"🏠 Delivered — great job!":"🛵 On the way to customer");renderRider()}
+/* 17-18 admin */
+function renderAdmin(){const rev=orders.reduce((s,o)=>s+o.total,0);
+ $("adminKpis").innerHTML=`<div class="kpi"><strong>${orders.length}</strong><span>Total orders</span></div><div class="kpi"><strong>${rs(rev)}</strong><span>Order value</span></div><div class="kpi"><strong>${orders.filter(o=>o.status<4).length}</strong><span>In progress</span></div><div class="kpi"><strong>${RESTAURANTS.filter(r=>r.open).length}/${RESTAURANTS.length}</strong><span>Restaurants open</span></div>`;
+ $("adminOrders").innerHTML=orders.map((o,oi)=>`<tr><td><b>${o.id}</b><br><span class="meta">${o.when}</span></td><td>${rest(o.restId).name}</td><td>${rs(o.total)}</td><td>${o.pay}</td>
+ <td><select onchange="adminStatus(${oi},this.value)">${STATUSES.map((s,i)=>`<option value="${i}" ${i===o.status?"selected":""}>${s}</option>`).join("")}</select></td>
+ <td><select onchange="orders[${oi}].rider=this.value;toast('🛵 Rider assigned: '+this.value)">${["Ali Raza","Bilal Khan","Usman Tariq"].map(r=>`<option ${r===o.rider?"selected":""}>${r}</option>`).join("")}</select></td></tr>`).join("");
+ if(!$("adminRest").options.length)$("adminRest").innerHTML=RESTAURANTS.map(r=>`<option value="${r.id}">${r.emoji} ${r.name}</option>`).join("");
+ renderAdminMenu();drawChart()}
+function adminStatus(oi,v){orders[oi].status=+v;toast(`🛠 ${orders[oi].id} → ${STATUSES[v]}`);renderAdmin()}
+function renderAdminMenu(){const r=rest(+$("adminRest").value||1);
+ $("adminMenu").innerHTML=r.menu.map(m=>`<div class="mitem"><div class="grow"><b>${m.name}</b><p class="meta">${rs(m.price)} · ${m.available?"Available":"Sold out"}</p></div>
+ <button class="switch ${m.available?"on":""}" aria-label="Toggle ${m.name}" onclick="toggleMenu(${r.id},${m.id})"></button></div>`).join("")}
+function toggleMenu(rid,mid){const m=rest(rid).menu.find(x=>x.id===mid);m.available=!m.available;toast(m.available?"✅ "+m.name+" is back on the menu":"🚫 "+m.name+" marked sold out");renderAdminMenu()}
+function drawChart(){const days=["Thu","Fri","Sat","Sun","Mon","Tue","Today"],base=[18400,22100,31750,28900,19600,24300,0];
+ base[6]=orders.reduce((s,o)=>s+o.total,0)+15200;const c=$("salesChart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+ const max=Math.max(...base),bw=c.width/7;
+ base.forEach((v,i)=>{const h=(v/max)*200;x.fillStyle=i===6?"#06B6D4":"#2563EB";
+ x.beginPath();x.roundRect(i*bw+22,235-h,bw-44,h,8);x.fill();
+ x.fillStyle="#0E1E3A";x.font="bold 15px Segoe UI";x.textAlign="center";x.fillText(rs(v),i*bw+bw/2,225-h);
+ x.fillStyle="#51637A";x.fillText(days[i],i*bw+bw/2,262)})}
+renderChips();renderRestaurants();syncBadges();
+</script></body></html>

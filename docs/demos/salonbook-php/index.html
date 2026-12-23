@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SalonBook — Salon &amp; Spa Booking (PHP Sample)</title>
+<link rel="stylesheet" href="../shared.css">
+<style>
+:root{--bg:#EEF4FB;--panel:#fff;--ink:#0B2545;--muted:#4A6285;--line:#D3E2F2;--accent:#0891B2}
+.hero{background:linear-gradient(120deg,#0B2545,#155E9C 60%,#06B6D4);color:#fff;border-radius:18px;padding:1.4rem;margin-bottom:1rem}
+.hero h1{font-size:1.7rem}.hero p{opacity:.9}
+.note{background:#E0F2FE;border:1px solid #BAE6FD;border-radius:14px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.93rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem}
+.card.sel{outline:3px solid #06B6D4}
+.price{font-size:1.25rem;font-weight:900;color:#155E9C}
+.stars{color:#F59E0B;letter-spacing:2px}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#155E9C,#06B6D4);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.1rem}
+.row{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+input,select,textarea{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+label{font-size:.85rem;font-weight:700;color:var(--muted);display:block;margin:.6rem 0 .25rem}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem;max-width:480px}
+.day{padding:.55rem 0;text-align:center;border:1px solid var(--line);border-radius:10px;background:#fff;cursor:pointer;font:inherit}
+.day small{display:block;color:var(--muted);font-size:.68rem}.day.sel{background:#155E9C;color:#fff}.day.sel small{color:#BAE6FD}
+.day:disabled{opacity:.35;cursor:not-allowed}
+.slots{display:flex;flex-wrap:wrap;gap:.45rem}
+.slot{padding:.45rem .8rem;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;font:inherit}
+.slot.sel{background:#06B6D4;color:#fff;border-color:#06B6D4}.slot:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.tile{height:120px;border-radius:14px;color:#fff;display:flex;align-items:flex-end;padding:.7rem;font-weight:800}
+table{width:100%;border-collapse:collapse}td,th{padding:.55rem;border-bottom:1px solid var(--line);text-align:left;font-size:.93rem}
+.switch{width:auto;accent-color:#0891B2;transform:scale(1.3)}
+.err-msg{color:#B91C1C;font-size:.85rem;min-height:1.1em}
+.modal{position:fixed;inset:0;background:rgba(11,37,69,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal.open{display:flex}.modal-box{background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.4rem;max-height:90vh;overflow:auto}
+.sum-line{display:flex;justify-content:space-between;padding:.3rem 0}.sum-total{border-top:2px solid var(--line);font-weight:900;font-size:1.1rem}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.sidebar{flex-direction:row;overflow-x:auto}}
+</style></head><body>
+<header class="topbar">
+ <div class="logo">Salon<span>Book</span><span class="sample-tag">SAMPLE DEMO</span></div>
+ <a class="back" href="../../index.html#portfolio">← Taha Solutions portfolio</a>
+</header>
+<div class="layout">
+<nav class="sidebar" id="nav">
+ <button class="nav-btn active" data-view="book">💇 Book Appointment</button>
+ <button class="nav-btn" data-view="explore">🎁 Packages &amp; Offers</button>
+ <button class="nav-btn" data-view="mine">📅 My Salon</button>
+ <button class="nav-btn" data-view="admin">🛠 Admin</button>
+</nav>
+<main class="main">
+<div class="hero"><h1>SalonBook — Glow Studio Salon &amp; Spa</h1>
+<p>Book hair, skin, nails &amp; spa treatments with your favourite stylist. PHP/MySQL booking system, WordPress-ready.</p></div>
+<div class="note"><strong>Fictional sample project</strong> by Taha Solutions — all services, stylists, prices and bookings are demo data. Backend code: <code>projects/salonbook-php/</code> (PHP PDO + MySQL).</div>
+<div class="kpis" id="kpis"></div>
+
+<!-- BOOK -->
+<section class="view" id="view-book">
+ <h2>1 · Choose a service</h2>
+ <div class="toolbar" style="display:flex;gap:.6rem;flex-wrap:wrap;margin:.7rem 0">
+  <input id="svcSearch" placeholder="🔍 Search services…" style="flex:2;min-width:180px">
+  <select id="svcCat" style="flex:1;min-width:140px"><option value="">All categories</option><option>Hair</option><option>Skin</option><option>Nails</option><option>Spa</option></select>
+  <select id="svcSort" style="flex:1;min-width:140px"><option value="">Sort: Popular</option><option value="low">Price: Low → High</option><option value="high">Price: High → Low</option><option value="dur">Duration</option></select>
+ </div>
+ <div class="grid3" id="svcGrid"></div>
+
+ <h2 style="margin-top:1.6rem">2 · Pick your stylist</h2>
+ <div class="grid3" id="styGrid" style="margin-top:.7rem"></div>
+
+ <h2 style="margin-top:1.6rem">3 · Pick a date</h2>
+ <div class="row between" style="max-width:480px;margin:.5rem 0"><button class="btn" id="calPrev">← Prev</button><strong id="calTitle"></strong><button class="btn" id="calNext">Next →</button></div>
+ <div class="cal" id="cal"></div>
+
+ <h2 style="margin-top:1.6rem">4 · Pick a time slot</h2>
+ <p class="sub" id="slotInfo">Select a stylist and date to see availability.</p>
+ <div class="slots" id="slots" style="margin-top:.5rem"></div>
+
+ <h2 style="margin-top:1.6rem">5 · Your details &amp; payment</h2>
+ <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:.7rem">
+  <div class="card">
+   <label>Full name *</label><input id="bkName" placeholder="e.g. Ayesha Khan">
+   <label>Phone / WhatsApp *</label><input id="bkPhone" placeholder="03xx-xxxxxxx">
+   <label>Notes (optional)</label><textarea id="bkNotes" rows="2" placeholder="Allergies, preferences…"></textarea>
+   <label>Coupon code</label><div class="row"><input id="couponIn" placeholder="Try GLOW20" style="flex:1"><button class="btn" id="couponBtn">Apply</button></div>
+   <label>Gift card code</label><div class="row"><input id="giftIn" placeholder="e.g. GIFT-1000" style="flex:1"><button class="btn" id="giftBtn">Redeem</button></div>
+   <label class="row" style="gap:.5rem"><input type="checkbox" id="loyaltyChk" class="switch"> Redeem loyalty points (<span id="loyaltyLbl"></span>)</label>
+   <label>Payment</label>
+   <div class="row"><label class="row"><input type="radio" name="pay" value="now" class="switch" checked> Pay now</label>
+   <label class="row"><input type="radio" name="pay" value="later" class="switch"> Pay at salon</label></div>
+   <p class="err-msg" id="bkErr"></p>
+   <button class="btn" id="bookBtn" style="width:100%">✅ Confirm booking</button>
+  </div>
+  <div class="card"><h3>Booking summary</h3><div id="summary" style="margin-top:.6rem"></div></div>
+ </div>
+</section>
+
+<!-- EXPLORE -->
+<section class="view" id="view-explore" hidden>
+ <h2>Packages &amp; bundles</h2><div class="grid3" id="pkgGrid" style="margin:.7rem 0 1.4rem"></div>
+ <h2>Membership plans</h2><div class="grid3" id="memGrid" style="margin:.7rem 0 1.4rem"></div>
+ <h2>Gift cards</h2>
+ <div class="card" style="margin:.7rem 0 1.4rem">
+  <div class="row"><select id="giftAmt" style="flex:1"><option value="1000">Rs 1,000</option><option value="2500">Rs 2,500</option><option value="5000">Rs 5,000</option></select>
+  <input id="giftTo" placeholder="Recipient name" style="flex:1"><button class="btn" id="giftBuy">Buy gift card</button></div>
+  <p class="sub" style="margin-top:.6rem">Your gift-card wallet balance: <strong id="giftBal"></strong> · Demo card <code>GIFT-1000</code> (Rs 1,000) can be redeemed at booking.</p>
+  <div id="giftList"></div>
+ </div>
+ <h2>Offers &amp; coupons</h2><div class="grid3" id="offerGrid" style="margin:.7rem 0 1.4rem"></div>
+ <h2>Gallery</h2>
+ <div class="chips" id="galChips" style="margin:.6rem 0"></div>
+ <div class="grid3" id="galGrid" style="margin-bottom:1.4rem"></div>
+ <h2>Client reviews</h2><div id="revList" style="margin:.7rem 0"></div>
+ <div class="card"><h3>Add your review</h3>
+  <label>Your name</label><input id="revName" placeholder="Name">
+  <label>Rating</label><select id="revStars"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+  <label>Review</label><textarea id="revText" rows="2" placeholder="How was your visit?"></textarea>
+  <p class="err-msg" id="revErr"></p><button class="btn" id="revBtn">Post review</button></div>
+</section>
+
+<!-- MY SALON -->
+<section class="view" id="view-mine" hidden>
+ <h2>My appointments</h2><div id="apptList" style="margin:.7rem 0 1.4rem"></div>
+ <h2>Loyalty points</h2>
+ <div class="card" style="margin:.7rem 0 1.4rem"><p>Balance: <strong class="price" id="loyBal"></strong> points (= Rs <span id="loyRs"></span> off)</p>
+ <p class="sub">Earn 1 point per Rs 100 spent. 100 points = Rs 100 discount. Tick “Redeem loyalty points” when booking.</p>
+ <div id="loyHist"></div></div>
+ <h2>Reminder preferences</h2>
+ <div class="card" style="margin-top:.7rem">
+  <label class="row between">WhatsApp reminder 24h before <input type="checkbox" class="switch rem" data-k="WhatsApp 24h" checked></label>
+  <label class="row between">SMS reminder 2h before <input type="checkbox" class="switch rem" data-k="SMS 2h" checked></label>
+  <label class="row between">Email confirmation <input type="checkbox" class="switch rem" data-k="Email confirmation"></label>
+  <label class="row between">Birthday &amp; offers messages <input type="checkbox" class="switch rem" data-k="Offers"></label>
+  <button class="btn" id="remSave" style="margin-top:.6rem">Save preferences</button>
+ </div>
+</section>
+
+<!-- ADMIN -->
+<section class="view" id="view-admin" hidden>
+ <h2>Admin — schedule (day view)</h2>
+ <div class="row" style="margin:.6rem 0"><input type="date" id="admDate" style="max-width:200px"><span class="sub" id="admInfo"></span></div>
+ <div class="card" style="overflow-x:auto"><table><thead><tr><th>Time</th><th>Client</th><th>Service</th><th>Stylist</th><th>Payment</th><th>Status</th></tr></thead><tbody id="admRows"></tbody></table></div>
+ <h2 style="margin-top:1.5rem">Revenue — last 7 days</h2>
+ <div class="card" style="margin:.7rem 0"><div class="bars" id="revBars"></div><p class="sub" id="revTotal"></p></div>
+ <div class="grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem">
+  <div class="card"><h3>Services on/off</h3><div id="admSvc"></div></div>
+  <div class="card"><h3>Staff on/off</h3><div id="admSty"></div></div>
+ </div>
+</section>
+</main></div>
+
+<div class="modal" id="modal"><div class="modal-box"><div id="modalBody"></div>
+<button class="btn" id="modalClose" style="margin-top:1rem">Close</button></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id), rs=n=>'Rs '+Math.round(n).toLocaleString();
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2800)}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+let services=[
+{id:1,name:'Signature Haircut & Blowout',cat:'Hair',price:2500,dur:60,pop:98,desc:'Consultation, precision cut, wash and styled blowout finish.',inc:['Consultation','Wash & cut','Blowout styling']},
+{id:2,name:'Balayage Colour',cat:'Hair',price:12000,dur:150,pop:92,desc:'Hand-painted dimensional colour with toner and gloss treatment.',inc:['Colour consultation','Balayage + toner','Gloss treatment']},
+{id:3,name:'Keratin Smooth Treatment',cat:'Hair',price:15000,dur:180,pop:85,desc:'Frizz-free, shiny, manageable hair for up to 4 months.',inc:['Clarifying wash','Keratin application','Heat seal finish']},
+{id:4,name:'HydraGlow Facial',cat:'Skin',price:6000,dur:75,pop:95,desc:'Deep cleanse, exfoliation, hydration infusion and LED finish.',inc:['Skin analysis','Deep cleanse','Hydration + LED']},
+{id:5,name:'Bridal Makeup',cat:'Skin',price:25000,dur:120,pop:90,desc:'Full bridal look with premium products and hairstyling.',inc:['Trial session','Makeup + lashes','Hairstyling']},
+{id:6,name:'Gel Manicure',cat:'Nails',price:3000,dur:60,pop:88,desc:'Shape, cuticle care and long-lasting gel polish.',inc:['Shape & buff','Cuticle care','Gel polish']},
+{id:7,name:'Luxury Pedicure',cat:'Nails',price:3500,dur:70,pop:84,desc:'Soak, scrub, massage and polish for tired feet.',inc:['Foot soak','Scrub & massage','Polish']},
+{id:8,name:'Swedish Massage',cat:'Spa',price:7000,dur:90,pop:93,desc:'Full-body relaxation massage with aromatic oils.',inc:['Aromatic oils','90-min massage','Herbal tea']},
+{id:9,name:'Moroccan Bath Ritual',cat:'Spa',price:9000,dur:100,pop:80,desc:'Traditional hammam scrub and foam ritual.',inc:['Steam','Black-soap scrub','Foam massage']}].map(s=>({...s,on:true}));
+let stylists=[
+{id:1,name:'Mahnoor Aslam',role:'Senior Hair Stylist',rating:4.9,reviews:412,spec:'Balayage, precision cuts',on:true},
+{id:2,name:'Zainab Tariq',role:'Skin & Makeup Artist',rating:4.8,reviews:356,spec:'Bridal, facials',on:true},
+{id:3,name:'Ali Raza',role:'Hair & Grooming',rating:4.7,reviews:289,spec:'Keratin, men\u2019s styling',on:true},
+{id:4,name:'Hira Shahid',role:'Nails & Spa Therapist',rating:5.0,reviews:198,spec:'Gel nails, massage',on:true}];
+const packages=[
+{name:'Bridal Glow Package',items:'Bridal Makeup + HydraGlow Facial + Gel Manicure',price:29000,was:34000},
+{name:'Weekend Reset',items:'Swedish Massage + Luxury Pedicure + Blowout',price:11000,was:13000},
+{name:'Hair Makeover',items:'Balayage + Keratin + Haircut',price:34000,was:39500}];
+const memberships=[
+{name:'Glow Monthly',price:4999,perks:'1 facial + 1 blowout / month, 10% off extras'},
+{name:'Glow Premium',price:9999,perks:'2 facials, 2 blowouts, 1 massage, 15% off extras'},
+{name:'Bridal Club',price:19999,perks:'Full bridal prep plan + 20% off all services'}];
+const offers=[{code:'GLOW20',off:20,desc:'20% off any service'},{code:'FIRST10',off:10,desc:'10% off first visit'},{code:'SPA15',off:15,desc:'15% off spa treatments'}];
+let gallery=[['Hair','Balayage finish','#155E9C'],['Hair','Bridal updo','#7C3AED'],['Nails','Gel art set','#DB2777'],['Skin','HydraGlow result','#0891B2'],['Spa','Massage suite','#059669'],['Nails','French manicure','#F59E0B'],['Skin','Bridal makeup','#9333EA'],['Spa','Moroccan bath','#0F766E']];
+let reviews=[{n:'Fatima Noor',s:5,t:'Best balayage I have had in Lahore. Mahnoor understood exactly what I wanted!'},{n:'Sara Imran',s:5,t:'HydraGlow facial left my skin amazing before my sister\u2019s wedding.'},{n:'Usman Khalid',s:4,t:'Great haircut, easy online booking, zero waiting time.'}];
+let loyalty=340, loyHist=[{t:'Balayage Colour booking',p:+120},{t:'HydraGlow Facial booking',p:+60},{t:'Redeemed on Gel Manicure',p:-100},{t:'Welcome bonus',p:+260}];
+let giftCards=[{code:'GIFT-1000',bal:1000,to:'Demo wallet'}], membership=null;
+const today=new Date(); today.setHours(0,0,0,0);
+const dstr=d=>d.toISOString().slice(0,10), addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+let appts=[
+{id:101,svc:4,sty:2,date:dstr(addD(today,2)),time:'11:00',name:'You (demo client)',pay:'paid',status:'confirmed',price:6000},
+{id:102,svc:6,sty:4,date:dstr(addD(today,5)),time:'15:00',name:'You (demo client)',pay:'later',status:'confirmed',price:3000},
+{id:103,svc:1,sty:1,date:dstr(addD(today,-3)),time:'12:00',name:'You (demo client)',pay:'paid',status:'completed',price:2500},
+{id:104,svc:2,sty:1,date:dstr(today),time:'10:00',name:'Areeba S.',pay:'paid',status:'confirmed',price:12000},
+{id:105,svc:8,sty:4,date:dstr(today),time:'13:00',name:'Bilal M.',pay:'later',status:'confirmed',price:7000},
+{id:106,svc:5,sty:2,date:dstr(today),time:'16:00',name:'Noor F.',pay:'paid',status:'confirmed',price:25000}];
+let sel={svc:null,sty:null,date:null,time:null}, coupon=null, giftApplied=0, calOffset=0;
+const svc=id=>services.find(s=>s.id===id), sty=id=>stylists.find(s=>s.id===id);
+const initials=n=>n.split(' ').map(w=>w[0]).join('');
+
+/* nav */
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;
+ document.querySelectorAll('.nav-btn').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='view-'+b.dataset.view);
+ if(b.dataset.view==='admin')renderAdmin(); if(b.dataset.view==='mine')renderMine();});
+
+/* KPIs */
+function renderKpis(){const mine=appts.filter(a=>a.name.startsWith('You')&&a.status==='confirmed').length;
+ $('kpis').innerHTML=[['⭐ Loyalty points',loyalty],['🎁 Gift balance',rs(giftCards.reduce((a,g)=>a+g.bal,0))],['📅 Upcoming visits',mine],['👑 Membership',membership||'None']]
+ .map(([k,v])=>`<div class="kpi"><span>${k}</span><strong>${v}</strong></div>`).join('');
+ $('loyaltyLbl').textContent=loyalty+' pts = '+rs(Math.min(loyalty,99999))+' off';}
+
+/* services */
+function renderServices(){let list=services.filter(s=>s.on);
+ const q=$('svcSearch').value.toLowerCase(),c=$('svcCat').value;
+ list=list.filter(s=>(!c||s.cat===c)&&(s.name+' '+s.cat).toLowerCase().includes(q));
+ const sort=$('svcSort').value;
+ list.sort((a,b)=>sort==='low'?a.price-b.price:sort==='high'?b.price-a.price:sort==='dur'?a.dur-b.dur:b.pop-a.pop);
+ $('svcGrid').innerHTML=list.length?list.map(s=>`<div class="card ${sel.svc===s.id?'sel':''}">
+  <span class="badge">${s.cat}</span><h3 style="margin:.4rem 0">${s.name}</h3><p class="sub">${s.desc}</p>
+  <div class="row between" style="margin-top:.6rem"><span class="price">${rs(s.price)}</span><span class="sub">⏱ ${s.dur} min</span></div>
+  <div class="row" style="margin-top:.6rem"><button class="btn" onclick="pickSvc(${s.id})">${sel.svc===s.id?'✓ Selected':'Book this'}</button>
+  <button class="btn" onclick="svcDetail(${s.id})">Details</button></div></div>`).join('')
+ :'<p class="empty">No services match your search.</p>';}
+['svcSearch','svcCat','svcSort'].forEach(id=>$(id).addEventListener('input',renderServices));
+window.pickSvc=id=>{sel.svc=id;renderServices();renderSummary();toast('Selected: '+svc(id).name)};
+window.svcDetail=id=>{const s=svc(id);$('modalBody').innerHTML=`<span class="badge">${s.cat}</span>
+ <h2 style="margin:.5rem 0">${s.name}</h2><p>${s.desc}</p>
+ <p style="margin:.7rem 0"><span class="price">${rs(s.price)}</span> · ⏱ ${s.dur} minutes · popularity ${s.pop}%</p>
+ <h4>Includes</h4><ul style="margin:.4rem 0 0 1.2rem">${s.inc.map(i=>`<li>${i}</li>`).join('')}</ul>
+ <button class="btn" style="margin-top:1rem" onclick="pickSvc(${s.id});closeModal()">Book this service</button>`;
+ $('modal').classList.add('open')};
+window.closeModal=()=>$('modal').classList.remove('open');
+$('modalClose').onclick=closeModal;$('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+
+/* stylists */
+function renderStylists(){$('styGrid').innerHTML=stylists.filter(s=>s.on).map(s=>`<div class="card ${sel.sty===s.id?'sel':''}">
+ <div class="row"><div class="avatar">${initials(s.name)}</div><div><strong>${s.name}</strong><div class="sub">${s.role}</div></div></div>
+ <p style="margin-top:.5rem"><span class="stars">${'★'.repeat(Math.round(s.rating))}</span> ${s.rating.toFixed(1)} (${s.reviews} reviews)</p>
+ <p class="sub">Speciality: ${s.spec}</p>
+ <button class="btn" style="margin-top:.6rem" onclick="pickSty(${s.id})">${sel.sty===s.id?'✓ Selected':'Choose '+s.name.split(' ')[0]}</button></div>`).join('')||'<p class="empty">No stylists available.</p>'}
+window.pickSty=id=>{sel.sty=id;sel.time=null;renderStylists();renderSlots();renderSummary();toast('Stylist: '+sty(id).name)};
+
+/* calendar */
+function renderCal(){const base=addD(today,calOffset*14);$('calTitle').textContent=base.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ let h=['Su','Mo','Tu','We','Th','Fr','Sa'].map(d=>`<div style="text-align:center;font-weight:800;color:var(--muted)">${d}</div>`).join('');
+ for(let i=0;i<14;i++){const d=addD(base,i),ds=dstr(d),past=d<today;
+  h+=`<button class="day ${sel.date===ds?'sel':''}" ${past?'disabled':''} onclick="pickDate('${ds}')"><small>${d.toLocaleDateString('en-GB',{weekday:'short'})}</small>${d.getDate()}<small>${d.toLocaleDateString('en-GB',{month:'short'})}</small></button>`}
+ $('cal').innerHTML=h;$('calPrev').disabled=calOffset===0}
+$('calPrev').onclick=()=>{calOffset=Math.max(0,calOffset-1);renderCal()};
+$('calNext').onclick=()=>{calOffset=Math.min(3,calOffset+1);renderCal()};
+window.pickDate=ds=>{sel.date=ds;sel.time=null;renderCal();renderSlots();renderSummary()};
+
+/* slots — deterministic availability + real appointment conflicts */
+const TIMES=['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+function slotTaken(styId,date,time){if(appts.some(a=>a.sty===styId&&a.date===date&&a.time===time&&a.status==='confirmed'))return true;
+ let h=0;const k=styId+date+time;for(const c of k)h=(h*31+c.charCodeAt(0))%997;return h%4===0}
+function renderSlots(){if(!sel.sty||!sel.date){$('slots').innerHTML='';$('slotInfo').textContent='Select a stylist and date to see availability.';return}
+ $('slotInfo').textContent=`Availability for ${sty(sel.sty).name} on ${sel.date} — struck-through slots are booked.`;
+ $('slots').innerHTML=TIMES.map(t=>{const taken=slotTaken(sel.sty,sel.date,t);
+  return `<button class="slot ${sel.time===t?'sel':''}" ${taken?'disabled':''} onclick="pickTime('${t}')">${t}</button>`}).join('')}
+window.pickTime=t=>{sel.time=t;renderSlots();renderSummary();toast('Time selected: '+t)};
+
+/* summary / pricing */
+function totals(){const base=sel.svc?svc(sel.svc).price:0;
+ const cOff=coupon?base*coupon.off/100:0;
+ const lOff=$('loyaltyChk').checked?Math.min(loyalty,Math.max(0,base-cOff)):0;
+ const gOff=Math.min(giftApplied,Math.max(0,base-cOff-lOff));
+ return{base,cOff,lOff,gOff,total:Math.max(0,base-cOff-lOff-gOff)}}
+function renderSummary(){const t=totals();
+ $('summary').innerHTML=`
+ <div class="sum-line"><span>Service</span><strong>${sel.svc?svc(sel.svc).name:'—'}</strong></div>
+ <div class="sum-line"><span>Stylist</span><strong>${sel.sty?sty(sel.sty).name:'—'}</strong></div>
+ <div class="sum-line"><span>Date &amp; time</span><strong>${sel.date||'—'} ${sel.time||''}</strong></div>
+ <div class="sum-line"><span>Price</span><span>${rs(t.base)}</span></div>
+ ${t.cOff?`<div class="sum-line"><span>Coupon ${coupon.code} (−${coupon.off}%)</span><span>−${rs(t.cOff)}</span></div>`:''}
+ ${t.lOff?`<div class="sum-line"><span>Loyalty points</span><span>−${rs(t.lOff)}</span></div>`:''}
+ ${t.gOff?`<div class="sum-line"><span>Gift card</span><span>−${rs(t.gOff)}</span></div>`:''}
+ <div class="sum-line sum-total"><span>Total</span><span>${rs(t.total)}</span></div>
+ <p class="sub">You will earn ${Math.floor(t.total/100)} loyalty points on this booking.</p>`}
+$('loyaltyChk').addEventListener('change',renderSummary);
+$('couponBtn').onclick=()=>{const code=$('couponIn').value.trim().toUpperCase();
+ const o=offers.find(x=>x.code===code);
+ if(!o){coupon=null;toast('❌ Invalid coupon code')}else{coupon=o;toast('🎉 '+code+' applied — '+o.off+'% off')}renderSummary()};
+$('giftBtn').onclick=()=>{const code=$('giftIn').value.trim().toUpperCase();
+ const g=giftCards.find(x=>x.code===code);
+ if(!g||g.bal<=0){giftApplied=0;toast('❌ Gift card not found or empty')}
+ else{giftApplied=g.bal;toast('🎁 Gift card applied — balance '+rs(g.bal))}renderSummary()};
+
+/* booking */
+$('bookBtn').onclick=()=>{const name=$('bkName').value.trim(),phone=$('bkPhone').value.trim();let err='';
+ if(!sel.svc)err='Please choose a service first.';
+ else if(!sel.sty)err='Please choose a stylist.';
+ else if(!sel.date||!sel.time)err='Please pick a date and time slot.';
+ else if(name.length<3)err='Please enter your full name.';
+ else if(!/^[\d+\-\s]{10,}$/.test(phone))err='Please enter a valid phone / WhatsApp number.';
+ else if(slotTaken(sel.sty,sel.date,sel.time)&&!appts.some(a=>a.sty===sel.sty&&a.date===sel.date&&a.time===sel.time&&a.name==='You (demo client)'))err='That slot was just taken — pick another.';
+ $('bkErr').textContent=err;if(err){toast('⚠ '+err);return}
+ const t=totals(),pay=document.querySelector('input[name=pay]:checked').value;
+ appts.push({id:Date.now(),svc:sel.svc,sty:sel.sty,date:sel.date,time:sel.time,name:'You (demo client)',pay:pay==='now'?'paid':'later',status:'confirmed',price:t.total});
+ if(t.lOff){loyalty-=t.lOff;loyHist.unshift({t:'Redeemed on '+svc(sel.svc).name,p:-t.lOff})}
+ if(t.gOff){const g=giftCards.find(x=>x.code===$('giftIn').value.trim().toUpperCase());if(g)g.bal-=t.gOff}
+ const earned=Math.floor(t.total/100);loyalty+=earned;loyHist.unshift({t:svc(sel.svc).name+' booking',p:+earned});
+ toast(`✅ Booked! ${svc(sel.svc).name} with ${sty(sel.sty).name}, ${sel.date} ${sel.time} — ${pay==='now'?'paid':'pay at salon'} (${rs(t.total)})`);
+ sel.time=null;coupon=null;giftApplied=0;$('couponIn').value='';$('giftIn').value='';$('loyaltyChk').checked=false;
+ renderKpis();renderSlots();renderSummary();renderMine()};
+
+/* explore */
+$('pkgGrid').innerHTML=packages.map((p,i)=>`<div class="card"><h3>${p.name}</h3><p class="sub">${p.items}</p>
+ <p style="margin:.5rem 0"><span class="price">${rs(p.price)}</span> <s class="sub">${rs(p.was)}</s> <span class="badge">Save ${rs(p.was-p.price)}</span></p>
+ <button class="btn" onclick="bookPkg(${i})">Book package</button></div>`).join('');
+window.bookPkg=i=>{toast('📦 '+packages[i].name+' selected — pick stylist, date & time to confirm');
+ document.querySelector('[data-view=book]').click();window.scrollTo({top:600,behavior:'smooth'})};
+function renderMem(){$('memGrid').innerHTML=memberships.map(m=>`<div class="card ${membership===m.name?'sel':''}">
+ <h3>${m.name}</h3><p class="sub">${m.perks}</p><p class="price" style="margin:.5rem 0">${rs(m.price)}<span class="sub">/month</span></p>
+ <button class="btn" onclick="subscribe('${m.name}')">${membership===m.name?'✓ Active plan':'Subscribe'}</button></div>`).join('')}
+window.subscribe=n=>{membership=n;renderMem();renderKpis();toast('👑 Subscribed to '+n+' — welcome to the club!')};
+function renderGifts(){$('giftBal').textContent=rs(giftCards.reduce((a,g)=>a+g.bal,0));
+ $('giftList').innerHTML=giftCards.map(g=>`<div class="sum-line"><span><code>${g.code}</code> for ${esc(g.to)}</span><strong>${rs(g.bal)}</strong></div>`).join('')}
+$('giftBuy').onclick=()=>{const amt=+$('giftAmt').value,to=$('giftTo').value.trim()||'Someone special';
+ const code='GIFT-'+Math.random().toString(36).slice(2,7).toUpperCase();
+ giftCards.push({code,bal:amt,to});renderGifts();renderKpis();
+ toast(`🎁 Gift card ${code} (${rs(amt)}) created for ${to} — redeem it at booking`)};
+$('offerGrid').innerHTML=offers.map(o=>`<div class="card"><span class="badge">${o.off}% OFF</span>
+ <h3 style="margin:.4rem 0"><code>${o.code}</code></h3><p class="sub">${o.desc}</p>
+ <button class="btn" style="margin-top:.6rem" onclick="useOffer('${o.code}')">Use this code</button></div>`).join('');
+window.useOffer=c=>{$('couponIn').value=c;document.querySelector('[data-view=book]').click();$('couponBtn').click()};
+function renderGallery(f='All'){$('galChips').innerHTML=['All','Hair','Skin','Nails','Spa'].map(c=>
+ `<button class="chip ${f===c?'selected':''}" onclick="renderGallery('${c}')">${c}</button>`).join('');
+ $('galGrid').innerHTML=gallery.filter(g=>f==='All'||g[0]===f).map(g=>
+ `<div class="tile" style="background:linear-gradient(135deg,${g[2]},#06B6D4)">${g[1]}<span class="badge" style="margin-left:.5rem">${g[0]}</span></div>`).join('')}
+window.renderGallery=renderGallery;
+function renderReviews(){$('revList').innerHTML=reviews.map(r=>`<div class="card" style="margin-bottom:.6rem">
+ <span class="stars">${'★'.repeat(r.s)}${'☆'.repeat(5-r.s)}</span> <strong>${esc(r.n)}</strong><p>${esc(r.t)}</p></div>`).join('')}
+$('revBtn').onclick=()=>{const n=$('revName').value.trim(),t=$('revText').value.trim();
+ if(n.length<2||t.length<5){$('revErr').textContent='Please add your name and a short review.';return}
+ $('revErr').textContent='';reviews.unshift({n,s:+$('revStars').value,t});renderReviews();
+ $('revName').value='';$('revText').value='';toast('⭐ Thanks! Your review is live.')};
+
+/* my salon */
+function renderMine(){const mine=appts.filter(a=>a.name.startsWith('You')).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
+ $('apptList').innerHTML=mine.length?mine.map(a=>`<div class="card" style="margin-bottom:.7rem">
+  <div class="row between"><strong>${svc(a.svc).name}</strong><span class="badge">${a.status}</span></div>
+  <p class="sub">${a.date} at ${a.time} · with ${sty(a.sty).name} · ${rs(a.price)} ·
+  ${a.pay==='paid'?'✅ Paid':'🕐 Pay at salon'}</p>
+  ${a.status==='confirmed'?`<div class="row" style="margin-top:.5rem">
+   ${a.pay!=='paid'?`<button class="btn" onclick="payNow(${a.id})">Pay now</button>`:''}
+   <button class="btn" onclick="reschedule(${a.id})">Reschedule +1 day</button>
+   <button class="btn" onclick="cancelAppt(${a.id})">Cancel</button></div>`:''}</div>`).join('')
+ :'<p class="empty">No appointments yet — book your first visit!</p>';
+ $('loyBal').textContent=loyalty;$('loyRs').textContent=loyalty;
+ $('loyHist').innerHTML=loyHist.map(h=>`<div class="sum-line"><span>${h.t}</span><strong>${h.p>0?'+':''}${h.p} pts</strong></div>`).join('')}
+window.payNow=id=>{appts.find(a=>a.id===id).pay='paid';renderMine();toast('💳 Payment received — see you soon!')};
+window.reschedule=id=>{const a=appts.find(x=>x.id===id);const nd=dstr(addD(new Date(a.date+'T00:00'),1));
+ if(slotTaken(a.sty,nd,a.time)){toast('⚠ Same time tomorrow is taken — try cancelling & rebooking');return}
+ a.date=nd;renderMine();renderSlots();toast('📅 Rescheduled to '+nd+' at '+a.time)};
+window.cancelAppt=id=>{const a=appts.find(x=>x.id===id);a.status='cancelled';renderMine();renderKpis();renderSlots();
+ toast('Appointment cancelled — '+(a.pay==='paid'?'refund will be processed':'no charge'))};
+$('remSave').onclick=()=>{const on=[...document.querySelectorAll('.rem:checked')].map(x=>x.dataset.k);
+ toast('🔔 Reminders saved: '+(on.length?on.join(', '):'all off'))};
+
+/* admin */
+$('admDate').value=dstr(today);$('admDate').addEventListener('change',renderAdmin);
+function renderAdmin(){const d=$('admDate').value||dstr(today);
+ const day=appts.filter(a=>a.date===d&&a.status!=='cancelled').sort((a,b)=>a.time.localeCompare(b.time));
+ $('admInfo').textContent=day.length+' appointments · expected revenue '+rs(day.reduce((s,a)=>s+a.price,0));
+ $('admRows').innerHTML=day.length?day.map(a=>`<tr><td>${a.time}</td><td>${esc(a.name)}</td><td>${svc(a.svc).name}</td>
+  <td>${sty(a.sty).name}</td><td>${a.pay==='paid'?'✅ Paid':'🕐 At salon'}</td><td>${a.status}</td></tr>`).join('')
+ :'<tr><td colspan="6" class="empty">No appointments this day.</td></tr>';
+ const rev=[18200,24500,19800,31200,27600,38900,day.reduce((s,a)=>s+a.price,0)||22400];
+ const max=Math.max(...rev);
+ $('revBars').innerHTML=rev.map((v,i)=>`<div class="bar" style="height:${Math.round(v/max*100)}%" title="${rs(v)}"><span>${['Mon','Tue','Wed','Thu','Fri','Sat','Today'][i]}</span></div>`).join('');
+ $('revTotal').textContent='7-day revenue: '+rs(rev.reduce((a,b)=>a+b,0))+' · avg '+rs(rev.reduce((a,b)=>a+b,0)/7)+'/day';
+ $('admSvc').innerHTML=services.map(s=>`<label class="row between">${s.name} <input type="checkbox" class="switch" ${s.on?'checked':''} onchange="toggleSvc(${s.id},this.checked)"></label>`).join('');
+ $('admSty').innerHTML=stylists.map(s=>`<label class="row between">${s.name} <input type="checkbox" class="switch" ${s.on?'checked':''} onchange="toggleSty(${s.id},this.checked)"></label>`).join('')}
+window.toggleSvc=(id,on)=>{svc(id).on=on;if(!on&&sel.svc===id)sel.svc=null;renderServices();renderSummary();toast((on?'✅ ':'⏸ ')+svc(id).name+(on?' is bookable again':' hidden from booking'))};
+window.toggleSty=(id,on)=>{sty(id).on=on;if(!on&&sel.sty===id){sel.sty=null;sel.time=null}renderStylists();renderSlots();renderSummary();toast((on?'✅ ':'⏸ ')+sty(id).name+(on?' is available':' marked off-duty'))};
+
+/* init */
+renderKpis();renderServices();renderStylists();renderCal();renderSlots();renderSummary();
+renderMem();renderGifts();renderGallery();renderReviews();renderMine();renderAdmin();
+</script></body></html>
