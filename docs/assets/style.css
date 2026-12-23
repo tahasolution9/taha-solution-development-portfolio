@@ -899,16 +899,16 @@ body[data-mode="workshop"] .about-hero-ceo{border-radius:8px}body[data-mode="wor
 @media(max-width:900px){.about-hero-inner{grid-template-columns:1fr}.about-hero-ceo{max-width:460px;width:100%;margin:0 auto}}
 
 /* Premium merged CTA banner (homepage bottom, no photo) */
-.premium-cta{position:relative;overflow:hidden;margin:clamp(1rem,3vw,2rem);border-radius:calc(var(--radius)*1.4);border:1px solid rgba(32,197,216,.4);color:#F8FAFC;text-align:center;padding:clamp(3rem,7vw,5rem) clamp(1.4rem,6vw,5rem);background:radial-gradient(600px 320px at 12% 0%,rgba(57,120,255,.5),transparent 60%),radial-gradient(560px 300px at 88% 100%,rgba(32,197,216,.42),transparent 60%),linear-gradient(120deg,#0B1220 0%,#111C2E 55%,#173a63 100%)}
-.premium-cta::after{content:"TAHA SOLUTIONS";position:absolute;left:50%;bottom:-1.1rem;transform:translateX(-50%);font-weight:900;font-size:clamp(2.6rem,7vw,5.5rem);letter-spacing:.05em;color:rgba(255,255,255,.05);white-space:nowrap;pointer-events:none}
-.premium-cta-emblem{position:absolute;right:-90px;top:50%;transform:translateY(-50%);width:min(420px,55vw);height:auto;opacity:.16;pointer-events:none}
-.premium-cta-inner{position:relative;z-index:1;max-width:820px;margin:0 auto}
+.premium-cta{position:relative;overflow:hidden;margin:clamp(1rem,3vw,2rem);border-radius:calc(var(--radius)*1.4);border:1px solid rgba(32,197,216,.4);color:#F8FAFC;text-align:left;padding:clamp(3rem,7vw,5rem) clamp(1.4rem,6vw,5rem);background:radial-gradient(600px 320px at 12% 0%,rgba(57,120,255,.5),transparent 60%),radial-gradient(560px 300px at 88% 100%,rgba(32,197,216,.42),transparent 60%),linear-gradient(120deg,#0B1220 0%,#111C2E 55%,#173a63 100%)}
+.premium-cta::after{content:none}
+.premium-cta-emblem{position:absolute;right:clamp(1.5rem,4vw,3.5rem);top:50%;transform:translateY(-50%);width:min(300px,26vw);height:auto;opacity:1;pointer-events:none;filter:drop-shadow(0 18px 40px rgba(0,0,0,.45))}
+.premium-cta-inner{position:relative;z-index:1;max-width:min(760px,64%);margin:0}
 .premium-cta .eyebrow{color:#20C5D8;letter-spacing:.18em;text-transform:uppercase;font-weight:900}
 .premium-cta h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.12;margin:.6rem 0 1rem}
 body[data-mode="lounge"] .premium-cta h2{font-family:Georgia,serif}
-.premium-cta p{color:#C7D2E0;max-width:680px;margin:0 auto}
+.premium-cta p{color:#C7D2E0;max-width:680px;margin:0}
 .premium-cta p a{color:#20C5D8;font-weight:800}
-.premium-cta-actions{justify-content:center;margin-top:1.8rem;flex-wrap:wrap}
+.premium-cta-actions{justify-content:flex-start;margin-top:1.8rem;flex-wrap:wrap}
 .premium-cta .btn.ghost{color:#F8FAFC;border-color:rgba(32,197,216,.7);background:rgba(11,18,32,.35)}
 body[data-mode="workshop"] .premium-cta{border-radius:8px}
-@media(max-width:640px){.premium-cta-emblem{right:-150px;opacity:.1}.premium-cta-actions .btn{width:100%;justify-content:center}}
+@media(max-width:820px){.premium-cta{text-align:center}.premium-cta-emblem{position:static;transform:none;display:block;width:150px;margin:0 auto 1.4rem}.premium-cta-inner{max-width:100%}.premium-cta p{margin:0 auto}.premium-cta-actions{justify-content:center}}@media(max-width:640px){.premium-cta-actions .btn{width:100%;justify-content:center}}
