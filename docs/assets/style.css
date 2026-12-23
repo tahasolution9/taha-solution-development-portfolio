@@ -932,3 +932,13 @@ body[data-mode="workshop"] .about-hero-panel{border-radius:8px}
 body[data-mode="workshop"] .ahp-chip{border-radius:4px;font-family:ui-monospace,monospace}
 @media(max-width:900px){.about-hero-panel{max-width:520px;width:100%;margin:0 auto}}
 @media(max-width:480px){.ahp-orbit{min-height:300px}.ahp-orbit::after{width:270px;height:270px}.ahp-chip{font-size:.72rem;padding:.3rem .6rem}.ahp-emblem{width:120px;height:120px}}
+
+/* Header wordmark */
+.brand-wordmark{font-weight:900;font-size:1.18rem;letter-spacing:.01em;color:#0B1220;white-space:nowrap;line-height:1}
+.brand-wordmark span{color:#3978FF}
+body[data-mode="workshop"] .brand-wordmark{color:#F8FAFC}
+body[data-mode="workshop"] .brand-wordmark span{color:#20C5D8}
+body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
+.header-logo{gap:.55rem;flex-shrink:0}
+@media(max-width:1180px){.brand-wordmark{font-size:1rem}}
+@media(max-width:480px){.brand-wordmark{font-size:.92rem}}
