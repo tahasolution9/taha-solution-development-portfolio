@@ -616,3 +616,22 @@
     if (tab) tab.click();
   });
 })();
+
+/* Nav More dropdown: click/tap toggle, close on outside click or Escape */
+(function(){
+  document.querySelectorAll(".nav-more").forEach(function(wrap){
+    var btn = wrap.querySelector(".nav-more-btn");
+    if(!btn) return;
+    btn.addEventListener("click", function(e){
+      e.stopPropagation();
+      var open = wrap.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    document.addEventListener("click", function(e){
+      if(!wrap.contains(e.target)){ wrap.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+    });
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){ wrap.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+    });
+  });
+})();

@@ -271,3 +271,11 @@ server, e.g. `python3 -m http.server` from the repository root, then open
 ## Contact
 
 Available for freelance projects via Guru — [Taha Solutions on Guru.com](https://www.guru.com/freelancers/taha-solutions).
+
+## Industries page (standing rule)
+
+`docs/industries.html` lists every industry demonstrated by a sample build
+(currently 12; homepage shows 3 featured). **Update the Industries page as
+new demos are built daily** — add the new sector card with its demo link,
+keep the homepage at 3 featured, and only list industries backed by a real
+demo or listed service.
