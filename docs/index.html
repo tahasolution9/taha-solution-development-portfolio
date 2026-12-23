@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Taha Solutions — Web Development, Design &amp; QA Testing in Lahore</title>
-<meta name="description" content="Taha Solutions builds websites, web applications, e-commerce stores, designs and videos — built and tested under one roof. Explore 42 services, nine live sample builds and request a free quote.">
+<meta name="description" content="Taha Solutions builds websites, web applications, e-commerce stores, designs and videos — built and tested under one roof. Explore 42 services, thirteen live sample builds and request a free quote.">
 <link rel="canonical" href="https://tahasolution9.github.io/taha-solution-development-portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Taha Solutions">
@@ -60,7 +60,7 @@
       <ul class="hero-stats stat-strip">
         <li><strong>42</strong><span>services offered</span></li>
         <li><strong>7</strong><span>service areas</span></li>
-        <li><strong>9</strong><span>complete sample builds</span></li>
+        <li><strong>13</strong><span>complete sample builds</span></li>
         <li><strong>1</strong><span>direct line to the CEO</span></li>
       </ul>
     </div>
@@ -143,7 +143,7 @@
   <section id="portfolio" class="section">
     <div class="section-head">
       <p class="eyebrow kicker only-lounge"><span class="k-num">04</span> Selected Work</p><p class="eyebrow kicker only-workshop"><span class="k-num">04</span> // selected.work</p>
-      <h2 class="only-lounge">Portfolio — nine complete builds, ready to explore</h2>
+      <h2 class="only-lounge">Portfolio — thirteen complete builds, ready to explore</h2>
       <h2 class="only-workshop">Case studies — feature-complete sample systems</h2>
       <p class="only-lounge">Each project is a fictional brand built from scratch to show exactly what you'd get: real screens, real interactions, nothing staged. Open a demo, try it, then read the case study.</p>
       <p class="only-workshop">Fictional brands, clearly labelled sample/concept work. Interactive front-end demos run in the browser; the repo contains the matching backend layer (routing, models, migrations, validation, auth) for code review.</p>
@@ -348,8 +348,96 @@
           <p class="case-links"><a href="demos/helpdeskpro-php/">HelpDesk Pro live demo</a> · <a href="https://github.com/tahasolution9/taha-solution-development-portfolio">Source code on GitHub</a> · <a href="services/php-website-development.html">PHP development service</a></p>
         </div>
       </article>
+      <article class="project-card" style="--accent:#20C5D8">
+        <div class="pc-top"><span class="pc-num">10</span><span class="pc-stack">Full Stack · Node</span><span class="pc-badge">Sample · 18 features</span></div>
+        <h3>TravelNest</h3>
+        <p class="pc-kind">Travel booking platform</p>
+        <p class="only-lounge">Search hotels and flights, plan an itinerary, book with coupons and manage trips — refunds and currency conversion included.</p>
+        <p class="only-workshop">Node/Express REST API + PostgreSQL schema, transactional bookings, pricing/refund engine, itinerary clash checks.</p>
+        <ul class="pc-features only-workshop"><li>Destination search</li><li>Filters &amp; sorting</li><li>Coupons</li><li>Itinerary builder</li><li>Currency converter</li></ul>
+        <div class="pc-actions">
+          <a class="btn primary small" href="demos/travelnest-fullstack/">Open live demo →</a>
+          <button type="button" class="svc-toggle expander" aria-expanded="false" aria-controls="case-travelnest"><span class="only-lounge">Read the case study</span><span class="only-workshop">Case study / implementation notes</span><span class="svc-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="case-study" id="case-travelnest" hidden>
+          <p class="sample-label">Fictional sample/concept build — created for this portfolio, not client work.</p>
+          <h4>The problem it demonstrates</h4><p>Travel bookings fall apart when prices, taxes, refunds and itinerary plans live in different places and never agree.</p>
+          <h4>The solution</h4><p>One platform for search, booking, itinerary, wishlist, reviews and admin — with transparent tax-inclusive pricing and tiered refunds.</p>
+          <h4>Key features (18)</h4><ul class="case-features"><li>Destination search</li><li>Type/price/rating filters</li><li>Sorting</li><li>14 hotel &amp; flight listings</li><li>Detail view &amp; amenities</li><li>Room/seat selection</li><li>Date &amp; guest validation</li><li>Price calc with taxes &amp; fees</li><li>Coupon codes</li><li>Wishlist</li><li>Multi-step checkout</li><li>Confirmation &amp; reference</li><li>My Trips</li><li>Cancel with refund tiers</li><li>Itinerary builder</li><li>Reviews</li><li>Currency converter</li><li>Admin dashboard</li></ul>
+          <h4>Technology stack</h4><p>Node.js, Express, PostgreSQL, validation, transactional booking logic.</p>
+          <h4>Live demo vs repository code</h4><p>Live demo: all 18 features run in your browser with fictional sample data. Repository: representative backend code in projects/travelnest-fullstack/ for code review.</p>
+          <h4>Implementation challenge</h4><p>Pricing, coupons, baggage, taxes and refund tiers must agree in the UI, the quote API and the cancellation flow — one shared pricing engine, no drift.</p>
+          <p class="case-links"><a href="demos/travelnest-fullstack/">TravelNest live demo</a> · <a href="https://github.com/tahasolution9/taha-solution-development-portfolio">Source code on GitHub</a> · <a href="services/full-stack-development.html">Full stack development service</a></p>
+        </div>
+      </article>
+      <article class="project-card" style="--accent:#3978FF">
+        <div class="pc-top"><span class="pc-num">11</span><span class="pc-stack">Laravel</span><span class="pc-badge">Sample · 18 features</span></div>
+        <h3>EduCore</h3>
+        <p class="pc-kind">School management system</p>
+        <p class="only-lounge">Students, attendance, grades, fees, library and transport in one place — with separate views for admin, teachers and parents.</p>
+        <p class="only-workshop">Laravel: Eloquent models, role middleware, form-request validation, GPA/fee logic, migrations for 12 tables.</p>
+        <ul class="pc-features only-workshop"><li>Student management</li><li>Attendance</li><li>Grades &amp; GPA</li><li>Fee invoices</li><li>Parent portal</li></ul>
+        <div class="pc-actions">
+          <a class="btn primary small" href="demos/educore-laravel/">Open live demo →</a>
+          <button type="button" class="svc-toggle expander" aria-expanded="false" aria-controls="case-educore"><span class="only-lounge">Read the case study</span><span class="only-workshop">Case study / implementation notes</span><span class="svc-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="case-study" id="case-educore" hidden>
+          <p class="sample-label">Fictional sample/concept build — created for this portfolio, not client work.</p>
+          <h4>The problem it demonstrates</h4><p>Schools run on registers and spreadsheets: attendance, fees and grades never match, and parents have no visibility.</p>
+          <h4>The solution</h4><p>A single school system with role-based views, live attendance and grade calculations, fee tracking and a parent portal.</p>
+          <h4>Key features (18)</h4><ul class="case-features"><li>Dashboard KPIs</li><li>Student search &amp; filter</li><li>Add/edit student</li><li>Teachers directory</li><li>Classes &amp; sections</li><li>Attendance marking</li><li>Timetable</li><li>Grades &amp; GPA</li><li>Report card &amp; print</li><li>Fee invoices &amp; payments</li><li>Exams &amp; results</li><li>Library issue/return</li><li>Transport routes</li><li>Notice board</li><li>Parent portal</li><li>Reports &amp; charts</li><li>Role switcher</li><li>Global search</li></ul>
+          <h4>Technology stack</h4><p>Laravel, Eloquent ORM, MySQL migrations, role-based access, validation.</p>
+          <h4>Live demo vs repository code</h4><p>Live demo: all 18 features run in your browser with fictional sample data. Repository: representative backend code in projects/educore-laravel/ for code review.</p>
+          <h4>Implementation challenge</h4><p>One data set, three audiences: admins, teachers and parents must each see exactly their slice, with GPA, attendance and fee figures computed identically everywhere.</p>
+          <p class="case-links"><a href="demos/educore-laravel/">EduCore live demo</a> · <a href="https://github.com/tahasolution9/taha-solution-development-portfolio">Source code on GitHub</a> · <a href="services/laravel-development.html">Laravel development service</a></p>
+        </div>
+      </article>
+      <article class="project-card" style="--accent:#0369A1">
+        <div class="pc-top"><span class="pc-num">12</span><span class="pc-stack">Django</span><span class="pc-badge">Sample · 18 features</span></div>
+        <h3>FoodDash</h3>
+        <p class="pc-kind">Food delivery platform</p>
+        <p class="only-lounge">Order from restaurants, track delivery live, pay from wallet — plus rider and admin views behind the scenes.</p>
+        <p class="only-workshop">Django: ORM models, JSON API views, atomic checkout with server-side pricing, wallet ledger, order status flow.</p>
+        <ul class="pc-features only-workshop"><li>Restaurant search</li><li>Cart &amp; promos</li><li>Live tracking</li><li>Wallet</li><li>Rider &amp; admin views</li></ul>
+        <div class="pc-actions">
+          <a class="btn primary small" href="demos/fooddash-django/">Open live demo →</a>
+          <button type="button" class="svc-toggle expander" aria-expanded="false" aria-controls="case-fooddash"><span class="only-lounge">Read the case study</span><span class="only-workshop">Case study / implementation notes</span><span class="svc-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="case-study" id="case-fooddash" hidden>
+          <p class="sample-label">Fictional sample/concept build — created for this portfolio, not client work.</p>
+          <h4>The problem it demonstrates</h4><p>Food delivery needs customers, riders and restaurants to see the same order truth at the same time — most small setups cannot.</p>
+          <h4>The solution</h4><p>A complete delivery platform: ordering, promos, wallet, live tracking, rider queue and admin analytics in one system.</p>
+          <h4>Key features (18)</h4><ul class="case-features"><li>Restaurant search</li><li>Cuisine filters &amp; sort</li><li>Restaurant &amp; menu detail</li><li>Variants &amp; add-ons</li><li>Cart</li><li>Promo codes</li><li>Checkout</li><li>Order confirmation</li><li>Live tracking timeline</li><li>Offers</li><li>Favourites</li><li>Reorder</li><li>Ratings &amp; reviews</li><li>Address book</li><li>Wallet &amp; top-up</li><li>Rider view</li><li>Admin orders</li><li>Admin menu &amp; analytics</li></ul>
+          <h4>Technology stack</h4><p>Django, ORM models, JSON API, atomic transactions, wallet ledger.</p>
+          <h4>Live demo vs repository code</h4><p>Live demo: all 18 features run in your browser with fictional sample data. Repository: representative backend code in projects/fooddash-django/ for code review.</p>
+          <h4>Implementation challenge</h4><p>Cart pricing with variants, add-ons, promos and wallet payment must be recomputed server-side at checkout so the charged total can never be tampered with.</p>
+          <p class="case-links"><a href="demos/fooddash-django/">FoodDash live demo</a> · <a href="https://github.com/tahasolution9/taha-solution-development-portfolio">Source code on GitHub</a> · <a href="services/django-development.html">Django development service</a></p>
+        </div>
+      </article>
+      <article class="project-card" style="--accent:#173A63">
+        <div class="pc-top"><span class="pc-num">13</span><span class="pc-stack">PHP · MySQL</span><span class="pc-badge">Sample · 18 features</span></div>
+        <h3>SalonBook</h3>
+        <p class="pc-kind">Salon &amp; spa booking</p>
+        <p class="only-lounge">Book services and stylists, use packages, gift cards and loyalty points — the salon manages its day from one schedule.</p>
+        <p class="only-workshop">PHP 8 + MySQL: PDO prepared statements, transactional slot-conflict checks, coupon/loyalty/gift-card pricing stack.</p>
+        <ul class="pc-features only-workshop"><li>Service catalogue</li><li>Calendar &amp; slots</li><li>Packages &amp; membership</li><li>Gift cards &amp; loyalty</li><li>Admin schedule</li></ul>
+        <div class="pc-actions">
+          <a class="btn primary small" href="demos/salonbook-php/">Open live demo →</a>
+          <button type="button" class="svc-toggle expander" aria-expanded="false" aria-controls="case-salonbook"><span class="only-lounge">Read the case study</span><span class="only-workshop">Case study / implementation notes</span><span class="svc-chevron" aria-hidden="true">▾</span></button>
+        </div>
+        <div class="case-study" id="case-salonbook" hidden>
+          <p class="sample-label">Fictional sample/concept build — created for this portfolio, not client work.</p>
+          <h4>The problem it demonstrates</h4><p>Salons lose bookings to double-booked stylists and phone-only scheduling, while packages and loyalty live on paper cards.</p>
+          <h4>The solution</h4><p>Online booking with real slot availability, packages, memberships, gift cards, loyalty points and an admin day schedule.</p>
+          <h4>Key features (18)</h4><ul class="case-features"><li>Services search &amp; filter</li><li>Service detail</li><li>Stylist profiles</li><li>Calendar picker</li><li>Time-slot availability</li><li>Booking validation</li><li>Packages &amp; bundles</li><li>Membership plans</li><li>Gift cards</li><li>Reminder preferences</li><li>Reviews</li><li>Gallery</li><li>Offers &amp; coupons</li><li>Reschedule &amp; cancel</li><li>Loyalty points</li><li>Payment status</li><li>Admin day schedule</li><li>Admin toggles &amp; revenue chart</li></ul>
+          <h4>Technology stack</h4><p>PHP 8, MySQL, PDO prepared statements, WordPress-ready structure.</p>
+          <h4>Live demo vs repository code</h4><p>Live demo: all 18 features run in your browser with fictional sample data. Repository: representative backend code in projects/salonbook-php/ for code review.</p>
+          <h4>Implementation challenge</h4><p>Slot integrity plus a three-layer pricing stack — coupon, then loyalty, then gift card — must never double-book a stylist or take a total below zero.</p>
+          <p class="case-links"><a href="demos/salonbook-php/">SalonBook live demo</a> · <a href="https://github.com/tahasolution9/taha-solution-development-portfolio">Source code on GitHub</a> · <a href="services/php-website-development.html">PHP development service</a></p>
+        </div>
+      </article>
     </div>
-    <p class="fineprint">All nine are fictional sample/concept builds created for this portfolio. No client work, clients, revenue or user numbers are claimed. Code: <a href="https://github.com/tahasolution9/taha-solution-development-portfolio">github.com/tahasolution9/taha-solution-development-portfolio</a>.</p>
+    <p class="fineprint">All thirteen are fictional sample/concept builds created for this portfolio. No client work, clients, revenue or user numbers are claimed. Code: <a href="https://github.com/tahasolution9/taha-solution-development-portfolio">github.com/tahasolution9/taha-solution-development-portfolio</a>.</p>
   </section>
 
 
@@ -492,7 +580,7 @@
       </div>
       <div class="faq-item">
         <h3><button type="button" class="faq-q expander" aria-expanded="false" aria-controls="faq-2">Do you build custom web applications?<span class="svc-chevron" aria-hidden="true">▾</span></button></h3>
-        <div class="faq-a" id="faq-2" hidden><p>Yes. Booking systems, dashboards, learning platforms, e-commerce flows and business tools are the core of the portfolio — the nine sample builds (MediQueue, FleetPulse, ScholarPath, TableTide, ShopSphere, PropertyNest, InvoiceFlow, FitTrack Studio, HelpDesk Pro) show the kind of complete, feature-rich applications I build from scratch.</p></div>
+        <div class="faq-a" id="faq-2" hidden><p>Yes. Booking systems, dashboards, learning platforms, e-commerce flows and business tools are the core of the portfolio — the thirteen sample builds (MediQueue, FleetPulse, ScholarPath, TableTide, ShopSphere, PropertyNest, InvoiceFlow, FitTrack Studio, HelpDesk Pro, TravelNest, EduCore, FoodDash, SalonBook) show the kind of complete, feature-rich applications I build from scratch.</p></div>
       </div>
       <div class="faq-item">
         <h3><button type="button" class="faq-q expander" aria-expanded="false" aria-controls="faq-3">Can you work with Laravel or Django?<span class="svc-chevron" aria-hidden="true">▾</span></button></h3>

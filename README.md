@@ -36,7 +36,7 @@ switch re-renders the whole experience for two audiences:
 
 Same projects, same builder — presented the way each visitor thinks.
 
-## Sample projects (10–12 working features each)
+## Sample projects (10–18 working features each)
 
 | Project | Stack | What it is | Features |
 |---|---|---|---|
@@ -49,6 +49,10 @@ Same projects, same builder — presented the way each visitor thinks.
 | [InvoiceFlow](projects/invoiceflow-django/) | Django | SaaS invoicing & billing | 12 |
 | [FitTrack Studio](projects/fittrack-fullstack/) | Node · Express · PostgreSQL | Gym & fitness booking | 12 |
 | [HelpDesk Pro](projects/helpdeskpro-php/) | PHP · MySQL | Customer support ticketing | 12 |
+| [TravelNest](projects/travelnest-fullstack/) | Node · Express · PostgreSQL | Travel booking platform | 18 |
+| [EduCore](projects/educore-laravel/) | Laravel | School management system | 18 |
+| [FoodDash](projects/fooddash-django/) | Django | Food delivery platform | 18 |
+| [SalonBook](projects/salonbook-php/) | PHP · MySQL | Salon & spa booking | 18 |
 
 Each project has:
 
