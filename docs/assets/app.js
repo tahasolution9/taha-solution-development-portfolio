@@ -699,21 +699,35 @@
   });
 })();
 
-/* Nav More dropdown: click/tap toggle, close on outside click or Escape */
+/* Nav More dropdown: same behaviour as Services mega menu —
+   opens on hover and stays while hovering, click pins it open,
+   outside click or Escape closes it */
 (function(){
   document.querySelectorAll(".nav-more").forEach(function(wrap){
     var btn = wrap.querySelector(".nav-more-btn");
     if(!btn) return;
+    var pinned = false, timer = null;
+    function setOpen(open){ wrap.classList.toggle("open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); }
+    function desktopHover(){ return window.innerWidth > 860 && window.matchMedia && window.matchMedia("(hover:hover)").matches; }
+    wrap.addEventListener("mouseenter", function(){
+      if(!desktopHover()) return;
+      if(timer){ clearTimeout(timer); timer = null; }
+      setOpen(true);
+    });
+    wrap.addEventListener("mouseleave", function(){
+      if(!desktopHover() || pinned) return;
+      timer = setTimeout(function(){ setOpen(false); }, 200);
+    });
     btn.addEventListener("click", function(e){
       e.stopPropagation();
-      var open = wrap.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      pinned = !pinned;
+      setOpen(pinned || desktopHover());
     });
     document.addEventListener("click", function(e){
-      if(!wrap.contains(e.target)){ wrap.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+      if(!wrap.contains(e.target)){ pinned = false; setOpen(false); }
     });
     document.addEventListener("keydown", function(e){
-      if(e.key === "Escape"){ wrap.classList.remove("open"); btn.setAttribute("aria-expanded","false"); }
+      if(e.key === "Escape"){ pinned = false; setOpen(false); }
     });
   });
 })();

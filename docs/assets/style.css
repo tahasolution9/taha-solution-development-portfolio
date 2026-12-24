@@ -1039,3 +1039,8 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
 .nav-dropdown a{color:#F8FAFC}
 .nav-dropdown a:hover{background:#16263F;color:#20C5D8}
 @media(max-width:860px){.mega-menu{left:auto;width:auto;transform:none}.nav-dropdown{background:transparent;color:inherit;border:0;box-shadow:none}.nav-dropdown a{color:inherit}}
+/* More dropdown hover fix 2026-12-24: bridge the gap like Services mega menu,
+   so moving the mouse from "More" down into the menu never loses hover */
+@media(min-width:861px){
+ .nav-dropdown::before{content:"";position:absolute;top:-.9rem;left:0;right:0;height:.9rem}
+}
