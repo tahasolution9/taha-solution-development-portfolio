@@ -821,3 +821,21 @@
 /* Service orbit active node (spoke highlight is CSS :has) */
 (function(){var nodes=document.querySelectorAll(".orbit-node");if(!nodes.length)return;function show(n){nodes.forEach(function(x){x.classList.toggle("active",x===n)});}
 var orb=document.getElementById("service-orbit");if(orb)orb.addEventListener("mouseleave",function(){nodes.forEach(function(x){x.classList.remove("active")})});nodes.forEach(function(n){n.addEventListener("mouseenter",function(){show(n)});n.addEventListener("focus",function(){show(n)});n.addEventListener("click",function(){show(n)});});})();
+
+/* Services mega dropdown */
+(function(){
+ var link=null;
+ document.querySelectorAll(".topnav > a").forEach(function(a){if(a.textContent.trim()==="Services")link=a;});
+ if(!link)return;
+ var base=link.getAttribute("href").replace("services.html","");
+ var I={code:'<path d="m8 6-6 6 6 6M16 6l6 6-6 6"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',layout:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>',cloud:'<path d="M17.5 19a4.5 4.5 0 0 0 .4-8.98A6 6 0 0 0 6.2 11 4 4 0 0 0 7 19Z"/>',chip:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',check:'<circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/>',pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',play:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3Z"/>',doc:'<path d="M6 2h8l5 5v15H6Z"/><path d="M14 2v5h5M9 13h7M9 17h7"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'};
+ var cols=[["Build",[["web","code","Web Development","PHP, Laravel, Django, WordPress, Shopify"],["mobile","phone","Mobile App Development","Android, iOS & cross-platform apps"],["uiux","layout","UI/UX Design","Interfaces & Figma prototypes"]]],
+ ["Automate",[["ai","spark","AI & Automation","Chatbots, AI integration, workflows"],["cloud","cloud","Cloud & DevOps","Cloud setup, deployment, monitoring"],["iot","chip","IoT & Embedded","Connected devices & embedded systems"],["qa","check","QA Testing","Web & mobile, real devices, bug reports"]]],
+ ["Grow",[["design","pen","Graphic Design","Logos, branding, social & print"],["video","play","Video & Animation","Editing, AI ads, product & wedding video"],["writing","doc","Writing & Documents","SEO articles, resumes, decks, PDFs"],["marketing","chart","Marketing & Data","Facebook/TikTok, leads, research"]]]];
+ var html='<div class="mega-intro"><span class="mega-eyebrow">— Everything we do</span><h3>54 services, one team that owns the result.</h3><p>Most clients start with one service and add a second. Both sit under the same roof here.</p><a class="mega-all" href="'+base+'services.html">See all services →</a></div>';
+ cols.forEach(function(c){html+='<div class="mega-col"><h4>'+c[0]+'</h4>';c[1].forEach(function(s){html+='<a class="mega-item" href="'+base+'services.html?room='+s[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+I[s[1]]+'</svg><span><strong>'+s[2]+'</strong><span>'+s[3]+'</span></span></a>';});html+='</div>';});
+ var wrap=document.createElement("span");wrap.className="nav-services";
+ link.parentNode.insertBefore(wrap,link);wrap.appendChild(link);
+ var menu=document.createElement("div");menu.className="mega-menu";menu.setAttribute("role","menu");menu.innerHTML=html;wrap.appendChild(menu);
+ link.setAttribute("aria-haspopup","true");
+})();
