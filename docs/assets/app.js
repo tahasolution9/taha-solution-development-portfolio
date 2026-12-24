@@ -19,10 +19,6 @@
     ["ai", "AI & Automation"],
     ["mobile", "Mobile App Development"],
     ["cloud", "Cloud & DevOps"],
-    ["iot", "IoT & Embedded"],
-    ["ai", "AI & Automation"],
-    ["mobile", "Mobile App Development"],
-    ["cloud", "Cloud & DevOps"],
     ["iot", "IoT & Embedded"]
   ];
 
