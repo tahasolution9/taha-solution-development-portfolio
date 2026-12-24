@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CareAxis Hospital Management — Concept build | Taha Solutions</title>
+<meta name="description" content="CareAxis fictional hospital management concept build by Taha Solutions. Laravel-style demo with invented data.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#eaf2fb;color:#10233f}
+:root{--navy:#07182e;--navy2:#0b2a4d;--blue:#1267d6;--cyan:#12c2d8;--cyan2:#7ee7f4;--mut:#64748f;--line:#d7e4f2;--ok:#0a9b6e;--warn:#e8890c;--bad:#d92d4b}
+a{color:var(--blue)}button,input,select,textarea{font:inherit}
+.top{background:linear-gradient(100deg,var(--navy),var(--navy2) 55%,#0a4d8f);color:#fff;padding:14px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:20;box-shadow:0 6px 24px #07182e33}
+.logo{display:flex;gap:12px;align-items:center}.mark{width:46px;height:46px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;font-weight:900;font-size:22px}
+.logo b{font-size:21px;letter-spacing:.2px}.logo small{display:block;color:#bfe9ff;font-weight:600}
+.pulse{flex:1;min-width:120px;height:34px;opacity:.9}
+.search{position:relative;flex:1 1 260px;max-width:460px}.search input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff14;color:#fff}.search input::placeholder{color:#c7dcf5}
+#gsResults{position:absolute;top:48px;left:0;right:0;background:#fff;color:#10233f;border-radius:12px;box-shadow:0 18px 40px #0005;overflow:hidden;display:none}
+#gsResults button{display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid var(--line);padding:10px 12px;cursor:pointer}
+.badge{background:#fff2;color:#dff6ff;border:1px solid #ffffff33;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.iconbtn{background:#ffffff18;color:#fff;border:1px solid #ffffff33;border-radius:11px;padding:9px 12px;cursor:pointer;font-weight:800}
+.layout{display:grid;grid-template-columns:232px 1fr;min-height:calc(100vh - 74px)}
+nav{background:var(--navy);color:#cfe4fb;padding:16px 12px}
+nav button{display:flex;justify-content:space-between;width:100%;background:transparent;border:0;color:inherit;padding:10px 12px;border-radius:10px;cursor:pointer;text-align:left;font-weight:650}
+nav button:hover,nav button.on{background:linear-gradient(90deg,#1267d6,#0aa7c2);color:#fff}
+nav .grp{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#7fb2dd;margin:16px 10px 6px}
+main{padding:22px;max-width:1420px;width:100%;margin:0 auto}
+.hero{background:linear-gradient(115deg,#fff,#e6f7ff);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.hero h1{margin:0 0 6px;font-size:clamp(26px,4vw,40px);color:var(--navy)} .hero p{margin:0;color:var(--mut);max-width:760px;line-height:1.55}
+.view{display:none}.view.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 4px 18px #0b2a4d0d}
+.kpi b{font-size:30px;color:var(--navy);display:block}.kpi span{color:var(--mut);font-weight:700}.kpi em{color:var(--blue);font-style:normal;font-weight:800;font-size:13px}
+h2{color:var(--navy);margin:4px 0 12px}h3{margin:0 0 10px;color:var(--navy2)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#e3f0ff;color:#0b4fa3}.pill.ok{background:#dcf7ec;color:#067a55}.pill.warn{background:#fff0d6;color:#9a5a00}.pill.bad{background:#ffe1e8;color:#b01236}.pill.cy{background:#d9f8fd;color:#06768a}
+.btn{background:linear-gradient(90deg,var(--blue),#0899bd);color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800;cursor:pointer}.btn.ghost{background:#eaf3ff;color:#0b4fa3}.btn.danger{background:#ffe1e8;color:#b01236}.btn.sm{padding:6px 10px;font-size:13px}
+input,select,textarea{padding:10px 12px;border:1px solid #bcd2ea;border-radius:10px;background:#fff;width:100%}
+form .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}label{font-size:13px;font-weight:750;color:var(--mut);display:block}label input,label select{margin-top:5px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.toolbar>*{flex:1 1 180px}.toolbar .btn{flex:0 1 auto}
+.beds{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}.bed{border:2px solid var(--line);border-radius:13px;padding:12px;background:#f7fbff}.bed.occ{border-color:#ffb3c2;background:#fff5f7}.bed.free{border-color:#9be8cd;background:#f2fff9}.bed b{display:block}
+.bar{height:10px;background:#e2edf9;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.list{display:grid;gap:9px}.item{border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:#fbfdff;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.mut{color:var(--mut)} .small{font-size:13px}
+footer{background:var(--navy);color:#cfe4fb;padding:28px 22px;margin-top:26px}footer h2{color:#fff}
+.feats{columns:3;column-gap:34px;line-height:1.9;font-size:14px;padding-left:20px}
+#toast{position:fixed;right:18px;bottom:18px;background:var(--navy);color:#fff;padding:13px 16px;border-radius:12px;box-shadow:0 14px 34px #0006;display:none;z-index:50;max-width:90vw}
+#printArea{display:none}
+canvas{width:100%;height:220px}
+@media(max-width:980px){.layout{grid-template-columns:1fr}nav{display:flex;overflow:auto;padding:10px}nav button{white-space:nowrap;width:auto}nav .grp{display:none}.grid,.grid3{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.feats{columns:2}}
+@media(max-width:560px){main{padding:14px}.grid,.grid3,form .row{grid-template-columns:1fr}.feats{columns:1}table{font-size:13px}.hideS{display:none}}
+@media print{body>*{display:none!important}#printArea{display:block!important;color:#000;padding:30px}#printArea h1{color:#07182e}}
+</style></head><body>
+<header class="top">
+ <div class="logo"><div class="mark">✚</div><div><b>CareAxis</b><small>Hospital Management · Laravel concept</small></div></div>
+ <svg class="pulse" viewBox="0 0 300 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,17 55,17 70,5 86,29 100,17 160,17 175,3 192,30 206,17 300,17" fill="none" stroke="#12c2d8" stroke-width="3"/></svg>
+ <div class="search"><input id="globalSearch" placeholder="Global search — patient, doctor, medicine, invoice…" aria-label="Global search"><div id="gsResults"></div></div>
+ <span class="badge">Concept build · fictional data</span>
+ <button class="iconbtn" onclick="show('notifications')">🔔 <span id="bellCount">3</span></button>
+ <select id="roleSel" style="width:auto" onchange="setRole(this.value)" aria-label="Role"><option>Admin</option><option>Doctor</option><option>Nurse</option><option>Reception</option><option>Pharmacist</option></select>
+</header>
+<div class="layout">
+<nav id="nav" aria-label="CareAxis sections"></nav>
+<main>
+<section class="hero"><div><h1 id="pageTitle">Hospital command centre</h1><p>One connected flow for reception, wards, pharmacy, laboratory and billing. <strong>Concept build:</strong> CareAxis, every patient, doctor and amount below is invented demo data — no real hospital or medical record.</p></div>
+<div><span class="pill cy" id="roleBanner">Viewing as Admin — full access</span><p class="small mut" id="todayLine"></p><button class="btn" onclick="show('appointments')">Book appointment</button> <button class="btn ghost" onclick="show('triage')">Emergency queue</button></div></section>
+<div id="views"></div>
+</main></div>
+<footer><h2>CareAxis — 24 working features in this concept build</h2>
+<ol class="feats" id="featList"></ol>
+<p class="small">Fictional brand and demo data by Taha Solutions. Backend sample: <code>projects/careaxis-laravel/</code> (Laravel routes, controllers, models, migration). Not for clinical use.</p></footer>
+<div id="toast" role="status"></div><div id="printArea"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cur="PKR ", role="Admin", seq={pat:1048,apt:512,inv:2088,rx:731,lab:940};
+const FEATURES=["Dashboard KPIs & live queues","Patient registration","Patient search & filters","Appointment booking","Appointment check-in / cancel","Doctor schedules","Departments directory","Wards & beds occupancy","Admissions & discharges","Bed assignment on admit","Pharmacy inventory & low-stock alerts","Prescriptions & dispensing","Lab test queue","Lab results entry","Billing & invoices","Payments & balances","Staff roster & shifts","Emergency triage queue (priority-sorted)","Medical records view","Reports & charts","Notifications centre","Roles & permissions view","Global search","Settings, print discharge summary & audit log"];
+const depts=[["Cardiology","Dr. Ayesha Khan",18,"Floor 3"],["Orthopaedics","Dr. Bilal Ahmed",14,"Floor 2"],["Paediatrics","Dr. Sara Malik",12,"Floor 1"],["Neurology","Dr. Omar Farooq",10,"Floor 4"],["General Medicine","Dr. Hina Tariq",22,"Floor 2"],["Emergency","Dr. Usman Ali",16,"Ground"]];
+let doctors=[{n:"Dr. Ayesha Khan",d:"Cardiology",t:"09:00–13:00",days:"Mon–Fri",room:"C-301",fee:3500},{n:"Dr. Bilal Ahmed",d:"Orthopaedics",t:"10:00–14:00",days:"Mon–Sat",room:"O-204",fee:3000},{n:"Dr. Sara Malik",d:"Paediatrics",t:"09:00–15:00",days:"Mon–Fri",room:"P-112",fee:2500},{n:"Dr. Omar Farooq",d:"Neurology",t:"12:00–16:00",days:"Tue–Sat",room:"N-408",fee:4000},{n:"Dr. Hina Tariq",d:"General Medicine",t:"08:00–14:00",days:"Mon–Sat",room:"G-210",fee:2000},{n:"Dr. Usman Ali",d:"Emergency",t:"24h rota",days:"Daily",room:"ER-1",fee:1500}];
+let patients=[{id:"CA-1041",n:"Fatima Noor",age:34,g:"Female",ph:"0300-1112233",blood:"B+",dept:"Cardiology",status:"Admitted",ins:"Insured"},{id:"CA-1042",n:"Ali Raza",age:58,g:"Male",ph:"0321-4445566",blood:"O+",dept:"Orthopaedics",status:"Outpatient",ins:"Self-pay"},{id:"CA-1043",n:"Zainab Tariq",age:9,g:"Female",ph:"0333-7778899",blood:"A+",dept:"Paediatrics",status:"Outpatient",ins:"Insured"},{id:"CA-1044",n:"Hassan Sheikh",age:67,g:"Male",ph:"0301-2223344",blood:"AB+",dept:"Neurology",status:"Admitted",ins:"Insured"},{id:"CA-1045",n:"Maryam Iqbal",age:27,g:"Female",ph:"0345-5556677",blood:"O−",dept:"General Medicine",status:"Discharged",ins:"Self-pay"},{id:"CA-1046",n:"Imran Baig",age:45,g:"Male",ph:"0312-8889900",blood:"B−",dept:"Emergency",status:"Emergency",ins:"Self-pay"}];
+let appts=[{id:"APT-509",p:"Ali Raza",doc:"Dr. Bilal Ahmed",date:"Today",time:"10:30",st:"Checked-in"},{id:"APT-510",p:"Zainab Tariq",doc:"Dr. Sara Malik",date:"Today",time:"11:00",st:"Booked"},{id:"APT-511",p:"Maryam Iqbal",doc:"Dr. Hina Tariq",date:"Today",time:"11:40",st:"Booked"}];
+let beds=[["ICU-1","ICU","Fatima Noor"],["ICU-2","ICU",""],["GW-101","General Ward","Hassan Sheikh"],["GW-102","General Ward",""],["GW-103","General Ward",""],["PW-201","Paediatric Ward",""],["ER-1","Emergency","Imran Baig"],["ER-2","Emergency",""],["SW-301","Surgical Ward",""],["SW-302","Surgical Ward",""]].map(x=>({id:x[0],ward:x[1],p:x[2]}));
+let meds=[{n:"Paracetamol 500mg",stock:420,price:8,exp:"2027-06"},{n:"Amoxicillin 250mg",stock:36,price:22,exp:"2026-09"},{n:"Omeprazole 20mg",stock:180,price:18,exp:"2027-02"},{n:"Insulin Glargine",stock:14,price:1450,exp:"2026-08"},{n:"Salbutamol Inhaler",stock:64,price:420,exp:"2027-01"},{n:"Atorvastatin 10mg",stock:240,price:15,exp:"2027-04"}];
+let rxs=[{id:"RX-729",p:"Fatima Noor",med:"Atorvastatin 10mg",qty:30,doc:"Dr. Ayesha Khan",st:"Pending"},{id:"RX-730",p:"Ali Raza",med:"Paracetamol 500mg",qty:20,doc:"Dr. Bilal Ahmed",st:"Dispensed"}];
+let labs=[{id:"LAB-938",p:"Fatima Noor",test:"Lipid Profile",st:"In progress",res:"—"},{id:"LAB-939",p:"Hassan Sheikh",test:"MRI Brain",st:"Queued",res:"—"},{id:"LAB-937",p:"Maryam Iqbal",test:"CBC",st:"Completed",res:"Hb 12.4 g/dL · WBC normal"}];
+let invoices=[{id:"INV-2086",p:"Fatima Noor",items:"Bed 2d + Cardiology consult",amt:28500,paid:15000},{id:"INV-2087",p:"Ali Raza",items:"Consult + X-Ray",amt:6500,paid:6500},{id:"INV-2085",p:"Maryam Iqbal",items:"Consult + CBC",amt:3200,paid:1000}];
+let staff=[["Dr. Ayesha Khan","Consultant","Cardiology","Day"],["Nurse Nadia Aslam","Head Nurse","ICU","Day"],["Nurse Kamran Shah","Staff Nurse","Emergency","Night"],["Pharmacist Rabia Khan","Pharmacist","Pharmacy","Day"],["Lab Tech Fahad Mir","Technologist","Laboratory","Evening"],["Receptionist Sana Javed","Front Desk","Reception","Day"]];
+let triage=[{p:"Imran Baig",c:"Chest pain",lvl:1,wait:4},{p:"Unknown walk-in",c:"High fever",lvl:3,wait:18},{p:"Child — Sara K.",c:"Minor cut",lvl:4,wait:26}];
+let records={"Fatima Noor":"Hypertension (2023). Echo: EF 55%. Allergy: Penicillin. Last visit: Cardiology review.","Ali Raza":"Knee OA. X-Ray: mild joint narrowing. No known allergies.","Hassan Sheikh":"Migraine history. MRI requested. Allergy: Sulfa drugs.","Maryam Iqbal":"CBC normal. Advised follow-up in 2 weeks.","Zainab Tariq":"Asthma — inhaler technique reviewed.","Imran Baig":"ER: ECG ordered, troponin pending."};
+let notes=[["🔴","ER triage level 1 waiting — Imran Baig","2 min ago"],["💊","Low stock: Insulin Glargine (14 units)","26 min ago"],["🧪","Lab result ready: Maryam Iqbal CBC","1 hr ago"]];
+let audit=[["09:02","Reception","Checked in APT-509"],["08:47","Pharmacist","Dispensed RX-730"],["08:31","Admin","Admitted Fatima Noor to ICU-1"]];
+const NAV=[["Overview",[["dashboard","Dashboard"],["triage","Emergency Triage"],["notifications","Notifications"]]],["Patients",[["patients","Patients"],["appointments","Appointments"],["records","Medical Records"]]],["Clinical",[["doctors","Doctor Schedules"],["departments","Departments"],["wards","Wards & Beds"],["admissions","Admissions"],["pharmacy","Pharmacy"],["prescriptions","Prescriptions"],["lab","Laboratory"]]],["Operations",[["billing","Billing & Payments"],["staff","Staff Roster"],["reports","Reports"],["roles","Roles"],["settings","Settings"],["audit","Audit Log"]]]];
+const money=n=>cur+Number(n).toLocaleString();
+function toast(m){let t=$("#toast");t.textContent=m;t.style.display="block";setTimeout(()=>t.style.display="none",3200)}
+function log(action){audit.unshift([new Date().toTimeString().slice(0,5),role,action]);if($("#v-audit").classList.contains("on"))render()}
+function pill(s){let c=/Paid|Completed|Dispensed|Checked|Free|Admitted|Insured/.test(s)?"ok":/Pending|Queued|Booked|Partial|In progress|Outpatient/.test(s)?"warn":/Emergency|Unpaid|Occupied/.test(s)?"bad":"";return `<span class="pill ${c}">${esc(s)}</span>`}
+function patOptions(sel){return patients.map(p=>`<option ${p.n===sel?"selected":""}>${esc(p.n)}</option>`).join("")}
+function docOptions(){return doctors.map(d=>`<option>${esc(d.n)}</option>`).join("")}
+function render(){
+ const occ=beds.filter(b=>b.p).length, rev=invoices.reduce((a,i)=>a+i.paid,0), due=invoices.reduce((a,i)=>a+i.amt-i.paid,0);
+ const V={};
+ V.dashboard=`<div class="grid">
+  <div class="card kpi"><span>Patients registered</span><b>${patients.length+1240}</b><em>+${patients.length} in demo set</em></div>
+  <div class="card kpi"><span>Appointments today</span><b>${appts.length+37}</b><em>${appts.filter(a=>a.st==="Checked-in").length} checked in (demo)</em></div>
+  <div class="card kpi"><span>Bed occupancy</span><b>${occ}/${beds.length}</b><em>${Math.round(occ/beds.length*100)}% occupied</em><div class="bar"><i style="width:${occ/beds.length*100}%"></i></div></div>
+  <div class="card kpi"><span>Collected / outstanding</span><b>${money(rev)}</b><em>${money(due)} outstanding</em></div></div>
+  <div class="grid2"><div class="card"><h3>🚨 Emergency queue (priority first)</h3><div class="list">${[...triage].sort((a,b)=>a.lvl-b.lvl).map(t=>`<div class="item"><span><b>Level ${t.lvl}</b> · ${esc(t.p)}<br><span class="mut small">${esc(t.c)} · waiting ${t.wait} min</span></span>${pill(t.lvl<=2?"Emergency":"Queued")}</div>`).join("")||"<p class=mut>Queue clear.</p>"}</div></div>
+  <div class="card"><h3>Today's flow</h3><div class="list">${appts.map(a=>`<div class="item"><span><b>${esc(a.time)}</b> ${esc(a.p)}<br><span class="mut small">${esc(a.doc)}</span></span>${pill(a.st)}</div>`).join("")}</div>
+  <p class="small mut">Low stock: ${meds.filter(m=>m.stock<50).map(m=>esc(m.n)+" ("+m.stock+")").join(", ")||"none"}</p></div></div>`;
+ V.patients=`<div class="card"><h2>Register patient</h2><form onsubmit="return addPatient(event)"><div class="row">
+  <label>Full name<input name="n" required placeholder="e.g. Ahmed Raza"></label><label>Age<input name="age" type="number" min="0" max="120" required></label>
+  <label>Gender<select name="g"><option>Female</option><option>Male</option><option>Other</option></select></label>
+  <label>Phone<input name="ph" required placeholder="03xx-xxxxxxx"></label><label>Blood group<select name="blood">${["A+","A−","B+","B−","O+","O−","AB+","AB−"].map(x=>`<option>${x}</option>`).join("")}</select></label>
+  <label>Department<select name="dept">${depts.map(d=>`<option>${d[0]}</option>`).join("")}</select></label></div>
+  <button class="btn">Register patient</button></form></div>
+  <div class="card" style="margin-top:14px"><h2>Patient search</h2><div class="toolbar"><input id="pq" placeholder="Search name, ID or phone…" oninput="renderPatients()"><select id="pf" onchange="renderPatients()"><option>All statuses</option><option>Admitted</option><option>Outpatient</option><option>Emergency</option><option>Discharged</option></select></div><div id="patTable"></div></div>`;
+ V.appointments=`<div class="card"><h2>Book appointment</h2><form onsubmit="return bookAppt(event)"><div class="row">
+  <label>Patient<select name="p">${patOptions()}</select></label><label>Doctor<select name="doc">${docOptions()}</select></label>
+  <label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" required value="12:00"></label></div>
+  <button class="btn">Book appointment</button></form></div>
+  <div class="card" style="margin-top:14px"><h2>Appointments</h2><table><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>When</th><th>Status</th><th></th></tr>
+  ${appts.map((a,i)=>`<tr><td>${a.id}</td><td><b>${esc(a.p)}</b></td><td>${esc(a.doc)}</td><td>${esc(a.date)} ${esc(a.time)}</td><td>${pill(a.st)}</td><td>${a.st==="Booked"?`<button class="btn sm" onclick="apptAct(${i},'Checked-in')">Check in</button> <button class="btn sm danger" onclick="apptAct(${i},'Cancelled')">Cancel</button>`:""}</td></tr>`).join("")}</table></div>`;
+ V.doctors=`<div class="grid3">${doctors.map(d=>`<div class="card"><h3>${esc(d.n)}</h3><p>${pill(d.d)} <span class="pill cy">${esc(d.room)}</span></p><p class="small mut">🕐 ${esc(d.t)} · ${esc(d.days)}<br>Consult fee ${money(d.fee)}<br>Today: ${appts.filter(a=>a.doc===d.n).length} demo appointment(s)</p><button class="btn sm" onclick="show('appointments')">Book with ${esc(d.n.split(" ")[1])}</button></div>`).join("")}</div>`;
+ V.departments=`<div class="grid3">${depts.map(d=>`<div class="card"><h3>${d[0]}</h3><p class="small mut">Head: <b>${d[1]}</b><br>${d[3]} · ${d[2]} beds<br>Demo patients: ${patients.filter(p=>p.dept===d[0]).length}</p><div class="bar"><i style="width:${Math.min(100,d[2]*4)}%"></i></div></div>`).join("")}</div>`;
+ V.wards=`<div class="card"><h2>Wards & beds — ${occ}/${beds.length} occupied</h2><div class="bar" style="margin-bottom:14px"><i style="width:${occ/beds.length*100}%"></i></div>
+  <div class="beds">${beds.map(b=>`<div class="bed ${b.p?"occ":"free"}"><b>${b.id}</b><span class="small mut">${b.ward}</span><br>${b.p?pill("Occupied")+"<br><span class=small>"+esc(b.p)+"</span>":pill("Free")}</div>`).join("")}</div></div>`;
+ V.admissions=`<div class="grid2"><div class="card"><h2>Admit patient</h2><form onsubmit="return admit(event)"><div class="row" style="grid-template-columns:1fr 1fr">
+  <label>Patient<select name="p">${patOptions()}</select></label><label>Free bed<select name="bed">${beds.filter(b=>!b.p).map(b=>`<option>${b.id}</option>`).join("")||"<option value=''>No free beds</option>"}</select></label></div>
+  <button class="btn">Admit & assign bed</button></form></div>
+  <div class="card"><h2>Currently admitted</h2><div class="list">${beds.filter(b=>b.p).map(b=>`<div class="item"><span><b>${esc(b.p)}</b><br><span class="mut small">${b.id} · ${b.ward}</span></span><span><button class="btn sm ghost" onclick="printDischarge('${esc(b.p)}','${b.id}')">Print summary</button> <button class="btn sm" onclick="discharge('${b.id}')">Discharge</button></span></div>`).join("")||"<p class=mut>No admissions.</p>"}</div></div></div>`;
+ V.pharmacy=`<div class="card"><h2>Pharmacy inventory</h2><div class="toolbar"><input id="mq" placeholder="Search medicine…" oninput="renderMeds()"></div><div id="medTable"></div>
+  <form onsubmit="return restock(event)" style="margin-top:12px"><div class="row"><label>Medicine<select name="med">${meds.map(m=>`<option>${esc(m.n)}</option>`).join("")}</select></label>
+  <label>Add stock<input name="qty" type="number" min="1" value="50" required></label><label>&nbsp;<button class="btn" style="width:100%">Restock</button></label></div></form></div>`;
+ V.prescriptions=`<div class="card"><h2>New prescription</h2><form onsubmit="return addRx(event)"><div class="row">
+  <label>Patient<select name="p">${patOptions()}</select></label><label>Medicine<select name="med">${meds.map(m=>`<option>${esc(m.n)}</option>`).join("")}</select></label>
+  <label>Quantity<input name="qty" type="number" min="1" value="10" required></label></div><button class="btn">Create prescription</button></form></div>
+  <div class="card" style="margin-top:14px"><h2>Prescriptions</h2><table><tr><th>ID</th><th>Patient</th><th>Medicine</th><th>Qty</th><th>Doctor</th><th>Status</th><th></th></tr>
+  ${rxs.map((r,i)=>`<tr><td>${r.id}</td><td>${esc(r.p)}</td><td>${esc(r.med)}</td><td>${r.qty}</td><td class="hideS">${esc(r.doc)}</td><td>${pill(r.st)}</td><td>${r.st==="Pending"?`<button class="btn sm" onclick="dispense(${i})">Dispense</button>`:""}</td></tr>`).join("")}</table></div>`;
+ V.lab=`<div class="card"><h2>Order lab test</h2><form onsubmit="return addLab(event)"><div class="row">
+  <label>Patient<select name="p">${patOptions()}</select></label><label>Test<select name="test"><option>CBC</option><option>Lipid Profile</option><option>HbA1c</option><option>X-Ray Chest</option><option>ECG</option><option>Ultrasound Abdomen</option><option>MRI Brain</option></select></label></div>
+  <button class="btn">Add to lab queue</button></form></div>
+  <div class="card" style="margin-top:14px"><h2>Lab queue & results</h2><table><tr><th>ID</th><th>Patient</th><th>Test</th><th>Status</th><th>Result</th><th></th></tr>
+  ${labs.map((l,i)=>`<tr><td>${l.id}</td><td>${esc(l.p)}</td><td>${esc(l.test)}</td><td>${pill(l.st)}</td><td class="small">${esc(l.res)}</td><td>${l.st!=="Completed"?`<button class="btn sm" onclick="labDone(${i})">Enter result</button>`:""}</td></tr>`).join("")}</table></div>`;
+ V.billing=`<div class="grid"><div class="card kpi"><span>Invoiced</span><b>${money(invoices.reduce((a,i)=>a+i.amt,0))}</b></div><div class="card kpi"><span>Collected</span><b>${money(rev)}</b></div><div class="card kpi"><span>Outstanding</span><b>${money(due)}</b></div><div class="card kpi"><span>Invoices</span><b>${invoices.length}</b></div></div>
+  <div class="card"><h2>Create invoice</h2><form onsubmit="return addInv(event)"><div class="row">
+  <label>Patient<select name="p">${patOptions()}</select></label><label>Items<input name="items" required placeholder="Consult + tests"></label>
+  <label>Amount (${cur.trim()})<input name="amt" type="number" min="1" required></label></div><button class="btn">Create invoice</button></form></div>
+  <div class="card" style="margin-top:14px"><h2>Invoices & payments</h2><table><tr><th>ID</th><th>Patient</th><th>Items</th><th>Total</th><th>Paid</th><th>Balance</th><th>Status</th><th></th></tr>
+  ${invoices.map((v,i)=>{let bal=v.amt-v.paid,st=bal<=0?"Paid":v.paid>0?"Partial":"Unpaid";return `<tr><td>${v.id}</td><td>${esc(v.p)}</td><td class="small">${esc(v.items)}</td><td>${money(v.amt)}</td><td>${money(v.paid)}</td><td><b>${money(bal)}</b></td><td>${pill(st)}</td><td>${bal>0?`<button class="btn sm" onclick="pay(${i})">Record payment</button>`:""}</td></tr>`}).join("")}</table></div>`;
+ V.staff=`<div class="card"><h2>Staff roster</h2><div class="toolbar"><select id="shiftF" onchange="renderStaff()"><option>All shifts</option><option>Day</option><option>Evening</option><option>Night</option></select></div><div id="staffTable"></div></div>`;
+ V.triage=`<div class="card"><h2>Emergency triage — add walk-in</h2><form onsubmit="return addTriage(event)"><div class="row">
+  <label>Name / identifier<input name="p" required placeholder="Walk-in name"></label><label>Complaint<input name="c" required placeholder="e.g. breathing difficulty"></label>
+  <label>Triage level<select name="lvl"><option value="1">1 — Resuscitation</option><option value="2">2 — Emergency</option><option value="3" selected>3 — Urgent</option><option value="4">4 — Less urgent</option><option value="5">5 — Non-urgent</option></select></label></div>
+  <button class="btn">Add to queue</button></form></div>
+  <div class="card" style="margin-top:14px"><h2>Queue (auto-sorted by level, then wait)</h2><div class="list">
+  ${[...triage].sort((a,b)=>a.lvl-b.lvl||b.wait-a.wait).map(t=>{let i=triage.indexOf(t);return `<div class="item"><span><span class="pill ${t.lvl<=2?"bad":t.lvl===3?"warn":"ok"}">Level ${t.lvl}</span> <b>${esc(t.p)}</b><br><span class="mut small">${esc(t.c)} · waiting ${t.wait} min</span></span><button class="btn sm" onclick="triageDone(${i})">Seen by doctor ✓</button></div>`}).join("")||"<p class=mut>Queue clear 🎉</p>"}</div></div>`;
+ V.records=`<div class="card"><h2>Medical records</h2><div class="toolbar"><select id="recSel" onchange="renderRecord()">${patients.map(p=>`<option>${esc(p.n)}</option>`).join("")}</select></div><div id="recBody"></div></div>`;
+ V.reports=`<div class="grid2"><div class="card"><h3>Patients by department</h3><canvas id="ch1" width="520" height="220"></canvas></div>
+  <div class="card"><h3>Revenue collected vs outstanding</h3><canvas id="ch2" width="520" height="220"></canvas></div></div>
+  <div class="card" style="margin-top:14px"><h3>Summary</h3><p class="small mut">Bed occupancy ${Math.round(occ/beds.length*100)}% · Lab completed ${labs.filter(l=>l.st==="Completed").length}/${labs.length} · Prescriptions dispensed ${rxs.filter(r=>r.st==="Dispensed").length}/${rxs.length} · Collection rate ${Math.round(rev/Math.max(1,invoices.reduce((a,i)=>a+i.amt,0))*100)}%</p></div>`;
+ V.notifications=`<div class="card"><h2>Notifications</h2><div class="list">${notes.map((n,i)=>`<div class="item"><span>${n[0]} <b>${esc(n[1])}</b><br><span class="mut small">${esc(n[2])}</span></span><button class="btn sm ghost" onclick="notes.splice(${i},1);log('Dismissed a notification');render();syncBell()">Mark read</button></div>`).join("")||"<p class=mut>All caught up.</p>"}</div></div>`;
+ const perms={Admin:"All modules, settings, billing, audit",Doctor:"Patients, records, prescriptions, lab orders",Nurse:"Wards, triage, admissions, records (view)",Reception:"Registration, appointments, billing",Pharmacist:"Pharmacy inventory, dispensing"};
+ V.roles=`<div class="grid3">${Object.entries(perms).map(([r,p])=>`<div class="card"><h3>${r} ${r===role?pill("Current"):""}</h3><p class="small mut">${p}</p><button class="btn sm ghost" onclick="$('#roleSel').value='${r}';setRole('${r}')">View as ${r}</button></div>`).join("")}</div>
+  <p class="small mut">In the Laravel backend these map to policies/gates + <code>role:</code> middleware (see projects/careaxis-laravel/routes/web.php).</p>`;
+ V.settings=`<div class="card"><h2>Settings</h2><form onsubmit="return saveSettings(event)"><div class="row">
+  <label>Hospital name<input id="setName" value="CareAxis General Hospital"></label>
+  <label>Currency<select id="setCur"><option value="PKR ">PKR — Pakistani Rupee</option><option value="$">$ — US Dollar</option><option value="£">£ — Pound</option></select></label>
+  <label>Low-stock threshold<input id="setLow" type="number" value="50" min="1"></label></div>
+  <label class="small"><input type="checkbox" id="setSms" checked style="width:auto"> SMS appointment reminders</label><br>
+  <label class="small"><input type="checkbox" id="setIns" checked style="width:auto"> Insurance / coverage check at registration</label>
+  <p><button class="btn">Save settings</button></p></form></div>`;
+ V.audit=`<div class="card"><h2>Audit log</h2><p class="small mut">Every action you take in this demo is recorded here with the active role.</p><table><tr><th>Time</th><th>Role</th><th>Action</th></tr>
+  ${audit.map(a=>`<tr><td>${a[0]}</td><td>${pill(a[1])}</td><td>${esc(a[2])}</td></tr>`).join("")}</table></div>`;
+ $("#views").innerHTML=Object.entries(V).map(([k,v])=>`<section class="view" id="v-${k}">${v}</section>`).join("");
+ renderPatients();renderMeds();renderStaff();renderRecord();drawCharts();syncBell();
+ const active=document.querySelector("nav button.on")?.dataset.v||"dashboard";show(active,true);
+}
+function renderPatients(){let el=$("#patTable");if(!el)return;let q=($("#pq")?.value||"").toLowerCase(),f=$("#pf")?.value||"All statuses";
+ let rows=patients.filter(p=>(f==="All statuses"||p.status===f)&&(p.n+p.id+p.ph).toLowerCase().includes(q));
+ el.innerHTML=`<table><tr><th>ID</th><th>Patient</th><th>Age/Gender</th><th class="hideS">Phone</th><th>Blood</th><th>Department</th><th>Coverage</th><th>Status</th><th></th></tr>
+ ${rows.map(p=>`<tr><td>${p.id}</td><td><b>${esc(p.n)}</b></td><td>${p.age} / ${esc(p.g)}</td><td class="hideS">${esc(p.ph)}</td><td>${p.blood}</td><td>${esc(p.dept)}</td><td>${pill(p.ins)}</td><td>${pill(p.status)}</td><td><button class="btn sm ghost" onclick="openRecord('${esc(p.n)}')">Record</button></td></tr>`).join("")||'<tr><td colspan="9" class="mut">No patients match.</td></tr>'}</table>`}
+function renderMeds(){let el=$("#medTable");if(!el)return;let q=($("#mq")?.value||"").toLowerCase();
+ el.innerHTML=`<table><tr><th>Medicine</th><th>Stock</th><th>Unit price</th><th class="hideS">Expiry</th><th>Status</th></tr>
+ ${meds.filter(m=>m.n.toLowerCase().includes(q)).map(m=>`<tr><td><b>${esc(m.n)}</b></td><td>${m.stock}</td><td>${money(m.price)}</td><td class="hideS">${m.exp}</td><td>${m.stock<50?pill("Low stock"):pill("In stock")}</td></tr>`).join("")}</table>`}
+function renderStaff(){let el=$("#staffTable");if(!el)return;let f=$("#shiftF")?.value||"All shifts";
+ el.innerHTML=`<table><tr><th>Name</th><th>Role</th><th>Department</th><th>Shift</th></tr>${staff.filter(s=>f==="All shifts"||s[3]===f).map(s=>`<tr><td><b>${s[0]}</b></td><td>${s[1]}</td><td>${s[2]}</td><td>${pill(s[3])}</td></tr>`).join("")}</table>`}
+function renderRecord(){let el=$("#recBody");if(!el)return;let n=$("#recSel")?.value||patients[0].n,p=patients.find(x=>x.n===n)||patients[0];
+ el.innerHTML=`<div class="item"><span><b style="font-size:18px">${esc(p.n)}</b> ${pill(p.id)} ${pill(p.status)}<br><span class="mut small">${p.age} yrs · ${esc(p.g)} · Blood ${p.blood} · ${esc(p.dept)} · ${esc(p.ins)}</span></span><button class="btn sm ghost" onclick="printDischarge('${esc(p.n)}','—')">Print summary</button></div>
+ <p style="line-height:1.7">${esc(records[p.n]||"No notes yet — new registration.")}</p>
+ <p class="small mut">Appointments: ${appts.filter(a=>a.p===p.n).length} · Prescriptions: ${rxs.filter(r=>r.p===p.n).length} · Lab tests: ${labs.filter(l=>l.p===p.n).length} · Invoices: ${invoices.filter(v=>v.p===p.n).length}</p>`}
+function openRecord(n){show("records");let s=$("#recSel");if(s){s.value=n;renderRecord()}}
+function drawCharts(){let c1=$("#ch1");if(c1){let x=c1.getContext("2d"),vals=depts.map(d=>d[2]),mx=Math.max(...vals);
+ x.clearRect(0,0,520,220);vals.forEach((v,i)=>{let h=v/mx*150;x.fillStyle=i%2?"#12c2d8":"#1267d6";x.fillRect(28+i*82,180-h,52,h);x.fillStyle="#10233f";x.font="11px sans-serif";x.fillText(depts[i][0].slice(0,9),22+i*82,198);x.fillText(v,46+i*82,172-h)})}
+ let c2=$("#ch2");if(c2){let x=c2.getContext("2d"),rev=invoices.reduce((a,i)=>a+i.paid,0),due=invoices.reduce((a,i)=>a+i.amt-i.paid,0),tot=Math.max(1,rev+due);
+ x.clearRect(0,0,520,220);[["Collected",rev,"#0a9b6e"],["Outstanding",due,"#e8890c"]].forEach((b,i)=>{let w=b[1]/tot*400;x.fillStyle=b[2];x.fillRect(110,55+i*70,w,38);x.fillStyle="#10233f";x.font="13px sans-serif";x.fillText(b[0],10,80+i*70);x.fillText(money(b[1]),118+w,80+i*70)})}}
+function show(v,keep){$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+ const titles={dashboard:"Hospital command centre",patients:"Patients",appointments:"Appointments",doctors:"Doctor schedules",departments:"Departments",wards:"Wards & beds",admissions:"Admissions & discharges",pharmacy:"Pharmacy",prescriptions:"Prescriptions",lab:"Laboratory",billing:"Billing & payments",staff:"Staff roster",triage:"Emergency triage",records:"Medical records",reports:"Reports & charts",notifications:"Notifications",roles:"Roles & permissions",settings:"Settings",audit:"Audit log"};
+ $("#pageTitle").textContent=titles[v]||"CareAxis";if(v==="reports")drawCharts();if(!keep)window.scrollTo({top:0,behavior:"smooth"})}
+function syncBell(){$("#bellCount").textContent=notes.length}
+function setRole(r){role=r;$("#roleBanner").textContent="Viewing as "+r;log("Switched role view to "+r);toast("Now viewing as "+r);render()}
+function addPatient(e){e.preventDefault();let f=new FormData(e.target),p={id:"CA-"+(seq.pat++),n:f.get("n"),age:+f.get("age"),g:f.get("g"),ph:f.get("ph"),blood:f.get("blood"),dept:f.get("dept"),status:"Outpatient",ins:"Self-pay"};
+ patients.unshift(p);records[p.n]="New registration — no clinical notes yet.";log("Registered patient "+p.n+" ("+p.id+")");toast("Patient registered: "+p.id);render();show("patients");return false}
+function bookAppt(e){e.preventDefault();let f=new FormData(e.target);let a={id:"APT-"+(seq.apt++),p:f.get("p"),doc:f.get("doc"),date:f.get("date"),time:f.get("time"),st:"Booked"};
+ appts.unshift(a);notes.unshift(["📅","Appointment "+a.id+" booked for "+a.p,"just now"]);log("Booked "+a.id+" for "+a.p);toast("Appointment booked: "+a.id);render();show("appointments");return false}
+function apptAct(i,st){appts[i].st=st;log(st+" "+appts[i].id+" ("+appts[i].p+")");toast(appts[i].id+" → "+st);render();show("appointments")}
+function admit(e){e.preventDefault();let f=new FormData(e.target),b=beds.find(x=>x.id===f.get("bed"));if(!b){toast("No free bed selected");return false}
+ b.p=f.get("p");let p=patients.find(x=>x.n===b.p);if(p)p.status="Admitted";log("Admitted "+b.p+" to "+b.id);toast(b.p+" admitted to "+b.id);render();show("admissions");return false}
+function discharge(id){let b=beds.find(x=>x.id===id),name=b.p;b.p="";let p=patients.find(x=>x.n===name);if(p)p.status="Discharged";
+ log("Discharged "+name+" from "+id);toast(name+" discharged — "+id+" is free");render();show("admissions")}
+function printDischarge(name,bed){let p=patients.find(x=>x.n===name)||{id:"—",age:"—",g:"",blood:"—",dept:"—"};
+ $("#printArea").innerHTML=`<h1>CareAxis General Hospital</h1><p><i>Concept build — fictional demo document</i></p><h2>Discharge Summary</h2>
+ <p><b>Patient:</b> ${esc(name)} (${p.id})<br><b>Age/Gender:</b> ${p.age} / ${esc(p.g)} · <b>Blood:</b> ${p.blood}<br><b>Department:</b> ${esc(p.dept)} · <b>Bed:</b> ${esc(bed)}<br><b>Date:</b> ${new Date().toLocaleDateString()}</p>
+ <p><b>Clinical notes:</b> ${esc(records[name]||"—")}</p><p>Follow-up: OPD review in 7 days. Bring this summary and current medication list.</p><p style="margin-top:50px">___________________<br>Attending Consultant, CareAxis (demo)</p>`;
+ log("Printed discharge summary for "+name);window.print()}
+function restock(e){e.preventDefault();let f=new FormData(e.target),m=meds.find(x=>x.n===f.get("med"));m.stock+=+f.get("qty");
+ log("Restocked "+m.n+" +"+f.get("qty"));toast(m.n+" stock now "+m.stock);render();show("pharmacy");return false}
+function addRx(e){e.preventDefault();let f=new FormData(e.target);rxs.unshift({id:"RX-"+(seq.rx++),p:f.get("p"),med:f.get("med"),qty:+f.get("qty"),doc:doctors[0].n,st:"Pending"});
+ log("Created prescription for "+f.get("p"));toast("Prescription created");render();show("prescriptions");return false}
+function dispense(i){let r=rxs[i],m=meds.find(x=>x.n===r.med);if(m&&m.stock<r.qty){toast("Not enough stock for "+r.med);return}
+ if(m)m.stock-=r.qty;r.st="Dispensed";log("Dispensed "+r.id+" ("+r.med+" ×"+r.qty+")");toast(r.id+" dispensed — stock updated");render();show("prescriptions")}
+function addLab(e){e.preventDefault();let f=new FormData(e.target);labs.unshift({id:"LAB-"+(seq.lab++),p:f.get("p"),test:f.get("test"),st:"Queued",res:"—"});
+ log("Ordered lab "+f.get("test")+" for "+f.get("p"));toast("Lab test queued");render();show("lab");return false}
+function labDone(i){let res=prompt("Enter result for "+labs[i].test+" ("+labs[i].p+")","Within normal range");if(res===null)return;
+ labs[i].st="Completed";labs[i].res=res||"Within normal range";notes.unshift(["🧪","Lab result ready: "+labs[i].p+" "+labs[i].test,"just now"]);
+ log("Entered lab result "+labs[i].id);toast("Result saved");render();show("lab")}
+function addInv(e){e.preventDefault();let f=new FormData(e.target);invoices.unshift({id:"INV-"+(seq.inv++),p:f.get("p"),items:f.get("items"),amt:+f.get("amt"),paid:0});
+ log("Created invoice for "+f.get("p")+" "+money(+f.get("amt")));toast("Invoice created");render();show("billing");return false}
+function pay(i){let v=invoices[i],bal=v.amt-v.paid,amt=prompt("Payment amount for "+v.id+" (balance "+money(bal)+")",bal);if(amt===null)return;
+ amt=Math.min(bal,Math.max(0,+amt||0));v.paid+=amt;log("Recorded payment "+money(amt)+" on "+v.id);toast("Payment recorded: "+money(amt));render();show("billing")}
+function addTriage(e){e.preventDefault();let f=new FormData(e.target);triage.push({p:f.get("p"),c:f.get("c"),lvl:+f.get("lvl"),wait:0});
+ if(+f.get("lvl")<=2)notes.unshift(["🔴","ER triage level "+f.get("lvl")+" — "+f.get("p"),"just now"]);
+ log("Triaged "+f.get("p")+" at level "+f.get("lvl"));toast("Added to triage queue");render();show("triage");return false}
+function triageDone(i){log("Triage patient seen: "+triage[i].p);toast(triage[i].p+" seen by doctor");triage.splice(i,1);render();show("triage")}
+function saveSettings(e){e.preventDefault();cur=$("#setCur").value;log("Saved settings (currency "+cur.trim()+")");toast("Settings saved");render();show("settings");return false}
+/* nav + footer + global search */
+$("#nav").innerHTML=NAV.map(([g,items])=>`<div class="grp">${g}</div>`+items.map(([v,l])=>`<button data-v="${v}" onclick="show('${v}')"><span>${l}</span><span>›</span></button>`).join("")).join("");
+$("#featList").innerHTML=FEATURES.map(f=>`<li>${f}</li>`).join("");
+$("#todayLine").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" · Demo data resets on refresh";
+$("#globalSearch").addEventListener("input",e=>{let q=e.target.value.trim().toLowerCase(),box=$("#gsResults");
+ if(q.length<2){box.style.display="none";return}
+ let hits=[...patients.filter(p=>(p.n+p.id).toLowerCase().includes(q)).map(p=>["👤 "+p.n+" · "+p.id,()=>openRecord(p.n)]),
+  ...doctors.filter(d=>d.n.toLowerCase().includes(q)).map(d=>["🩺 "+d.n+" · "+d.d,()=>show("doctors")]),
+  ...meds.filter(m=>m.n.toLowerCase().includes(q)).map(m=>["💊 "+m.n+" · stock "+m.stock,()=>show("pharmacy")]),
+  ...invoices.filter(v=>(v.id+v.p).toLowerCase().includes(q)).map(v=>["🧾 "+v.id+" · "+v.p,()=>show("billing")])].slice(0,8);
+ box.innerHTML=hits.length?hits.map((h,i)=>`<button data-i="${i}">${esc(h[0])}</button>`).join(""):"<button>No matches in demo data</button>";
+ box.style.display="block";box.querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{hits[+b.dataset.i][1]();box.style.display="none";e.target.value=""})});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))$("#gsResults").style.display="none"});
+render();show("dashboard");
+</script>
+</body></html>

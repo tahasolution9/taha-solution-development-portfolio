@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-accent="cyan">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ClientFlow CRM — Concept Build (Full Stack Node Demo)</title>
+<meta name="description" content="ClientFlow CRM concept build: a fictional, interactive CRM demo with pipeline, contacts, tasks, reports and more. Demo data only.">
+<style>
+:root{--bg:#eaf1fb;--panel:#fff;--panel2:#f2f7fe;--ink:#0a1830;--muted:#4d6482;--line:#d3e1f3;--navy:#081a36;--blue:#2563eb;--accent:#0891c7;--accent2:#22c7e8;--good:#0d9b6c;--warn:#d97706;--bad:#dc3a4b;--radius:16px;--shadow:0 10px 30px rgba(8,26,54,.10)}
+html[data-accent="blue"]{--accent:#2563eb;--accent2:#60a5fa}
+html[data-accent="teal"]{--accent:#0d9488;--accent2:#2dd4bf}
+html[data-theme="dark"]{--bg:#061226;--panel:#0b1e3d;--panel2:#0e2750;--ink:#eaf3ff;--muted:#a9c0dd;--line:#1d3a66;--shadow:0 10px 30px rgba(0,0,0,.35)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--accent)}button,input,select,textarea{font:inherit}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+/* Sidebar */
+.side{background:linear-gradient(180deg,var(--navy),#0c2a57 70%,#0a3a5c);color:#dceaff;padding:1.1rem .9rem;display:flex;flex-direction:column;gap:.35rem;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:.65rem;align-items:center;padding:.2rem .3rem 1rem;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:.8rem}
+.logo .mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--accent2));display:grid;place-items:center;font-weight:900;color:#fff;font-size:1.15rem}
+.logo b{color:#fff;font-size:1.12rem;display:block;line-height:1.1}.logo small{color:#9fc3ee}
+.badge{display:inline-block;background:rgba(34,199,232,.18);border:1px solid rgba(34,199,232,.55);color:#aee9fa;border-radius:999px;padding:.12rem .55rem;font-size:.72rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.navbtn{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;background:none;border:0;color:#c6dcf7;padding:.58rem .7rem;border-radius:11px;cursor:pointer;font-weight:650}
+.navbtn:hover{background:rgba(255,255,255,.08);color:#fff}.navbtn.on{background:linear-gradient(90deg,var(--blue),var(--accent));color:#fff}
+.side .foot{margin-top:auto;font-size:.78rem;color:#8fb2dd;border-top:1px solid rgba(255,255,255,.14);padding-top:.8rem;line-height:1.5}
+/* Main */
+.main{padding:1.1rem 1.3rem 2rem;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.top h1{margin:0;font-size:1.55rem}.top p{margin:.15rem 0 0;color:var(--muted)}
+.tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;position:relative}
+.searchwrap{position:relative}.searchwrap input{width:min(300px,62vw)}
+input,select,textarea{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:.55rem .7rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent2);outline-offset:1px}
+.btn{background:linear-gradient(135deg,var(--blue),var(--accent));color:#fff;border:0;border-radius:11px;padding:.58rem .95rem;font-weight:800;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{padding:.34rem .65rem;font-size:.85rem}.btn.danger{background:var(--bad)}
+.iconbtn{position:relative;background:var(--panel);border:1.5px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:1.05rem}
+.dot{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;font-size:.68rem;font-weight:900;border-radius:999px;padding:.08rem .38rem}
+.dropdown{display:none;position:absolute;right:0;top:52px;width:min(360px,88vw);background:var(--panel);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:.8rem;z-index:50}
+.dropdown.open{display:block}.dropdown h3{margin:.1rem 0 .6rem}
+#searchResults{left:0;right:auto;top:48px}
+.result{display:block;width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.55rem .7rem;margin:.35rem 0;cursor:pointer}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.grid{display:grid;gap:1rem}.kpis{grid-template-columns:repeat(4,1fr)}.cols2{grid-template-columns:1.6fr 1fr}.cols3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:1.05rem;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:.05rem 0 .75rem}.muted{color:var(--muted)}.small{font-size:.86rem}
+.kpi .num{font-size:1.9rem;font-weight:900}.kpi .lbl{color:var(--muted);font-weight:700}.kpi .delta{color:var(--good);font-weight:800;font-size:.85rem}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.55rem .45rem;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:.8rem;text-transform:uppercase;letter-spacing:.05em}
+.pill{display:inline-block;border-radius:999px;padding:.14rem .55rem;font-size:.76rem;font-weight:800;background:var(--panel2);border:1px solid var(--line)}
+.pill.hot{background:#ffe4e6;color:#9f1239}.pill.warm{background:#fef3c7;color:#92400e}.pill.cold{background:#dbeafe;color:#1e40af}
+.pill.won{background:#d1fae5;color:#065f46}.pill.over{background:#ffe4e6;color:#9f1239}
+html[data-theme="dark"] .pill.hot,html[data-theme="dark"] .pill.warm,html[data-theme="dark"] .pill.cold,html[data-theme="dark"] .pill.won,html[data-theme="dark"] .pill.over{filter:brightness(.82)}
+.bar{height:9px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--accent2))}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;margin-bottom:.9rem}
+.formgrid label{font-size:.82rem;font-weight:750;color:var(--muted);display:grid;gap:.3rem}
+.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.between{justify-content:space-between}
+.chip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.32rem .75rem;cursor:pointer;font-weight:750}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* Pipeline */
+.board{display:grid;grid-template-columns:repeat(5,minmax(205px,1fr));gap:.85rem;overflow-x:auto;padding-bottom:.6rem}
+.col{background:var(--panel2);border:1.5px dashed var(--line);border-radius:var(--radius);padding:.75rem;min-height:280px}
+.col.over{border-color:var(--accent);background:var(--panel)}
+.col h3{margin:.1rem 0 .2rem;font-size:.98rem}.col .total{color:var(--accent);font-weight:900;margin-bottom:.7rem}
+.deal{background:var(--panel);border:1.5px solid var(--line);border-left:5px solid var(--accent);border-radius:13px;padding:.7rem;margin-bottom:.65rem;cursor:grab;box-shadow:var(--shadow)}
+.deal b{display:block}.deal .val{font-weight:900;color:var(--blue)}html[data-theme="dark"] .deal .val{color:var(--accent2)}
+/* Timeline / lists */
+.timeline{list-style:none;margin:0;padding:0}.timeline li{border-left:3px solid var(--accent2);padding:.15rem 0 .85rem .9rem;position:relative}
+.timeline li::before{content:"";position:absolute;left:-7px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.item{display:flex;gap:.7rem;align-items:flex-start;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:.75rem;margin-bottom:.6rem}
+.item.done{opacity:.55}.item.done b{text-decoration:line-through}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--accent2));color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+.funnel div{margin:.45rem 0}.funnel .track{background:var(--panel2);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.funnel .fill{background:linear-gradient(90deg,var(--navy),var(--blue),var(--accent2));color:#fff;font-weight:800;padding:.42rem .7rem;white-space:nowrap;min-width:110px}
+canvas{width:100%;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+footer.features{margin-top:1.4rem;background:var(--navy);color:#d7e9ff;border-radius:18px;padding:1.2rem 1.3rem}
+footer.features h2{color:#fff;margin:.1rem 0 .3rem}footer.features ol{columns:2;column-gap:2.2rem;margin:.7rem 0;padding-left:1.3rem;line-height:1.75}
+footer.features li{break-inside:avoid}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:#fff;border:1px solid var(--accent2);padding:.8rem 1rem;border-radius:13px;box-shadow:var(--shadow);display:none;z-index:99;max-width:min(360px,90vw)}
+.toast.show{display:block}
+textarea{width:100%;min-height:110px;resize:vertical}
+@media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}.cols2,.cols3{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.logo{border:0;margin:0;padding:0 .4rem 0 0}.navbtn{width:auto;padding:.45rem .6rem}.side .foot{display:none}.kpis{grid-template-columns:1fr 1fr}footer.features ol{columns:1}.main{padding:1rem .8rem 2rem}}
+@media(max-width:460px){.kpis{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" aria-label="ClientFlow navigation">
+    <div class="logo"><div class="mark">◈</div><div><b>ClientFlow</b><small>CRM Workspace</small></div></div>
+    <span class="badge">Concept build</span>
+    <nav id="nav" style="display:contents">
+      <button class="navbtn on" data-view="dashboard">▦ Dashboard</button>
+      <button class="navbtn" data-view="contacts">◎ Contacts</button>
+      <button class="navbtn" data-view="companies">▤ Companies</button>
+      <button class="navbtn" data-view="deals">⬢ Deals Pipeline</button>
+      <button class="navbtn" data-view="tasks">✓ Tasks</button>
+      <button class="navbtn" data-view="calendar">▦ Calendar</button>
+      <button class="navbtn" data-view="activity">◷ Activity &amp; Notes</button>
+      <button class="navbtn" data-view="email">✉ Email Composer</button>
+      <button class="navbtn" data-view="reports">↗ Reports</button>
+      <button class="navbtn" data-view="team">♟ Team &amp; Roles</button>
+      <button class="navbtn" data-view="data">⇅ Import / Export</button>
+      <button class="navbtn" data-view="settings">⚙ Settings</button>
+    </nav>
+    <div class="foot">Fictional brand &amp; demo data only.<br>No real clients, emails or payments.<br>Built as a portfolio concept build.</div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div><h1 id="wsTitle">ClientFlow CRM</h1><p><span class="badge">Concept build</span> <span id="wsSub">Fictional demo workspace — every record below is invented for demonstration.</span></p></div>
+      <div class="tools">
+        <div class="searchwrap">
+          <input id="globalSearch" type="search" placeholder="Global search: people, deals, companies…" aria-label="Global search">
+          <div class="dropdown" id="searchResults"></div>
+        </div>
+        <button class="iconbtn" id="bell" aria-label="Notifications">🔔<span class="dot" id="bellDot">0</span></button>
+        <button class="iconbtn" id="themeBtn" aria-label="Toggle dark or light theme">◐</button>
+        <div class="dropdown" id="notifPanel"></div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="view on" id="view-dashboard">
+      <div class="grid kpis" id="kpis"></div>
+      <div class="grid cols2" style="margin-top:1rem">
+        <div class="card"><h2>Pipeline value by stage</h2><canvas id="dashChart" width="720" height="300"></canvas><p class="muted small">Live from the deals board — drag a deal to another stage and this chart, the KPIs and the totals update.</p></div>
+        <div class="card"><h2>Hot leads (lead scoring)</h2><div id="hotLeads"></div><button class="btn ghost small" id="recalcBtn">↻ Recalculate scores</button></div>
+      </div>
+      <div class="grid cols2" style="margin-top:1rem">
+        <div class="card"><h2>Due soon</h2><div id="dueSoon"></div></div>
+        <div class="card"><h2>Recent activity</h2><ul class="timeline" id="dashActivity"></ul></div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section class="view" id="view-contacts">
+      <div class="card">
+        <div class="row between"><h2>Contacts</h2><span class="pill" id="contactCount"></span></div>
+        <form id="contactForm" class="formgrid">
+          <input type="hidden" id="cId">
+          <label>Full name *<input id="cName" required placeholder="e.g. Maya Chen"></label>
+          <label>Email<input id="cEmail" type="email" placeholder="maya@example.com"></label>
+          <label>Company<select id="cCompany"></select></label>
+          <label>Status<select id="cStatus"><option>Lead</option><option>Qualified</option><option>Customer</option><option>Churned</option></select></label>
+          <label>Tags (comma separated)<input id="cTags" placeholder="vip, webinar"></label>
+          <label>Engagement (0–10)<input id="cEng" type="number" min="0" max="10" value="5"></label>
+          <label>&nbsp;<button class="btn" type="submit" id="cSave">+ Add contact</button></label>
+        </form>
+        <div class="row" style="margin-bottom:.7rem">
+          <input id="cSearch" type="search" placeholder="Search name, email, company…" style="flex:1;min-width:200px">
+          <select id="cFilter"><option value="">All statuses</option><option>Lead</option><option>Qualified</option><option>Customer</option><option>Churned</option></select>
+        </div>
+        <div class="row" id="tagChips" style="margin-bottom:.8rem"></div>
+        <div style="overflow:auto"><table><thead><tr><th>Contact</th><th>Company</th><th>Status</th><th>Lead score</th><th>Tags</th><th>Actions</th></tr></thead><tbody id="contactRows"></tbody></table></div>
+      </div>
+    </section>
+
+    <!-- COMPANIES -->
+    <section class="view" id="view-companies">
+      <div class="card" style="margin-bottom:1rem"><h2>Add company</h2>
+        <form id="companyForm" class="formgrid">
+          <label>Company name *<input id="coName" required placeholder="e.g. Northwind Studio"></label>
+          <label>Industry<input id="coIndustry" placeholder="e.g. Retail"></label>
+          <label>City<input id="coCity" placeholder="e.g. Austin"></label>
+          <label>Employees<input id="coSize" type="number" min="1" value="25"></label>
+          <label>&nbsp;<button class="btn" type="submit">+ Add company</button></label>
+        </form>
+      </div>
+      <div class="grid cols3" id="companyCards"></div>
+    </section>
+
+    <!-- DEALS -->
+    <section class="view" id="view-deals">
+      <div class="card" style="margin-bottom:1rem">
+        <div class="row between"><h2>Deals pipeline</h2><div class="row"><span class="pill" id="pipelineTotal"></span><span class="pill won" id="wonTotal"></span></div></div>
+        <form id="dealForm" class="formgrid">
+          <label>Deal title *<input id="dTitle" required placeholder="e.g. Website redesign"></label>
+          <label>Company<select id="dCompany"></select></label>
+          <label>Value<input id="dValue" type="number" min="0" step="50" value="5000"></label>
+          <label>Stage<select id="dStage"></select></label>
+          <label>Close date<input id="dClose" type="date"></label>
+          <label>&nbsp;<button class="btn" type="submit">+ Add deal</button></label>
+        </form>
+        <p class="muted small">Drag a card between columns, or use its ← → buttons. Stage totals and pipeline value recalculate instantly.</p>
+      </div>
+      <div class="board" id="board"></div>
+    </section>
+
+    <!-- TASKS -->
+    <section class="view" id="view-tasks">
+      <div class="card"><h2>Tasks</h2>
+        <form id="taskForm" class="formgrid">
+          <label>Task *<input id="tTitle" required placeholder="e.g. Send proposal to Maya"></label>
+          <label>Due date<input id="tDue" type="date"></label>
+          <label>Priority<select id="tPri"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+          <label>Assignee<select id="tOwner"></select></label>
+          <label>&nbsp;<button class="btn" type="submit">+ Add task</button></label>
+        </form>
+        <div class="row" style="margin-bottom:.8rem"><button class="chip on" data-taskfilter="all">All</button><button class="chip" data-taskfilter="open">Open</button><button class="chip" data-taskfilter="overdue">Overdue</button><button class="chip" data-taskfilter="done">Done</button></div>
+        <div id="taskList"></div>
+      </div>
+    </section>
+
+    <!-- CALENDAR -->
+    <section class="view" id="view-calendar">
+      <div class="card"><div class="row between"><h2>Calendar — next 7 days agenda</h2><button class="btn ghost small" id="calPrev">← Previous week</button><button class="btn ghost small" id="calNext">Next week →</button></div>
+      <div id="agenda"></div></div>
+    </section>
+
+    <!-- ACTIVITY & NOTES -->
+    <section class="view" id="view-activity">
+      <div class="grid cols2">
+        <div class="card"><h2>Activity timeline</h2>
+          <form id="actForm" class="row" style="margin-bottom:.9rem"><input id="actText" required placeholder="Log a call, meeting, email…" style="flex:1;min-width:200px"><button class="btn" type="submit">Log activity</button></form>
+          <ul class="timeline" id="activityList"></ul>
+        </div>
+        <div class="card"><h2>Notes</h2>
+          <form id="noteForm" style="display:grid;gap:.6rem;margin-bottom:.9rem">
+            <input id="noteTitle" required placeholder="Note title">
+            <textarea id="noteBody" placeholder="Write a note about a client, deal or follow-up…"></textarea>
+            <button class="btn" type="submit">+ Add note</button>
+          </form>
+          <div id="noteList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EMAIL -->
+    <section class="view" id="view-email">
+      <div class="card"><h2>Email template composer <span class="pill">demo — nothing is sent</span></h2>
+        <div class="formgrid">
+          <label>Template<select id="tpl"><option value="intro">Intro / first touch</option><option value="follow">Follow-up</option><option value="proposal">Proposal sent</option><option value="thanks">Thank-you</option></select></label>
+          <label>Recipient (contact)<select id="tplContact"></select></label>
+          <label>Sender name<input id="tplSender" value="Alex from ClientFlow"></label>
+        </div>
+        <label class="small muted" style="font-weight:750">Subject</label><input id="tplSubject" style="width:100%;margin:.3rem 0 .7rem">
+        <label class="small muted" style="font-weight:750">Message — variables: {{name}} {{company}} {{sender}}</label>
+        <textarea id="tplBody" style="margin-top:.3rem"></textarea>
+        <h3 style="margin-top:1rem">Live preview</h3>
+        <div class="card" style="background:var(--panel2);box-shadow:none"><b id="tplPrevSubject"></b><p id="tplPrevBody" style="white-space:pre-wrap"></p></div>
+        <div class="row" style="margin-top:.9rem"><button class="btn" id="tplSend">Send (demo)</button><button class="btn ghost" id="tplCopy">Copy message</button></div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="view" id="view-reports">
+      <div class="grid cols2">
+        <div class="card"><h2>Revenue pipeline by stage</h2><canvas id="reportChart" width="720" height="320"></canvas></div>
+        <div class="card"><h2>Conversion funnel</h2><div class="funnel" id="funnel"></div><p class="muted small" id="funnelNote"></p></div>
+      </div>
+      <div class="grid cols2" style="margin-top:1rem">
+        <div class="card"><h2>Contacts by status</h2><div id="statusReport"></div></div>
+        <div class="card"><h2>Top companies by open deal value</h2><div id="companyReport"></div></div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section class="view" id="view-team">
+      <div class="grid cols2">
+        <div class="card"><h2>Team members</h2><div id="teamList"></div>
+          <form id="inviteForm" class="formgrid" style="margin-top:.8rem">
+            <label>Name<input id="invName" required placeholder="New teammate"></label>
+            <label>Role<select id="invRole"><option>Admin</option><option selected>Sales Rep</option><option>Viewer</option></select></label>
+            <label>&nbsp;<button class="btn" type="submit">Invite (demo)</button></label>
+          </form>
+        </div>
+        <div class="card"><h2>Roles &amp; permissions</h2><p class="muted small">Toggle a permission — the change is saved and written to the audit log.</p>
+          <div style="overflow:auto"><table><thead><tr><th>Permission</th><th>Admin</th><th>Sales Rep</th><th>Viewer</th></tr></thead><tbody id="permRows"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA -->
+    <section class="view" id="view-data">
+      <div class="grid cols2">
+        <div class="card"><h2>Import contacts (CSV)</h2>
+          <p class="muted small">Header row: <code>name,email,company,status,tags</code> — tags separated by <code>;</code>. Choose a file or paste CSV below.</p>
+          <input type="file" id="csvFile" accept=".csv,text/csv" style="margin-bottom:.7rem">
+          <textarea id="csvText" placeholder="name,email,company,status,tags&#10;Sam Rivera,sam@example.com,Northwind Studio,Lead,vip;webinar"></textarea>
+          <div class="row" style="margin-top:.7rem"><button class="btn" id="csvImport">Import pasted CSV</button><button class="btn ghost" id="csvSample">Load sample CSV</button></div>
+          <p class="small" id="csvResult"></p>
+          <h3 style="margin-top:1.2rem">Export</h3>
+          <div class="row"><button class="btn" id="expContacts">⬇ Contacts CSV</button><button class="btn ghost" id="expDeals">⬇ Deals CSV</button></div>
+        </div>
+        <div class="card"><h2>Audit log</h2><p class="muted small">Every create, edit, move, import, export and settings change in this demo is recorded here.</p>
+          <div style="overflow:auto;max-height:560px"><table><thead><tr><th>When</th><th>Action</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="view" id="view-settings">
+      <div class="grid cols2">
+        <div class="card"><h2>Workspace settings</h2>
+          <form id="settingsForm" style="display:grid;gap:.8rem">
+            <label class="small muted" style="font-weight:750">Workspace name<input id="setName" style="width:100%;margin-top:.3rem"></label>
+            <label class="small muted" style="font-weight:750">Currency<select id="setCurrency" style="width:100%;margin-top:.3rem"><option value="$">USD ($)</option><option value="€">EUR (€)</option><option value="£">GBP (£)</option><option value="Rs ">PKR (Rs)</option></select></label>
+            <label class="small muted" style="font-weight:750">Accent colour<select id="setAccent" style="width:100%;margin-top:.3rem"><option value="cyan">Cyan</option><option value="blue">Blue</option><option value="teal">Teal</option></select></label>
+            <label class="row"><input type="checkbox" id="setDark" style="width:20px;height:20px"> Dark theme</label>
+            <button class="btn" type="submit">Save settings</button>
+          </form>
+        </div>
+        <div class="card"><h2>Demo data</h2>
+          <p class="muted">Your changes are saved in this browser only (localStorage). Nothing leaves your device and no real email is ever sent.</p>
+          <button class="btn danger" id="resetBtn">Reset demo data</button>
+          <h3 style="margin-top:1.2rem">About this build</h3>
+          <p class="muted small">ClientFlow is a fictional concept build showing a full-stack Node.js CRM: this interactive front-end demo plus representative Express API routes, PostgreSQL schema and JWT auth middleware in the project folder. All people, companies and figures are invented.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="features">
+      <h2>24 working features in this concept build</h2>
+      <p style="margin:0;color:#a9c8ef">Try them all — everything below works in your browser with fictional demo data.</p>
+      <ol>
+        <li>Dashboard KPIs (live-computed)</li>
+        <li>Contacts — add / edit / delete</li>
+        <li>Contact search &amp; status filter</li>
+        <li>Companies directory + add company</li>
+        <li>Deals pipeline — drag &amp; drop / stage move</li>
+        <li>Deal value totals per stage &amp; pipeline</li>
+        <li>Tasks with due dates &amp; overdue flags</li>
+        <li>Calendar / 7-day agenda</li>
+        <li>Activity timeline (auto + manual)</li>
+        <li>Notes — add, pin, delete</li>
+        <li>Email template composer with variables (demo send)</li>
+        <li>Lead scoring — hot / warm / cold + recalculate</li>
+        <li>Tags — chips, filter, add via contact form</li>
+        <li>Reports — canvas chart, funnel, breakdowns</li>
+        <li>Team members + invite (demo)</li>
+        <li>Roles &amp; permissions matrix</li>
+        <li>Import contacts from CSV (file or paste)</li>
+        <li>Export contacts &amp; deals to CSV</li>
+        <li>Notifications panel with mark-all-read</li>
+        <li>Global search across records</li>
+        <li>Workspace settings (name &amp; currency)</li>
+        <li>Dark / light theme + accent switch</li>
+        <li>Audit log of every change</li>
+        <li>localStorage persistence + reset demo data</li>
+      </ol>
+      <p class="small" style="color:#8fb2dd">ClientFlow CRM — concept build for portfolio demonstration. Fictional brand, fictional data; not a real client project.</p>
+    </footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var STAGES=["Lead","Qualified","Proposal","Negotiation","Won"];
+var KEY="clientflow_crm_v1";
+function day(off){var d=new Date();d.setDate(d.getDate()+off);return d.toISOString().slice(0,10);}
+function uid(){return Math.random().toString(36).slice(2,9);}
+function seed(){return {
+ settings:{name:"ClientFlow CRM",currency:"$",accent:"cyan",dark:false},
+ companies:[
+  {id:"co1",name:"Northwind Studio",industry:"Design agency",city:"Austin",size:42},
+  {id:"co2",name:"BrightMart Retail",industry:"Retail",city:"Chicago",size:180},
+  {id:"co3",name:"Harbor Legal Group",industry:"Legal",city:"Boston",size:65},
+  {id:"co4",name:"Summit Fitness",industry:"Health & fitness",city:"Denver",size:30},
+  {id:"co5",name:"PixelForge Games",industry:"Gaming",city:"Seattle",size:95},
+  {id:"co6",name:"GreenLeaf Organics",industry:"Food & beverage",city:"Portland",size:54}],
+ contacts:[
+  {id:"ct1",name:"Maya Chen",email:"maya@northwind.example",company:"Northwind Studio",status:"Qualified",tags:["vip","webinar"],eng:9},
+  {id:"ct2",name:"Jordan Blake",email:"jordan@brightmart.example",company:"BrightMart Retail",status:"Customer",tags:["vip"],eng:8},
+  {id:"ct3",name:"Priya Nair",email:"priya@harborlegal.example",company:"Harbor Legal Group",status:"Lead",tags:["referral"],eng:6},
+  {id:"ct4",name:"Tom Alvarez",email:"tom@summitfit.example",company:"Summit Fitness",status:"Lead",tags:["ads"],eng:3},
+  {id:"ct5",name:"Sofia Rossi",email:"sofia@pixelforge.example",company:"PixelForge Games",status:"Qualified",tags:["webinar","enterprise"],eng:10},
+  {id:"ct6",name:"Ben Okafor",email:"ben@greenleaf.example",company:"GreenLeaf Organics",status:"Customer",tags:["newsletter"],eng:7},
+  {id:"ct7",name:"Lena Fischer",email:"lena@northwind.example",company:"Northwind Studio",status:"Lead",tags:["referral"],eng:4},
+  {id:"ct8",name:"Omar Haddad",email:"omar@brightmart.example",company:"BrightMart Retail",status:"Churned",tags:["win-back"],eng:1}],
+ deals:[
+  {id:"d1",title:"Brand refresh package",company:"Northwind Studio",value:8500,stage:"Proposal",close:day(6)},
+  {id:"d2",title:"E-commerce rebuild",company:"BrightMart Retail",value:24000,stage:"Negotiation",close:day(3)},
+  {id:"d3",title:"Client portal MVP",company:"Harbor Legal Group",value:17500,stage:"Qualified",close:day(12)},
+  {id:"d4",title:"Booking app pilot",company:"Summit Fitness",value:6200,stage:"Lead",close:day(18)},
+  {id:"d5",title:"Live-ops dashboard",company:"PixelForge Games",value:31000,stage:"Proposal",close:day(9)},
+  {id:"d6",title:"Subscription storefront",company:"GreenLeaf Organics",value:12800,stage:"Won",close:day(-4)},
+  {id:"d7",title:"Annual support retainer",company:"BrightMart Retail",value:9600,stage:"Won",close:day(-11)},
+  {id:"d8",title:"Landing page sprint",company:"Summit Fitness",value:3400,stage:"Lead",close:day(15)},
+  {id:"d9",title:"Design system rollout",company:"Northwind Studio",value:14200,stage:"Qualified",close:day(20)},
+  {id:"d10",title:"Data migration",company:"Harbor Legal Group",value:7900,stage:"Negotiation",close:day(5)}],
+ tasks:[
+  {id:"t1",title:"Send proposal to Maya Chen",due:day(0),pri:"High",owner:"Alex Morgan",done:false},
+  {id:"t2",title:"Call BrightMart about contract terms",due:day(1),pri:"High",owner:"Alex Morgan",done:false},
+  {id:"t3",title:"Prepare demo for PixelForge",due:day(2),pri:"Medium",owner:"Riley Park",done:false},
+  {id:"t4",title:"Follow up with Tom Alvarez",due:day(-2),pri:"Medium",owner:"Riley Park",done:false},
+  {id:"t5",title:"Update GreenLeaf onboarding doc",due:day(4),pri:"Low",owner:"Samira Khan",done:false},
+  {id:"t6",title:"Archive churned account notes",due:day(-1),pri:"Low",owner:"Samira Khan",done:true}],
+ team:[
+  {id:"u1",name:"Alex Morgan",role:"Admin",email:"alex@clientflow.example"},
+  {id:"u2",name:"Riley Park",role:"Sales Rep",email:"riley@clientflow.example"},
+  {id:"u3",name:"Samira Khan",role:"Sales Rep",email:"samira@clientflow.example"},
+  {id:"u4",name:"Dev Patel",role:"Viewer",email:"dev@clientflow.example"}],
+ perms:[
+  {name:"View contacts & deals",Admin:true,"Sales Rep":true,Viewer:true},
+  {name:"Create / edit records",Admin:true,"Sales Rep":true,Viewer:false},
+  {name:"Delete records",Admin:true,"Sales Rep":false,Viewer:false},
+  {name:"Export CSV",Admin:true,"Sales Rep":true,Viewer:false},
+  {name:"Manage team & roles",Admin:true,"Sales Rep":false,Viewer:false},
+  {name:"Change workspace settings",Admin:true,"Sales Rep":false,Viewer:false}],
+ notes:[
+  {id:"n1",title:"BrightMart renewal",body:"Jordan wants Q3 pricing locked before the e-commerce rebuild signs. Mention the support retainer bundle.",pinned:true,when:day(-1)},
+  {id:"n2",title:"PixelForge demo prep",body:"Sofia asked for live-ops metrics examples and role-based access in the demo.",pinned:false,when:day(-3)}],
+ activity:[
+  {id:uid(),text:"Deal moved to Negotiation: E-commerce rebuild (BrightMart Retail)",when:day(0)},
+  {id:uid(),text:"Email sent (demo): Proposal sent → Maya Chen",when:day(-1)},
+  {id:uid(),text:"New contact added: Priya Nair (Harbor Legal Group)",when:day(-2)},
+  {id:uid(),text:"Deal won: Subscription storefront (GreenLeaf Organics)",when:day(-4)}],
+ notifications:[
+  {id:uid(),text:"Task due today: Send proposal to Maya Chen",read:false},
+  {id:uid(),text:"Deal closing in 3 days: E-commerce rebuild",read:false},
+  {id:uid(),text:"New hot lead: Sofia Rossi scored 96",read:false}],
+ audit:[{id:uid(),text:"Demo workspace created with fictional seed data",when:new Date().toLocaleString()}]
+};}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))||seed();}catch(e){S=seed();}
+var ui={view:"dashboard",tag:"",taskFilter:"all",calOffset:0};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function money(n){return S.settings.currency+Number(n||0).toLocaleString();}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},2800);}
+function audit(text){S.audit.unshift({id:uid(),text:text,when:new Date().toLocaleString()});}
+function logActivity(text){S.activity.unshift({id:uid(),text:text,when:day(0)});}
+function notify(text){S.notifications.unshift({id:uid(),text:text,read:false});}
+function score(c){
+ var base={Lead:25,Qualified:55,Customer:75,Churned:5}[c.status]||20;
+ var s=base+(Number(c.eng)||0)*3+(c.tags.indexOf("vip")>-1?8:0)+(c.tags.indexOf("enterprise")>-1?6:0)+(c.email?4:0);
+ return Math.max(0,Math.min(100,Math.round(s)));
+}
+function band(s){return s>=75?["hot","Hot"]:s>=45?["warm","Warm"]:["cold","Cold"];}
+function initials(n){return n.split(/\s+/).map(function(w){return w[0]||"";}).join("").slice(0,2).toUpperCase();}
+
+/* ---------- rendering ---------- */
+function renderAll(){
+ document.documentElement.setAttribute("data-theme",S.settings.dark?"dark":"light");
+ document.documentElement.setAttribute("data-accent",S.settings.accent);
+ $("wsTitle").textContent=S.settings.name;
+ $("themeBtn").textContent=S.settings.dark?"☀":"◐";
+ renderBell();renderDashboard();renderContacts();renderCompanies();renderDeals();
+ renderTasks();renderCalendar();renderActivity();renderNotes();renderEmailOptions();
+ renderReports();renderTeam();renderAudit();renderSettings();save();
+}
+function renderBell(){
+ var n=S.notifications.filter(function(x){return !x.read;}).length;
+ $("bellDot").textContent=n;$("bellDot").style.display=n?"":"none";
+ $("notifPanel").innerHTML="<h3>Notifications</h3>"+(S.notifications.length?S.notifications.slice(0,8).map(function(x){
+  return '<div class="item"><span>'+(x.read?"":"● ")+esc(x.text)+"</span></div>";}).join(""):'<p class="muted">No notifications.</p>')
+  +'<button class="btn small" id="markRead">Mark all read</button>';
+ var b=$("markRead");if(b)b.onclick=function(){S.notifications.forEach(function(x){x.read=true;});renderBell();save();toast("All notifications marked read.");};
+}
+function stageTotals(){var t={};STAGES.forEach(function(s){t[s]=0;});S.deals.forEach(function(d){t[d.stage]+=Number(d.value)||0;});return t;}
+function drawChart(cv){
+ if(!cv)return;var ctx=cv.getContext("2d"),W=cv.width,H=cv.height,t=stageTotals();
+ var vals=STAGES.map(function(s){return t[s];}),max=Math.max.apply(null,vals.concat([1]));
+ var dark=S.settings.dark;ctx.clearRect(0,0,W,H);
+ ctx.fillStyle=dark?"#a9c0dd":"#4d6482";ctx.font="700 15px system-ui";
+ var bw=(W-90)/STAGES.length;
+ vals.forEach(function(v,i){
+  var h=(H-80)*(v/max),x=55+i*bw,y=H-45-h;
+  var g=ctx.createLinearGradient(0,y,0,H-45);g.addColorStop(0,"#22c7e8");g.addColorStop(1,"#2563eb");
+  ctx.fillStyle=g;ctx.beginPath();
+  if(ctx.roundRect)ctx.roundRect(x+8,y,bw-24,h,8);else ctx.rect(x+8,y,bw-24,h);
+  ctx.fill();
+  ctx.fillStyle=dark?"#eaf3ff":"#0a1830";ctx.textAlign="center";
+  ctx.fillText(money(v),x+bw/2-4,y-8);
+  ctx.fillStyle=dark?"#a9c0dd":"#4d6482";ctx.fillText(STAGES[i],x+bw/2-4,H-18);
+ });
+}
+function renderDashboard(){
+ var open=S.deals.filter(function(d){return d.stage!=="Won";});
+ var openVal=open.reduce(function(a,d){return a+Number(d.value);},0);
+ var won=S.deals.filter(function(d){return d.stage==="Won";});
+ var wonVal=won.reduce(function(a,d){return a+Number(d.value);},0);
+ var hot=S.contacts.filter(function(c){return score(c)>=75;}).length;
+ var overdue=S.tasks.filter(function(t){return !t.done&&t.due<day(0);}).length;
+ var kpis=[
+  ["Open pipeline",money(openVal),open.length+" open deals"],
+  ["Won revenue",money(wonVal),won.length+" deals won"],
+  ["Contacts",S.contacts.length,hot+" hot leads"],
+  ["Open tasks",S.tasks.filter(function(t){return !t.done;}).length,overdue+" overdue"]];
+ $("kpis").innerHTML=kpis.map(function(k){return '<div class="card kpi"><div class="lbl">'+k[0]+'</div><div class="num">'+k[1]+'</div><div class="delta">'+k[2]+"</div></div>";}).join("");
+ var top=S.contacts.slice().sort(function(a,b){return score(b)-score(a);}).slice(0,5);
+ $("hotLeads").innerHTML=top.map(function(c){var s=score(c),b=band(s);
+  return '<div class="item"><span><b>'+esc(c.name)+'</b><br><span class="muted small">'+esc(c.company)+" · "+esc(c.status)+'</span></span><span style="text-align:right"><span class="pill '+b[0]+'">'+b[1]+" "+s+'</span><span class="bar" style="display:block;margin-top:.35rem"><i style="width:'+s+'%"></i></span></span></div>';}).join("");
+ var due=S.tasks.filter(function(t){return !t.done;}).sort(function(a,b){return a.due<b.due?-1:1;}).slice(0,5);
+ $("dueSoon").innerHTML=due.length?due.map(taskItem).join(""):'<p class="muted">No open tasks. 🎉</p>';
+ $("dashActivity").innerHTML=S.activity.slice(0,5).map(actItem).join("");
+ drawChart($("dashChart"));
+}
+function actItem(a){return "<li><b>"+esc(a.when)+"</b><br>"+esc(a.text)+"</li>";}
+function taskItem(t){
+ var over=!t.done&&t.due<day(0);
+ return '<div class="item '+(t.done?"done":"")+'"><span><b>'+esc(t.title)+'</b><br><span class="muted small">Due '+esc(t.due)+" · "+esc(t.owner)+'</span> <span class="pill">'+esc(t.pri)+"</span>"+(over?' <span class="pill over">Overdue</span>':"")+'</span><span class="row"><button class="btn ghost small" data-tasktoggle="'+t.id+'">'+(t.done?"Reopen":"Done ✓")+'</button><button class="btn danger small" data-taskdel="'+t.id+'">Delete</button></span></div>';
+}
+function allTags(){var m={};S.contacts.forEach(function(c){c.tags.forEach(function(t){m[t]=1;});});return Object.keys(m).sort();}
+function renderContacts(){
+ var q=($("cSearch").value||"").toLowerCase(),f=$("cFilter").value;
+ var rows=S.contacts.filter(function(c){
+  return (!f||c.status===f)&&(!ui.tag||c.tags.indexOf(ui.tag)>-1)&&
+   (!q||(c.name+" "+c.email+" "+c.company).toLowerCase().indexOf(q)>-1);});
+ $("contactCount").textContent=rows.length+" of "+S.contacts.length+" contacts";
+ $("tagChips").innerHTML='<button class="chip '+(ui.tag?"":"on")+'" data-tag="">All tags</button>'+allTags().map(function(t){
+  return '<button class="chip '+(ui.tag===t?"on":"")+'" data-tag="'+esc(t)+'">#'+esc(t)+"</button>";}).join("");
+ $("contactRows").innerHTML=rows.length?rows.map(function(c){var s=score(c),b=band(s);
+  return "<tr><td><b>"+esc(c.name)+"</b><br><span class='muted small'>"+esc(c.email)+"</span></td><td>"+esc(c.company)+"</td><td><span class='pill'>"+esc(c.status)+"</span></td>"+
+  "<td><span class='pill "+b[0]+"'>"+b[1]+" "+s+"</span><span class='bar' style='display:block;margin-top:.3rem'><i style='width:"+s+"%'></i></span></td>"+
+  "<td>"+c.tags.map(function(t){return "<span class='pill'>#"+esc(t)+"</span>";}).join(" ")+"</td>"+
+  "<td><button class='btn ghost small' data-cedit='"+c.id+"'>Edit</button> <button class='btn danger small' data-cdel='"+c.id+"'>Delete</button></td></tr>";}).join("")
+  :'<tr><td colspan="6" class="muted">No contacts match. Try clearing search/filters or import a CSV.</td></tr>';
+ var opts=S.companies.map(function(c){return "<option>"+esc(c.name)+"</option>";}).join("");
+ var cur=$("cCompany").value;$("cCompany").innerHTML=opts;if(cur)$("cCompany").value=cur;
+}
+function renderCompanies(){
+ $("companyCards").innerHTML=S.companies.map(function(co){
+  var people=S.contacts.filter(function(c){return c.company===co.name;}).length;
+  var open=S.deals.filter(function(d){return d.company===co.name&&d.stage!=="Won";});
+  var val=open.reduce(function(a,d){return a+Number(d.value);},0);
+  return '<div class="card"><div class="row"><span class="avatar">'+initials(co.name)+'</span><span><b>'+esc(co.name)+'</b><br><span class="muted small">'+esc(co.industry)+" · "+esc(co.city)+"</span></span></div>"+
+  '<p class="small muted" style="margin:.8rem 0 0">'+co.size+" employees · "+people+" contacts<br>Open deals: <b style='color:var(--ink)'>"+open.length+" ("+money(val)+")</b></p></div>";}).join("");
+ var cur=$("dCompany").value;
+ $("dCompany").innerHTML=S.companies.map(function(c){return "<option>"+esc(c.name)+"</option>";}).join("");
+ if(cur)$("dCompany").value=cur;
+}
+function renderDeals(){
+ var t=stageTotals();
+ var openVal=STAGES.slice(0,4).reduce(function(a,s){return a+t[s];},0);
+ $("pipelineTotal").textContent="Open pipeline: "+money(openVal);
+ $("wonTotal").textContent="Won: "+money(t.Won);
+ if(!$("dStage").options.length)$("dStage").innerHTML=STAGES.map(function(s){return "<option>"+s+"</option>";}).join("");
+ if(!$("dClose").value)$("dClose").value=day(14);
+ $("board").innerHTML=STAGES.map(function(stage,si){
+  var cards=S.deals.filter(function(d){return d.stage===stage;}).map(function(d){
+   return '<article class="deal" draggable="true" data-deal="'+d.id+'"><b>'+esc(d.title)+'</b><span class="muted small">'+esc(d.company)+'</span><br><span class="val">'+money(d.value)+'</span> <span class="muted small">closes '+esc(d.close)+'</span>'+
+   '<div class="row" style="margin-top:.5rem"><button class="btn ghost small" data-move="-1" data-id="'+d.id+'" '+(si===0?"disabled":"")+'>←</button><button class="btn ghost small" data-move="1" data-id="'+d.id+'" '+(si===STAGES.length-1?"disabled":"")+'>→</button><button class="btn danger small" data-ddel="'+d.id+'">Delete</button></div></article>';}).join("");
+  return '<div class="col" data-stage="'+stage+'"><h3>'+stage+'</h3><div class="total">'+money(t[stage])+'</div>'+(cards||'<p class="muted small">Drop deals here</p>')+"</div>";}).join("");
+ /* drag & drop */
+ Array.prototype.forEach.call(document.querySelectorAll(".deal"),function(el){
+  el.addEventListener("dragstart",function(e){e.dataTransfer.setData("text/plain",el.getAttribute("data-deal"));});
+ });
+ Array.prototype.forEach.call(document.querySelectorAll(".col"),function(col){
+  col.addEventListener("dragover",function(e){e.preventDefault();col.classList.add("over");});
+  col.addEventListener("dragleave",function(){col.classList.remove("over");});
+  col.addEventListener("drop",function(e){e.preventDefault();col.classList.remove("over");
+   moveDeal(e.dataTransfer.getData("text/plain"),col.getAttribute("data-stage"));});
+ });
+}
+function moveDeal(id,stage){
+ var d=S.deals.filter(function(x){return x.id===id;})[0];
+ if(!d||d.stage===stage)return;
+ var from=d.stage;d.stage=stage;
+ logActivity("Deal moved "+from+" → "+stage+": "+d.title+" ("+d.company+")");
+ audit("Moved deal '"+d.title+"' "+from+" → "+stage);
+ if(stage==="Won")notify("Deal won: "+d.title+" ("+money(d.value)+")");
+ renderAll();toast(d.title+" → "+stage);
+}
+function renderTasks(){
+ var cur=$("tOwner").value;
+ $("tOwner").innerHTML=S.team.map(function(u){return "<option>"+esc(u.name)+"</option>";}).join("");
+ if(cur)$("tOwner").value=cur;
+ if(!$("tDue").value)$("tDue").value=day(1);
+ var list=S.tasks.filter(function(t){
+  return ui.taskFilter==="all"||(ui.taskFilter==="open"&&!t.done)||
+   (ui.taskFilter==="done"&&t.done)||(ui.taskFilter==="overdue"&&!t.done&&t.due<day(0));})
+  .sort(function(a,b){return a.due<b.due?-1:1;});
+ $("taskList").innerHTML=list.length?list.map(taskItem).join(""):'<p class="muted">No tasks in this filter.</p>';
+}
+function renderCalendar(){
+ var html="";
+ for(var i=0;i<7;i++){
+  var date=day(ui.calOffset+i);
+  var tasks=S.tasks.filter(function(t){return t.due===date;});
+  var deals=S.deals.filter(function(d){return d.close===date;});
+  html+='<div class="item"><span><b>'+date+(date===day(0)?' <span class="pill won">Today</span>':"")+"</b><br>"+
+   (tasks.length||deals.length
+     ? tasks.map(function(t){return "✓ "+esc(t.title)+" <span class='muted small'>("+esc(t.owner)+")</span>";}).join("<br>")+
+       (tasks.length&&deals.length?"<br>":"")+
+       deals.map(function(d){return "⬢ Deal closes: "+esc(d.title)+" — "+money(d.value)+" ("+esc(d.stage)+")";}).join("<br>")
+     : '<span class="muted small">Nothing scheduled</span>')+"</span></div>";
+ }
+ $("agenda").innerHTML=html;
+}
+function renderActivity(){$("activityList").innerHTML=S.activity.map(actItem).join("");}
+function renderNotes(){
+ var notes=S.notes.slice().sort(function(a,b){return (b.pinned?1:0)-(a.pinned?1:0);});
+ $("noteList").innerHTML=notes.length?notes.map(function(n){
+  return '<div class="item"><span><b>'+(n.pinned?"📌 ":"")+esc(n.title)+'</b> <span class="muted small">'+esc(n.when)+'</span><br><span class="small">'+esc(n.body)+'</span></span><span class="row"><button class="btn ghost small" data-notepin="'+n.id+'">'+(n.pinned?"Unpin":"Pin")+'</button><button class="btn danger small" data-notedel="'+n.id+'">Delete</button></span></div>';}).join("")
+  :'<p class="muted">No notes yet.</p>';
+}
+var TEMPLATES={
+ intro:{subject:"Quick intro for {{company}}",body:"Hi {{name}},\n\nI help teams like {{company}} keep every client, deal and follow-up in one place. Would a short 15-minute look at how it could work for you be useful this week?\n\nBest,\n{{sender}}"},
+ follow:{subject:"Following up, {{name}}",body:"Hi {{name}},\n\nJust floating this back to the top of your inbox. Happy to answer questions or share a short demo tailored to {{company}}.\n\nThanks,\n{{sender}}"},
+ proposal:{subject:"Your proposal from ClientFlow",body:"Hi {{name}},\n\nAs promised, your proposal for {{company}} is ready. It covers scope, timeline and pricing — happy to walk through it together.\n\nBest,\n{{sender}}"},
+ thanks:{subject:"Thank you, {{name}}!",body:"Hi {{name}},\n\nThank you for trusting us at {{company}}. Your onboarding steps are on the way, and I am here if you need anything.\n\nWarm regards,\n{{sender}}"}};
+function fillTpl(text,c){
+ return text.replace(/\{\{name\}\}/g,c?c.name.split(" ")[0]:"there")
+  .replace(/\{\{company\}\}/g,c?c.company:"your company")
+  .replace(/\{\{sender\}\}/g,$("tplSender").value||"ClientFlow team");
+}
+function renderEmailOptions(){
+ var cur=$("tplContact").value;
+ $("tplContact").innerHTML=S.contacts.map(function(c){return '<option value="'+c.id+'">'+esc(c.name)+" — "+esc(c.company)+"</option>";}).join("");
+ if(cur)$("tplContact").value=cur;
+ updateTplPreview();
+}
+function updateTplPreview(){
+ var c=S.contacts.filter(function(x){return x.id===$("tplContact").value;})[0];
+ $("tplPrevSubject").textContent=fillTpl($("tplSubject").value,c);
+ $("tplPrevBody").textContent=fillTpl($("tplBody").value,c);
+}
+function loadTemplate(){
+ var t=TEMPLATES[$("tpl").value];$("tplSubject").value=t.subject;$("tplBody").value=t.body;updateTplPreview();
+}
+function renderReports(){
+ drawChart($("reportChart"));
+ var t=stageTotals(),max=Math.max.apply(null,STAGES.map(function(s){return t[s];}).concat([1]));
+ $("funnel").innerHTML=STAGES.map(function(s){
+  var n=S.deals.filter(function(d){return d.stage===s;}).length;
+  return "<div><div class='track'><div class='fill' style='width:"+Math.max(18,Math.round(t[s]/max*100))+"%'>"+s+" · "+n+" deals · "+money(t[s])+"</div></div></div>";}).join("");
+ var total=S.deals.length,won=S.deals.filter(function(d){return d.stage==="Won";}).length;
+ $("funnelNote").textContent="Win rate so far: "+(total?Math.round(won/total*100):0)+"% ("+won+" of "+total+" deals).";
+ $("statusReport").innerHTML=["Lead","Qualified","Customer","Churned"].map(function(st){
+  var n=S.contacts.filter(function(c){return c.status===st;}).length;
+  var pct=S.contacts.length?Math.round(n/S.contacts.length*100):0;
+  return '<div class="item"><span><b>'+st+"</b> <span class='muted small'>"+n+" contacts</span></span><span class='bar' style='flex:1;max-width:220px'><i style='width:"+pct+"%'></i></span><b>"+pct+"%</b></div>";}).join("");
+ var byCo=S.companies.map(function(co){
+  return {name:co.name,val:S.deals.filter(function(d){return d.company===co.name&&d.stage!=="Won";}).reduce(function(a,d){return a+Number(d.value);},0)};})
+  .sort(function(a,b){return b.val-a.val;}).slice(0,5);
+ $("companyReport").innerHTML=byCo.map(function(x){return '<div class="item"><b>'+esc(x.name)+"</b><span>"+money(x.val)+"</span></div>";}).join("");
+}
+function renderTeam(){
+ $("teamList").innerHTML=S.team.map(function(u){
+  return '<div class="item"><span class="row"><span class="avatar">'+initials(u.name)+'</span><span><b>'+esc(u.name)+'</b><br><span class="muted small">'+esc(u.email)+'</span></span></span><span class="pill">'+esc(u.role)+"</span></div>";}).join("");
+ $("permRows").innerHTML=S.perms.map(function(p,i){
+  return "<tr><td>"+esc(p.name)+"</td>"+["Admin","Sales Rep","Viewer"].map(function(r){
+   return '<td><input type="checkbox" data-perm="'+i+'" data-role="'+r+'" '+(p[r]?"checked":"")+' style="width:20px;height:20px"></td>';}).join("")+"</tr>";}).join("");
+}
+function renderAudit(){
+ $("auditRows").innerHTML=S.audit.slice(0,60).map(function(a){
+  return "<tr><td class='small muted' style='white-space:nowrap'>"+esc(a.when)+"</td><td>"+esc(a.text)+"</td></tr>";}).join("");
+}
+function renderSettings(){
+ $("setName").value=S.settings.name;$("setCurrency").value=S.settings.currency;
+ $("setAccent").value=S.settings.accent;$("setDark").checked=!!S.settings.dark;
+}
+
+/* ---------- navigation ---------- */
+function show(view){
+ ui.view=view;
+ Array.prototype.forEach.call(document.querySelectorAll(".view"),function(v){v.classList.toggle("on",v.id==="view-"+view);});
+ Array.prototype.forEach.call(document.querySelectorAll(".navbtn"),function(b){b.classList.toggle("on",b.getAttribute("data-view")===view);});
+ if(view==="reports")drawChart($("reportChart"));
+ if(view==="dashboard")drawChart($("dashChart"));
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("nav").addEventListener("click",function(e){
+ var b=e.target.closest("[data-view]");if(b)show(b.getAttribute("data-view"));
+});
+document.addEventListener("click",function(e){
+ var el;
+ if(el=e.target.closest("[data-tag]")){ui.tag=el.getAttribute("data-tag");renderContacts();return;}
+ if(el=e.target.closest("[data-taskfilter]")){
+  ui.taskFilter=el.getAttribute("data-taskfilter");
+  Array.prototype.forEach.call(document.querySelectorAll("[data-taskfilter]"),function(x){x.classList.toggle("on",x===el);});
+  renderTasks();return;}
+ if(el=e.target.closest("[data-move]")){
+  var d=S.deals.filter(function(x){return x.id===el.getAttribute("data-id");})[0];
+  var ni=STAGES.indexOf(d.stage)+Number(el.getAttribute("data-move"));
+  if(ni>=0&&ni<STAGES.length)moveDeal(d.id,STAGES[ni]);return;}
+ if(el=e.target.closest("[data-ddel]")){
+  var dd=S.deals.filter(function(x){return x.id===el.getAttribute("data-ddel");})[0];
+  S.deals=S.deals.filter(function(x){return x.id!==dd.id;});
+  audit("Deleted deal '"+dd.title+"'");logActivity("Deal deleted: "+dd.title);renderAll();toast("Deal deleted.");return;}
+ if(el=e.target.closest("[data-cedit]")){
+  var c=S.contacts.filter(function(x){return x.id===el.getAttribute("data-cedit");})[0];
+  $("cId").value=c.id;$("cName").value=c.name;$("cEmail").value=c.email;$("cCompany").value=c.company;
+  $("cStatus").value=c.status;$("cTags").value=c.tags.join(", ");$("cEng").value=c.eng;
+  $("cSave").textContent="Save changes";$("cName").focus();return;}
+ if(el=e.target.closest("[data-cdel]")){
+  var cc=S.contacts.filter(function(x){return x.id===el.getAttribute("data-cdel");})[0];
+  S.contacts=S.contacts.filter(function(x){return x.id!==cc.id;});
+  audit("Deleted contact "+cc.name);logActivity("Contact deleted: "+cc.name);renderAll();toast("Contact deleted.");return;}
+ if(el=e.target.closest("[data-tasktoggle]")){
+  var t=S.tasks.filter(function(x){return x.id===el.getAttribute("data-tasktoggle");})[0];
+  t.done=!t.done;audit((t.done?"Completed":"Reopened")+" task '"+t.title+"'");
+  if(t.done)logActivity("Task completed: "+t.title);renderAll();return;}
+ if(el=e.target.closest("[data-taskdel]")){
+  var tt=S.tasks.filter(function(x){return x.id===el.getAttribute("data-taskdel");})[0];
+  S.tasks=S.tasks.filter(function(x){return x.id!==tt.id;});audit("Deleted task '"+tt.title+"'");renderAll();return;}
+ if(el=e.target.closest("[data-notepin]")){
+  var n=S.notes.filter(function(x){return x.id===el.getAttribute("data-notepin");})[0];
+  n.pinned=!n.pinned;audit((n.pinned?"Pinned":"Unpinned")+" note '"+n.title+"'");renderAll();return;}
+ if(el=e.target.closest("[data-notedel]")){
+  var nn=S.notes.filter(function(x){return x.id===el.getAttribute("data-notedel");})[0];
+  S.notes=S.notes.filter(function(x){return x.id!==nn.id;});audit("Deleted note '"+nn.title+"'");renderAll();return;}
+ if(el=e.target.closest("[data-goto]")){
+  show(el.getAttribute("data-goto"));$("searchResults").classList.remove("open");$("globalSearch").value="";return;}
+});
+document.addEventListener("change",function(e){
+ var el=e.target.closest("[data-perm]");if(!el)return;
+ var p=S.perms[Number(el.getAttribute("data-perm"))],role=el.getAttribute("data-role");
+ p[role]=el.checked;audit("Permission '"+p.name+"' for "+role+" set to "+(el.checked?"allowed":"denied"));
+ renderAudit();save();toast("Permission updated.");
+});
+
+/* ---------- forms ---------- */
+$("contactForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var data={name:$("cName").value.trim(),email:$("cEmail").value.trim(),company:$("cCompany").value,
+  status:$("cStatus").value,tags:$("cTags").value.split(",").map(function(x){return x.trim().toLowerCase();}).filter(Boolean),
+  eng:Math.max(0,Math.min(10,Number($("cEng").value)||0))};
+ if($("cId").value){
+  var c=S.contacts.filter(function(x){return x.id===$("cId").value;})[0];
+  Object.assign(c,data);audit("Edited contact "+c.name);logActivity("Contact updated: "+c.name+" ("+c.company+")");
+  toast("Contact saved — score "+score(c)+".");
+ }else{
+  data.id=uid();S.contacts.unshift(data);
+  audit("Created contact "+data.name);logActivity("New contact added: "+data.name+" ("+data.company+")");
+  if(score(data)>=75)notify("New hot lead: "+data.name+" scored "+score(data));
+  toast("Contact added — lead score "+score(data)+".");
+ }
+ e.target.reset();$("cId").value="";$("cEng").value=5;$("cSave").textContent="+ Add contact";renderAll();
+});
+$("cSearch").addEventListener("input",renderContacts);
+$("cFilter").addEventListener("change",renderContacts);
+$("companyForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var co={id:uid(),name:$("coName").value.trim(),industry:$("coIndustry").value.trim()||"—",
+  city:$("coCity").value.trim()||"—",size:Number($("coSize").value)||1};
+ if(S.companies.some(function(x){return x.name.toLowerCase()===co.name.toLowerCase();})){toast("That company already exists.");return;}
+ S.companies.push(co);audit("Created company "+co.name);logActivity("Company added: "+co.name);
+ e.target.reset();$("coSize").value=25;renderAll();toast("Company added.");
+});
+$("dealForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var d={id:uid(),title:$("dTitle").value.trim(),company:$("dCompany").value,
+  value:Number($("dValue").value)||0,stage:$("dStage").value,close:$("dClose").value||day(14)};
+ S.deals.push(d);audit("Created deal '"+d.title+"' ("+money(d.value)+", "+d.stage+")");
+ logActivity("New deal: "+d.title+" — "+money(d.value)+" ("+d.company+")");
+ notify("New deal created: "+d.title);e.target.reset();$("dValue").value=5000;renderAll();toast("Deal added to "+d.stage+".");
+});
+$("taskForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var t={id:uid(),title:$("tTitle").value.trim(),due:$("tDue").value||day(1),pri:$("tPri").value,owner:$("tOwner").value,done:false};
+ S.tasks.push(t);audit("Created task '"+t.title+"' due "+t.due);
+ if(t.due<=day(0))notify("Task due "+(t.due<day(0)?"overdue":"today")+": "+t.title);
+ e.target.reset();renderAll();toast("Task added.");
+});
+$("calPrev").onclick=function(){ui.calOffset-=7;renderCalendar();};
+$("calNext").onclick=function(){ui.calOffset+=7;renderCalendar();};
+$("actForm").addEventListener("submit",function(e){
+ e.preventDefault();logActivity($("actText").value.trim());audit("Logged activity");e.target.reset();renderAll();toast("Activity logged.");
+});
+$("noteForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var n={id:uid(),title:$("noteTitle").value.trim(),body:$("noteBody").value.trim(),pinned:false,when:day(0)};
+ S.notes.unshift(n);audit("Created note '"+n.title+"'");e.target.reset();renderAll();toast("Note saved.");
+});
+$("inviteForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var name=$("invName").value.trim();
+ S.team.push({id:uid(),name:name,role:$("invRole").value,email:name.toLowerCase().replace(/[^a-z]+/g,".")+"@clientflow.example"});
+ audit("Invited team member "+name+" ("+$("invRole").value+")");
+ notify("Team invite sent (demo) to "+name);e.target.reset();renderAll();toast("Invite sent (demo) to "+name+".");
+});
+$("settingsForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ S.settings={name:$("setName").value.trim()||"ClientFlow CRM",currency:$("setCurrency").value,
+  accent:$("setAccent").value,dark:$("setDark").checked};
+ audit("Updated workspace settings");renderAll();toast("Settings saved.");
+});
+$("themeBtn").onclick=function(){S.settings.dark=!S.settings.dark;audit("Switched to "+(S.settings.dark?"dark":"light")+" theme");renderAll();};
+$("recalcBtn").onclick=function(){
+ S.contacts.forEach(function(c){if(c.status!=="Churned")c.eng=Math.max(0,Math.min(10,c.eng+(Math.random()>.5?1:0)));});
+ audit("Recalculated lead scores");renderAll();toast("Lead scores recalculated.");
+};
+$("resetBtn").onclick=function(){
+ if(!confirm("Reset all demo data back to the original fictional seed?"))return;
+ S=seed();ui.tag="";ui.calOffset=0;$("cSearch").value="";$("cFilter").value="";
+ loadTemplate();renderAll();show("dashboard");toast("Demo data reset.");
+};
+
+/* ---------- email ---------- */
+$("tpl").addEventListener("change",loadTemplate);
+["tplContact","tplSender","tplSubject","tplBody"].forEach(function(id){
+ $(id).addEventListener("input",updateTplPreview);$(id).addEventListener("change",updateTplPreview);});
+$("tplSend").onclick=function(){
+ var c=S.contacts.filter(function(x){return x.id===$("tplContact").value;})[0];
+ if(!c){toast("Add a contact first.");return;}
+ logActivity("Email sent (demo): "+fillTpl($("tplSubject").value,c)+" → "+c.name);
+ audit("Sent demo email to "+c.name);notify("Demo email sent to "+c.name);
+ renderAll();toast("Demo email 'sent' to "+c.name+" — nothing left your browser.");
+};
+$("tplCopy").onclick=function(){
+ var text=$("tplPrevSubject").textContent+"\n\n"+$("tplPrevBody").textContent;
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(function(){toast("Message copied.");},function(){toast("Copy not available in this browser.");});
+ else toast("Copy not available in this browser.");
+};
+
+/* ---------- CSV import / export ---------- */
+function parseCSV(text){
+ var rows=[],row=[],cur="",q=false;
+ for(var i=0;i<text.length;i++){var ch=text[i];
+  if(q){if(ch==='"'){if(text[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+  else if(ch==='"')q=true;
+  else if(ch===","){row.push(cur);cur="";}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(cur);cur="";if(row.join("").trim())rows.push(row);row=[];}
+  else cur+=ch;}
+ row.push(cur);if(row.join("").trim())rows.push(row);
+ return rows;
+}
+function importCSV(text){
+ var rows=parseCSV(text);
+ if(rows.length<2){$("csvResult").textContent="Nothing imported — add a header row plus at least one contact row.";return;}
+ var head=rows[0].map(function(h){return h.trim().toLowerCase();});
+ var ix={name:head.indexOf("name"),email:head.indexOf("email"),company:head.indexOf("company"),
+  status:head.indexOf("status"),tags:head.indexOf("tags")};
+ if(ix.name<0){$("csvResult").textContent="Import failed: a 'name' column is required.";return;}
+ var added=0,skipped=0;
+ rows.slice(1).forEach(function(r){
+  var name=(r[ix.name]||"").trim();if(!name){skipped++;return;}
+  var company=ix.company>-1?(r[ix.company]||"").trim():"";
+  if(company&&!S.companies.some(function(x){return x.name.toLowerCase()===company.toLowerCase();}))
+   S.companies.push({id:uid(),name:company,industry:"Imported",city:"—",size:10});
+  var st=ix.status>-1?(r[ix.status]||"").trim():"Lead";
+  if(["Lead","Qualified","Customer","Churned"].indexOf(st)<0)st="Lead";
+  S.contacts.unshift({id:uid(),name:name,email:ix.email>-1?(r[ix.email]||"").trim():"",
+   company:company||"—",status:st,
+   tags:ix.tags>-1?(r[ix.tags]||"").split(";").map(function(x){return x.trim().toLowerCase();}).filter(Boolean):[],eng:5});
+  added++;});
+ audit("Imported "+added+" contacts from CSV");logActivity("CSV import: "+added+" contacts added");
+ notify("CSV import finished: "+added+" contacts");
+ $("csvResult").textContent="Imported "+added+" contact(s)"+(skipped?", skipped "+skipped+" empty row(s)":"")+". See them under Contacts.";
+ renderAll();toast("Imported "+added+" contacts.");
+}
+$("csvImport").onclick=function(){importCSV($("csvText").value);};
+$("csvSample").onclick=function(){
+ $("csvText").value="name,email,company,status,tags\nSam Rivera,sam@northwind.example,Northwind Studio,Lead,vip;webinar\nAisha Bello,aisha@harborlegal.example,Harbor Legal Group,Qualified,referral\nChris Novak,chris@newco.example,NewCo Labs,Lead,ads";
+ toast("Sample CSV loaded — now press Import.");
+};
+$("csvFile").addEventListener("change",function(e){
+ var f=e.target.files[0];if(!f)return;
+ var reader=new FileReader();
+ reader.onload=function(){$("csvText").value=String(reader.result);importCSV(String(reader.result));};
+ reader.readAsText(f);
+});
+function downloadCSV(filename,rows){
+ var csv=rows.map(function(r){return r.map(function(v){
+  v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",");}).join("\n");
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=filename;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},500);
+}
+$("expContacts").onclick=function(){
+ downloadCSV("clientflow-contacts.csv",[["name","email","company","status","tags","lead_score"]]
+  .concat(S.contacts.map(function(c){return[c.name,c.email,c.company,c.status,c.tags.join(";"),score(c)];})));
+ audit("Exported contacts CSV ("+S.contacts.length+" rows)");renderAudit();save();toast("Contacts CSV downloaded.");
+};
+$("expDeals").onclick=function(){
+ downloadCSV("clientflow-deals.csv",[["title","company","value","stage","close_date"]]
+  .concat(S.deals.map(function(d){return[d.title,d.company,d.value,d.stage,d.close];})));
+ audit("Exported deals CSV ("+S.deals.length+" rows)");renderAudit();save();toast("Deals CSV downloaded.");
+};
+
+/* ---------- global search & notifications ---------- */
+$("globalSearch").addEventListener("input",function(){
+ var q=this.value.trim().toLowerCase(),box=$("searchResults");
+ if(q.length<2){box.classList.remove("open");return;}
+ var hits=[];
+ S.contacts.forEach(function(c){if((c.name+" "+c.company+" "+c.email).toLowerCase().indexOf(q)>-1)
+  hits.push({label:"◎ "+c.name+" — "+c.company+" ("+c.status+")",view:"contacts"});});
+ S.companies.forEach(function(c){if(c.name.toLowerCase().indexOf(q)>-1)
+  hits.push({label:"▤ "+c.name+" — "+c.industry,view:"companies"});});
+ S.deals.forEach(function(d){if((d.title+" "+d.company).toLowerCase().indexOf(q)>-1)
+  hits.push({label:"⬢ "+d.title+" — "+money(d.value)+" ("+d.stage+")",view:"deals"});});
+ S.tasks.forEach(function(t){if(t.title.toLowerCase().indexOf(q)>-1)
+  hits.push({label:"✓ "+t.title+" — due "+t.due,view:"tasks"});});
+ box.innerHTML="<h3>Search results</h3>"+(hits.length?hits.slice(0,10).map(function(h){
+  return '<button class="result" data-goto="'+h.view+'">'+esc(h.label)+"</button>";}).join("")
+  :'<p class="muted small">No matches for “'+esc(this.value)+'”.</p>');
+ box.classList.add("open");
+});
+$("bell").onclick=function(e){e.stopPropagation();$("notifPanel").classList.toggle("open");};
+document.addEventListener("click",function(e){
+ if(!e.target.closest("#notifPanel")&&!e.target.closest("#bell"))$("notifPanel").classList.remove("open");
+ if(!e.target.closest(".searchwrap"))$("searchResults").classList.remove("open");
+});
+
+loadTemplate();
+renderAll();
+</script>
+</body>
+</html>

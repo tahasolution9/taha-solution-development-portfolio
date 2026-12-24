@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LearnPro LMS — a fictional concept-build learning management system demo by Taha Solutions. Student, instructor and admin workflows in one interactive demo.">
+<title>LearnPro LMS — Concept Build (Django)</title>
+<style>
+:root{--navy:#071633;--navy2:#0b2452;--blue:#2563eb;--cyan:#06b6d4;--sky:#e8f2ff;--bg:#eef4fc;--card:#fff;--ink:#10203c;--muted:#5b6f8c;--line:#d7e4f5;--green:#0e9f6e;--amber:#d97706;--red:#dc2626;--radius:16px;--shadow:0 10px 30px rgba(7,22,51,.09)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--blue)}button,input,select,textarea{font:inherit}
+.topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:.7rem 1.2rem;background:linear-gradient(90deg,var(--navy),var(--navy2) 55%,#0a4d8c);color:#fff;box-shadow:0 4px 20px rgba(7,22,51,.3)}
+.logo{font-size:1.45rem;font-weight:900;letter-spacing:-.02em}.logo span{color:var(--cyan)}
+.tag{display:inline-block;background:rgba(6,182,212,.18);border:1px solid var(--cyan);color:#a5f3fc;font-size:.66rem;font-weight:800;letter-spacing:.12em;padding:.22rem .55rem;border-radius:999px;vertical-align:middle;margin-left:.6rem}
+.topbar .spacer{flex:1}.back{color:#cfe6ff;text-decoration:none;font-weight:700;font-size:.9rem}.back:hover{color:#fff}
+.rolebox{display:flex;align-items:center;gap:.45rem;font-size:.85rem}.rolebox select{border:0;border-radius:999px;padding:.42rem .7rem;font-weight:800;color:var(--navy);background:#fff}
+.bell{position:relative;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:.42rem .8rem;cursor:pointer;font-weight:800}
+.bell b{position:absolute;top:-7px;right:-5px;background:#f43f5e;color:#fff;font-size:.68rem;min-width:19px;height:19px;line-height:19px;border-radius:999px;text-align:center}
+.hero{background:radial-gradient(900px 340px at 85% -60px,rgba(6,182,212,.55),transparent 60%),linear-gradient(120deg,var(--navy),#123a7d 60%,#0369a1);color:#fff;padding:2.2rem 1.2rem 2.4rem}
+.hero-in{max-width:1280px;margin:auto;display:grid;grid-template-columns:1.5fr 1fr;gap:1.5rem;align-items:center}
+.hero h1{margin:.2rem 0 .5rem;font-size:clamp(1.8rem,4vw,2.9rem);line-height:1.08;letter-spacing:-.02em}.hero h1 em{font-style:normal;color:var(--cyan)}
+.hero p{color:#cfe2fb;max-width:640px;line-height:1.6;margin:.3rem 0 1rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;font-weight:900;color:#7dd3fc}
+.hero-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem}
+.hstat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.22);border-radius:var(--radius);padding:1rem;backdrop-filter:blur(4px)}
+.hstat strong{display:block;font-size:1.55rem}.hstat span{color:#bfdbfe;font-size:.85rem}
+.layout{max-width:1280px;margin:0 auto;padding:1.2rem;display:grid;grid-template-columns:248px 1fr;gap:1.2rem;align-items:start}
+.sidebar{position:sticky;top:74px;background:var(--navy);border-radius:var(--radius);padding:1rem .8rem;color:#dbeafe;box-shadow:var(--shadow)}
+.sidebar h4{margin:.9rem .5rem .4rem;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:#7dd3fc}.sidebar h4:first-child{margin-top:.2rem}
+.nav-btn{display:flex;width:100%;align-items:center;gap:.55rem;background:transparent;border:0;color:#dbeafe;text-align:left;padding:.55rem .6rem;border-radius:10px;cursor:pointer;font-weight:650;font-size:.92rem}
+.nav-btn:hover{background:rgba(255,255,255,.09)}.nav-btn.active{background:linear-gradient(90deg,var(--blue),#0891b2);color:#fff}
+.nav-btn .n{margin-left:auto;background:rgba(255,255,255,.16);border-radius:999px;font-size:.7rem;padding:.05rem .45rem}
+.main{min-width:0}.view{display:none}.view.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.view h2{margin:.1rem 0 .3rem;font-size:1.65rem;letter-spacing:-.02em}.sub{color:var(--muted);margin:.1rem 0 1.1rem;line-height:1.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;box-shadow:var(--shadow);margin-bottom:1rem}
+.card h3{margin:.1rem 0 .7rem}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1rem}
+.toolbar{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1rem}
+.toolbar input[type=search],.toolbar select,.field input,.field select,.field textarea{border:1.5px solid var(--line);border-radius:11px;padding:.6rem .75rem;background:#fff;color:var(--ink);width:100%}
+.toolbar input[type=search]{flex:2;min-width:200px;width:auto}.toolbar select{flex:1;min-width:145px;width:auto}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(6,182,212,.55);border-color:var(--cyan)}
+.btn{display:inline-flex;align-items:center;gap:.4rem;background:linear-gradient(90deg,var(--blue),#0891b2);color:#fff;border:0;border-radius:999px;padding:.6rem 1.1rem;font-weight:800;cursor:pointer;text-decoration:none;font-size:.92rem}
+.btn:hover{filter:brightness(1.1)}.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--blue)}.btn.soft{background:var(--sky);color:var(--navy2)}
+.btn.small{padding:.38rem .8rem;font-size:.83rem}.btn.danger{background:var(--red)}.btn:disabled{opacity:.55;cursor:not-allowed}
+.badge{display:inline-block;background:var(--sky);color:var(--navy2);font-size:.72rem;font-weight:800;padding:.2rem .55rem;border-radius:999px}
+.badge.green{background:#d9f7ea;color:#067a54}.badge.amber{background:#fef0d7;color:#92580a}.badge.rose{background:#ffe1e6;color:#b3123a}.badge.cyan{background:#cffafe;color:#155e75}
+.course{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.thumb{height:118px;display:flex;align-items:flex-end;padding:.9rem;color:#fff;font-weight:900;font-size:1.05rem;line-height:1.25;position:relative}
+.thumb .heart{position:absolute;top:.6rem;right:.6rem;background:rgba(255,255,255,.92);border:0;border-radius:999px;width:36px;height:36px;font-size:1.05rem;cursor:pointer;color:#94a3b8}
+.thumb .heart.on{color:#e11d48}
+.course-body{padding:1rem;display:flex;flex-direction:column;gap:.5rem;flex:1}.course-body h3{margin:0;font-size:1.05rem}
+.meta{color:var(--muted);font-size:.86rem;line-height:1.5}.price{font-size:1.25rem;font-weight:900;color:var(--navy2)}.price s{color:var(--muted);font-size:.9rem;font-weight:600}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}.row.between{justify-content:space-between}.grow{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:1rem;margin-bottom:1rem}
+.kpi{background:linear-gradient(150deg,#fff,#eaf4ff);border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+.kpi strong{display:block;font-size:1.7rem;color:var(--navy2)}.kpi span{color:var(--muted);font-size:.85rem;font-weight:650}
+.progress{height:11px;background:#e2ecfa;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:999px;transition:width .4s}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:.6rem .55rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}.tblwrap{overflow-x:auto}
+.field{display:block;margin-bottom:.85rem;font-weight:700;font-size:.9rem}.field input,.field select,.field textarea{margin-top:.35rem;font-weight:500}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 1rem}
+.list{display:grid;gap:.75rem}.item{display:flex;gap:.85rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem}
+.item .grow{min-width:0}.item h4{margin:.05rem 0 .25rem}.avatar{flex:none;width:42px;height:42px;border-radius:999px;display:grid;place-items:center;color:#fff;font-weight:900;background:linear-gradient(135deg,var(--blue),var(--cyan))}
+.empty{color:var(--muted);text-align:center;padding:2rem 1rem;background:#fff;border:1.5px dashed var(--line);border-radius:var(--radius)}
+.notice{border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;font-weight:700;display:none}.notice.ok{display:block;background:#d9f7ea;color:#065f46}.notice.err{display:block;background:#ffe1e6;color:#9f1239}
+.player{aspect-ratio:16/8;border-radius:14px;background:radial-gradient(600px 260px at 80% 0,rgba(6,182,212,.7),transparent),linear-gradient(135deg,var(--navy),#155e9e);color:#fff;display:grid;place-items:center;text-align:center;padding:1.5rem;position:relative;overflow:hidden}
+.playbtn{width:76px;height:76px;border-radius:999px;border:3px solid rgba(255,255,255,.8);background:rgba(255,255,255,.14);color:#fff;font-size:1.8rem;cursor:pointer}
+.player .ptime{position:absolute;bottom:.8rem;right:1rem;font-weight:800;background:rgba(0,0,0,.35);padding:.2rem .6rem;border-radius:999px}
+.lesson{display:flex;gap:.7rem;align-items:center;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:.65rem .8rem;cursor:pointer;margin-bottom:.5rem}
+.lesson.active{border-color:var(--cyan);background:#ecfeff}.lesson.done .lt{color:var(--muted)}
+.check{flex:none;width:26px;height:26px;border-radius:999px;border:2px solid var(--line);display:grid;place-items:center;font-size:.8rem;color:#fff}.done .check{background:var(--green);border-color:var(--green)}
+.module{font-weight:900;color:var(--navy2);margin:1rem 0 .5rem}.module:first-child{margin-top:0}
+.quiz-q{border:1px solid var(--line);border-radius:14px;padding:1rem;margin-bottom:.9rem}.quiz-q h4{margin:.1rem 0 .7rem}
+.opt{display:block;border:1.5px solid var(--line);border-radius:11px;padding:.6rem .8rem;margin-bottom:.5rem;cursor:pointer}.opt:hover{border-color:var(--cyan)}
+.opt.right{border-color:var(--green);background:#ecfdf5}.opt.wrong{border-color:var(--red);background:#fff1f2}
+.stars{font-size:1.5rem;letter-spacing:.15rem}.stars button{background:none;border:0;font-size:1.5rem;cursor:pointer;color:#cbd5e1;padding:0}.stars button.on{color:#f59e0b}
+.cert{border:3px double #b45309;background:linear-gradient(160deg,#fffdf4,#fff7e0);border-radius:14px;padding:1.6rem;text-align:center}
+.cert h3{font-family:Georgia,serif;font-size:1.5rem;color:#92400e;margin:.3rem 0}.cert .cname{font-family:Georgia,serif;font-size:1.8rem;color:var(--navy);margin:.4rem 0}
+.modal{position:fixed;inset:0;background:rgba(7,22,51,.62);display:none;place-items:center;z-index:80;padding:1rem}.modal.open{display:grid}
+.modal-box{background:#fff;border-radius:18px;max-width:760px;width:100%;max-height:90vh;overflow:auto;padding:1.5rem;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.toast{position:fixed;bottom:1.1rem;left:50%;transform:translate(-50%,140%);background:var(--navy);color:#fff;padding:.8rem 1.2rem;border-radius:999px;font-weight:800;z-index:99;transition:transform .3s;box-shadow:0 16px 40px rgba(7,22,51,.4);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+footer{background:var(--navy);color:#c7dcf7;margin-top:2.5rem;padding:2.4rem 1.2rem}
+.foot-in{max-width:1280px;margin:auto}footer h3{color:#fff;margin:.2rem 0 .4rem}
+.featgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:.45rem 1.4rem;margin:1rem 0;padding:0;list-style:none;counter-reset:feat}
+.featgrid li{counter-increment:feat;padding:.32rem 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:.92rem}
+.featgrid li::before{content:counter(feat) ". ";color:var(--cyan);font-weight:900}
+.foot-note{color:#8fb3dd;font-size:.88rem;line-height:1.6}
+.switch{display:flex;align-items:center;gap:.6rem;font-weight:700;padding:.55rem 0;border-bottom:1px solid var(--line)}
+canvas.chart{width:100%;height:230px;display:block}
+@media(max-width:920px){.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;flex-wrap:wrap;gap:.3rem}.sidebar h4{width:100%}.nav-btn{width:auto}.hero-in{grid-template-columns:1fr}}
+@media(max-width:560px){.hero-stats{grid-template-columns:1fr 1fr}.topbar{gap:.5rem}.back{display:none}.player{aspect-ratio:16/10}}
+</style></head><body>
+<header class="topbar">
+  <div class="logo">Learn<span>Pro</span><span class="tag">CONCEPT BUILD · DJANGO</span></div>
+  <div class="spacer"></div>
+  <label class="rolebox">View as
+    <select id="role" aria-label="Switch role">
+      <option value="student">🎓 Student</option>
+      <option value="instructor">🧑‍🏫 Instructor</option>
+      <option value="admin">🛡️ Admin</option>
+    </select></label>
+  <button class="bell" id="bell" aria-label="Open notifications">🔔 Alerts<b id="bell-count">3</b></button>
+  <a class="back" href="../../past-work.html">← Taha Solutions past work</a>
+</header>
+
+<section class="hero"><div class="hero-in">
+  <div>
+    <div class="eyebrow">Fictional LMS · Concept build by Taha Solutions</div>
+    <h1>One platform for <em>students, instructors</em> &amp; admins.</h1>
+    <p id="hero-text">LearnPro is a bigger, full-scale learning management system concept: catalogue, enrolment, lesson player, quizzes, assignments, certificates, live classes, forums, payments, coupons, reports and more — all working below with demo data. No real courses, payments or accounts.</p>
+    <div class="row"><button class="btn" data-goto="catalogue">Browse courses</button>
+    <button class="btn ghost" data-goto="instructor">Instructor dashboard</button></div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><strong id="hs-courses">8</strong><span>Demo courses</span></div>
+    <div class="hstat"><strong id="hs-students">1,284</strong><span>Demo learners</span></div>
+    <div class="hstat"><strong>3</strong><span>Roles: student · instructor · admin</span></div>
+    <div class="hstat"><strong>22</strong><span>Working features (counted below)</span></div>
+  </div>
+</div></section>
+
+<div class="layout">
+<nav class="sidebar" aria-label="LearnPro sections" id="sidebar"></nav>
+<main class="main" id="main"></main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box" id="modal-box"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<footer><div class="foot-in">
+  <h3>LearnPro LMS — 22 working features in this concept build</h3>
+  <p class="foot-note">Every item below is clickable and works in this page with fictional demo data. Count them:</p>
+  <ol class="featgrid" id="feat-list"></ol>
+  <p class="foot-note"><strong>Concept build:</strong> LearnPro is a fictional brand created by Taha Solutions to demonstrate a Django-style LMS. Courses, people, prices, grades and payments are demo data only — nothing here is a real course, certificate or transaction. Representative Django backend code (models, views, URLs) sits alongside this demo in the project folder. Built with a navy / blue / cyan theme, fully responsive.</p>
+</div></footer>
+<script>
+"use strict";
+const $=s=>document.querySelector(s); let $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>"$"+Number(n).toFixed(2).replace(/\.00$/,"");
+let toastT;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200)}
+
+const FEATURES=["Course catalogue with search, category/level filters & sorting","Course detail page with full module-by-module curriculum","Enrolment flow (with invoice + notification created)","Lesson player with play/pause, timing & progress tracking","Auto-graded quizzes with instant score & explanations","Assignments: student submission + instructor grading","Certificates: unlock on completion & download","Discussion forum: post, reply & like","Live class schedule with RSVP / join toggles","Instructor dashboard with KPIs & recent enrolments","Course builder: add lessons to a live curriculum","Student roster with search & course filter","Grades book with editable marks & class averages","Attendance register: present / late / absent + rates","Announcements: publish to all learners","Notifications centre with unread badge & mark-read","Payments & invoices view with pay-pending & download","Coupons: validate, apply discount & create new codes","Wishlist: save courses & view saved list","Reviews: star rating, submit & live average update","Reports & charts with CSV export (admin)","Settings & profile editing with preferences"];
+
+const COURSES=[
+{id:1,title:"Python & Django Web Development",cat:"Programming",level:"Intermediate",price:79,old:129,rating:4.8,reviews:214,students:342,instructor:"Ayesha Khan",hours:18,grad:"linear-gradient(135deg,#1d4ed8,#06b6d4)",desc:"Build real web apps with Python, Django models, views, templates, auth and deployment.",outcomes:["Django ORM & migrations","Auth, forms & validation","REST APIs with DRF","Deploy to a cloud server"]},
+{id:2,title:"UI/UX Design Foundations",cat:"Design",level:"Beginner",price:49,old:89,rating:4.7,reviews:168,students:289,instructor:"Bilal Ahmed",hours:12,grad:"linear-gradient(135deg,#0b2452,#2563eb)",desc:"Design clean, usable interfaces: research, wireframes, Figma systems and handoff.",outcomes:["UX research basics","Wireframes to hi-fi","Design systems","Portfolio case study"]},
+{id:3,title:"Digital Marketing Bootcamp",cat:"Business",level:"Beginner",price:59,old:99,rating:4.6,reviews:142,students:256,instructor:"Sara Malik",hours:10,grad:"linear-gradient(135deg,#0369a1,#22d3ee)",desc:"SEO, social ads, email funnels and analytics — a practical growth playbook.",outcomes:["SEO that ranks","Meta & Google ads","Email funnels","Analytics dashboards"]},
+{id:4,title:"Data Science with Python",cat:"Data",level:"Advanced",price:99,old:149,rating:4.9,reviews:231,students:198,instructor:"Dr. Imran Sheikh",hours:24,grad:"linear-gradient(135deg,#071633,#0e7490)",desc:"Pandas, visualisation, statistics and machine-learning models end to end.",outcomes:["Pandas & NumPy fluency","Data visualisation","ML model training","Model evaluation"]},
+{id:5,title:"English Communication Skills",cat:"Languages",level:"Beginner",price:29,old:49,rating:4.5,reviews:98,students:411,instructor:"Hina Tariq",hours:8,grad:"linear-gradient(135deg,#2563eb,#38bdf8)",desc:"Speak and write with confidence for interviews, meetings and presentations.",outcomes:["Everyday fluency","Interview English","Business writing","Presentation skills"]},
+{id:6,title:"Mobile Apps with Flutter",cat:"Programming",level:"Intermediate",price:89,old:139,rating:4.7,reviews:176,students:224,instructor:"Usman Ali",hours:20,grad:"linear-gradient(135deg,#0a4d8c,#06b6d4)",desc:"One codebase, iOS + Android: widgets, state, APIs and store publishing.",outcomes:["Dart & widgets","State management","REST integration","Publish to stores"]},
+{id:7,title:"Accounting & Bookkeeping Basics",cat:"Business",level:"Beginner",price:39,old:69,rating:4.4,reviews:76,students:167,instructor:"Fatima Noor",hours:9,grad:"linear-gradient(135deg,#123a7d,#0891b2)",desc:"Ledgers, invoices, payroll and tax basics for small businesses.",outcomes:["Double-entry basics","Invoicing & payroll","Monthly closing","Tax fundamentals"]},
+{id:8,title:"AI & Machine Learning Essentials",cat:"Data",level:"Advanced",price:119,old:179,rating:4.9,reviews:264,students:305,instructor:"Dr. Imran Sheikh",hours:26,grad:"linear-gradient(135deg,#071633,#2563eb 60%,#06b6d4)",desc:"Neural networks, NLP and computer vision with hands-on projects.",outcomes:["Neural network basics","NLP pipelines","Computer vision","Deploy an AI model"]}];
+
+function mkCurriculum(c){return[
+ {module:"Module 1 · Getting started",lessons:[["Welcome & course roadmap","6 min"],["Tools, setup & workspace tour","14 min"],["Core concepts in plain words","18 min"]]},
+ {module:"Module 2 · Core skills",lessons:[["Deep dive: the essential workflow","24 min"],["Guided practice session","31 min"],["Common mistakes & how to avoid them","16 min"]]},
+ {module:"Module 3 · Build & ship",lessons:[["Capstone project brief","12 min"],["Build-along: putting it together","42 min"],["Review, polish & next steps","15 min"]]}].map(m=>({module:m.module,lessons:m.lessons.map((l,i)=>({id:c.id+"-"+m.module.slice(7,8)+"-"+i,title:l[0],dur:l[1]}))}))}
+COURSES.forEach(c=>c.curriculum=mkCurriculum(c));
+const allLessons=c=>c.curriculum.flatMap(m=>m.lessons);
+
+const state={
+ role:"student",view:"catalogue",
+ profile:{name:"Ali Hassan",email:"ali.hassan@example.com",city:"Lahore",goal:"Become a Django developer",emailAlerts:true,weeklyDigest:true,publicProfile:false},
+ enrolled:new Set([1]),wishlist:new Set([4]),completed:new Set(["1-1-0","1-1-1"]),
+ currentCourse:1,currentLesson:"1-1-2",playing:false,playSec:0,playTimer:null,
+ coupon:null,coupons:[{code:"LEARN20",pct:20,uses:41,active:true},{code:"STUDENT10",pct:10,uses:87,active:true},{code:"WELCOME15",pct:15,uses:12,active:true}],
+ invoices:[{id:"INV-1001",course:"Python & Django Web Development",amount:79,status:"Paid",date:"2026-12-18"},{id:"INV-1002",course:"UI/UX Design Foundations",amount:49,status:"Pending",date:"2026-12-22"}],
+ notifications:[{text:"Live class “Django Q&A” starts tomorrow at 7:00 PM.",time:"2h ago",read:false},{text:"Your assignment “Models & Migrations” was graded: 88/100.",time:"Yesterday",read:false},{text:"New lesson added to Python & Django Web Development.",time:"2 days ago",read:false},{text:"Coupon LEARN20 gives 20% off any course this week.",time:"3 days ago",read:true}],
+ announcements:[{title:"Winter cohort starts Monday",body:"New live-class timetable is published. Check the Live Classes tab and RSVP to reserve your seat.",by:"Admin · LearnPro Team",date:"2026-12-23"},{title:"Assignment deadline extended",body:"The capstone deadline moves to Sunday 11:59 PM so everyone can polish their projects.",by:"Ayesha Khan · Instructor",date:"2026-12-21"}],
+ forum:[{id:1,author:"Mahnoor S.",title:"How do Django migrations actually work?",body:"I keep hearing makemigrations vs migrate. Can someone explain the difference with a simple example?",likes:14,replies:[{author:"Ayesha Khan (Instructor)",body:"makemigrations writes the recipe from your models; migrate cooks it into the database. Think blueprint vs building."},{author:"Omar F.",body:"That blueprint analogy finally made it click, thank you!"}]},
+        {id:2,author:"Danish R.",title:"Study group for Data Science course?",body:"Looking for 3–4 people to meet twice a week and work through the ML projects together.",likes:8,replies:[{author:"Zainab A.",body:"Count me in — evenings work best for me."}]},
+        {id:3,author:"Priya K.",title:"Best way to practise UI design daily?",body:"What small daily exercises helped you improve fastest as a beginner designer?",likes:21,replies:[]}],
+ live:[{id:1,title:"Django Q&A + code review",course:"Python & Django",when:"Tomorrow · 7:00–8:00 PM PKT",host:"Ayesha Khan",seats:42,rsvp:false},
+       {id:2,title:"Portfolio critique session",course:"UI/UX Design",when:"Friday · 6:00–7:30 PM PKT",host:"Bilal Ahmed",seats:28,rsvp:true},
+       {id:3,title:"ML models live demo",course:"AI & Machine Learning",when:"Saturday · 5:00–6:00 PM PKT",host:"Dr. Imran Sheikh",seats:65,rsvp:false},
+       {id:4,title:"Speaking practice circle",course:"English Communication",when:"Sunday · 4:00–5:00 PM PKT",host:"Hina Tariq",seats:19,rsvp:false}],
+ assignments:[{id:1,title:"Models & Migrations lab",course:"Python & Django",due:"2026-12-27",points:100},
+              {id:2,title:"Design a mobile onboarding flow",course:"UI/UX Design",due:"2026-12-29",points:100},
+              {id:3,title:"Capstone: build & deploy your app",course:"Python & Django",due:"2027-01-05",points:200}],
+ submissions:[{id:1,assignment:"Models & Migrations lab",student:"Ali Hassan",text:"Created Blog models, ran migrations, seeded demo data. Repo link attached.",grade:88,feedback:"Clean models — add indexes next time."},
+              {id:2,assignment:"Models & Migrations lab",student:"Mahnoor S.",text:"Models + admin registration done, screenshots attached.",grade:null,feedback:""},
+              {id:3,assignment:"Design a mobile onboarding flow",student:"Danish R.",text:"Three-screen onboarding in Figma with prototype links.",grade:null,feedback:""}],
+ students:[["Ali Hassan","Python & Django",86,"Active"],["Mahnoor Siddiqui","Python & Django",92,"Active"],["Danish Raza","UI/UX Design",74,"Active"],["Zainab Ahmed","Data Science",95,"Active"],["Omar Farooq","Python & Django",68,"At risk"],["Priya Kumari","UI/UX Design",89,"Active"],["Hassan Javed","Flutter Apps",81,"Active"],["Areeba Khan","Data Science",90,"Active"],["Shahzaib M.","English Communication",77,"Active"],["Noor Fatima","AI & ML Essentials",94,"Active"]].map((s,i)=>({id:i+1,name:s[0],course:s[1],progress:s[2],status:s[3],quiz:70+((i*7)%29),assign:65+((i*11)%34),attendance:{}})),
+ reviews:[{course:1,name:"Mahnoor S.",stars:5,text:"Clear explanations and the projects made Django finally click for me."},{course:1,name:"Omar F.",stars:4,text:"Great course — would love even more deployment content."},{course:4,name:"Zainab A.",stars:5,text:"The ML projects are practical and the feedback is detailed."}],
+ certs:[{course:"English Communication Skills",name:"Ali Hassan",date:"2026-11-30",code:"LP-CERT-8F42"}],
+ quizScore:null,reviewStars:5,attendanceDate:"2026-12-24"
+};
+state.students.forEach((s,i)=>s.attendance[state.attendanceDate]=i%5===4?"Absent":(i%4===3?"Late":"Present"));
+
+const NAV=[["Student",[["catalogue","📚","Course catalogue"],["learn","▶️","My learning & player"],["quiz","📝","Quizzes"],["assignments","🗓️","Assignments"],["certificates","🏆","Certificates"],["forum","💬","Discussion forum"],["live","🔴","Live classes"],["wishlist","♥","Wishlist"],["reviews","⭐","Reviews"]]],
+["Instructor",[["instructor","🧑‍🏫","Instructor dashboard"],["builder","🛠️","Course builder"],["roster","👥","Student roster"],["grades","📊","Grades book"],["attendance","✅","Attendance"]]],
+["Admin & account",[["announcements","📣","Announcements"],["notifications","🔔","Notifications"],["payments","🧾","Payments & invoices"],["coupons","🎟️","Coupons"],["reports","📈","Reports & charts"],["settings","⚙️","Settings & profile"]]]];
+
+function renderNav(){
+ $("#sidebar").innerHTML=NAV.map(([g,items])=>"<h4>"+g+"</h4>"+items.map(([v,ic,label])=>{
+  let n="";if(v==="notifications"){const u=state.notifications.filter(x=>!x.read).length;if(u)n='<span class="n">'+u+"</span>"}
+  if(v==="wishlist"&&state.wishlist.size)n='<span class="n">'+state.wishlist.size+"</span>";
+  return '<button class="nav-btn'+(state.view===v?" active":"")+'" data-view="'+v+'">'+ic+" "+label+n+"</button>"}).join("")).join("");
+ $$("#sidebar .nav-btn").forEach(b=>b.onclick=()=>go(b.dataset.view));
+ const u=state.notifications.filter(x=>!x.read).length;$("#bell-count").textContent=u;$("#bell-count").style.display=u?"block":"none";
+}
+function go(v){state.view=v;renderNav();RENDER[v]();window.scrollTo({top:0,behavior:"smooth"})}
+function head(t,s){return "<h2>"+t+'</h2><p class="sub">'+s+"</p>"}
+function courseById(id){return COURSES.find(c=>c.id===+id)}
+function progressOf(c){const ls=allLessons(c);const done=ls.filter(l=>state.completed.has(l.id)).length;return{done,total:ls.length,pct:ls.length?Math.round(done/ls.length*100):0}}
+function notify(text){state.notifications.unshift({text,time:"Just now",read:false});renderNav()}
+function stars(n){return "★★★★★".slice(0,n)+"☆☆☆☆☆".slice(0,5-n)}
+
+function courseCard(c){
+ const en=state.enrolled.has(c.id),wish=state.wishlist.has(c.id),p=progressOf(c);
+ return '<article class="card course"><div class="thumb" style="background:'+c.grad+'"><span>'+esc(c.cat)+'</span>'+
+ '<button class="heart'+(wish?" on":"")+'" data-wish="'+c.id+'" aria-label="Toggle wishlist for '+esc(c.title)+'">'+(wish?"♥":"♡")+"</button></div>"+
+ '<div class="course-body"><div class="row"><span class="badge">'+esc(c.level)+'</span><span class="badge cyan">'+c.hours+' hours</span>'+(en?'<span class="badge green">Enrolled</span>':"")+"</div>"+
+ "<h3>"+esc(c.title)+"</h3><p class=\"meta\">"+esc(c.desc)+"</p>"+
+ '<p class="meta">🧑‍🏫 '+esc(c.instructor)+" · 👥 "+c.students+" learners<br>⭐ "+c.rating+" ("+c.reviews+" reviews)</p>"+
+ (en?'<div><div class="row between"><span class="meta">Progress</span><strong>'+p.pct+'%</strong></div><div class="progress"><i style="width:'+p.pct+'%"></i></div></div>':"")+
+ '<div class="row between" style="margin-top:auto"><span class="price">'+money(c.price)+' <s>'+money(c.old)+"</s></span></div>"+
+ '<div class="row"><button class="btn small" data-detail="'+c.id+'">View curriculum</button>'+
+ (en?'<button class="btn small soft" data-learn="'+c.id+'">Continue learning</button>'
+    :'<button class="btn small ghost" data-enrol="'+c.id+'">Enrol now</button>')+"</div></div></article>";
+}
+function bindCards(root){
+ $$("[data-wish]",root).forEach(b=>b.onclick=()=>{const id=+b.dataset.wish;
+   if(state.wishlist.has(id)){state.wishlist.delete(id);toast("Removed from wishlist")}else{state.wishlist.add(id);toast("♥ Saved to your wishlist")}
+   renderNav();RENDER[state.view]()});
+ $$("[data-detail]",root).forEach(b=>b.onclick=()=>openDetail(+b.dataset.detail));
+ $$("[data-enrol]",root).forEach(b=>b.onclick=()=>openCheckout(+b.dataset.enrol));
+ $$("[data-learn]",root).forEach(b=>b.onclick=()=>{state.currentCourse=+b.dataset.learn;const c=courseById(state.currentCourse);const next=allLessons(c).find(l=>!state.completed.has(l.id))||allLessons(c)[0];state.currentLesson=next.id;go("learn")});
+}
+// allow $$ with root
+const _qsa=$$;$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+
+function openModal(html){$("#modal-box").innerHTML=html;$("#modal").classList.add("open")}
+function closeModal(){$("#modal").classList.remove("open")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+
+function openDetail(id){
+ const c=courseById(id),en=state.enrolled.has(id);
+ openModal('<div class="row between"><span class="badge">'+esc(c.cat)+" · "+esc(c.level)+'</span><button class="btn small soft" onclick="closeModal()">✕ Close</button></div>'+
+ "<h2 style=\"margin:.6rem 0 .3rem\">"+esc(c.title)+"</h2><p class=\"sub\">"+esc(c.desc)+"</p>"+
+ '<p class="meta">🧑‍🏫 Instructor: <strong>'+esc(c.instructor)+"</strong> · ⏱ "+c.hours+" hours · 👥 "+c.students+" learners · ⭐ "+c.rating+" ("+c.reviews+" reviews)</p>"+
+ "<h3>What you will learn</h3><ul>"+c.outcomes.map(o=>"<li>"+esc(o)+"</li>").join("")+"</ul>"+
+ "<h3>Curriculum ("+allLessons(c).length+" lessons)</h3>"+
+ c.curriculum.map(m=>'<div class="module">'+esc(m.module)+"</div>"+m.lessons.map(l=>
+   '<div class="lesson'+(state.completed.has(l.id)?" done":"")+'"><span class="check">'+(state.completed.has(l.id)?"✓":"▶")+'</span><span class="grow lt">'+esc(l.title)+'</span><span class="meta">'+esc(l.dur)+"</span></div>").join("")).join("")+
+ '<div class="row between" style="margin-top:1.2rem"><span class="price">'+money(c.price)+" <s>"+money(c.old)+"</s></span>"+
+ (en?'<button class="btn" id="m-learn">Continue learning ▶</button>':'<button class="btn" id="m-enrol">Enrol in this course</button>')+"</div>");
+ const e=$("#m-enrol"),l=$("#m-learn");
+ if(e)e.onclick=()=>openCheckout(id);
+ if(l)l.onclick=()=>{closeModal();state.currentCourse=id;go("learn")};
+}
+
+function openCheckout(id){
+ const c=courseById(id);
+ const draw=()=>{
+  const disc=state.coupon?Math.round(c.price*state.coupon.pct)/100:0,total=c.price-disc;
+  openModal('<div class="row between"><h3 style="margin:0">Enrolment checkout</h3><button class="btn small soft" onclick="closeModal()">✕</button></div>'+
+  '<p class="sub" style="margin-top:.6rem">Demo checkout — no real payment is taken.</p>'+
+  '<div class="item"><div class="grow"><h4>'+esc(c.title)+'</h4><p class="meta">'+esc(c.instructor)+" · "+c.hours+' hours · lifetime access</p></div><strong>'+money(c.price)+"</strong></div>"+
+  '<label class="field" style="margin-top:1rem">Coupon code (try LEARN20)<span class="row" style="margin-top:.35rem"><input id="ck-coupon" placeholder="Enter code" style="flex:1;border:1.5px solid var(--line);border-radius:11px;padding:.6rem .75rem" value="'+(state.coupon?state.coupon.code:"")+'"><button class="btn small soft" id="ck-apply">Apply</button></span></label>'+
+  '<p id="ck-msg" class="meta"></p>'+
+  '<table><tr><td>Course price</td><td style="text-align:right">'+money(c.price)+"</td></tr>"+
+  (disc?'<tr><td>Coupon '+state.coupon.code+" (−"+state.coupon.pct+'%)</td><td style="text-align:right;color:var(--green)">−'+money(disc)+"</td></tr>":"")+
+  '<tr><th>Total due today</th><th style="text-align:right">'+money(total)+"</th></tr></table>"+
+  '<button class="btn" id="ck-pay" style="width:100%;justify-content:center;margin-top:1rem">Confirm enrolment · '+money(total)+"</button>");
+  $("#ck-apply").onclick=()=>{
+    const code=$("#ck-coupon").value.trim().toUpperCase();
+    const cp=state.coupons.find(x=>x.code===code&&x.active);
+    if(cp){state.coupon=cp;draw();$("#ck-msg").textContent="✓ "+code+" applied — "+cp.pct+"% off.";$("#ck-msg").style.color="var(--green)"}
+    else{$("#ck-msg").textContent="✕ That coupon is not valid or has expired.";$("#ck-msg").style.color="var(--red)"}};
+  $("#ck-pay").onclick=()=>{
+    state.enrolled.add(id);c.students++;
+    const inv={id:"INV-"+(1003+state.invoices.length-2),course:c.title,amount:total,status:"Paid",date:"2026-12-24"};
+    state.invoices.unshift(inv);
+    if(state.coupon)state.coupon.uses++;
+    notify("Enrolled in “"+c.title+"”. Invoice "+inv.id+" ("+money(total)+") is paid.");
+    closeModal();toast("🎉 Enrolled in "+c.title+" — invoice "+inv.id+" created");
+    state.currentCourse=id;state.currentLesson=allLessons(c)[0].id;go("learn")};
+ };
+ draw();
+}
+
+const QUIZ=[
+{q:"In Django, what does `makemigrations` do?",opts:["Creates migration files from model changes","Deletes the database","Starts the dev server","Compiles templates"],a:0,why:"makemigrations writes migration files describing model changes; migrate applies them."},
+{q:"Which field type stores a short text value like a course title?",opts:["IntegerField","CharField","BooleanField","FileField"],a:1,why:"CharField stores short strings and requires max_length."},
+{q:"What does a ForeignKey create between two models?",opts:["A many-to-many link","No relationship","A many-to-one relationship","A database index only"],a:2,why:"Many lessons can belong to one course — a many-to-one relationship."},
+{q:"Which decorator restricts a view to signed-in users?",opts:["@cache_page","@login_required","@csrf_exempt","@staticmethod"],a:1,why:"@login_required redirects anonymous users to the login page."}];
+
+const RENDER={};
+RENDER.catalogue=function(){
+ $("#main").innerHTML=head("Course catalogue","Search, filter and sort "+COURSES.length+" demo courses. Open a curriculum, save to wishlist, or enrol — enrolment creates a real invoice in Payments.")+
+ '<div class="toolbar"><input type="search" id="f-q" placeholder="🔎 Search courses, instructors…" aria-label="Search courses">'+
+ '<select id="f-cat" aria-label="Category"><option value="">All categories</option>'+[...new Set(COURSES.map(c=>c.cat))].map(x=>"<option>"+x+"</option>").join("")+"</select>"+
+ '<select id="f-level" aria-label="Level"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>'+
+ '<select id="f-sort" aria-label="Sort"><option value="popular">Sort: Most popular</option><option value="rating">Sort: Highest rated</option><option value="low">Sort: Price low → high</option><option value="high">Sort: Price high → low</option><option value="title">Sort: Title A–Z</option></select></div>'+
+ '<p class="meta" id="f-count"></p><div class="grid" id="f-grid"></div><div class="empty" id="f-empty" hidden>No courses match — try clearing a filter.</div>';
+ const draw=()=>{
+  const q=$("#f-q").value.toLowerCase(),cat=$("#f-cat").value,lv=$("#f-level").value,so=$("#f-sort").value;
+  let list=COURSES.filter(c=>(!q||(c.title+" "+c.instructor+" "+c.cat).toLowerCase().includes(q))&&(!cat||c.cat===cat)&&(!lv||c.level===lv));
+  list.sort((a,b)=>so==="rating"?b.rating-a.rating:so==="low"?a.price-b.price:so==="high"?b.price-a.price:so==="title"?a.title.localeCompare(b.title):b.students-a.students);
+  $("#f-grid").innerHTML=list.map(courseCard).join("");$("#f-empty").hidden=list.length>0;
+  $("#f-count").textContent="Showing "+list.length+" of "+COURSES.length+" courses";
+  bindCards($("#f-grid"))};
+ ["f-q","f-cat","f-level","f-sort"].forEach(id=>$("#"+id).addEventListener("input",draw));draw();
+};
+
+RENDER.learn=function(){
+ const enrolled=COURSES.filter(c=>state.enrolled.has(c.id));
+ if(!enrolled.length){$("#main").innerHTML=head("My learning","You are not enrolled yet.")+'<div class="empty">No enrolled courses.<br><br><button class="btn" onclick="go(\'catalogue\')">Browse the catalogue</button></div>';return}
+ if(!state.enrolled.has(state.currentCourse))state.currentCourse=enrolled[0].id;
+ const c=courseById(state.currentCourse),p=progressOf(c);
+ const lesson=allLessons(c).find(l=>l.id===state.currentLesson)||allLessons(c)[0];state.currentLesson=lesson.id;
+ const mins=parseInt(lesson.dur)||10,totalSec=mins*60;
+ $("#main").innerHTML=head("My learning & lesson player","Pick a course and lesson, press play, and mark lessons complete — progress, certificates and notifications update everywhere.")+
+ '<div class="toolbar"><select id="l-course" aria-label="Enrolled course">'+enrolled.map(x=>'<option value="'+x.id+'"'+(x.id===c.id?" selected":"")+">"+esc(x.title)+"</option>").join("")+"</select></div>"+
+ '<div class="grid2"><div class="card"><span class="badge cyan">Now playing</span><h3 style="margin:.5rem 0">'+esc(lesson.title)+'</h3>'+
+ '<div class="player"><div><button class="playbtn" id="l-play" aria-label="Play or pause lesson">'+(state.playing?"⏸":"▶")+'</button><p style="margin:.7rem 0 0;font-weight:700">'+esc(c.title)+'</p><p style="color:#bfdbfe;margin:.2rem 0 0">Demo player — simulated playback</p></div><span class="ptime" id="l-time">0:00 / '+mins+':00</span></div>'+
+ '<div class="progress" style="margin:1rem 0 .4rem"><i id="l-bar" style="width:'+Math.round(state.playSec/totalSec*100)+'%"></i></div>'+
+ '<p class="meta">Lesson length '+esc(lesson.dur)+" · Instructor "+esc(c.instructor)+"</p>"+
+ '<div class="row"><button class="btn" id="l-complete">'+(state.completed.has(lesson.id)?"✓ Completed — undo":"Mark lesson complete ✓")+'</button>'+
+ '<button class="btn soft" id="l-next">Next lesson →</button></div></div>'+
+ '<div class="card"><h3>Course progress — '+p.done+" of "+p.total+" lessons ("+p.pct+'%)</h3><div class="progress"><i style="width:'+p.pct+'%"></i></div>'+
+ (p.pct===100?'<p style="margin-top:.8rem"><span class="badge green">Course complete!</span> <button class="btn small" onclick="go(\'certificates\')">Get your certificate 🏆</button></p>':"")+
+ '<div style="margin-top:1rem">'+c.curriculum.map(m=>'<div class="module">'+esc(m.module)+"</div>"+m.lessons.map(l=>
+   '<button class="lesson'+(l.id===lesson.id?" active":"")+(state.completed.has(l.id)?" done":"")+'" data-lesson="'+l.id+'"><span class="check">'+(state.completed.has(l.id)?"✓":"▶")+'</span><span class="grow lt">'+esc(l.title)+'</span><span class="meta">'+esc(l.dur)+"</span></button>").join("")).join("")+"</div></div></div>";
+ const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+ const tick=()=>{const t=$("#l-time"),b=$("#l-bar");if(t)t.textContent=fmt(state.playSec)+" / "+mins+":00";if(b)b.style.width=Math.min(100,Math.round(state.playSec/totalSec*100))+"%"};
+ tick();
+ $("#l-course").onchange=e=>{stopPlay();state.currentCourse=+e.target.value;state.playSec=0;const cc=courseById(state.currentCourse);state.currentLesson=(allLessons(cc).find(l=>!state.completed.has(l.id))||allLessons(cc)[0]).id;RENDER.learn()};
+ $$("[data-lesson]").forEach(b=>b.onclick=()=>{stopPlay();state.currentLesson=b.dataset.lesson;state.playSec=0;RENDER.learn()});
+ $("#l-play").onclick=()=>{
+   if(state.playing){stopPlay();RENDER.learn();return}
+   state.playing=true;$("#l-play").textContent="⏸";
+   state.playTimer=setInterval(()=>{state.playSec+=15; // simulated 15x speed for the demo
+     if(state.playSec>=totalSec){state.playSec=totalSec;stopPlay();toast("Lesson finished — mark it complete ✓");RENDER.learn();return}tick()},500)};
+ $("#l-complete").onclick=()=>{
+   if(state.completed.has(lesson.id))state.completed.delete(lesson.id);
+   else{state.completed.add(lesson.id);const np=progressOf(c);
+     if(np.pct===100){notify("🏆 You completed “"+c.title+"” — your certificate is ready.");toast("🏆 Course complete! Certificate unlocked")}
+     else toast("✓ Lesson complete — "+np.done+" of "+np.total+" done")}
+   RENDER.learn()};
+ $("#l-next").onclick=()=>{const ls=allLessons(c),i=ls.findIndex(l=>l.id===lesson.id);
+   if(i<ls.length-1){stopPlay();state.currentLesson=ls[i+1].id;state.playSec=0;RENDER.learn()}else toast("That was the last lesson 🎉")};
+};
+function stopPlay(){state.playing=false;if(state.playTimer)clearInterval(state.playTimer);state.playTimer=null}
+
+RENDER.quiz=function(){
+ $("#main").innerHTML=head("Quizzes — auto-graded","Python & Django checkpoint quiz. Submit for an instant score with explanations; your best score lands in the grades book.")+
+ (state.quizScore!==null?'<div class="notice ok">Last attempt: '+state.quizScore+" / "+QUIZ.length+" ("+Math.round(state.quizScore/QUIZ.length*100)+"%). Try again to improve it.</div>":"")+
+ '<form class="card" id="quiz-form">'+QUIZ.map((q,qi)=>'<div class="quiz-q"><h4>'+(qi+1)+". "+esc(q.q)+"</h4>"+
+  q.opts.map((o,oi)=>'<label class="opt" data-q="'+qi+'" data-o="'+oi+'"><input type="radio" name="q'+qi+'" value="'+oi+'"> '+esc(o)+"</label>").join("")+
+  '<p class="meta" id="why-'+qi+'" hidden></p></div>').join("")+
+ '<button class="btn" type="submit">Submit answers</button> <span id="quiz-result" style="font-weight:900;margin-left:.6rem"></span></form>';
+ $("#quiz-form").onsubmit=e=>{e.preventDefault();let score=0,answered=0;
+  QUIZ.forEach((q,qi)=>{const sel=document.querySelector('input[name="q'+qi+'"]:checked');
+    $$('.opt[data-q="'+qi+'"]').forEach(el=>{el.classList.remove("right","wrong");
+      if(+el.dataset.o===q.a)el.classList.add("right");
+      else if(sel&&+el.dataset.o===+sel.value)el.classList.add("wrong")});
+    if(sel){answered++;if(+sel.value===q.a)score++}
+    const w=$("#why-"+qi);w.hidden=false;w.textContent="💡 "+q.why});
+  if(answered<QUIZ.length){$("#quiz-result").textContent="Please answer all "+QUIZ.length+" questions ("+answered+" answered).";return}
+  state.quizScore=score;state.students[0].quiz=Math.round(score/QUIZ.length*100);
+  $("#quiz-result").textContent="Score: "+score+" / "+QUIZ.length+" ("+Math.round(score/QUIZ.length*100)+"%)"+(score===QUIZ.length?" — perfect! 🎉":"");
+  notify("Quiz graded instantly: "+score+"/"+QUIZ.length+" on the Django checkpoint.");toast("Quiz auto-graded: "+score+"/"+QUIZ.length)};
+};
+
+RENDER.assignments=function(){
+ $("#main").innerHTML=head("Assignments","Submit work as a student, then switch to the grading queue below to mark submissions as an instructor — grades flow into the grades book.")+
+ '<div class="grid2"><div class="card"><h3>📤 Submit an assignment</h3><form id="as-form">'+
+ '<label class="field">Assignment<select id="as-id">'+state.assignments.map(a=>'<option value="'+a.id+'">'+esc(a.title)+" — "+esc(a.course)+" (due "+a.due+", "+a.points+' pts)</option>').join("")+"</select></label>"+
+ '<label class="field">Your name<input id="as-name" value="'+esc(state.profile.name)+'"></label>'+
+ '<label class="field">Your answer / link to work<textarea id="as-text" rows="4" placeholder="Paste your answer or a link to your project…"></textarea></label>'+
+ '<p class="meta" id="as-err" style="color:var(--red)"></p><button class="btn" type="submit">Submit assignment</button></form>'+
+ '<h3 style="margin-top:1.4rem">Deadlines</h3>'+state.assignments.map(a=>'<div class="item"><div class="grow"><h4>'+esc(a.title)+'</h4><p class="meta">'+esc(a.course)+" · due "+a.due+" · "+a.points+' points</p></div><span class="badge amber">Open</span></div>').join("")+"</div>"+
+ '<div class="card"><h3>🧑‍🏫 Grading queue (instructor)</h3><div class="list" id="as-list"></div></div></div>';
+ const drawList=()=>{$("#as-list").innerHTML=state.submissions.map(s=>
+   '<div class="item"><div class="avatar">'+esc(s.student.split(" ").map(w=>w[0]).join("").slice(0,2))+'</div><div class="grow"><h4>'+esc(s.assignment)+'</h4>'+
+   '<p class="meta"><strong>'+esc(s.student)+"</strong> — "+esc(s.text)+"</p>"+
+   (s.grade!==null?'<p><span class="badge green">Graded '+s.grade+'/100</span> <span class="meta">'+esc(s.feedback)+"</span></p>"
+    :'<div class="row"><input type="number" min="0" max="100" placeholder="Mark /100" id="g-'+s.id+'" style="width:110px;border:1.5px solid var(--line);border-radius:10px;padding:.45rem .6rem">'+
+     '<input placeholder="Feedback" id="fb-'+s.id+'" style="flex:1;min-width:130px;border:1.5px solid var(--line);border-radius:10px;padding:.45rem .6rem">'+
+     '<button class="btn small" data-grade="'+s.id+'">Save grade</button></div>')+"</div></div>").join("");
+  $$("[data-grade]").forEach(b=>b.onclick=()=>{const s=state.submissions.find(x=>x.id===+b.dataset.grade);
+    const v=+$("#g-"+s.id).value;if(!$("#g-"+s.id).value||v<0||v>100){toast("Enter a mark between 0 and 100");return}
+    s.grade=v;s.feedback=$("#fb-"+s.id).value||"Marked.";
+    const st=state.students.find(x=>s.student.startsWith(x.name.split(" ")[0]));if(st)st.assign=v;
+    notify("Assignment “"+s.assignment+"” graded "+v+"/100 for "+s.student+".");
+    toast("✓ Grade saved for "+s.student);drawList()})};
+ drawList();
+ $("#as-form").onsubmit=e=>{e.preventDefault();const text=$("#as-text").value.trim(),name=$("#as-name").value.trim();
+  if(!name||text.length<5){$("#as-err").textContent="Please add your name and an answer (at least a few words).";return}
+  const a=state.assignments.find(x=>x.id===+$("#as-id").value);
+  state.submissions.unshift({id:Date.now(),assignment:a.title,student:name,text,grade:null,feedback:""});
+  $("#as-text").value="";$("#as-err").textContent="";toast("📤 Submitted — it is now in the grading queue");drawList()};
+};
+
+RENDER.certificates=function(){
+ const ready=COURSES.filter(c=>state.enrolled.has(c.id)&&progressOf(c).pct===100&&!state.certs.some(x=>x.course===c.title));
+ const inProgress=COURSES.filter(c=>state.enrolled.has(c.id)&&progressOf(c).pct<100);
+ $("#main").innerHTML=head("Certificates","Finish every lesson in a course to unlock its certificate, then download it. One demo certificate is already issued below.")+
+ (ready.length?'<div class="card"><h3>🎉 Ready to claim</h3>'+ready.map(c=>'<div class="row between"><span><strong>'+esc(c.title)+'</strong> — 100% complete</span><button class="btn small" data-claim="'+c.id+'">Claim certificate</button></div>').join("")+"</div>":"")+
+ (inProgress.length?'<div class="card"><h3>In progress</h3>'+inProgress.map(c=>{const p=progressOf(c);return '<div style="margin-bottom:.9rem"><div class="row between"><span>'+esc(c.title)+'</span><strong>'+p.pct+'%</strong></div><div class="progress"><i style="width:'+p.pct+'%"></i></div><p class="meta">'+(p.total-p.done)+" lessons left to unlock this certificate.</p></div>"}).join("")+"</div>":"")+
+ '<div class="grid2">'+state.certs.map((ct,i)=>'<div class="cert"><div class="eyebrow" style="color:#b45309">LearnPro LMS · Certificate of completion</div>'+
+   "<h3>This certifies that</h3><div class=\"cname\">"+esc(ct.name)+"</div><p>has successfully completed</p><h3>"+esc(ct.course)+"</h3>"+
+   '<p class="meta">Issued '+ct.date+" · Verification code "+ct.code+" · Concept-build demo certificate</p>"+
+   '<button class="btn small" data-dl-cert="'+i+'">⬇ Download certificate</button></div>').join("")+"</div>";
+ $$("[data-claim]").forEach(b=>b.onclick=()=>{const c=courseById(+b.dataset.claim);
+   state.certs.unshift({course:c.title,name:state.profile.name,date:"2026-12-24",code:"LP-CERT-"+Math.random().toString(16).slice(2,6).toUpperCase()});
+   notify("🏆 Certificate issued for “"+c.title+"”.");toast("🏆 Certificate claimed");RENDER.certificates()});
+ $$("[data-dl-cert]").forEach(b=>b.onclick=()=>{const ct=state.certs[+b.dataset.dlCert];
+   download("learnpro-certificate.txt","LEARNPRO LMS — CERTIFICATE OF COMPLETION (concept-build demo)\n\nThis certifies that "+ct.name+"\nhas successfully completed: "+ct.course+"\nIssued: "+ct.date+"\nVerification code: "+ct.code+"\n\nFictional demo certificate generated by the LearnPro concept build.");
+   toast("⬇ Certificate downloaded")});
+};
+function download(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type:"text/plain"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+RENDER.forum=function(){
+ $("#main").innerHTML=head("Discussion forum","Ask questions, reply to classmates and like helpful answers. Instructor replies are badged.")+
+ '<div class="card"><h3>Start a discussion</h3><form id="fo-form"><div class="formgrid">'+
+ '<label class="field">Your name<input id="fo-name" value="'+esc(state.profile.name)+'"></label>'+
+ '<label class="field">Topic title<input id="fo-title" placeholder="e.g. How do I deploy my Django app?"></label></div>'+
+ '<label class="field">Message<textarea id="fo-body" rows="3" placeholder="Describe your question…"></textarea></label>'+
+ '<button class="btn" type="submit">Post to forum</button></form></div><div class="list" id="fo-list"></div>';
+ const draw=()=>{$("#fo-list").innerHTML=state.forum.map(t=>
+  '<div class="card" style="margin:0"><div class="row"><div class="avatar">'+esc(t.author.split(" ").map(w=>w[0]).join("").slice(0,2))+'</div>'+
+  '<div class="grow"><h3 style="margin:0">'+esc(t.title)+'</h3><p class="meta">by '+esc(t.author)+"</p></div>"+
+  '<button class="btn small soft" data-like="'+t.id+'">♥ '+t.likes+"</button></div>"+
+  "<p>"+esc(t.body)+"</p>"+
+  t.replies.map(r=>'<div class="item" style="background:#f4f9ff"><div class="grow"><strong>'+esc(r.author)+'</strong><p style="margin:.25rem 0 0">'+esc(r.body)+"</p></div></div>").join("")+
+  '<form class="row" data-reply="'+t.id+'" style="margin-top:.8rem"><input placeholder="Write a reply…" style="flex:1;min-width:180px;border:1.5px solid var(--line);border-radius:999px;padding:.55rem .9rem"><button class="btn small">Reply</button></form></div>').join("");
+  $$("[data-like]").forEach(b=>b.onclick=()=>{state.forum.find(t=>t.id===+b.dataset.like).likes++;draw()});
+  $$("[data-reply]").forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=f.querySelector("input").value.trim();if(!v)return;
+    state.forum.find(t=>t.id===+f.dataset.reply).replies.push({author:state.profile.name,body:v});toast("💬 Reply posted");draw()})};
+ draw();
+ $("#fo-form").onsubmit=e=>{e.preventDefault();const title=$("#fo-title").value.trim(),body=$("#fo-body").value.trim(),name=$("#fo-name").value.trim()||state.profile.name;
+  if(!title||!body){toast("Add a title and message first");return}
+  state.forum.unshift({id:Date.now(),author:name,title,body,likes:0,replies:[]});
+  $("#fo-title").value="";$("#fo-body").value="";toast("💬 Discussion posted");draw()};
+};
+
+RENDER.live=function(){
+ $("#main").innerHTML=head("Live class schedule","Upcoming instructor-led sessions. RSVP to reserve a seat — reminders land in your notifications.")+
+ '<div class="grid2">'+state.live.map(s=>'<div class="card" style="margin:0"><div class="row between"><span class="badge rose">● LIVE CLASS</span><span class="badge">'+s.seats+' seats left</span></div>'+
+  "<h3 style=\"margin:.6rem 0 .3rem\">"+esc(s.title)+'</h3><p class="meta">'+esc(s.course)+"<br>🗓 "+esc(s.when)+"<br>🧑‍🏫 Host: "+esc(s.host)+"</p>"+
+  '<button class="btn small'+(s.rsvp?" soft":"")+'" data-rsvp="'+s.id+'">'+(s.rsvp?"✓ Seat reserved — cancel RSVP":"RSVP / reserve seat")+"</button> "+
+  '<button class="btn small ghost" data-join="'+s.id+'">Join class</button></div>').join("")+"</div>"+
+ '<div class="card" style="margin-top:1rem"><h3>🧑‍🏫 Schedule a live class (instructor)</h3><form id="lv-form"><div class="formgrid">'+
+ '<label class="field">Session title<input id="lv-title" placeholder="e.g. Exam revision session"></label>'+
+ '<label class="field">Course<select id="lv-course">'+COURSES.map(c=>"<option>"+esc(c.title)+"</option>").join("")+"</select></label>"+
+ '<label class="field">When<input id="lv-when" placeholder="e.g. Monday · 7:00 PM PKT"></label></div>'+
+ '<button class="btn" type="submit">Publish to schedule</button></form></div>';
+ $$("[data-rsvp]").forEach(b=>b.onclick=()=>{const s=state.live.find(x=>x.id===+b.dataset.rsvp);
+   s.rsvp=!s.rsvp;s.seats+=s.rsvp?-1:1;
+   if(s.rsvp)notify("Seat reserved for live class “"+s.title+"” ("+s.when+").");
+   toast(s.rsvp?"✓ Seat reserved for "+s.title:"RSVP cancelled");RENDER.live()});
+ $$("[data-join]").forEach(b=>b.onclick=()=>{const s=state.live.find(x=>x.id===+b.dataset.join);
+   openModal("<h3>🔴 "+esc(s.title)+"</h3><p class=\"sub\">Demo classroom — in the real Django build this opens the video room (e.g. Zoom / WebRTC) with attendance auto-marked on join.</p>"+
+   '<div class="player"><div><div style="font-size:2.6rem">🎥</div><p style="font-weight:800">'+esc(s.host)+" is presenting</p><p style=\"color:#bfdbfe\">"+esc(s.when)+"</p></div></div>"+
+   '<p style="margin-top:1rem"><button class="btn" onclick="closeModal()">Leave class</button></p>')});
+ $("#lv-form").onsubmit=e=>{e.preventDefault();const t=$("#lv-title").value.trim(),w=$("#lv-when").value.trim();
+  if(!t||!w){toast("Add a title and time");return}
+  state.live.unshift({id:Date.now(),title:t,course:$("#lv-course").value,when:w,host:state.profile.name+" (Instructor)",seats:50,rsvp:false});
+  notify("New live class scheduled: “"+t+"” — "+w+".");toast("🔴 Live class published");RENDER.live()};
+};
+
+RENDER.wishlist=function(){
+ const list=COURSES.filter(c=>state.wishlist.has(c.id));
+ $("#main").innerHTML=head("Wishlist","Courses you saved for later. Enrol straight from here, or remove them with the heart.")+
+ (list.length?'<div class="grid" id="w-grid">'+list.map(courseCard).join("")+"</div>"
+  :'<div class="empty">Your wishlist is empty.<br><br><button class="btn" onclick="go(\'catalogue\')">Find a course to save</button></div>');
+ if(list.length)bindCards($("#w-grid"));
+};
+
+RENDER.reviews=function(){
+ const avg=id=>{const r=state.reviews.filter(x=>x.course===id);return r.length?(r.reduce((a,x)=>a+x.stars,0)/r.length).toFixed(1):"—"};
+ $("#main").innerHTML=head("Course reviews","Rate a course you are taking. New reviews update the course average immediately.")+
+ '<div class="grid2"><div class="card"><h3>⭐ Write a review</h3><form id="rv-form">'+
+ '<label class="field">Course<select id="rv-course">'+COURSES.map(c=>'<option value="'+c.id+'">'+esc(c.title)+"</option>").join("")+"</select></label>"+
+ '<div class="field">Your rating<div class="stars" id="rv-stars">'+[1,2,3,4,5].map(n=>'<button type="button" data-star="'+n+'" class="'+(n<=state.reviewStars?"on":"")+'" aria-label="'+n+' stars">★</button>').join("")+"</div></div>"+
+ '<label class="field">Review<textarea id="rv-text" rows="3" placeholder="What did you learn? What stood out?"></textarea></label>'+
+ '<button class="btn" type="submit">Publish review</button></form></div>'+
+ '<div class="card"><h3>Recent reviews</h3><div class="list">'+state.reviews.map(r=>{const c=courseById(r.course);
+   return '<div class="item"><div class="avatar">'+esc(r.name[0])+'</div><div class="grow"><strong>'+esc(r.name)+'</strong> <span style="color:#f59e0b">'+stars(r.stars)+'</span>'+
+   '<p class="meta">'+esc(c.title)+" · course average now "+avg(c.id)+"★</p><p style=\"margin:.3rem 0 0\">"+esc(r.text)+"</p></div></div>"}).join("")+"</div></div></div>";
+ $$("#rv-stars button").forEach(b=>b.onclick=()=>{state.reviewStars=+b.dataset.star;
+   $$("#rv-stars button").forEach(x=>x.classList.toggle("on",+x.dataset.star<=state.reviewStars))});
+ $("#rv-form").onsubmit=e=>{e.preventDefault();const text=$("#rv-text").value.trim();if(text.length<4){toast("Write a few words first");return}
+  const id=+$("#rv-course").value,c=courseById(id);
+  state.reviews.unshift({course:id,name:state.profile.name,stars:state.reviewStars,text});
+  c.reviews++;c.rating=Math.round(((c.rating*(c.reviews-1))+state.reviewStars)/c.reviews*10)/10;
+  toast("⭐ Review published — "+c.title+" now averages "+c.rating+"★");RENDER.reviews()};
+};
+
+RENDER.instructor=function(){
+ const revenue=state.invoices.filter(i=>i.status==="Paid").reduce((a,i)=>a+i.amount,0);
+ const pending=state.submissions.filter(s=>s.grade===null).length;
+ const avgProg=Math.round(state.students.reduce((a,s)=>a+s.progress,0)/state.students.length);
+ $("#main").innerHTML=head("Instructor dashboard","Your teaching at a glance — enrolments, revenue, grading queue and class health. (Admins see the full picture in Reports.)")+
+ '<div class="kpis"><div class="kpi"><strong>'+COURSES.reduce((a,c)=>a+c.students,0).toLocaleString()+'</strong><span>Total learners</span></div>'+
+ '<div class="kpi"><strong>'+COURSES.length+'</strong><span>Published courses</span></div>'+
+ '<div class="kpi"><strong>'+money(revenue)+'</strong><span>Collected (demo invoices)</span></div>'+
+ '<div class="kpi"><strong>'+pending+'</strong><span>Submissions to grade</span></div>'+
+ '<div class="kpi"><strong>'+avgProg+'%</strong><span>Average learner progress</span></div></div>'+
+ '<div class="grid2"><div class="card"><h3>Recent enrolments</h3><div class="list">'+
+  [["Mahnoor Siddiqui","Python & Django","12 min ago"],["Hassan Javed","Flutter Apps","1 hour ago"],["Noor Fatima","AI & ML Essentials","3 hours ago"],["Shahzaib M.","English Communication","Yesterday"]]
+  .map(r=>'<div class="item"><div class="avatar">'+esc(r[0][0])+'</div><div class="grow"><strong>'+esc(r[0])+'</strong><p class="meta">enrolled in '+esc(r[1])+" · "+r[2]+'</p></div><span class="badge green">New</span></div>').join("")+"</div></div>"+
+ '<div class="card"><h3>Top courses by learners</h3>'+[...COURSES].sort((a,b)=>b.students-a.students).slice(0,5).map(c=>
+  '<div style="margin-bottom:.85rem"><div class="row between"><span>'+esc(c.title)+'</span><strong>'+c.students+'</strong></div>'+
+  '<div class="progress"><i style="width:'+Math.round(c.students/4.2)+'%"></i></div></div>').join("")+
+ '<div class="row" style="margin-top:1rem"><button class="btn small" onclick="go(\'builder\')">🛠️ Open course builder</button>'+
+ '<button class="btn small soft" onclick="go(\'grades\')">📊 Grades book</button>'+
+ '<button class="btn small soft" onclick="go(\'attendance\')">✅ Take attendance</button></div></div></div>';
+};
+
+RENDER.builder=function(){
+ $("#main").innerHTML=head("Course builder","Add a lesson to any course curriculum — it appears instantly in the course detail, lesson player and progress totals.")+
+ '<div class="grid2"><div class="card"><h3>➕ Add a lesson</h3><form id="bd-form">'+
+ '<label class="field">Course<select id="bd-course">'+COURSES.map(c=>'<option value="'+c.id+'">'+esc(c.title)+" ("+allLessons(c).length+' lessons)</option>').join("")+"</select></label>"+
+ '<label class="field">Module<select id="bd-module"></select></label>'+
+ '<label class="field">Lesson title<input id="bd-title" placeholder="e.g. Handling form validation errors"></label>'+
+ '<label class="field">Duration<input id="bd-dur" placeholder="e.g. 18 min" value="15 min"></label>'+
+ '<button class="btn" type="submit">Add lesson to curriculum</button></form></div>'+
+ '<div class="card"><h3>Current curriculum</h3><div id="bd-preview"></div></div></div>';
+ const sync=()=>{const c=courseById(+$("#bd-course").value);
+  $("#bd-module").innerHTML=c.curriculum.map((m,i)=>'<option value="'+i+'">'+esc(m.module)+"</option>").join("");
+  $("#bd-preview").innerHTML="<p class=\"meta\"><strong>"+esc(c.title)+"</strong> · "+allLessons(c).length+" lessons</p>"+
+   c.curriculum.map(m=>'<div class="module">'+esc(m.module)+"</div>"+m.lessons.map(l=>'<div class="lesson"><span class="check">▶</span><span class="grow lt">'+esc(l.title)+'</span><span class="meta">'+esc(l.dur)+"</span></div>").join("")).join("")};
+ $("#bd-course").onchange=sync;sync();
+ $("#bd-form").onsubmit=e=>{e.preventDefault();const title=$("#bd-title").value.trim();if(!title){toast("Give the lesson a title");return}
+  const c=courseById(+$("#bd-course").value),mod=c.curriculum[+$("#bd-module").value];
+  mod.lessons.push({id:c.id+"-new-"+Date.now(),title,dur:$("#bd-dur").value.trim()||"15 min"});
+  notify("New lesson “"+title+"” added to "+c.title+".");
+  $("#bd-title").value="";toast("🛠️ Lesson added — check the curriculum & player");sync()};
+};
+
+RENDER.roster=function(){
+ $("#main").innerHTML=head("Student roster","Search and filter enrolled learners, and see progress and status at a glance.")+
+ '<div class="toolbar"><input type="search" id="ro-q" placeholder="🔎 Search students…" aria-label="Search students">'+
+ '<select id="ro-course" aria-label="Filter by course"><option value="">All courses</option>'+[...new Set(state.students.map(s=>s.course))].map(x=>"<option>"+x+"</option>").join("")+"</select>"+
+ '<select id="ro-status" aria-label="Filter by status"><option value="">All statuses</option><option>Active</option><option>At risk</option></select></div>'+
+ '<div class="card tblwrap"><table><thead><tr><th>Student</th><th>Course</th><th>Progress</th><th>Status</th><th>Action</th></tr></thead><tbody id="ro-body"></tbody></table>'+
+ '<p class="meta" id="ro-count"></p></div>';
+ const draw=()=>{const q=$("#ro-q").value.toLowerCase(),co=$("#ro-course").value,st=$("#ro-status").value;
+  const list=state.students.filter(s=>(!q||s.name.toLowerCase().includes(q))&&(!co||s.course===co)&&(!st||s.status===st));
+  $("#ro-body").innerHTML=list.map(s=>"<tr><td><strong>"+esc(s.name)+'</strong><br><span class="meta">student'+s.id+'@example.com</span></td><td>'+esc(s.course)+
+   '</td><td style="min-width:140px"><div class="row"><div class="progress grow"><i style="width:'+s.progress+'%"></i></div><strong>'+s.progress+'%</strong></div></td>'+
+   '<td><span class="badge '+(s.status==="Active"?"green":"amber")+'">'+s.status+'</span></td>'+
+   '<td><button class="btn small soft" data-msg="'+s.id+'">Message</button></td></tr>').join("")||
+   '<tr><td colspan="5" class="empty">No students match.</td></tr>';
+  $("#ro-count").textContent="Showing "+list.length+" of "+state.students.length+" students";
+  $$("[data-msg]").forEach(b=>b.onclick=()=>{const s=state.students.find(x=>x.id===+b.dataset.msg);
+    openModal("<h3>Message "+esc(s.name)+"</h3><p class=\"sub\">"+esc(s.course)+" · "+s.progress+"% progress · "+s.status+"</p>"+
+    '<label class="field">Message<textarea id="msg-text" rows="4" placeholder="Hi '+esc(s.name.split(" ")[0])+', great progress so far…"></textarea></label>'+
+    '<button class="btn" id="msg-send">Send message</button> <button class="btn soft" onclick="closeModal()">Cancel</button>');
+    $("#msg-send").onclick=()=>{if(!$("#msg-text").value.trim()){toast("Write a message first");return}
+      closeModal();notify("Message sent to "+s.name+".");toast("✉️ Message sent to "+s.name)}})};
+ ["ro-q","ro-course","ro-status"].forEach(id=>$("#"+id).addEventListener("input",draw));draw();
+};
+
+RENDER.grades=function(){
+ $("#main").innerHTML=head("Grades book","Edit quiz and assignment marks inline — totals, letter grades and class averages recalculate instantly.")+
+ '<div class="kpis" id="gb-kpis"></div><div class="card tblwrap"><table><thead><tr><th>Student</th><th>Course</th><th>Quiz %</th><th>Assignment %</th><th>Total</th><th>Grade</th></tr></thead><tbody id="gb-body"></tbody></table></div>';
+ const letter=t=>t>=90?"A":t>=80?"B":t>=70?"C":t>=60?"D":"F";
+ const draw=()=>{
+  $("#gb-body").innerHTML=state.students.map(s=>{const t=Math.round((s.quiz+s.assign)/2);
+   return "<tr><td><strong>"+esc(s.name)+"</strong></td><td>"+esc(s.course)+
+   '</td><td><input type="number" min="0" max="100" value="'+s.quiz+'" data-gq="'+s.id+'" style="width:76px;border:1.5px solid var(--line);border-radius:9px;padding:.35rem .5rem"></td>'+
+   '<td><input type="number" min="0" max="100" value="'+s.assign+'" data-ga="'+s.id+'" style="width:76px;border:1.5px solid var(--line);border-radius:9px;padding:.35rem .5rem"></td>'+
+   "<td><strong>"+t+'%</strong></td><td><span class="badge '+(t>=80?"green":t>=60?"amber":"rose")+'">'+letter(t)+"</span></td></tr>"}).join("");
+  const avg=k=>Math.round(state.students.reduce((a,s)=>a+s[k],0)/state.students.length);
+  const top=[...state.students].sort((a,b)=>(b.quiz+b.assign)-(a.quiz+a.assign))[0];
+  $("#gb-kpis").innerHTML='<div class="kpi"><strong>'+avg("quiz")+'%</strong><span>Class quiz average</span></div>'+
+   '<div class="kpi"><strong>'+avg("assign")+'%</strong><span>Class assignment average</span></div>'+
+   '<div class="kpi"><strong>'+esc(top.name)+'</strong><span>Top student ('+Math.round((top.quiz+top.assign)/2)+'%)</span></div>';
+  $$("[data-gq]").forEach(i=>i.onchange=()=>{const s=state.students.find(x=>x.id===+i.dataset.gq);s.quiz=Math.max(0,Math.min(100,+i.value||0));toast("Grade updated for "+s.name);draw()});
+  $$("[data-ga]").forEach(i=>i.onchange=()=>{const s=state.students.find(x=>x.id===+i.dataset.ga);s.assign=Math.max(0,Math.min(100,+i.value||0));toast("Grade updated for "+s.name);draw()})};
+ draw();
+};
+
+RENDER.attendance=function(){
+ $("#main").innerHTML=head("Attendance register","Mark each learner present, late or absent for the selected date — attendance rates update live.")+
+ '<div class="toolbar"><label class="meta" style="align-self:center;font-weight:800">Date</label>'+
+ '<input type="date" id="at-date" value="'+state.attendanceDate+'" style="border:1.5px solid var(--line);border-radius:11px;padding:.55rem .75rem">'+
+ '<button class="btn small soft" id="at-all">Mark all present</button></div>'+
+ '<div class="kpis" id="at-kpis"></div><div class="card tblwrap"><table><thead><tr><th>Student</th><th>Course</th><th>Mark attendance</th></tr></thead><tbody id="at-body"></tbody></table></div>';
+ const draw=()=>{const d=$("#at-date").value||state.attendanceDate;state.attendanceDate=d;
+  state.students.forEach(s=>{if(!s.attendance[d])s.attendance[d]="Present"});
+  $("#at-body").innerHTML=state.students.map(s=>"<tr><td><strong>"+esc(s.name)+"</strong></td><td>"+esc(s.course)+"</td><td>"+
+   ["Present","Late","Absent"].map(v=>'<button class="btn small '+(s.attendance[d]===v?"":"soft")+'" data-at="'+s.id+'" data-v="'+v+'" style="margin-right:.35rem">'+v+"</button>").join("")+"</td></tr>").join("");
+  const c=v=>state.students.filter(s=>s.attendance[d]===v).length;
+  $("#at-kpis").innerHTML='<div class="kpi"><strong>'+c("Present")+'</strong><span>Present</span></div>'+
+   '<div class="kpi"><strong>'+c("Late")+'</strong><span>Late</span></div>'+
+   '<div class="kpi"><strong>'+c("Absent")+'</strong><span>Absent</span></div>'+
+   '<div class="kpi"><strong>'+Math.round((c("Present")+c("Late"))/state.students.length*100)+'%</strong><span>Attendance rate · '+esc(d)+"</span></div>";
+  $$("[data-at]").forEach(b=>b.onclick=()=>{state.students.find(s=>s.id===+b.dataset.at).attendance[d]=b.dataset.v;draw()})};
+ $("#at-date").onchange=draw;
+ $("#at-all").onclick=()=>{state.students.forEach(s=>s.attendance[state.attendanceDate]="Present");toast("✅ All marked present");draw()};
+ draw();
+};
+
+RENDER.announcements=function(){
+ $("#main").innerHTML=head("Announcements","Broadcast updates to every learner. Publishing also creates a notification for students.")+
+ '<div class="card"><h3>📣 Publish announcement</h3><form id="an-form">'+
+ '<label class="field">Title<input id="an-title" placeholder="e.g. New Django course starts next week"></label>'+
+ '<label class="field">Message<textarea id="an-body" rows="3" placeholder="Write the announcement…"></textarea></label>'+
+ '<button class="btn" type="submit">Publish to all learners</button></form></div>'+
+ '<div class="list">'+state.announcements.map(a=>'<div class="item"><div class="avatar">📣</div><div class="grow"><h4>'+esc(a.title)+'</h4><p style="margin:.25rem 0">'+esc(a.body)+'</p><p class="meta">'+esc(a.by)+" · "+a.date+"</p></div></div>").join("")+"</div>";
+ $("#an-form").onsubmit=e=>{e.preventDefault();const t=$("#an-title").value.trim(),b=$("#an-body").value.trim();
+  if(!t||!b){toast("Add a title and message");return}
+  state.announcements.unshift({title:t,body:b,by:state.profile.name+" · "+state.role[0].toUpperCase()+state.role.slice(1),date:"2026-12-24"});
+  notify("📣 Announcement: "+t);toast("📣 Announcement published");RENDER.announcements()};
+};
+
+RENDER.notifications=function(){
+ $("#main").innerHTML=head("Notifications","Enrolments, grades, live classes and announcements all land here. Mark them read to clear the badge.")+
+ '<div class="row" style="margin-bottom:1rem"><button class="btn small" id="nt-all">Mark all as read</button>'+
+ '<span class="meta">'+state.notifications.filter(n=>!n.read).length+" unread of "+state.notifications.length+"</span></div>"+
+ '<div class="list">'+state.notifications.map((n,i)=>'<div class="item" style="'+(n.read?"opacity:.65":"border-color:var(--cyan)")+'"><div class="avatar">'+(n.read?"✓":"🔔")+'</div>'+
+  '<div class="grow"><p style="margin:.15rem 0">'+esc(n.text)+'</p><p class="meta">'+esc(n.time)+(n.read?"":" · unread")+"</p></div>"+
+  (n.read?"":'<button class="btn small soft" data-read="'+i+'">Mark read</button>')+"</div>").join("")+"</div>";
+ $("#nt-all").onclick=()=>{state.notifications.forEach(n=>n.read=true);renderNav();toast("All notifications marked read");RENDER.notifications()};
+ $$("[data-read]").forEach(b=>b.onclick=()=>{state.notifications[+b.dataset.read].read=true;renderNav();RENDER.notifications()});
+};
+
+RENDER.payments=function(){
+ const paid=state.invoices.filter(i=>i.status==="Paid").reduce((a,i)=>a+i.amount,0);
+ const due=state.invoices.filter(i=>i.status==="Pending").reduce((a,i)=>a+i.amount,0);
+ $("#main").innerHTML=head("Payments & invoices","Every enrolment creates an invoice here. Pay a pending invoice or download any invoice as a file. Demo money only.")+
+ '<div class="kpis"><div class="kpi"><strong>'+money(paid)+'</strong><span>Total paid</span></div>'+
+ '<div class="kpi"><strong>'+money(due)+'</strong><span>Outstanding</span></div>'+
+ '<div class="kpi"><strong>'+state.invoices.length+'</strong><span>Invoices issued</span></div></div>'+
+ '<div class="card tblwrap"><table><thead><tr><th>Invoice</th><th>Course</th><th>Date</th><th>Amount</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+
+ state.invoices.map((inv,i)=>"<tr><td><strong>"+inv.id+"</strong></td><td>"+esc(inv.course)+"</td><td>"+inv.date+"</td><td><strong>"+money(inv.amount)+"</strong></td>"+
+  '<td><span class="badge '+(inv.status==="Paid"?"green":"amber")+'">'+inv.status+"</span></td>"+
+  '<td><div class="row">'+(inv.status==="Pending"?'<button class="btn small" data-pay="'+i+'">Pay now</button>':"")+
+  '<button class="btn small soft" data-inv="'+i+'">⬇ Invoice</button></div></td></tr>').join("")+"</tbody></table></div>";
+ $$("[data-pay]").forEach(b=>b.onclick=()=>{const inv=state.invoices[+b.dataset.pay];inv.status="Paid";
+   notify("Payment received for "+inv.id+" ("+money(inv.amount)+").");toast("💳 "+inv.id+" paid — thank you!");RENDER.payments()});
+ $$("[data-inv]").forEach(b=>b.onclick=()=>{const inv=state.invoices[+b.dataset.inv];
+   download(inv.id+".txt","LEARNPRO LMS — INVOICE (concept-build demo)\n\nInvoice: "+inv.id+"\nBilled to: "+state.profile.name+" <"+state.profile.email+">\nCourse: "+inv.course+"\nDate: "+inv.date+"\nAmount: "+money(inv.amount)+"\nStatus: "+inv.status+"\n\nFictional demo invoice — no real payment.");
+   toast("⬇ "+inv.id+" downloaded")});
+};
+
+RENDER.coupons=function(){
+ $("#main").innerHTML=head("Coupons","Validate a code, apply it at checkout, or create new discount codes as an admin. Try LEARN20 in any enrolment checkout.")+
+ '<div class="grid2"><div class="card"><h3>🎟️ Active coupons</h3><div class="list">'+
+ state.coupons.map((c,i)=>'<div class="item"><div class="grow"><h4>'+esc(c.code)+'</h4><p class="meta">'+c.pct+"% off · used "+c.uses+" times</p></div>"+
+  '<span class="badge '+(c.active?"green":"rose")+'">'+(c.active?"Active":"Disabled")+"</span>"+
+  '<button class="btn small soft" data-toggle-coupon="'+i+'">'+(c.active?"Disable":"Enable")+"</button></div>").join("")+"</div></div>"+
+ '<div><div class="card"><h3>Validate a coupon</h3><div class="row"><input id="cp-check" placeholder="Enter code, e.g. LEARN20" style="flex:1;min-width:170px;border:1.5px solid var(--line);border-radius:11px;padding:.6rem .75rem">'+
+ '<button class="btn" id="cp-go">Validate</button></div><p id="cp-msg" class="meta" style="margin-top:.7rem"></p></div>'+
+ '<div class="card"><h3>➕ Create coupon (admin)</h3><form id="cp-form"><div class="formgrid">'+
+ '<label class="field">Code<input id="cp-code" placeholder="e.g. NEWYEAR25"></label>'+
+ '<label class="field">Discount %<input id="cp-pct" type="number" min="1" max="90" value="25"></label></div>'+
+ '<button class="btn" type="submit">Create coupon</button></form></div></div></div>';
+ $$("[data-toggle-coupon]").forEach(b=>b.onclick=()=>{const c=state.coupons[+b.dataset.toggleCoupon];c.active=!c.active;
+   toast(c.code+(c.active?" enabled":" disabled"));RENDER.coupons()});
+ $("#cp-go").onclick=()=>{const code=$("#cp-check").value.trim().toUpperCase();
+   const c=state.coupons.find(x=>x.code===code);
+   $("#cp-msg").innerHTML=c?(c.active?'✓ <strong>'+code+"</strong> is valid — "+c.pct+"% off. It will apply in the enrolment checkout."
+     :"✕ "+code+" exists but is disabled."):"✕ "+(code||"That code")+" is not a valid coupon.";
+   if(c&&c.active)state.coupon=c};
+ $("#cp-form").onsubmit=e=>{e.preventDefault();const code=$("#cp-code").value.trim().toUpperCase(),pct=+$("#cp-pct").value;
+  if(!code||pct<1||pct>90){toast("Enter a code and a discount between 1–90%");return}
+  if(state.coupons.some(c=>c.code===code)){toast(code+" already exists");return}
+  state.coupons.unshift({code,pct,uses:0,active:true});toast("🎟️ Coupon "+code+" created ("+pct+"% off)");RENDER.coupons()};
+};
+
+RENDER.reports=function(){
+ const months=["Jul","Aug","Sep","Oct","Nov","Dec"],enrol=[86,112,98,141,167,203],rev=[3.9,5.1,4.6,6.8,8.2,10.4];
+ const byCat={};COURSES.forEach(c=>byCat[c.cat]=(byCat[c.cat]||0)+c.students);
+ $("#main").innerHTML=head("Reports & charts (admin)","Platform health for admins: enrolment growth, revenue trend and learners by category — drawn live, exportable as CSV.")+
+ '<div class="kpis"><div class="kpi"><strong>'+COURSES.reduce((a,c)=>a+c.students,0).toLocaleString()+'</strong><span>Total learners</span></div>'+
+ '<div class="kpi"><strong>'+money(COURSES.reduce((a,c)=>a+c.students*c.price,0))+'</strong><span>Gross course value (demo)</span></div>'+
+ '<div class="kpi"><strong>'+(COURSES.reduce((a,c)=>a+c.rating,0)/COURSES.length).toFixed(1)+'★</strong><span>Average course rating</span></div>'+
+ '<div class="kpi"><strong>'+Math.round(state.students.reduce((a,s)=>a+s.progress,0)/state.students.length)+'%</strong><span>Avg learner progress</span></div></div>'+
+ '<div class="grid2"><div class="card"><h3>Enrolments by month</h3><canvas class="chart" id="ch-enrol" width="640" height="230"></canvas></div>'+
+ '<div class="card"><h3>Revenue by month ($k)</h3><canvas class="chart" id="ch-rev" width="640" height="230"></canvas></div>'+
+ '<div class="card"><h3>Learners by category</h3>'+Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
+  '<div style="margin-bottom:.8rem"><div class="row between"><span>'+esc(k)+'</span><strong>'+v+'</strong></div><div class="progress"><i style="width:'+Math.round(v/7)+'%"></i></div></div>').join("")+"</div>"+
+ '<div class="card"><h3>Export</h3><p class="sub">Download the monthly report or the full course catalogue as CSV for spreadsheets.</p>'+
+ '<div class="row"><button class="btn" id="rp-csv">⬇ Monthly report CSV</button><button class="btn soft" id="rp-cat">⬇ Catalogue CSV</button></div></div></div>';
+ const bar=(id,data,labels,fmt)=>{const cv=$(id);if(!cv)return;const x=cv.getContext("2d"),W=cv.width,H=cv.height,max=Math.max(...data)*1.15,bw=W/(data.length*1.7);
+  x.clearRect(0,0,W,H);x.strokeStyle="#d7e4f5";x.beginPath();x.moveTo(0,H-34);x.lineTo(W,H-34);x.stroke();
+  data.forEach((v,i)=>{const h=(H-70)*v/max,bx=30+i*(W-50)/data.length;
+   const g=x.createLinearGradient(0,H-34-h,0,H-34);g.addColorStop(0,"#06b6d4");g.addColorStop(1,"#2563eb");
+   x.fillStyle=g;x.beginPath();x.roundRect(bx,H-34-h,bw,h,7);x.fill();
+   x.fillStyle="#10203c";x.font="bold 15px system-ui";x.textAlign="center";x.fillText(fmt(v),bx+bw/2,H-44-h);
+   x.fillStyle="#5b6f8c";x.font="14px system-ui";x.fillText(labels[i],bx+bw/2,H-12)})};
+ bar("#ch-enrol",enrol,months,v=>v);bar("#ch-rev",rev,months,v=>"$"+v+"k");
+ $("#rp-csv").onclick=()=>{download("learnpro-monthly-report.csv","Month,Enrolments,Revenue ($k)\n"+months.map((m,i)=>m+","+enrol[i]+","+rev[i]).join("\n"));toast("⬇ Report downloaded")};
+ $("#rp-cat").onclick=()=>{download("learnpro-catalogue.csv","Course,Category,Level,Price,Rating,Learners\n"+COURSES.map(c=>[JSON.stringify(c.title),c.cat,c.level,c.price,c.rating,c.students].join(",")).join("\n"));toast("⬇ Catalogue downloaded")};
+};
+
+RENDER.settings=function(){
+ const p=state.profile;
+ $("#main").innerHTML=head("Settings & profile","Update your profile and preferences — your name flows into certificates, forum posts, reviews and invoices.")+
+ '<div class="grid2"><div class="card"><div class="row"><div class="avatar" style="width:58px;height:58px;font-size:1.3rem">'+esc(p.name.split(" ").map(w=>w[0]).join("").slice(0,2))+'</div>'+
+ '<div><h3 style="margin:0">'+esc(p.name)+'</h3><p class="meta">'+esc(p.email)+" · "+esc(p.city)+'<br><span class="badge cyan">'+state.role[0].toUpperCase()+state.role.slice(1)+" account</span></p></div></div>"+
+ '<form id="st-form" style="margin-top:1.1rem"><div class="formgrid">'+
+ '<label class="field">Full name<input id="st-name" value="'+esc(p.name)+'"></label>'+
+ '<label class="field">Email<input id="st-email" type="email" value="'+esc(p.email)+'"></label>'+
+ '<label class="field">City<input id="st-city" value="'+esc(p.city)+'"></label>'+
+ '<label class="field">Learning goal<input id="st-goal" value="'+esc(p.goal)+'"></label></div>'+
+ '<button class="btn" type="submit">Save profile</button></form></div>'+
+ '<div class="card"><h3>Preferences</h3>'+
+ [["emailAlerts","Email alerts for grades & live classes"],["weeklyDigest","Weekly progress digest"],["publicProfile","Show my profile publicly to classmates"]]
+ .map(([k,label])=>'<label class="switch"><input type="checkbox" data-pref="'+k+'" '+(p[k]?"checked":"")+"> "+label+"</label>").join("")+
+ '<h3 style="margin-top:1.3rem">Account</h3><p class="meta">Enrolled in '+state.enrolled.size+" course(s) · "+state.wishlist.size+" wishlisted · "+state.certs.length+" certificate(s) · "+state.invoices.length+" invoice(s).</p>"+
+ '<div class="row"><button class="btn small soft" onclick="go(\'payments\')">🧾 My invoices</button>'+
+ '<button class="btn small soft" onclick="go(\'certificates\')">🏆 My certificates</button></div></div></div>';
+ $("#st-form").onsubmit=e=>{e.preventDefault();
+  const name=$("#st-name").value.trim(),email=$("#st-email").value.trim();
+  if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Enter a name and a valid email");return}
+  Object.assign(state.profile,{name,email,city:$("#st-city").value.trim(),goal:$("#st-goal").value.trim()});
+  notify("Profile updated.");toast("✓ Profile saved");RENDER.settings()};
+ $$("[data-pref]").forEach(c=>c.onchange=()=>{state.profile[c.dataset.pref]=c.checked;toast("Preference saved")});
+};
+
+/* ---- boot ---- */
+$("#feat-list").innerHTML=FEATURES.map(f=>"<li>"+esc(f)+"</li>").join("");
+$("#hs-courses").textContent=COURSES.length;
+$("#hs-students").textContent=COURSES.reduce((a,c)=>a+c.students,0).toLocaleString();
+const ROLE_TEXT={student:"LearnPro is a bigger, full-scale learning management system concept: catalogue, enrolment, lesson player, quizzes, assignments, certificates, live classes, forums, payments, coupons, reports and more — all working below with demo data. No real courses, payments or accounts.",
+ instructor:"Instructor view: your dashboard, course builder, roster, grades book and attendance register are in the sidebar — add a lesson and watch it appear in the student player instantly.",
+ admin:"Admin view: reports & charts, coupons, announcements, payments and platform KPIs are in the sidebar — export CSVs and broadcast to every learner."};
+$("#role").onchange=e=>{state.role=e.target.value;$("#hero-text").textContent=ROLE_TEXT[state.role];
+ toast("Viewing as "+state.role+" — all 22 features stay explorable");
+ go(state.role==="instructor"?"instructor":state.role==="admin"?"reports":"catalogue")};
+$("#bell").onclick=()=>go("notifications");
+$$("[data-goto]").forEach(b=>b.onclick=()=>go(b.dataset.goto));
+renderNav();RENDER.catalogue();
+</script></body></html>

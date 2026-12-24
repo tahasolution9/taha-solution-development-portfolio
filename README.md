@@ -36,7 +36,7 @@ switch re-renders the whole experience for two audiences:
 
 Same projects, same builder — presented the way each visitor thinks.
 
-## Concept projects (10–18 working features each)
+## Concept projects (10–24 working features each)
 
 | Project | Stack | What it is | Features |
 |---|---|---|---|
@@ -53,6 +53,10 @@ Same projects, same builder — presented the way each visitor thinks.
 | [EduCore](projects/educore-laravel/) | Laravel | School management system | 18 |
 | [FoodDash](projects/fooddash-django/) | Django | Food delivery platform | 18 |
 | [SalonBook](projects/salonbook-php/) | PHP · MySQL | Salon & spa booking | 18 |
+| [ClientFlow CRM](projects/clientflow-fullstack/) | Full Stack · Node | CRM & sales pipeline system | 24 |
+| [CareAxis](projects/careaxis-laravel/) | Laravel | Hospital management system | 24 |
+| [LearnPro LMS](projects/learnpro-django/) | Django | Learning management system | 22 |
+| [DinePOS](projects/dinepos-php/) | PHP · MySQL | Restaurant POS & inventory | 22 |
 
 Each project has:
 
