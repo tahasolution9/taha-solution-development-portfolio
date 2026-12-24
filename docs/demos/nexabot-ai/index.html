@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexaBot — AI Chatbot Development | Concept Build by Taha Solutions</title>
+<meta name="description" content="NexaBot concept build: AI chatbot for a fictional e-commerce store with live chat, inbox, analytics, knowledge base, lead capture and human handoff.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#071a33;--navy2:#0b2a52;--blue:#1473e6;--cyan:#19c2e6;--bg:#eef4fb;--card:#fff;--ink:#10233f;--mut:#64748f;--line:#dbe7f5;--ok:#0da678;--warn:#e8930c;--bad:#e04a5a;--soft:#e8f3ff;--shadow:0 10px 30px rgba(7,26,51,.10)}
+body.dark{--bg:#061527;--card:#0b2342;--ink:#eaf4ff;--mut:#9db4d0;--line:#1c3a5f;--soft:#12325c;--shadow:0 10px 30px rgba(0,0,0,.35)}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.app{display:flex;min-height:100vh}
+/* Sidebar */
+aside{width:248px;flex:0 0 248px;background:linear-gradient(180deg,var(--navy),var(--navy2) 60%,#0a3a6e);color:#eaf4ff;padding:20px 16px;display:flex;flex-direction:column;gap:14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:11px;align-items:center}.logoMark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px rgba(25,194,230,.4)}
+.logo b{font-size:21px;letter-spacing:.2px}.logo small{display:block;color:#9fd8f2;font-size:11px;margin-top:1px}
+.concept{background:rgba(25,194,230,.16);border:1px solid rgba(25,194,230,.45);color:#bdefff;border-radius:10px;padding:8px 10px;font-size:11.5px;line-height:1.45}
+.concept b{color:#fff}
+nav{display:flex;flex-direction:column;gap:5px;margin-top:4px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:transparent;border:0;color:#cfe4fb;padding:11px 12px;border-radius:11px;font-size:14px;font-weight:600}
+nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+nav button.on{background:linear-gradient(90deg,var(--blue),#0e9fd8);color:#fff;box-shadow:0 6px 16px rgba(20,115,230,.45)}
+nav .bdg{margin-left:auto;background:var(--cyan);color:#04304a;font-size:11px;font-weight:800;border-radius:20px;padding:1px 7px}
+.sideBox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:12px;font-size:12.5px;line-height:1.55;color:#cfe4fb}
+.sideBox b{color:#fff}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ee6a8;margin-right:6px;box-shadow:0 0 0 4px rgba(46,230,168,.18)}
+.dot.away{background:#ffb020;box-shadow:0 0 0 4px rgba(255,176,32,.18)}
+.seg{display:flex;background:rgba(255,255,255,.1);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:#cfe4fb;padding:7px 4px;border-radius:8px;font-size:12.5px;font-weight:700}
+.seg button.on{background:#fff;color:var(--navy)}
+.sideBtn{width:100%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:10px;padding:9px;font-weight:700;font-size:13px}
+.sideBtn:hover{background:rgba(255,255,255,.1)}
+.sideFoot{margin-top:auto;font-size:11.5px;color:#8fb3d9;line-height:1.55}
+/* Main */
+main{flex:1;min-width:0;padding:20px 22px 34px}
+.topbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.topbar h1{font-size:25px;letter-spacing:-.3px}.topbar p{color:var(--mut);font-size:13.5px;margin-top:3px;max-width:640px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 13px;font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(7,26,51,.05)}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:linear-gradient(90deg,var(--blue),#0e9fd8);color:#fff;border-color:transparent}
+.btn.danger{color:var(--bad)}.btn.small{padding:6px 10px;font-size:12.5px}
+.toggle{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:700}
+.switch{width:40px;height:22px;border-radius:20px;background:#c7d7ea;border:0;position:relative;flex:0 0 40px;transition:.2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.switch.on{background:var(--ok)}.switch.on::after{left:21px}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.cardPad{padding:18px}.card h3{font-size:16px;margin-bottom:4px}.sub{color:var(--mut);font-size:13px;line-height:1.5}
+/* Chat layout */
+.chatGrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.chatCard{overflow:hidden;display:flex;flex-direction:column;height:calc(100vh - 128px);min-height:560px}
+.chatHead{background:linear-gradient(90deg,var(--navy),var(--blue));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),#7ee7ff);display:grid;place-items:center;font-size:20px;flex:0 0 42px}
+.chatHead b{font-size:16px}.chatHead small{display:block;color:#bde6ff;font-size:12px;margin-top:1px}
+.chatHead .sp{margin-left:auto;display:flex;gap:7px}
+.iconBtn{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:9px;padding:7px 10px;font-size:12.5px;font-weight:700}
+.handoffBar{display:none;background:#fff4e0;color:#7a4a00;border-bottom:1px solid #ffd98a;padding:9px 16px;font-size:13px;font-weight:600}
+body.dark .handoffBar{background:#3a2c08;color:#ffd98a}
+.handoffBar.show{display:block}
+.msgs{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,var(--soft),var(--card) 55%)}
+.row{display:flex;gap:9px;max-width:88%}.row.me{align-self:flex-end;flex-direction:row-reverse}
+.miniAv{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;font-size:14px;flex:0 0 30px}
+.row.me .miniAv{background:var(--navy2)}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:4px 15px 15px 15px;padding:11px 14px;font-size:14px;line-height:1.55;box-shadow:0 3px 10px rgba(7,26,51,.06);overflow-wrap:anywhere}
+.row.me .bubble{background:linear-gradient(135deg,var(--blue),#0e9fd8);color:#fff;border:0;border-radius:15px 4px 15px 15px}
+.bubble .time{display:block;font-size:10.5px;color:var(--mut);margin-top:6px}.row.me .time{color:#cdeaff}
+.bubble a{color:var(--blue);font-weight:700}.row.me .bubble a{color:#fff}
+.typing{display:flex;gap:5px;align-items:center;padding:13px 15px}
+.typing i{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 14px 2px;background:var(--card)}
+.chip{border:1px solid #b9d9f7;background:var(--soft);color:var(--blue);border-radius:20px;padding:7px 12px;font-size:12.5px;font-weight:700}
+body.dark .chip{color:#8fd4ff}
+.chip:hover{background:var(--blue);color:#fff}
+.composer{display:flex;gap:9px;padding:12px 14px 14px;background:var(--card)}
+.composer input{flex:1;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;font-size:14px;outline:none;min-width:0}
+.composer input:focus{border-color:var(--cyan)}
+.sendBtn{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:0;border-radius:12px;padding:0 20px;font-weight:800}
+/* WhatsApp preview */
+.chatCard.wa .chatHead{background:#075e54}
+.chatCard.wa .msgs{background:#ece5dd}
+body.dark .chatCard.wa .msgs{background:#0b141a}
+.chatCard.wa .bubble{border-radius:8px;background:#fff;color:#111;border:0}
+body.dark .chatCard.wa .bubble{background:#1f2c34;color:#e9edef}
+.chatCard.wa .row.me .bubble{background:#d9fdd3;color:#111;border-radius:8px}
+body.dark .chatCard.wa .row.me .bubble{background:#005c4b;color:#e9edef}
+.chatCard.wa .row.me .time{color:#667781}
+.chatCard.wa .miniAv{display:none}
+/* Product / order / lead cards inside chat */
+.prodGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.prod{border:1px solid var(--line);border-radius:12px;padding:11px;background:var(--bg)}
+.prod .emo{font-size:28px}.prod b{display:block;font-size:13.5px;margin:5px 0 2px}.prod small{color:var(--mut);font-size:12px;line-height:1.4;display:block}
+.prod .price{color:var(--blue);font-weight:800;margin:6px 0}.prod .old{color:var(--mut);text-decoration:line-through;font-weight:500;font-size:12px}
+.prod button{width:100%;background:var(--navy2);color:#fff;border:0;border-radius:8px;padding:7px;font-size:12px;font-weight:700}
+.timeline{margin-top:10px;display:flex;flex-direction:column;gap:0}
+.tl{display:flex;gap:10px;font-size:13px;padding-bottom:12px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:16px;bottom:0;width:2px;background:var(--line)}
+.tl:last-child::before{display:none}
+.tl i{width:14px;height:14px;border-radius:50%;background:#c7d7ea;flex:0 0 14px;margin-top:2px;z-index:1}
+.tl.done i{background:var(--ok)}.tl.now i{background:var(--cyan);box-shadow:0 0 0 4px rgba(25,194,230,.25)}
+.tl small{display:block;color:var(--mut)}
+.leadForm{display:grid;gap:8px;margin-top:10px;min-width:min(320px,72vw)}
+.leadForm input,.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+.leadForm input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cyan)}
+.stars{display:flex;gap:6px;margin-top:9px}
+.stars button{background:transparent;border:0;font-size:27px;color:#c7d7ea;line-height:1;padding:0}
+.stars button.lit{color:#ffb020}
+/* Right column */
+.stack{display:flex;flex-direction:column;gap:14px}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.kv:last-child{border:0}.kv span{color:var(--mut)}.kv b{text-align:right}
+.sugg{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.sugg button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 11px;font-size:13px;font-weight:600}
+.sugg button:hover{border-color:var(--cyan);color:var(--blue)}
+/* Inbox */
+.inboxGrid{display:grid;grid-template-columns:350px minmax(0,1fr);gap:16px;align-items:start}
+.searchBox{display:flex;gap:8px;margin-bottom:11px}
+.searchBox input{flex:1;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;outline:none;min-width:0}
+.searchBox select{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px}
+.conv{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:13px;padding:12px 13px;margin-bottom:9px;display:block}
+.conv:hover,.conv.on{border-color:var(--cyan);background:var(--soft)}
+.conv .top{display:flex;gap:8px;align-items:center}.conv b{font-size:14px}
+.conv p{color:var(--mut);font-size:12.5px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:10.5px;font-weight:800;border-radius:20px;padding:2px 8px;text-transform:uppercase;letter-spacing:.4px}
+.pill.open{background:#ffe9e9;color:#b4233a}.pill.bot{background:var(--soft);color:var(--blue)}.pill.resolved{background:#dff7ec;color:#067a55}.pill.human{background:#fff1d6;color:#96600a}
+.conv .meta{margin-left:auto;color:var(--mut);font-size:11.5px}
+.threadMsgs{display:flex;flex-direction:column;gap:10px;max-height:430px;overflow:auto;padding:4px 2px;margin:12px 0}
+.agentRow{display:flex;gap:8px;flex-wrap:wrap}.agentRow input{flex:1;min-width:180px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;outline:none}
+.cannedRow{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+/* Analytics */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-bottom:16px}
+.kpi{padding:17px}.kpi small{color:var(--mut);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+.kpi b{display:block;font-size:29px;margin:6px 0 2px}.kpi span{font-size:12.5px;color:var(--ok);font-weight:700}.kpi span.down{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:190px;padding:18px 6px 0;border-bottom:2px solid var(--line)}
+.barCol{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:46px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--cyan),var(--blue));position:relative;min-height:6px;transition:height .5s}
+.bar:hover{filter:brightness(1.15)}.barCol small{color:var(--mut);font-weight:700}.barCol b{font-size:12.5px}
+.donutWrap{display:flex;align-items:center;gap:18px;padding:14px 0}
+.legend{font-size:13px;line-height:2}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
+.intentRow{display:grid;grid-template-columns:118px 1fr 42px;gap:10px;align-items:center;font-size:13px;padding:7px 0}
+.meter{height:9px;background:var(--soft);border-radius:10px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:10px}
+/* Tables / forms */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.5px;padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.formGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.field label{display:block;font-size:12.5px;font-weight:800;color:var(--mut);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px}
+.field textarea{resize:vertical;min-height:74px}
+.setGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;align-items:start}
+.toneGrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.tone{border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:left}
+.tone b{display:block;font-size:14px}.tone small{color:var(--mut);line-height:1.45;display:block;margin-top:3px}
+.tone.on{border-color:var(--blue);background:var(--soft);box-shadow:0 0 0 3px rgba(20,115,230,.15)}
+.empty{padding:26px;text-align:center;color:var(--mut);font-size:14px}
+.featGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:9px;margin-top:13px}
+.featGrid div{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px;font-size:13px}
+.featGrid b{color:var(--blue)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,80px);background:var(--navy);color:#fff;padding:13px 19px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:.3s;z-index:99;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:1050px){.chatGrid,.inboxGrid,.grid2{grid-template-columns:1fr}.chatCard{height:72vh}}
+@media(max-width:760px){.app{flex-direction:column}aside{width:100%;flex:none;height:auto;position:static}nav{flex-direction:row;flex-wrap:wrap}nav button{width:auto}main{padding:16px 13px 30px}.row{max-width:96%}}
+</style></head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo"><div class="logoMark">🤖</div><div><b>NexaBot</b><small>AI Chatbot for NexaStore</small></div></div>
+  <div class="concept">✦ <b>Concept build</b> — fictional brand &amp; store, built by <b>Taha Solutions</b> to demo AI chatbot development. No real orders or customers.</div>
+  <nav id="nav">
+    <button data-view="chat" class="on">💬 Live Chat Demo</button>
+    <button data-view="inbox">📥 Inbox <span class="bdg" id="inboxBdg">3</span></button>
+    <button data-view="analytics">📊 Analytics</button>
+    <button data-view="kb">🧠 Knowledge Base</button>
+    <button data-view="leads">🎯 Leads <span class="bdg" id="leadBdg">0</span></button>
+    <button data-view="settings">⚙️ Bot Settings</button>
+    <button data-view="features">✨ All Features</button>
+  </nav>
+  <div class="sideBox"><span class="dot" id="statusDot"></span><b id="statusTxt">Bot online</b><br><span id="hoursTxt">Business hours 9:00 AM – 11:00 PM</span></div>
+  <div>
+    <div style="font-size:11px;font-weight:800;letter-spacing:.6px;color:#8fb3d9;margin-bottom:6px">BOT LANGUAGE</div>
+    <div class="seg" id="langSeg"><button data-lang="en" class="on">English</button><button data-lang="ur">Roman Urdu</button></div>
+  </div>
+  <button class="sideBtn" id="themeBtn">🌙 Dark mode</button>
+  <button class="sideBtn" id="resetBtn">↺ Reset demo data</button>
+  <div class="sideFoot">NexaBot concept build<br>AI Chatbot Development service<br>by Taha Solutions, Lahore</div>
+</aside>
+
+<main>
+  <div class="topbar">
+    <div><h1 id="pageTitle">Live Chat Demo</h1><p id="pageSub">Chat with NexaBot exactly like a store visitor would — ask about prices, delivery, returns, products or track an order.</p></div>
+    <div class="tools">
+      <div class="toggle">🟢 WhatsApp preview <button class="switch" id="waSwitch" aria-label="WhatsApp preview toggle"></button></div>
+      <div class="toggle">🧑 Human handoff <button class="switch" id="handoffSwitch" aria-label="Human handoff toggle"></button></div>
+      <button class="btn" id="exportBtn">⬇ Export transcript</button>
+    </div>
+  </div>
+
+  <!-- ============ LIVE CHAT ============ -->
+  <section class="view on" id="view-chat">
+    <div class="chatGrid">
+      <div class="card chatCard" id="chatCard">
+        <div class="chatHead">
+          <div class="avatar">🤖</div>
+          <div><b>NexaBot</b><small id="chatHeadSub">● Online · replies instantly · NexaStore support</small></div>
+          <div class="sp"><button class="iconBtn" id="leadBtn">🎯 Get a quote</button><button class="iconBtn" id="rateBtn">⭐ End &amp; rate</button></div>
+        </div>
+        <div class="handoffBar" id="handoffBar">🧑 Human agent mode is ON — the bot is paused and “Ayesha (Support)” is replying. Switch handoff off to return to NexaBot.</div>
+        <div class="msgs" id="msgs"></div>
+        <div class="chips" id="chips"></div>
+        <form class="composer" id="composer">
+          <input id="chatInput" placeholder="Type your message… try “track order NX-1042”" autocomplete="off">
+          <button class="sendBtn" type="submit">Send ➤</button>
+        </form>
+      </div>
+
+      <div class="stack">
+        <div class="card cardPad">
+          <h3>👤 Visitor info</h3><p class="sub">What the store team sees about this visitor in real time.</p>
+          <div style="margin-top:8px">
+            <div class="kv"><span>Name</span><b id="vName">Guest visitor</b></div>
+            <div class="kv"><span>Location</span><b>Lahore, Pakistan</b></div>
+            <div class="kv"><span>Device</span><b id="vDevice">Desktop · Chrome</b></div>
+            <div class="kv"><span>Current page</span><b>/products/headphones</b></div>
+            <div class="kv"><span>Time on site</span><b id="vTime">00:00</b></div>
+            <div class="kv"><span>Cart value</span><b>Rs 4,999</b></div>
+            <div class="kv"><span>Visit number</span><b>3rd visit</b></div>
+            <div class="kv"><span>Session messages</span><b id="vMsgs">0</b></div>
+            <div class="kv"><span>Fallbacks</span><b id="vFallback">0</b></div>
+          </div>
+        </div>
+        <div class="card cardPad">
+          <h3>💡 Suggested questions</h3><p class="sub">One tap sends the question to the bot.</p>
+          <div class="sugg" id="sugg"></div>
+        </div>
+        <div class="card cardPad">
+          <h3>⚡ Try these flows</h3>
+          <div class="sugg">
+            <button data-send="Show me headphones under 5000">🛍️ Product search with budget</button>
+            <button data-send="Track my order NX-1042">📦 Order tracking timeline</button>
+            <button data-send="I want a quote for my store">🎯 Lead capture form</button>
+            <button data-send="qeemat kya hai aur delivery kitne din mein hogi?">🇵🇰 Roman Urdu question</button>
+            <button data-send="blorple zanzibar quantum banana">🤔 Fallback handling</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ INBOX ============ -->
+  <section class="view" id="view-inbox">
+    <div class="inboxGrid">
+      <div class="card cardPad">
+        <h3>📥 Conversation inbox</h3><p class="sub" style="margin-bottom:12px">Every bot &amp; human conversation in one place.</p>
+        <div class="searchBox">
+          <input id="convSearch" placeholder="🔍 Search name or message…">
+          <select id="convFilter"><option value="all">All</option><option value="open">Open</option><option value="bot">Bot</option><option value="human">Human</option><option value="resolved">Resolved</option></select>
+        </div>
+        <div id="convList"></div>
+      </div>
+      <div class="card cardPad" id="convDetail"></div>
+    </div>
+  </section>
+
+  <!-- ============ ANALYTICS ============ -->
+  <section class="view" id="view-analytics">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card cardPad">
+        <h3>📈 Chats per day</h3><p class="sub">Conversations handled in the last 7 days (your live demo chats are added to today).</p>
+        <div class="bars" id="bars"></div>
+      </div>
+      <div class="card cardPad">
+        <h3>🎯 Resolution rate</h3><p class="sub">How conversations end.</p>
+        <div class="donutWrap">
+          <svg width="140" height="140" viewBox="0 0 140 140">
+            <circle cx="70" cy="70" r="56" fill="none" stroke="#e3edf9" stroke-width="17"/>
+            <circle id="donutBot" cx="70" cy="70" r="56" fill="none" stroke="#1473e6" stroke-width="17" stroke-linecap="round" transform="rotate(-90 70 70)"/>
+            <circle id="donutHuman" cx="70" cy="70" r="56" fill="none" stroke="#19c2e6" stroke-width="17" transform="rotate(-90 70 70)"/>
+            <text id="donutTxt" x="70" y="76" text-anchor="middle" font-size="24" font-weight="800" fill="currentColor">78%</text>
+          </svg>
+          <div class="legend">
+            <div><i style="background:#1473e6"></i>Resolved by bot <b id="lgBot"></b></div>
+            <div><i style="background:#19c2e6"></i>Resolved by human <b id="lgHuman"></b></div>
+            <div><i style="background:#e3edf9"></i>Still open <b id="lgOpen"></b></div>
+          </div>
+        </div>
+        <p class="sub" id="analyticsNote"></p>
+      </div>
+    </div>
+    <div class="card cardPad" style="margin-top:16px">
+      <h3>🧭 Top intents</h3><p class="sub">What visitors ask most — use this to grow the knowledge base.</p>
+      <div id="intents" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- ============ KNOWLEDGE BASE ============ -->
+  <section class="view" id="view-kb">
+    <div class="card cardPad" style="margin-bottom:16px">
+      <h3>🧠 Add a Q&amp;A — the bot learns it instantly</h3>
+      <p class="sub">Add a question with trigger keywords and an answer. Then ask the bot in Live Chat and it will use your new entry. Saved in your browser.</p>
+      <form id="kbForm" class="formGrid" style="margin-top:14px">
+        <div class="field"><label>Question</label><input id="kbQ" placeholder="e.g. Do you gift wrap?" required></div>
+        <div class="field"><label>Trigger keywords (comma separated)</label><input id="kbK" placeholder="gift, wrap, wrapping" required></div>
+        <div class="field"><label>Bot answer</label><input id="kbA" placeholder="Yes! Gift wrap is free on orders over Rs 2,000." required></div>
+        <div class="field"><label>&nbsp;</label><button class="btn primary" style="width:100%;padding:11px" type="submit">＋ Teach NexaBot</button></div>
+      </form>
+      <div class="agentRow" style="margin-top:14px">
+        <input id="kbTest" placeholder="🧪 Test a question against the knowledge base…">
+        <button class="btn" id="kbTestBtn">Test</button>
+      </div>
+      <p class="sub" id="kbTestOut" style="margin-top:9px"></p>
+    </div>
+    <div class="card cardPad">
+      <h3>📚 Knowledge base entries</h3><p class="sub" id="kbCount"></p>
+      <div style="overflow:auto"><table><thead><tr><th>Question</th><th>Keywords</th><th>Answer</th><th>Used</th><th></th></tr></thead><tbody id="kbBody"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- ============ LEADS ============ -->
+  <section class="view" id="view-leads">
+    <div class="card cardPad">
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+        <div><h3>🎯 Captured leads</h3><p class="sub">From the in-chat lead form. Stored in this browser (localStorage) for the demo.</p></div>
+        <div class="tools"><button class="btn" id="addLeadBtn">＋ Capture a lead in chat</button><button class="btn primary" id="exportLeadsBtn">⬇ Export CSV</button></div>
+      </div>
+      <div style="overflow:auto;margin-top:10px"><table><thead><tr><th>Name</th><th>Phone / WhatsApp</th><th>Email</th><th>Interest</th><th>Captured</th><th>Status</th><th></th></tr></thead><tbody id="leadBody"></tbody></table></div>
+      <div class="empty" id="leadEmpty" style="display:none">No leads yet — open Live Chat and tap “Get a quote”.</div>
+    </div>
+  </section>
+
+  <!-- ============ SETTINGS ============ -->
+  <section class="view" id="view-settings">
+    <div class="setGrid">
+      <div class="card cardPad">
+        <h3>🎭 Bot personality / tone</h3><p class="sub">Changes how every bot reply sounds. Try one, then chat again.</p>
+        <div class="toneGrid" id="toneGrid">
+          <button class="tone" data-tone="friendly"><b>😊 Friendly</b><small>Warm, casual, emoji-friendly</small></button>
+          <button class="tone" data-tone="professional"><b>💼 Professional</b><small>Formal and to the point</small></button>
+          <button class="tone" data-tone="playful"><b>🎉 Playful</b><small>Fun, energetic, lots of sparkle</small></button>
+          <button class="tone" data-tone="sales"><b>🚀 Sales-driven</b><small>Pushes offers &amp; next steps</small></button>
+        </div>
+        <p class="sub" id="tonePreview" style="margin-top:12px"></p>
+      </div>
+
+      <div class="card cardPad">
+        <h3>👋 Greeting message</h3><p class="sub">The first message every visitor sees.</p>
+        <div class="field" style="margin-top:11px"><label>Greeting (English)</label><textarea id="greetEn"></textarea></div>
+        <div class="field" style="margin-top:11px"><label>Greeting (Roman Urdu)</label><textarea id="greetUr"></textarea></div>
+        <div class="tools" style="margin-top:12px"><button class="btn primary" id="saveGreet">Save &amp; preview in chat</button></div>
+      </div>
+
+      <div class="card cardPad">
+        <h3>🕘 Business hours</h3><p class="sub">Outside these hours the bot shows “away” and offers lead capture instead of human handoff.</p>
+        <div class="formGrid" style="margin-top:12px">
+          <div class="field"><label>Opens</label><input type="time" id="hoursOpen"></div>
+          <div class="field"><label>Closes</label><input type="time" id="hoursClose"></div>
+        </div>
+        <p class="sub" id="hoursState" style="margin-top:12px"></p>
+        <button class="btn primary" id="saveHours" style="margin-top:10px">Save hours</button>
+      </div>
+
+      <div class="card cardPad">
+        <h3>🤔 Fallback message</h3><p class="sub">When the bot doesn't understand, it says this, counts the fallback, and after 2 in a row offers a human + lead form.</p>
+        <div class="field" style="margin-top:11px"><label>Fallback reply</label><textarea id="fallbackTxt"></textarea></div>
+        <button class="btn primary" id="saveFallback" style="margin-top:12px">Save fallback</button>
+      </div>
+
+      <div class="card cardPad" style="grid-column:1/-1">
+        <h3>📋 Canned responses</h3><p class="sub">Saved replies agents send in one click — from here, or inside any inbox conversation.</p>
+        <div id="cannedList" style="margin-top:10px"></div>
+        <form id="cannedForm" class="agentRow" style="margin-top:13px">
+          <input id="cannedTitle" placeholder="Title e.g. COD info" style="flex:0 1 200px">
+          <input id="cannedText" placeholder="Response text…" required>
+          <button class="btn primary" type="submit">＋ Add canned response</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="view" id="view-features">
+    <div class="card cardPad">
+      <h3>✨ NexaBot — 26 working features in this concept build</h3>
+      <p class="sub">Everything below actually works in this single file. Fictional brand “NexaBot” for a fictional store “NexaStore”.</p>
+      <div class="featGrid" id="featGrid"></div>
+      <p class="sub" style="margin-top:16px">Want this for your store? <b>Taha Solutions</b> builds AI chatbots for websites &amp; WhatsApp — trained on your products, prices and policies, with lead capture and human handoff.</p>
+    </div>
+  </section>
+</main>
+</div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nowTime=()=>new Date().toLocaleTimeString([], {hour:"numeric",minute:"2-digit"});
+let toastT; function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2800);}
+
+/* ---------- Persistent state ---------- */
+const LS="nexabot_v1_";
+const load=(k,d)=>{try{const v=localStorage.getItem(LS+k);return v?JSON.parse(v):d;}catch(e){return d;}};
+const save=(k,v)=>{try{localStorage.setItem(LS+k,JSON.stringify(v));}catch(e){}};
+
+let settings=load("settings",null)||{
+  tone:"friendly", lang:"en",
+  greetEn:"Hi there! 👋 I'm NexaBot, NexaStore's AI assistant. Ask me about products, prices, delivery, returns — or track your order.",
+  greetUr:"Assalam-o-Alaikum! 👋 Main NexaBot hoon, NexaStore ka AI assistant. Products, qeemat, delivery ya returns ke baare mein poochain — ya apna order track karain.",
+  open:"09:00", close:"23:00",
+  fallback:"Hmm, I'm not sure I understood that yet. 🤔 Try asking about prices, delivery, returns or order tracking — or tap a suggestion below."
+};
+let kb=load("kb",null)||[
+ {q:"Do you offer gift wrapping?",k:"gift,wrap,wrapping",a:"Yes! 🎁 Gift wrapping is free on orders over Rs 2,000 — just mention it at checkout.",used:14},
+ {q:"Is there a student discount?",k:"student,discount,students",a:"Students get 10% off with a valid student ID. Use code STUDENT10 at checkout. 🎓",used:9},
+ {q:"Do you sell gift cards?",k:"gift card,giftcard,voucher",a:"Yes — NexaStore gift cards from Rs 1,000 to Rs 25,000, delivered instantly by email. 💳",used:6},
+ {q:"Can I change my delivery address?",k:"change address,address change,wrong address",a:"You can change the delivery address within 2 hours of ordering — share your order number and I'll flag it for the team. 📍",used:11},
+ {q:"Are your products original?",k:"original,authentic,genuine,fake",a:"100% original ✅ — every product comes with brand warranty and a verifiable invoice.",used:21}
+];
+let canned=load("canned",null)||[
+ {t:"COD info",x:"Cash on Delivery is available nationwide. Please keep the exact amount ready — our rider carries limited change. 💵"},
+ {t:"Delivery delay apology",x:"I'm really sorry for the delay 🙏 Your order is our priority and I've escalated it with the courier. You'll get an update within 2 hours."},
+ {t:"Exchange steps",x:"To exchange: pack the item with its tags, our rider will collect it within 48 hours, and the replacement ships the same day we receive it. 🔄"},
+ {t:"Discount offer",x:"Good news! Use code NEXA10 for 10% off today. It works on everything, including sale items. 🎉"}
+];
+let leads=load("leads",null);
+if(!leads){leads=[
+ {name:"Ahmed Raza",phone:"+92 300 1234567",email:"ahmed@example.com",interest:"Chatbot for clothing store",at:"Today, 10:24 AM",status:"New"},
+ {name:"Fatima Khan",phone:"+92 321 9876543",email:"fatima@example.com",interest:"WhatsApp bot + order tracking",at:"Yesterday, 6:02 PM",status:"Contacted"},
+ {name:"Bilal Hussain",phone:"+92 333 5550123",email:"bilal@example.com",interest:"Full store automation",at:"Yesterday, 1:47 PM",status:"New"}
+];save("leads",leads);}
+
+/* ---------- Catalog & orders ---------- */
+const products=[
+ {e:"🎧",n:"Pulse Wireless Headphones",p:4999,old:6999,d:"40h battery · Bluetooth 5.3",cat:"headphones audio earbuds"},
+ {e:"⌚",n:"Chrono Smart Watch S2",p:6499,old:8999,d:"AMOLED · calls · SpO2",cat:"watch smartwatch wearable"},
+ {e:"👟",n:"Velocity Running Shoes",p:3899,old:5499,d:"Sizes 40–45 · breathable mesh",cat:"shoes sneakers running footwear"},
+ {e:"🎒",n:"Urban Travel Backpack",p:2799,old:3999,d:"Laptop sleeve · anti-theft pocket",cat:"bag backpack travel"},
+ {e:"🔊",n:"BoomBox Mini Speaker",p:3299,old:4599,d:"12h playtime · waterproof IPX6",cat:"speaker audio bluetooth"},
+ {e:"🕶️",n:"Solstice Sunglasses",p:1499,old:2499,d:"UV400 · polarized lenses",cat:"sunglasses glasses eyewear"},
+ {e:"⌨️",n:"MechaType Keyboard K87",p:5799,old:7499,d:"Hot-swap · RGB · wireless",cat:"keyboard gaming computer"},
+ {e:"💡",n:"Lumen Smart Bulb (4-pack)",p:1999,old:2999,d:"App + voice control",cat:"bulb light smart home lamp"}
+];
+const orders={
+ "NX-1042":{item:"Pulse Wireless Headphones",step:2,city:"Lahore",eta:"Tomorrow by 6 PM"},
+ "NX-1037":{item:"Velocity Running Shoes",step:3,city:"Karachi",eta:"Delivered yesterday"},
+ "NX-1051":{item:"Chrono Smart Watch S2",step:1,city:"Islamabad",eta:"In 2–3 days"}
+};
+const orderSteps=["Order confirmed","Packed & shipped","Out for delivery","Delivered"];
+
+/* ---------- Conversations (inbox) ---------- */
+let convs=[
+ {id:1,name:"Ayesha Malik",status:"human",time:"2m",unread:2,assignee:"Ayesha (Support)",msgs:[["them","Salam, mera order NX-1042 kab aye ga?"],["bot","Wa-Alaikum-Salam! Your order is out for delivery and should arrive tomorrow by 6 PM. 📦"],["them","Kya main address change kar sakti hoon? Office bhej dein please."],["agent","Sure Ayesha, I've updated it to your office address. The rider will call before arriving. 😊"]]},
+ {id:2,name:"Usman Tariq",status:"open",time:"14m",unread:1,assignee:"Unassigned",msgs:[["them","Do headphones have warranty?"],["bot","Yes — 1 year brand warranty on all audio products. 🛡️"],["them","And if they stop working in a month?"]]},
+ {id:3,name:"Hira Shahid",status:"bot",time:"31m",unread:0,assignee:"NexaBot",msgs:[["them","Show me shoes under 4000"],["bot","Here are 1 matching product: Velocity Running Shoes — Rs 3,899 👟"],["them","Perfect, ordering now. Thanks!"],["bot","Great choice! Use NEXA10 for 10% off. 🎉"]]},
+ {id:4,name:"Danish Ali",status:"resolved",time:"1h",unread:0,assignee:"NexaBot",msgs:[["them","Return policy kya hai?"],["bot","7-day easy returns, full refund to your original payment method. 🔄"],["them","Ok clear, shukriya"]]},
+ {id:5,name:"Mahnoor Fatima",status:"open",time:"2h",unread:1,assignee:"Unassigned",msgs:[["them","I ordered the smart watch but got the wrong colour 😟"],["bot","I'm so sorry about that! Let me connect you with our team for a free replacement."]]},
+ {id:6,name:"Shahzaib Noor",status:"resolved",time:"3h",unread:0,assignee:"Ayesha (Support)",msgs:[["them","COD available hai?"],["agent","Ji bilkul, Cash on Delivery poore Pakistan mein available hai. 💵"],["them","Great, order placed"]]},
+ {id:7,name:"Zainab Iqbal",status:"bot",time:"5h",unread:0,assignee:"NexaBot",msgs:[["them","What is the delivery time to Multan?"],["bot","Delivery to Multan takes 2–3 working days. 🚚"]]}
+];
+let activeConv=1;
+
+/* ---------- Session state ---------- */
+let humanMode=false, sessionMsgs=0, fallbacks=0, fallbackStreak=0, rated=null, transcript=[];
+const intentCounts={Pricing:186,"Order tracking":164,Delivery:142,Products:131,Returns:88,"Lead / quote":47};
+const daily=[["Mon",96],["Tue",112],["Wed",104],["Thu",128],["Fri",151],["Sat",173],["Sun",139]];
+
+/* ---------- Business hours ---------- */
+function fmt12(t){let[h,m]=t.split(":").map(Number);const ap=h>=12?"PM":"AM";h=h%12||12;return h+":"+String(m).padStart(2,"0")+" "+ap;}
+function isOpen(){const n=new Date(),cur=n.getHours()*60+n.getMinutes();
+  const[oH,oM]=settings.open.split(":").map(Number),[cH,cM]=settings.close.split(":").map(Number);
+  const o=oH*60+oM,c=cH*60+cM; return c>o ? (cur>=o&&cur<c) : (cur>=o||cur<c);}
+function renderHours(){
+  const open=isOpen();
+  $("#statusDot").className="dot"+(open?"":" away");
+  $("#statusTxt").textContent=open?"Bot online · team available":"Bot online · team away";
+  $("#hoursTxt").textContent="Business hours "+fmt12(settings.open)+" – "+fmt12(settings.close);
+  $("#hoursState").innerHTML=open?"✅ <b>Open now.</b> Human handoff is available.":"🌙 <b>Closed right now.</b> The bot will offer lead capture instead of a human agent.";
+  $("#chatHeadSub").textContent=open?"● Online · replies instantly · NexaStore support":"🌙 Team away · bot still replies instantly";
+}
+
+/* ---------- Chat rendering ---------- */
+const msgsEl=$("#msgs");
+function scrollChat(){msgsEl.scrollTop=msgsEl.scrollHeight;}
+function addMsg(who,html,record=true){
+  const row=document.createElement("div");row.className="row"+(who==="me"?" me":"");
+  const av=who==="me"?"🧑":(who==="agent"?"👩‍💼":"🤖");
+  const label=who==="agent"?"Ayesha (Support) · ":"";
+  row.innerHTML=`<div class="miniAv">${av}</div><div class="bubble">${html}<span class="time">${label}${nowTime()}${who==="me"?" ✓✓":""}</span></div>`;
+  msgsEl.appendChild(row);scrollChat();
+  if(record)transcript.push({who,text:row.querySelector(".bubble").innerText.replace(/\s*\d{1,2}:\d{2}.*$/s,"").trim(),at:nowTime()});
+  return row;
+}
+function showTyping(cb,delay){
+  const row=document.createElement("div");row.className="row";row.id="typingRow";
+  row.innerHTML=`<div class="miniAv">${humanMode?"👩‍💼":"🤖"}</div><div class="bubble typing"><i></i><i></i><i></i></div>`;
+  msgsEl.appendChild(row);scrollChat();
+  setTimeout(()=>{row.remove();cb();},delay||(750+Math.random()*650));
+}
+const CHIPS={
+ en:["💰 Prices & offers","📦 Track order NX-1042","🚚 Delivery time","🔄 Returns","🛍️ Show products","🎯 Get a quote"],
+ ur:["💰 Qeemat kya hai?","📦 Order NX-1042 track karain","🚚 Delivery kitne din?","🔄 Return policy","🛍️ Products dikhao","🎯 Quote chahiye"]
+};
+function renderChips(list){
+  $("#chips").innerHTML=(list||CHIPS[settings.lang]).map(c=>`<button class="chip" data-send="${esc(c.replace(/^[^A-Za-z]+/,""))}">${esc(c)}</button>`).join("");
+}
+const SUGGESTIONS={
+ en:["Do you offer Cash on Delivery?","Which headphones are under Rs 5,000?","How do I return an item?","Any discount code today?","I want a chatbot for my own store"],
+ ur:["Cash on Delivery hai?","5000 se kam headphones dikhao","Item wapis kaise karoon?","Aaj koi discount code hai?","Mujhe apni store ke liye chatbot chahiye"]
+};
+function renderSugg(){$("#sugg").innerHTML=SUGGESTIONS[settings.lang].map(s=>`<button data-send="${esc(s)}">${esc(s)}</button>`).join("");}
+
+/* ---------- Bot brain ---------- */
+const UR_WORDS=/\b(qeemat|kitne|kitna|chahiye|dikhao|karain|karoon|kaise|kahan|shukriya|salam|wapis|hai|hoon|mera|meri|mujhe|apni|bhej|kab|aye|ga|din|mein)\b/i;
+function toneWrap(text,ur){
+  const t=settings.tone;
+  if(ur){
+    if(t==="professional")return text;
+    if(t==="playful")return text+" ✨";
+    if(t==="sales")return text+" — aaj order karain aur NEXA10 se 10% off bhi lain! 🚀";
+    return text+" 😊";
+  }
+  if(t==="professional")return text.replace(/!+/g,".");
+  if(t==="playful")return text+" ✨🎉";
+  if(t==="sales")return text+" <br><b>Order today with code NEXA10 for 10% off!</b> 🚀";
+  return text;
+}
+function productCards(list){
+  return `<div class="prodGrid">${list.map(p=>`<div class="prod"><div class="emo">${p.e}</div><b>${esc(p.n)}</b><small>${esc(p.d)}</small><div class="price">Rs ${p.p.toLocaleString()} <span class="old">Rs ${p.old.toLocaleString()}</span></div><button data-ask="${esc(p.n)}">Ask about this</button></div>`).join("")}</div>`;
+}
+function orderCard(id,o,ur){
+  const steps=orderSteps.map((s,i)=>`<div class="tl ${i<o.step?"done":i===o.step?"now":""}"><i></i><div><b>${s}</b><small>${i<o.step?"Completed":i===o.step?"Current status":"Pending"}</small></div></div>`).join("");
+  return `${ur?"Aap ka order":"Your order"} <b>${id}</b> — ${esc(o.item)}<br>📍 ${esc(o.city)} · 🕘 ETA: <b>${esc(o.eta)}</b><div class="timeline">${steps}</div>`;
+}
+function leadFormHtml(ur){
+  return `${ur?"Bilkul! Apni details dein, hamari team aap ko quote bhej degi. 👇":"Perfect — leave your details and our team will send you a quote. 👇"}
+  <form class="leadForm" data-leadform>
+    <input name="name" placeholder="Your name *" required>
+    <input name="phone" placeholder="Phone / WhatsApp *" required>
+    <input name="email" type="email" placeholder="Email">
+    <input name="interest" placeholder="What do you need? (e.g. chatbot for my store)">
+    <button class="btn primary" type="submit" style="padding:11px">Send my details 🎯</button>
+  </form>`;
+}
+function ratingHtml(ur){
+  return `${ur?"Chat khatam karne se pehle — aap ka experience kaisa raha?":"Before you go — how was your experience with NexaBot?"}
+  <div class="stars" data-stars>${[1,2,3,4,5].map(i=>`<button type="button" data-star="${i}" aria-label="${i} stars">★</button>`).join("")}</div>
+  <small style="color:var(--mut)">${ur?"Star par click karain":"Tap a star to rate"}</small>`;
+}
+
+function botBrain(raw){
+  const text=raw.toLowerCase();
+  const ur=settings.lang==="ur"||UR_WORDS.test(raw);
+  const has=(...ws)=>ws.some(w=>text.includes(w));
+
+  /* Knowledge base first for specific entries */
+  for(const e of kb){
+    const keys=e.k.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);
+    if(keys.some(k=>k.length>2&&text.includes(k))){e.used++;save("kb",kb);renderKB();
+      return{html:toneWrap(esc(e.a),ur),intent:"Products"};}
+  }
+  /* Order tracking */
+  const m=raw.toUpperCase().match(/NX[-\s]?(\d{3,5})/);
+  if(m||has("track","order status","order kahan","mera order","parcel")){
+    if(m){const id="NX-"+m[1];const o=orders[id];
+      if(o)return{html:orderCard(id,o,ur),intent:"Order tracking",chips:ur?["🚚 Delivery kitne din?","🔄 Return policy","🧑 Insaan se baat karain"]:["🚚 Delivery info","🔄 Returns","🧑 Talk to a human"]};
+      return{html:toneWrap(ur?`Order <b>${id}</b> nahi mila. 🤔 Order number check karain — format NX-1042 jaisa hota hai.`:`I couldn't find order <b>${id}</b>. 🤔 Please check the number — it looks like NX-1042. Try NX-1042, NX-1037 or NX-1051 in this demo.`,ur),intent:"Order tracking"};
+    }
+    return{html:toneWrap(ur?"Apna order number batain (maslan <b>NX-1042</b>) aur main live status dikha deta hoon. 📦":"Share your order number (for example <b>NX-1042</b>) and I'll show its live status. 📦",ur),intent:"Order tracking",
+      chips:["📦 Track NX-1042","📦 Track NX-1037","📦 Track NX-1051"]};
+  }
+  /* Lead / quote */
+  if(has("quote","chatbot for","my store","apni store","demo","contact me","call me","lead","price for chatbot","bot chahiye","chatbot chahiye")){
+    return{html:leadFormHtml(ur),intent:"Lead / quote",noTone:true};
+  }
+  /* Human */
+  if(has("human","agent","insaan","real person","representative","support se baat")){
+    if(!isOpen())return{html:toneWrap(ur?"Hamari team is waqt offline hai (business hours "+fmt12(settings.open)+" – "+fmt12(settings.close)+"). Apni details chor dein, hum subah rabta karain ge. 🌙":"Our team is away right now (business hours "+fmt12(settings.open)+" – "+fmt12(settings.close)+"). Leave your details and we'll reach out first thing. 🌙",ur)+leadFormHtml(ur),intent:"Lead / quote",noTone:true};
+    setTimeout(()=>setHandoff(true),900);
+    return{html:toneWrap(ur?"Bilkul! Main aap ko hamari support agent <b>Ayesha</b> se connect kar raha hoon… 🧑":"Of course! Connecting you to <b>Ayesha</b> from our support team… 🧑",ur),intent:"Delivery"};
+  }
+  /* Products */
+  const budgetMatch=text.match(/under\s*(?:rs\.?\s*)?([\d,]+)/)||text.match(/([\d,]+)\s*se kam/);
+  const budget=budgetMatch?parseInt(budgetMatch[1].replace(/,/g,"")):null;
+  const catHit=products.filter(p=>p.cat.split(" ").some(w=>text.includes(w)));
+  if(has("product","show","dikhao","catalog","shop","buy","kharid")||catHit.length||budget){
+    let list=catHit.length?catHit:products;
+    if(budget)list=list.filter(p=>p.p<=budget);
+    if(!list.length)return{html:toneWrap(ur?"Is budget mein kuch nahi mila 😔 — budget barha kar dobara poochain, ya saare products dekhain.":"Nothing matches that budget 😔 — try a higher budget or ask to see all products.",ur),intent:"Products",chips:CHIPS[settings.lang]};
+    const shown=list.slice(0,4);
+    return{html:(ur?`Yeh rahe <b>${list.length}</b> product${list.length>1?"s":""}${budget?" Rs "+budget.toLocaleString()+" se kam":""}:`:`Here ${list.length===1?"is":"are"} <b>${list.length}</b> product${list.length>1?"s":""}${budget?" under Rs "+budget.toLocaleString():""}:`)+productCards(shown),intent:"Products",noTone:true,
+      chips:ur?["💰 Qeemat kya hai?","🚚 Delivery kitne din?","🎯 Quote chahiye"]:["💰 Prices & offers","🚚 Delivery time","🎯 Get a quote"]};
+  }
+  /* Pricing */
+  if(has("price","pricing","qeemat","cost","kitne ka","kitna","offer","discount","sale","code")){
+    return{html:toneWrap(ur?"Hamari best deals: 🎧 Headphones <b>Rs 4,999</b> (was 6,999), ⌚ Smart Watch <b>Rs 6,499</b>, 👟 Shoes <b>Rs 3,899</b>. Code <b>NEXA10</b> se mazeed 10% off!":"Today's best deals: 🎧 Headphones <b>Rs 4,999</b> (was 6,999), ⌚ Smart Watch <b>Rs 6,499</b>, 👟 Running Shoes <b>Rs 3,899</b>. Plus code <b>NEXA10</b> takes another 10% off!",ur),intent:"Pricing",
+      chips:ur?["🛍️ Products dikhao","🚚 Delivery kitne din?","🎯 Quote chahiye"]:["🛍️ Show products","🚚 Delivery time","🎯 Get a quote"]};
+  }
+  /* Delivery */
+  if(has("delivery","shipping","ship","deliver","kitne din","courier")){
+    return{html:toneWrap(ur?"🚚 Lahore mein <b>1–2 din</b>, baaki Pakistan mein <b>2–4 working days</b>. Rs 3,000 se zyada orders par delivery <b>FREE</b>, warna Rs 250. Cash on Delivery bhi available hai.":"🚚 Delivery is <b>1–2 days</b> in Lahore and <b>2–4 working days</b> nationwide. <b>FREE</b> on orders over Rs 3,000 (otherwise Rs 250). Cash on Delivery is available.",ur),intent:"Delivery"};
+  }
+  /* Returns */
+  if(has("return","refund","exchange","wapis","wapsi","replace")){
+    return{html:toneWrap(ur?"🔄 <b>7 din</b> ke andar easy return/exchange — item unused ho aur tags lage hon. Refund 3–5 din mein original payment method par mil jata hai. Rider ghar se pickup bhi kar leta hai.":"🔄 Easy <b>7-day</b> returns &amp; exchanges on unused items with tags. Refunds land in 3–5 days to your original payment method, and our rider can collect from your door.",ur),intent:"Returns"};
+  }
+  /* Payment */
+  if(has("payment","pay","cod","cash on","card","jazzcash","easypaisa","bank")){
+    return{html:toneWrap(ur?"💳 Hum <b>Cash on Delivery</b>, debit/credit card, JazzCash, EasyPaisa aur bank transfer — sab accept karte hain.":"💳 We accept <b>Cash on Delivery</b>, debit/credit cards, JazzCash, EasyPaisa and bank transfer.",ur),intent:"Pricing"};
+  }
+  /* Warranty */
+  if(has("warranty","guarantee","broken","kharab")){
+    return{html:toneWrap(ur?"🛡️ Electronics par <b>1 saal brand warranty</b> hai. Kharabi ho to hum free repair ya replacement dete hain.":"🛡️ Electronics carry a <b>1-year brand warranty</b> — free repair or replacement if anything goes wrong.",ur),intent:"Returns"};
+  }
+  /* Hours / location */
+  if(has("hours","timing","open","location","address","shop kahan","store kahan")){
+    return{html:toneWrap(ur?`🕘 Hum roz <b>${fmt12(settings.open)} – ${fmt12(settings.close)}</b> available hain. Store: Main Boulevard, Gulberg, Lahore.`:`🕘 We're available daily <b>${fmt12(settings.open)} – ${fmt12(settings.close)}</b>. Store: Main Boulevard, Gulberg, Lahore.`,ur),intent:"Delivery"};
+  }
+  /* Greeting / thanks / bye */
+  if(has("salam","hello","hi ","hey","aoa","assalam")||text.trim()==="hi"){
+    return{html:toneWrap(ur?"Wa-Alaikum-Salam! 👋 Main NexaBot hoon. Products, qeemat, delivery ya order tracking — kya madad karoon?":"Hello! 👋 I'm NexaBot. Products, prices, delivery or order tracking — how can I help?",ur),intent:"Products",chips:CHIPS[settings.lang]};
+  }
+  if(has("thank","shukriya","great","perfect","awesome","zabardast")){
+    return{html:toneWrap(ur?"Bohat shukriya! 🙏 Kuch aur chahiye ho to bas pooch lain. Chat rate karna chahain ge?":"You're very welcome! 🙏 Anything else, just ask. Want to rate this chat?",ur)+`<div style="margin-top:9px"><button class="chip" data-rate="1">⭐ Rate this chat</button></div>`,intent:"Products",noTone:true};
+  }
+  if(has("bye","allah hafiz","goodbye")){
+    return{html:ratingHtml(ur),intent:"Products",noTone:true};
+  }
+  /* Fallback */
+  fallbacks++;fallbackStreak++;$("#vFallback").textContent=fallbacks;
+  let html=esc(settings.fallback);
+  if(fallbackStreak>=2){
+    html+=(ur?"<br><br>Lagta hai main madad nahi kar pa raha — <b>insaan se baat</b> karain ya details chor dein:":"<br><br>It looks like I'm not getting this — talk to a <b>human</b> or leave your details:");
+    html+=`<div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:9px"><button class="chip" data-send="Talk to a human">🧑 Talk to a human</button><button class="chip" data-lead="1">🎯 Leave my details</button></div>`;
+  }
+  return{html,intent:null,fallback:true,chips:CHIPS[settings.lang]};
+}
+
+function sendUser(text){
+  text=(text||"").trim();if(!text)return;
+  addMsg("me",esc(text));
+  sessionMsgs++;$("#vMsgs").textContent=sessionMsgs;
+  $("#chatInput").value="";
+  showTyping(()=>{
+    if(humanMode){
+      const replies=[
+        "Thanks for your message! I've noted that down and I'm checking with our warehouse team right now. 😊 — Ayesha",
+        "Got it 👍 I'll confirm the details for you in a moment. Anything else you'd like me to check? — Ayesha",
+        "Perfect, I've updated your request on our system. You'll also get an SMS confirmation shortly. — Ayesha"
+      ];
+      addMsg("agent",esc(replies[Math.floor(Math.random()*replies.length)]));
+      return;
+    }
+    const r=botBrain(text);
+    if(!r.fallback)fallbackStreak=0;
+    if(r.intent)intentCounts[r.intent]=(intentCounts[r.intent]||0)+1;
+    addMsg("bot",r.html);
+    if(r.chips)renderChips(r.chips);
+  });
+}
+$("#composer").addEventListener("submit",e=>{e.preventDefault();sendUser($("#chatInput").value);});
+document.addEventListener("click",e=>{
+  const s=e.target.closest("[data-send]");if(s){sendUser(s.dataset.send);return;}
+  const a=e.target.closest("[data-ask]");if(a){sendUser("Tell me about the "+a.dataset.ask);return;}
+  if(e.target.closest("[data-lead]")){showTyping(()=>addMsg("bot",leadFormHtml(settings.lang==="ur")));return;}
+  if(e.target.closest("[data-rate]")){showTyping(()=>addMsg("bot",ratingHtml(settings.lang==="ur")));return;}
+  const st=e.target.closest("[data-star]");
+  if(st){
+    rated=+st.dataset.star;
+    st.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("lit",+b.dataset.star<=rated));
+    toast("⭐ Thanks! You rated NexaBot "+rated+"/5");
+    setTimeout(()=>addMsg("bot",settings.lang==="ur"?`Shukriya! Aap ne <b>${rated}/5</b> rating di. ⭐ Hum mazeed behtar karne ki koshish karain ge.`:`Thank you! You rated this chat <b>${rated}/5</b>. ⭐ Your feedback helps NexaBot get smarter.`),450);
+    renderAnalytics();
+  }
+});
+document.addEventListener("submit",e=>{
+  const f=e.target.closest("[data-leadform]");if(!f)return;e.preventDefault();
+  const fd=new FormData(f);
+  const lead={name:fd.get("name").trim(),phone:fd.get("phone").trim(),email:(fd.get("email")||"").trim()||"—",
+    interest:(fd.get("interest")||"").trim()||"General enquiry",
+    at:"Today, "+nowTime(),status:"New"};
+  leads.unshift(lead);save("leads",leads);renderLeads();renderAnalytics();
+  $("#vName").textContent=lead.name;
+  f.innerHTML=`<div style="background:#dff7ec;color:#067a55;border-radius:10px;padding:12px;font-weight:700">✅ Details saved — lead captured!</div>`;
+  toast("🎯 Lead captured: "+lead.name);
+  showTyping(()=>addMsg("bot",settings.lang==="ur"
+    ?`Shukriya <b>${esc(lead.name)}</b>! ✅ Aap ki details save ho gayi hain. Hamari team jald <b>${esc(lead.phone)}</b> par rabta kare gi.`
+    :`Thanks <b>${esc(lead.name)}</b>! ✅ Your details are saved. Our team will contact you at <b>${esc(lead.phone)}</b> shortly.`));
+});
+$("#leadBtn").onclick=()=>showTyping(()=>addMsg("bot",leadFormHtml(settings.lang==="ur")));
+$("#rateBtn").onclick=()=>showTyping(()=>addMsg("bot",ratingHtml(settings.lang==="ur")));
+
+/* ---------- Handoff / WhatsApp / theme / language ---------- */
+function setHandoff(on){
+  humanMode=on;
+  $("#handoffSwitch").classList.toggle("on",on);
+  $("#handoffBar").classList.toggle("show",on);
+  $("#chatHeadSub").textContent=on?"🧑 Ayesha (Support) is chatting with you":"● Online · replies instantly · NexaStore support";
+  if(on)showTyping(()=>addMsg("agent","Assalam-o-Alaikum! I'm Ayesha from NexaStore support 👩‍💼 NexaBot handed this chat to me — how can I help?"),600);
+  else toast("🤖 NexaBot is back in control");
+}
+$("#handoffSwitch").onclick=()=>setHandoff(!humanMode);
+$("#waSwitch").onclick=e=>{
+  const on=!e.currentTarget.classList.contains("on");
+  e.currentTarget.classList.toggle("on",on);
+  $("#chatCard").classList.toggle("wa",on);
+  toast(on?"🟢 WhatsApp-style preview ON — same bot, WhatsApp look":"💬 Back to website chat style");
+  switchView("chat");
+};
+$("#themeBtn").onclick=e=>{
+  const dark=document.body.classList.toggle("dark");
+  e.currentTarget.textContent=dark?"☀️ Light mode":"🌙 Dark mode";
+};
+function setLang(lang,announce=true){
+  settings.lang=lang;save("settings",settings);
+  $$("#langSeg button").forEach(b=>b.classList.toggle("on",b.dataset.lang===lang));
+  $("#chatInput").placeholder=lang==="ur"?"Apna message likhain… maslan “order NX-1042 track karain”":"Type your message… try “track order NX-1042”";
+  renderChips();renderSugg();
+  if(announce){switchView("chat");showTyping(()=>addMsg("bot",esc(lang==="ur"?settings.greetUr:settings.greetEn)),500);}
+}
+$$("#langSeg button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+
+/* ---------- Export transcript ---------- */
+function download(name,content,type){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain"}));
+  a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+$("#exportBtn").onclick=()=>{
+  if(!transcript.length){toast("No messages to export yet");return;}
+  const txt="NexaBot — Chat Transcript (Concept Build by Taha Solutions)\nExported: "+new Date().toLocaleString()+"\n"+"-".repeat(56)+"\n"+
+    transcript.map(m=>`[${m.at}] ${m.who==="me"?"Visitor":m.who==="agent"?"Ayesha (Support)":"NexaBot"}: ${m.text}`).join("\n\n");
+  download("nexabot-transcript.txt",txt);
+  toast("⬇ Transcript exported ("+transcript.length+" messages)");
+};
+
+/* ---------- Views ---------- */
+const TITLES={
+ chat:["Live Chat Demo","Chat with NexaBot exactly like a store visitor would — ask about prices, delivery, returns, products or track an order."],
+ inbox:["Conversation Inbox","Search, filter, assign and reply to bot & human conversations. Canned responses work here too."],
+ analytics:["Analytics","Chats, resolution rate, satisfaction and top intents — updated live as you use the demo."],
+ kb:["Knowledge Base","Teach NexaBot new Q&A — it uses your entries in chat immediately."],
+ leads:["Captured Leads","Everyone who filled the in-chat lead form, saved in this browser."],
+ settings:["Bot Settings","Personality, greeting, business hours, fallback message and canned responses."],
+ features:["All Features","Every working feature in this NexaBot concept build, counted."]
+};
+function switchView(v){
+  $$("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+  $$(".view").forEach(s=>s.classList.toggle("on",s.id==="view-"+v));
+  $("#pageTitle").textContent=TITLES[v][0];$("#pageSub").textContent=TITLES[v][1];
+  if(v==="analytics")renderAnalytics();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$("#nav button").forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+
+/* ---------- Inbox ---------- */
+function renderInbox(){
+  const q=$("#convSearch").value.toLowerCase(),f=$("#convFilter").value;
+  const list=convs.filter(c=>(f==="all"||c.status===f)&&
+    (c.name.toLowerCase().includes(q)||c.msgs.some(m=>m[1].toLowerCase().includes(q))));
+  $("#inboxBdg").textContent=convs.filter(c=>c.status==="open"||c.status==="human").length;
+  $("#convList").innerHTML=list.length?list.map(c=>`
+    <button class="conv ${c.id===activeConv?"on":""}" data-conv="${c.id}">
+      <span class="top"><b>${esc(c.name)}</b><span class="pill ${c.status}">${c.status}</span>
+      ${c.unread?`<span class="bdg" style="background:var(--bad);color:#fff;border-radius:20px;padding:1px 7px;font-size:11px;font-weight:800">${c.unread}</span>`:""}
+      <span class="meta">${c.time} ago</span></span>
+      <p>${esc(c.msgs[c.msgs.length-1][1])}</p>
+    </button>`).join("")
+    :`<div class="empty">No conversations match your search.</div>`;
+  $$("#convList [data-conv]").forEach(b=>b.onclick=()=>{activeConv=+b.dataset.conv;
+    const c=convs.find(x=>x.id===activeConv);c.unread=0;renderInbox();});
+  renderConvDetail();
+}
+function renderConvDetail(){
+  const c=convs.find(x=>x.id===activeConv);if(!c)return;
+  $("#convDetail").innerHTML=`
+    <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center">
+      <div><h3>${esc(c.name)} <span class="pill ${c.status}">${c.status}</span></h3>
+      <p class="sub">Assigned to <b>${esc(c.assignee)}</b> · last activity ${c.time} ago</p></div>
+      <div class="tools">
+        <select id="assignSel" class="btn" style="padding:8px">
+          ${["Unassigned","NexaBot","Ayesha (Support)","Omar (Sales)"].map(a=>`<option ${a===c.assignee?"selected":""}>${a}</option>`).join("")}
+        </select>
+        <button class="btn ${c.status==="resolved"?"":"primary"}" id="resolveBtn">${c.status==="resolved"?"↩ Reopen":"✅ Mark resolved"}</button>
+      </div>
+    </div>
+    <div class="threadMsgs">${c.msgs.map(m=>`
+      <div class="row ${m[0]==="them"?"":"me"}" style="${m[0]==="them"?"align-self:flex-start":""}">
+        <div class="miniAv">${m[0]==="them"?"🧑":m[0]==="agent"?"👩‍💼":"🤖"}</div>
+        <div class="bubble">${esc(m[1])}<span class="time">${m[0]==="them"?esc(c.name):m[0]==="agent"?"Agent":"NexaBot"}</span></div>
+      </div>`).join("")}</div>
+    <div class="agentRow">
+      <input id="agentInput" placeholder="Reply as agent…">
+      <button class="btn primary" id="agentSend">Send as agent</button>
+    </div>
+    <p class="sub" style="margin-top:12px"><b>⚡ Canned responses:</b> click to insert</p>
+    <div class="cannedRow">${canned.map((x,i)=>`<button class="chip" data-canned="${i}">${esc(x.t)}</button>`).join("")}</div>`;
+  const send=()=>{
+    const v=$("#agentInput").value.trim();if(!v)return;
+    c.msgs.push(["agent",v]);c.status="human";c.assignee="Ayesha (Support)";c.time="now";
+    renderInbox();toast("💬 Agent reply sent to "+c.name);
+  };
+  $("#agentSend").onclick=send;
+  $("#agentInput").addEventListener("keydown",e=>{if(e.key==="Enter")send();});
+  $$("#convDetail [data-canned]").forEach(b=>b.onclick=()=>{$("#agentInput").value=canned[+b.dataset.canned].x;$("#agentInput").focus();});
+  $("#resolveBtn").onclick=()=>{c.status=c.status==="resolved"?"open":"resolved";renderInbox();renderAnalytics();
+    toast(c.status==="resolved"?"✅ Conversation resolved":"↩ Conversation reopened");};
+  $("#assignSel").onchange=e=>{c.assignee=e.target.value;toast("👤 Assigned to "+c.assignee);renderConvDetail();};
+}
+$("#convSearch").addEventListener("input",renderInbox);
+$("#convFilter").addEventListener("change",renderInbox);
+
+/* ---------- Analytics ---------- */
+function renderAnalytics(){
+  const todayExtra=sessionMsgs>0?1:0;
+  const totalChats=daily.reduce((a,d)=>a+d[1],0)+todayExtra;
+  const botRes=convs.filter(c=>c.status==="resolved"&&c.assignee==="NexaBot").length+612;
+  const humanRes=convs.filter(c=>c.status==="resolved"&&c.assignee!=="NexaBot").length+118;
+  const open=convs.filter(c=>c.status!=="resolved").length+74;
+  const resolved=botRes+humanRes, rate=Math.round(resolved/(resolved+open)*100);
+  const sat=rated?((4.6*214+rated)/215).toFixed(2):"4.60";
+  $("#kpis").innerHTML=[
+    ["Total chats (7 days)",totalChats.toLocaleString(),"▲ 18% vs last week"],
+    ["Resolution rate",rate+"%","▲ 4 pts this week"],
+    ["Avg. satisfaction","⭐ "+sat+" / 5","214 ratings"+(rated?" · incl. yours":"")],
+    ["Leads captured",leads.length,"▲ from in-chat form"],
+    ["Fallbacks (session)",fallbacks,fallbacks?"teach the KB to fix":"none yet — nice!"],
+    ["Avg. first reply","< 1 sec","bot replies instantly"]
+  ].map(k=>`<div class="card kpi"><small>${k[0]}</small><b>${k[1]}</b><span>${k[2]}</span></div>`).join("");
+  const max=Math.max(...daily.map(d=>d[1]))+10;
+  $("#bars").innerHTML=daily.map((d,i)=>{
+    const v=d[1]+(i===daily.length-1?todayExtra:0);
+    return `<div class="barCol"><b>${v}</b><div class="bar" style="height:${Math.round(v/max*100)}%" title="${d[0]}: ${v} chats"></div><small>${d[0]}</small></div>`;
+  }).join("");
+  const C=2*Math.PI*56,total=resolved+open;
+  const botArc=botRes/total*C,humanArc=humanRes/total*C;
+  const db=$("#donutBot"),dh=$("#donutHuman");
+  db.setAttribute("stroke-dasharray",botArc+" "+(C-botArc));
+  dh.setAttribute("stroke-dasharray",humanArc+" "+(C-humanArc));
+  dh.setAttribute("stroke-dashoffset",-botArc);
+  $("#donutTxt").textContent=rate+"%";
+  $("#lgBot").textContent="("+Math.round(botRes/total*100)+"%)";
+  $("#lgHuman").textContent="("+Math.round(humanRes/total*100)+"%)";
+  $("#lgOpen").textContent="("+Math.round(open/total*100)+"%)";
+  $("#analyticsNote").textContent="NexaBot resolves most chats alone; humans step in for address changes, complaints and special requests.";
+  const entries=Object.entries(intentCounts).sort((a,b)=>b[1]-a[1]);
+  const imax=entries[0][1];
+  $("#intents").innerHTML=entries.map(([k,v])=>`
+    <div class="intentRow"><span>${k}</span><div class="meter"><i style="width:${Math.round(v/imax*100)}%"></i></div><b>${v}</b></div>`).join("");
+}
+
+/* ---------- Knowledge base ---------- */
+function renderKB(){
+  $("#kbCount").textContent=kb.length+" entries · the bot checks these on every message.";
+  $("#kbBody").innerHTML=kb.map((e,i)=>`<tr>
+    <td><b>${esc(e.q)}</b></td><td>${esc(e.k)}</td><td>${esc(e.a)}</td><td>${e.used}×</td>
+    <td style="white-space:nowrap"><button class="btn small" data-kbtry="${i}">Try in chat</button>
+    <button class="btn small danger" data-kbdel="${i}">Delete</button></td></tr>`).join("")
+    ||`<tr><td colspan="5" class="empty">Knowledge base is empty — add your first Q&A above.</td></tr>`;
+  $$("[data-kbdel]").forEach(b=>b.onclick=()=>{kb.splice(+b.dataset.kbdel,1);save("kb",kb);renderKB();toast("🗑️ KB entry deleted");});
+  $$("[data-kbtry]").forEach(b=>b.onclick=()=>{switchView("chat");sendUser(kb[+b.dataset.kbtry].q);});
+}
+$("#kbForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  kb.unshift({q:$("#kbQ").value.trim(),k:$("#kbK").value.trim(),a:$("#kbA").value.trim(),used:0});
+  save("kb",kb);renderKB();e.target.reset();
+  toast("🧠 NexaBot learned it! Ask the question in Live Chat.");
+});
+function kbTest(){
+  const q=$("#kbTest").value.trim();if(!q)return;
+  const hit=kb.find(e=>e.k.split(",").some(k=>k.trim().length>2&&q.toLowerCase().includes(k.trim().toLowerCase())));
+  $("#kbTestOut").innerHTML=hit?`✅ Matched <b>“${esc(hit.q)}”</b> → bot would reply: ${esc(hit.a)}`
+    :"❌ No KB match — the bot would use its built-in intents or the fallback message.";
+}
+$("#kbTestBtn").onclick=kbTest;
+$("#kbTest").addEventListener("keydown",e=>{if(e.key==="Enter")kbTest();});
+
+/* ---------- Leads ---------- */
+function renderLeads(){
+  $("#leadBdg").textContent=leads.length;
+  $("#leadEmpty").style.display=leads.length?"none":"block";
+  $("#leadBody").innerHTML=leads.map((l,i)=>`<tr>
+    <td><b>${esc(l.name)}</b></td><td>${esc(l.phone)}</td><td>${esc(l.email)}</td>
+    <td>${esc(l.interest)}</td><td>${esc(l.at)}</td>
+    <td><span class="pill ${l.status==="New"?"open":"resolved"}">${esc(l.status)}</span></td>
+    <td style="white-space:nowrap">
+      <button class="btn small" data-leadstatus="${i}">${l.status==="New"?"Mark contacted":"Mark new"}</button>
+      <button class="btn small danger" data-leaddel="${i}">Delete</button></td></tr>`).join("");
+  $$("[data-leaddel]").forEach(b=>b.onclick=()=>{leads.splice(+b.dataset.leaddel,1);save("leads",leads);renderLeads();toast("🗑️ Lead deleted");});
+  $$("[data-leadstatus]").forEach(b=>b.onclick=()=>{const l=leads[+b.dataset.leadstatus];
+    l.status=l.status==="New"?"Contacted":"New";save("leads",leads);renderLeads();});
+}
+$("#exportLeadsBtn").onclick=()=>{
+  const csv="Name,Phone,Email,Interest,Captured,Status\n"+leads.map(l=>
+    [l.name,l.phone,l.email,l.interest,l.at,l.status].map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+  download("nexabot-leads.csv",csv,"text/csv");toast("⬇ Leads exported as CSV");
+};
+$("#addLeadBtn").onclick=()=>{switchView("chat");showTyping(()=>addMsg("bot",leadFormHtml(settings.lang==="ur")));};
+
+/* ---------- Settings ---------- */
+const TONE_PREVIEW={
+ friendly:"😊 Friendly preview: “Sure thing! Delivery takes 2–4 days nationwide 😊”",
+ professional:"💼 Professional preview: “Delivery takes 2–4 working days nationwide.”",
+ playful:"🎉 Playful preview: “Zoom zoom! 🚀 Your parcel lands in 2–4 days ✨🎉”",
+ sales:"🚀 Sales preview: “Delivery in 2–4 days — order today with NEXA10 for 10% off!”"
+};
+function renderSettings(){
+  $$("#toneGrid .tone").forEach(b=>b.classList.toggle("on",b.dataset.tone===settings.tone));
+  $("#tonePreview").textContent=TONE_PREVIEW[settings.tone];
+  $("#greetEn").value=settings.greetEn;$("#greetUr").value=settings.greetUr;
+  $("#hoursOpen").value=settings.open;$("#hoursClose").value=settings.close;
+  $("#fallbackTxt").value=settings.fallback;
+  renderCanned();renderHours();
+}
+$$("#toneGrid .tone").forEach(b=>b.onclick=()=>{
+  settings.tone=b.dataset.tone;save("settings",settings);renderSettings();
+  toast("🎭 Tone set to "+b.dataset.tone+" — try chatting again");
+});
+$("#saveGreet").onclick=()=>{
+  settings.greetEn=$("#greetEn").value.trim()||settings.greetEn;
+  settings.greetUr=$("#greetUr").value.trim()||settings.greetUr;
+  save("settings",settings);switchView("chat");
+  showTyping(()=>addMsg("bot",esc(settings.lang==="ur"?settings.greetUr:settings.greetEn)),500);
+  toast("👋 Greeting saved");
+};
+$("#saveHours").onclick=()=>{
+  settings.open=$("#hoursOpen").value||"09:00";settings.close=$("#hoursClose").value||"23:00";
+  save("settings",settings);renderHours();toast("🕘 Business hours saved: "+fmt12(settings.open)+" – "+fmt12(settings.close));
+};
+$("#saveFallback").onclick=()=>{
+  settings.fallback=$("#fallbackTxt").value.trim()||settings.fallback;
+  save("settings",settings);toast("🤔 Fallback message saved — try sending gibberish in chat");
+};
+function renderCanned(){
+  $("#cannedList").innerHTML=canned.map((c,i)=>`
+    <div style="display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px;background:var(--bg)">
+      <div style="flex:1;min-width:0"><b>${esc(c.t)}</b><p class="sub" style="margin-top:2px">${esc(c.x)}</p></div>
+      <button class="btn small" data-cannedsend="${i}">Send in chat</button>
+      <button class="btn small danger" data-canneddel="${i}">Delete</button>
+    </div>`).join("")||`<div class="empty">No canned responses yet.</div>`;
+  $$("[data-canneddel]").forEach(b=>b.onclick=()=>{canned.splice(+b.dataset.canneddel,1);save("canned",canned);renderCanned();renderInbox();});
+  $$("[data-cannedsend]").forEach(b=>b.onclick=()=>{switchView("chat");
+    showTyping(()=>addMsg(humanMode?"agent":"bot",esc(canned[+b.dataset.cannedsend].x)),550);});
+}
+$("#cannedForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  canned.push({t:$("#cannedTitle").value.trim()||"Response",x:$("#cannedText").value.trim()});
+  save("canned",canned);renderCanned();renderInbox();e.target.reset();toast("📋 Canned response added");
+});
+
+/* ---------- Features list ---------- */
+const FEATURES=[
+ "Real chat interface with rule-based smart replies","Pricing, delivery & returns answers",
+ "Order tracking with live status timeline","Product search with budget filter & cards",
+ "Quick-reply chips (context-aware)","Typing indicator",
+ "Lead capture form inside chat → localStorage","Human handoff toggle (agent mode)",
+ "Conversation inbox with statuses","Analytics: chats, resolution donut & bar chart",
+ "Knowledge base editor — bot uses new Q&A instantly","Bot personality / tone settings (4 tones)",
+ "Language toggle: English / Roman Urdu","WhatsApp-style preview toggle",
+ "Satisfaction star rating","Search & filter conversations",
+ "Export chat transcript (.txt)","Suggested questions panel",
+ "Fallback handling with escalation after 2 misses","Business hours setting (open/away logic)",
+ "Greeting message editor (EN + Roman Urdu)","Canned responses (add / insert / send)",
+ "Live visitor info panel","Dark / light mode",
+ "Leads manager with CSV export","Assign & resolve conversations"
+];
+$("#featGrid").innerHTML=FEATURES.map((f,i)=>`<div><b>${i+1}.</b> ${esc(f)}</div>`).join("");
+
+/* ---------- Misc ---------- */
+$("#resetBtn").onclick=()=>{
+  Object.keys(localStorage).filter(k=>k.startsWith(LS)).forEach(k=>localStorage.removeItem(k));
+  toast("↺ Demo data reset — reloading…");setTimeout(()=>location.reload(),700);
+};
+let secs=0;setInterval(()=>{secs++;
+  $("#vTime").textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");
+},1000);
+if(/Mobi|Android/i.test(navigator.userAgent))$("#vDevice").textContent="Mobile · "+(/iPhone/i.test(navigator.userAgent)?"Safari":"Chrome");
+
+/* ---------- Init ---------- */
+renderHours();renderSettings();renderKB();renderLeads();renderInbox();renderAnalytics();
+setLang(settings.lang,false);
+addMsg("bot",esc(settings.lang==="ur"?settings.greetUr:settings.greetEn));
+setTimeout(()=>addMsg("bot",settings.lang==="ur"
+  ?"Try karain: <b>“headphones under 5000”</b>, <b>“order NX-1042 track karain”</b> ya neeche diye gaye chips tap karain. 👇"
+  :"Try asking: <b>“headphones under 5000”</b>, <b>“track order NX-1042”</b>, or tap a chip below. 👇"),650);
+</script>
+</body></html>

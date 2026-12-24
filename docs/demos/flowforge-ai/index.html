@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FlowForge — Business Workflow Automation · Concept Build</title>
+<meta name="description" content="FlowForge concept build: fictional interactive business workflow automation demo with visual builder, templates, run simulation, integrations and analytics. Demo data only.">
+<style>
+:root{--bg:#e9f1fc;--panel:#fff;--panel2:#f1f7fe;--ink:#0a1830;--muted:#4d6482;--line:#cfdff3;--navy:#071a36;--blue:#2563eb;--cyan:#0891c7;--cyan2:#22c7e8;--good:#0d9b6c;--warn:#d97706;--bad:#dc3a4b;--violet:#6d5df6;--radius:16px;--shadow:0 10px 30px rgba(8,26,54,.10)}
+html[data-theme="dark"]{--bg:#051225;--panel:#0b1e3d;--panel2:#0e2750;--ink:#eaf3ff;--muted:#a9c0dd;--line:#1d3a66;--shadow:0 10px 30px rgba(0,0,0,.38)}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+a{color:var(--cyan)}button,input,select,textarea{font:inherit}
+.app{display:grid;grid-template-columns:242px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,var(--navy),#0c2a57 68%,#073a5c);color:#dceaff;padding:1.1rem .9rem;display:flex;flex-direction:column;gap:.32rem;position:sticky;top:0;height:100vh;overflow:auto;z-index:20}
+.logo{display:flex;gap:.65rem;align-items:center;padding:.15rem .3rem 1rem;border-bottom:1px solid rgba(255,255,255,.14);margin-bottom:.8rem}
+.logo .mark{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan2));display:grid;place-items:center;font-weight:900;color:#fff;font-size:1.25rem;box-shadow:0 8px 20px rgba(34,199,232,.35)}
+.logo b{color:#fff;font-size:1.18rem;display:block;line-height:1.1}.logo small{color:#9fc3ee}
+.badge{display:inline-block;background:rgba(34,199,232,.16);border:1px solid rgba(34,199,232,.55);color:#aee9fa;border-radius:999px;padding:.14rem .58rem;font-size:.7rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase}
+.badge.light{background:var(--panel2);color:var(--cyan);border-color:var(--line)}
+.navbtn{display:flex;gap:.6rem;align-items:center;width:100%;text-align:left;background:none;border:0;color:#c6dcf7;padding:.58rem .7rem;border-radius:11px;cursor:pointer;font-weight:680}
+.navbtn:hover{background:rgba(255,255,255,.08);color:#fff}.navbtn.on{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff}
+.navbtn .n{margin-left:auto;background:rgba(255,255,255,.16);border-radius:999px;padding:.02rem .45rem;font-size:.72rem}
+.side .foot{margin-top:auto;font-size:.78rem;color:#8fb2dd;border-top:1px solid rgba(255,255,255,.14);padding-top:.8rem;line-height:1.55}
+.main{padding:1.1rem 1.3rem 2rem;min-width:0}
+.top{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.top h1{margin:0;font-size:1.58rem}.top p{margin:.18rem 0 0;color:var(--muted)}
+.tools{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;position:relative}
+input,select,textarea{background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:11px;padding:.55rem .7rem;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--cyan2);outline-offset:1px}
+.btn{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:0;border-radius:11px;padding:.58rem .95rem;font-weight:820;cursor:pointer}
+.btn:hover{filter:brightness(1.09)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1.5px solid var(--line)}
+.btn.small{padding:.33rem .65rem;font-size:.85rem}.btn.danger{background:var(--bad)}.btn.good{background:var(--good)}.btn.warn{background:var(--warn)}
+.iconbtn{position:relative;background:var(--panel);border:1.5px solid var(--line);color:var(--ink);width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:1.05rem}
+.dot{position:absolute;top:-6px;right:-6px;background:var(--bad);color:#fff;font-size:.68rem;font-weight:900;border-radius:999px;padding:.08rem .38rem}
+.dropdown{display:none;position:absolute;right:0;top:52px;width:min(380px,90vw);background:var(--panel);border:1.5px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:.85rem;z-index:60}
+.dropdown.open{display:block}.dropdown h3{margin:.1rem 0 .6rem}
+.view{display:none}.view.on{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.grid{display:grid;gap:1rem}.kpis{grid-template-columns:repeat(4,1fr)}.cols2{grid-template-columns:1.55fr 1fr}.cols3{grid-template-columns:repeat(3,1fr)}.colsEq{grid-template-columns:1fr 1fr}
+.card{background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:1.05rem;box-shadow:var(--shadow)}
+.card h2,.card h3{margin:.05rem 0 .7rem}.muted{color:var(--muted)}.small{font-size:.86rem}
+.kpi .num{font-size:1.95rem;font-weight:920}.kpi .lbl{color:var(--muted);font-weight:730}.kpi .delta{color:var(--good);font-weight:820;font-size:.85rem}.kpi .delta.bad{color:var(--bad)}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:.55rem .45rem;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.tablewrap{overflow-x:auto}
+.pill{display:inline-block;border-radius:999px;padding:.15rem .58rem;font-size:.75rem;font-weight:830;background:var(--panel2);border:1px solid var(--line);white-space:nowrap}
+.pill.active,.pill.success,.pill.on{background:#d1fae5;color:#065f46;border-color:#6ee7b7}
+.pill.paused,.pill.pending,.pill.warnp{background:#fef3c7;color:#92400e;border-color:#fcd34d}
+.pill.failed,.pill.error,.pill.off{background:#ffe4e6;color:#9f1239;border-color:#fda4af}
+.pill.draft,.pill.running{background:#dbeafe;color:#1e40af;border-color:#93c5fd}
+html[data-theme="dark"] .pill{filter:brightness(.86)}
+.row{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center}.between{justify-content:space-between}
+.chip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:.34rem .78rem;cursor:pointer;font-weight:760}
+.chip.on{background:var(--cyan);border-color:var(--cyan);color:#fff}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem;margin-bottom:.9rem}
+.formgrid label,.fld{font-size:.82rem;font-weight:760;color:var(--muted);display:grid;gap:.3rem}
+textarea{width:100%;min-height:96px;resize:vertical}textarea.mono{font-family:ui-monospace,Consolas,monospace;font-size:.82rem;min-height:150px}
+.switch{position:relative;width:48px;height:27px;flex:none;cursor:pointer}
+.switch input{opacity:0;width:0;height:0}.switch i{position:absolute;inset:0;background:#b9cbe2;border-radius:999px;transition:.2s}
+.switch i:before{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch input:checked+i{background:linear-gradient(90deg,var(--blue),var(--cyan2))}.switch input:checked+i:before{transform:translateX(21px)}
+.item{display:flex;gap:.7rem;align-items:flex-start;justify-content:space-between;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:.75rem;margin-bottom:.6rem}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan2));color:#fff;display:grid;place-items:center;font-weight:900;flex:none}
+canvas{width:100%;height:auto;background:var(--panel2);border:1px solid var(--line);border-radius:13px}
+.bar{height:9px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan2))}
+/* Builder */
+.builder{display:grid;grid-template-columns:1.25fr .95fr;gap:1rem;align-items:start}
+.canvas{background:radial-gradient(circle at 1px 1px,var(--line) 1px,transparent 0) 0 0/22px 22px,var(--panel2);border:1.5px dashed var(--line);border-radius:var(--radius);padding:1.1rem .9rem;min-height:420px}
+.node{max-width:430px;margin:0 auto;background:var(--panel);border:2px solid var(--line);border-left:7px solid var(--cyan);border-radius:15px;padding:.75rem .85rem;cursor:pointer;box-shadow:var(--shadow);position:relative;transition:.2s}
+.node:hover{transform:translateY(-1px)}.node.sel{border-color:var(--cyan);outline:3px solid rgba(34,199,232,.35)}
+.node.running{border-color:var(--warn);box-shadow:0 0 0 5px rgba(217,119,6,.25)}
+.node.done{border-left-color:var(--good)}.node.failed{border-left-color:var(--bad);border-color:var(--bad)}
+.node.trigger{border-left-color:var(--violet)}.node.condition{border-left-color:var(--warn)}.node.approval{border-left-color:#db2777}.node.delay{border-left-color:#64748b}
+.node b{display:block}.node .meta{color:var(--muted);font-size:.84rem;margin-top:.15rem}
+.node .tag{float:right}
+.connector{width:3px;height:30px;margin:0 auto;background:linear-gradient(var(--cyan),var(--cyan2));position:relative}
+.connector:after{content:"▾";position:absolute;left:50%;transform:translateX(-50%);bottom:-9px;color:var(--cyan);font-size:.8rem}
+.branch{display:flex;gap:.45rem;justify-content:center;margin:.35rem 0}.branch span{font-size:.76rem;font-weight:850;border-radius:999px;padding:.16rem .6rem}
+.branch .yes{background:#d1fae5;color:#065f46}.branch .no{background:#ffe4e6;color:#9f1239}
+.palette{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:.55rem}
+.pal{border:1.5px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:13px;padding:.65rem;cursor:pointer;text-align:left;font-weight:780}
+.pal:hover{border-color:var(--cyan)}.pal small{display:block;color:var(--muted);font-weight:600;margin-top:.15rem}
+.log{background:#06172f;color:#c9ecff;border-radius:14px;padding:.9rem;font-family:ui-monospace,Consolas,monospace;font-size:.83rem;line-height:1.65;min-height:190px;max-height:340px;overflow:auto;white-space:pre-wrap}
+.log .ok{color:#5eead4}.log .err{color:#fda4af}.log .warnl{color:#fcd34d}.log .dim{color:#7ea6cf}
+.tpl{transition:.2s}.tpl:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.tpl .ico{font-size:1.7rem}.tpl h3{margin:.4rem 0 .3rem}
+.intg{display:flex;gap:.75rem;align-items:center;justify-content:space-between}
+.intg .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:920;color:#fff;flex:none}
+.alertbox{border-left:6px solid var(--bad);background:var(--panel2);border-radius:12px;padding:.7rem .8rem;margin-bottom:.55rem}
+.alertbox.warnb{border-left-color:var(--warn)}
+.timeline{list-style:none;margin:0;padding:0}.timeline li{border-left:3px solid var(--cyan2);padding:.12rem 0 .8rem .9rem;position:relative}
+.timeline li:before{content:"";position:absolute;left:-7px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--cyan)}
+code{background:var(--panel2);border:1px solid var(--line);border-radius:7px;padding:.08rem .4rem;word-break:break-all}
+footer.features{margin-top:1.4rem;background:var(--navy);color:#d7e9ff;border-radius:18px;padding:1.2rem 1.3rem}
+footer.features h2{color:#fff;margin:.1rem 0 .3rem}footer.features ol{columns:2;column-gap:2.2rem;margin:.7rem 0;padding-left:1.3rem;line-height:1.75}
+footer.features li{break-inside:avoid}
+.toast{position:fixed;bottom:18px;right:18px;background:var(--navy);color:#fff;border:1px solid var(--cyan2);padding:.82rem 1rem;border-radius:13px;box-shadow:var(--shadow);display:none;z-index:99;max-width:min(380px,90vw)}
+.toast.show{display:block}
+.modal{display:none;position:fixed;inset:0;background:rgba(4,16,36,.62);z-index:80;place-items:center;padding:1rem}
+.modal.open{display:grid}.modal .box{background:var(--panel);border-radius:18px;padding:1.25rem;width:min(560px,94vw);max-height:90vh;overflow:auto;box-shadow:var(--shadow)}
+@media(max-width:1080px){.kpis{grid-template-columns:repeat(2,1fr)}.cols2,.cols3,.colsEq,.builder{grid-template-columns:1fr}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.logo{border:0;margin:0;padding:.2rem}.navbtn{width:auto}.side .foot{display:none}.main{padding:1rem .8rem 1.6rem}.kpis{grid-template-columns:1fr 1fr}footer.features ol{columns:1}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo"><div class="mark">⚡</div><div><b>FlowForge</b><small>Workflow Automation</small><br><span class="badge">Concept Build</span></div></div>
+  <button class="navbtn on" data-view="dashboard">▦ Dashboard</button>
+  <button class="navbtn" data-view="workflows">⛓ Workflows <span class="n" id="navWfCount">6</span></button>
+  <button class="navbtn" data-view="builder">🧩 Visual Builder</button>
+  <button class="navbtn" data-view="templates">✦ Templates <span class="n">8</span></button>
+  <button class="navbtn" data-view="runs">▶ Runs &amp; Stats</button>
+  <button class="navbtn" data-view="integrations">🔌 Integrations</button>
+  <button class="navbtn" data-view="team">👥 Team &amp; Audit</button>
+  <button class="navbtn" data-view="settings">⚙ Settings</button>
+  <div class="foot">Fictional brand &amp; demo data only.<br>No real emails, WhatsApp messages or webhooks are sent from this concept build.<br><br>Built by <b style="color:#fff">Taha Solutions</b></div>
+</aside>
+
+<main class="main">
+  <div class="top">
+    <div><h1 id="pageTitle">Automation Dashboard</h1><p id="pageSub">Design once — let FlowForge chase leads, invoices and orders for you.</p></div>
+    <div class="tools">
+      <input id="globalSearch" type="search" placeholder="🔍 Search workflows, templates…" aria-label="Search">
+      <button class="iconbtn" id="bellBtn" title="Error alerts">🔔<span class="dot" id="bellDot">3</span></button>
+      <button class="iconbtn" id="themeBtn" title="Dark / light">🌙</button>
+      <button class="btn" id="newWfBtn">+ New Workflow</button>
+      <div class="dropdown" id="bellDrop"><h3>🚨 Error alerts</h3><div id="bellList"></div><button class="btn ghost small" id="clearAlerts">Mark all read</button></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <section class="view on" id="view-dashboard">
+    <div class="grid kpis">
+      <div class="card kpi"><div class="lbl">Active workflows</div><div class="num" id="kpiActive">–</div><div class="delta" id="kpiActiveSub">–</div></div>
+      <div class="card kpi"><div class="lbl">Runs this week</div><div class="num" id="kpiRuns">–</div><div class="delta">▲ 18% vs last week</div></div>
+      <div class="card kpi"><div class="lbl">Success rate</div><div class="num" id="kpiSuccess">–</div><div class="delta" id="kpiSuccessSub">–</div></div>
+      <div class="card kpi"><div class="lbl">Hours saved (est.)</div><div class="num">37.5h</div><div class="delta">≈ $1,125 of manual work</div></div>
+    </div>
+    <div class="grid cols2" style="margin-top:1rem">
+      <div class="card"><div class="row between"><h3>📈 Runs — success vs failure (7 days)</h3><button class="btn ghost small" data-goto="runs">Full stats →</button></div>
+        <canvas id="dashChart" width="720" height="260"></canvas>
+        <p class="small muted">🟦 Successful &nbsp; 🟥 Failed &nbsp;·&nbsp; Hover-free demo chart drawn live from run data — run a simulation and watch today grow.</p></div>
+      <div class="card"><h3>🚨 Needs attention</h3><div id="dashAlerts"></div>
+        <h3 style="margin-top:1rem">⏳ Pending approvals</h3><div id="dashApprovals"></div></div>
+    </div>
+    <div class="grid cols2" style="margin-top:1rem">
+      <div class="card"><div class="row between"><h3>⛓ Top workflows</h3><button class="btn ghost small" data-goto="workflows">View all →</button></div><div id="dashTop"></div></div>
+      <div class="card"><h3>🕘 Recent activity</h3><ul class="timeline" id="dashActivity"></ul></div>
+    </div>
+  </section>
+
+  <!-- WORKFLOWS -->
+  <section class="view" id="view-workflows">
+    <div class="card">
+      <div class="row between"><h2>⛓ All workflows</h2><span class="muted small" id="wfCountLbl"></span></div>
+      <div class="row" style="margin-bottom:.8rem">
+        <input id="wfSearch" type="search" placeholder="Search by name or trigger…" style="flex:1;min-width:200px">
+        <button class="chip on" data-wffilter="all">All</button><button class="chip" data-wffilter="active">Active</button>
+        <button class="chip" data-wffilter="paused">Paused</button><button class="chip" data-wffilter="draft">Draft</button>
+        <select id="wfSort" aria-label="Sort workflows"><option value="runs">Sort: Most runs</option><option value="name">Sort: Name A–Z</option><option value="success">Sort: Success rate</option></select>
+      </div>
+      <div class="tablewrap"><table><thead><tr><th>Workflow</th><th>Trigger</th><th>Steps</th><th>Status</th><th>Runs</th><th>Success</th><th>On / Off</th><th>Actions</th></tr></thead>
+      <tbody id="wfTable"></tbody></table></div>
+      <p class="small muted" id="wfEmpty" style="display:none">No workflows match — try clearing the search or filter.</p>
+    </div>
+  </section>
+
+  <!-- BUILDER -->
+  <section class="view" id="view-builder">
+    <div class="card" style="margin-bottom:1rem"><div class="row between">
+      <div class="row"><label class="fld">Editing workflow<select id="builderSelect"></select></label>
+      <span class="pill" id="builderStatus"></span></div>
+      <div class="row">
+        <label class="small"><input type="checkbox" id="failToggle"> Simulate a failure</label>
+        <button class="btn ghost" id="testCondBtn">⑂ Test condition</button>
+        <button class="btn" id="runBtn">▶ Run simulation</button>
+      </div></div>
+      <p class="small muted" style="margin:.6rem 0 0">Click any node to edit it in the inspector. Add steps from the palette, reorder or remove them, then run a step-by-step simulation — approval steps pause and wait for you.</p>
+    </div>
+    <div class="builder">
+      <div>
+        <div class="canvas" id="canvas"></div>
+        <div class="card" style="margin-top:1rem"><h3>➕ Add a step</h3><div class="palette" id="palette"></div></div>
+      </div>
+      <div>
+        <div class="card"><h3>🔎 Node inspector</h3><div id="inspector"></div></div>
+        <div class="card" style="margin-top:1rem">
+          <div class="row between"><h3>▶ Simulation log</h3><button class="btn ghost small" id="clearLog">Clear</button></div>
+          <div class="log" id="simLog"><span class="dim">Press “Run simulation” — each step will execute here, in order, with live node highlighting on the canvas.</span></div>
+          <div id="approvalBar" style="display:none;margin-top:.8rem" class="alertbox warnb">
+            <b>✋ Approval required</b><p class="small" id="approvalText" style="margin:.3rem 0 .6rem"></p>
+            <div class="row"><button class="btn good small" id="approveBtn">✓ Approve &amp; continue</button><button class="btn danger small" id="rejectBtn">✕ Reject run</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMPLATES -->
+  <section class="view" id="view-templates">
+    <div class="row between" style="margin-bottom:.8rem"><h2 style="margin:0">✦ Template gallery</h2>
+      <div class="row"><button class="chip on" data-tplfilter="all">All</button><button class="chip" data-tplfilter="Sales">Sales</button><button class="chip" data-tplfilter="Finance">Finance</button><button class="chip" data-tplfilter="Operations">Operations</button><button class="chip" data-tplfilter="Support">Support</button></div></div>
+    <div class="grid cols3" id="tplGrid"></div>
+  </section>
+
+  <!-- RUNS & STATS -->
+  <section class="view" id="view-runs">
+    <div class="grid cols2">
+      <div class="card"><h3>📊 Success / failure by day</h3><canvas id="runsChart" width="720" height="270"></canvas>
+        <p class="small muted" id="runsChartNote"></p></div>
+      <div class="card"><h3>🎯 Overall outcome</h3><canvas id="donut" width="360" height="270"></canvas>
+        <div id="outcomeStats" style="margin-top:.6rem"></div></div>
+    </div>
+    <div class="card" style="margin-top:1rem">
+      <div class="row between"><h2>▶ Runs history</h2>
+        <div class="row"><button class="chip on" data-runfilter="all">All</button><button class="chip" data-runfilter="success">Success</button><button class="chip" data-runfilter="failed">Failed</button><button class="chip" data-runfilter="running">Running</button></div></div>
+      <div class="tablewrap"><table><thead><tr><th>Run</th><th>Workflow</th><th>Started</th><th>Duration</th><th>Steps</th><th>Status</th><th>Detail</th><th></th></tr></thead>
+      <tbody id="runsTable"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- INTEGRATIONS -->
+  <section class="view" id="view-integrations">
+    <div class="card" style="margin-bottom:1rem"><h2 style="margin:0 0 .3rem">🔌 Integrations</h2>
+    <p class="muted small" style="margin:0">Toggle a channel off and any simulation step that needs it will fail with an alert — exactly like a disconnected account in production. <b id="intgCount"></b></p></div>
+    <div class="grid cols3" id="intgGrid"></div>
+  </section>
+
+  <!-- TEAM & AUDIT -->
+  <section class="view" id="view-team">
+    <div class="grid cols2">
+      <div>
+        <div class="card"><h3>👥 Team members &amp; roles</h3>
+          <div class="tablewrap"><table><thead><tr><th>Member</th><th>Role</th><th>Last active</th></tr></thead><tbody id="teamTable"></tbody></table></div>
+          <div class="formgrid" style="margin-top:.9rem"><label>Invite by email<input id="inviteEmail" type="email" placeholder="teammate@company.com"></label>
+          <label>Role<select id="inviteRole"><option>Editor</option><option>Admin</option><option>Viewer</option><option>Approver</option></select></label></div>
+          <button class="btn" id="inviteBtn">Send invite (mock)</button></div>
+        <div class="card" style="margin-top:1rem"><h3>🔐 Permission matrix</h3>
+          <div class="tablewrap"><table><thead><tr><th>Permission</th><th>Admin</th><th>Editor</th><th>Approver</th><th>Viewer</th></tr></thead><tbody id="permTable"></tbody></table></div>
+          <p class="small muted">Tick / untick to change a role's access — every change is written to the audit log.</p></div>
+      </div>
+      <div class="card"><div class="row between"><h3>🧾 Audit log</h3><button class="btn ghost small" id="exportAudit">Export log</button></div>
+        <ul class="timeline" id="auditList"></ul></div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="view" id="view-settings">
+    <div class="grid cols2">
+      <div>
+        <div class="card"><h3>🗓 Schedule settings</h3>
+          <div class="formgrid">
+            <label>Workflow<select id="schedWf"></select></label>
+            <label>Frequency<select id="schedFreq"><option>Every hour</option><option selected>Daily</option><option>Weekdays only</option><option>Weekly</option><option>Monthly</option></select></label>
+            <label>Run at<input id="schedTime" type="time" value="09:00"></label>
+            <label>Timezone<select id="schedTz"><option>Asia/Karachi (PKT)</option><option>Asia/Dubai (GST)</option><option>Europe/London</option><option>America/New_York</option><option>UTC</option></select></label>
+          </div>
+          <div class="row" id="dayChips"></div>
+          <p class="small" id="nextRun" style="margin:.8rem 0"></p>
+          <button class="btn" id="saveSched">Save schedule</button></div>
+
+        <div class="card" style="margin-top:1rem"><h3>🧮 Variables editor</h3>
+          <p class="small muted">Use <code>{{name}}</code>, <code>{{amount}}</code> etc. inside messages — previews and simulations substitute these live.</p>
+          <div class="tablewrap"><table><thead><tr><th>Variable</th><th>Value</th><th></th></tr></thead><tbody id="varTable"></tbody></table></div>
+          <div class="formgrid" style="margin-top:.8rem"><label>New variable<input id="newVarKey" placeholder="e.g. company"></label>
+          <label>Value<input id="newVarVal" placeholder="e.g. BrightMart"></label></div>
+          <button class="btn" id="addVar">Add variable</button>
+          <p class="small" style="margin-top:.8rem"><b>Live preview:</b> <span id="varPreview"></span></p></div>
+      </div>
+      <div>
+        <div class="card"><h3>🪝 Webhook trigger (mock)</h3>
+          <p class="small muted">Point any external system at this URL to start the selected workflow:</p>
+          <div class="row"><code id="webhookUrl" style="flex:1"></code><button class="btn ghost small" id="copyHook">Copy</button><button class="btn ghost small" id="regenHook">↻ Regenerate</button></div>
+          <label class="fld" style="margin-top:.8rem">Test payload (JSON)<textarea class="mono" id="hookPayload" style="min-height:110px">{
+  "event": "lead.created",
+  "name": "Ayesha Khan",
+  "email": "ayesha@example.com",
+  "amount": 450,
+  "source": "website-form"
+}</textarea></label>
+          <div class="row" style="margin-top:.6rem"><button class="btn" id="sendHook">Send test webhook → run</button><span class="small muted" id="hookResult"></span></div></div>
+
+        <div class="card" style="margin-top:1rem"><h3>⇅ Export / import JSON</h3>
+          <div class="row"><button class="btn ghost small" id="exportSel">Export selected workflow</button>
+          <button class="btn ghost small" id="exportAll">Export all</button>
+          <button class="btn ghost small" id="downloadJson">⬇ Download .json</button></div>
+          <textarea class="mono" id="jsonBox" placeholder="Exported JSON appears here — or paste a workflow JSON and import it." style="margin-top:.7rem"></textarea>
+          <div class="row" style="margin-top:.6rem"><button class="btn" id="importJson">Import from box</button>
+          <label class="btn ghost" style="cursor:pointer">Import file…<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+          <span class="small muted" id="jsonMsg"></span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="features">
+    <h2>FlowForge — 28 features in this concept build</h2>
+    <p class="small" style="color:#a9c8ef;margin:0">Fictional brand, demo data only — a showcase of what Taha Solutions can build for your business.</p>
+    <ol>
+      <li>Automation dashboard with live KPIs</li><li>Workflow list with status &amp; on/off toggles</li>
+      <li>Search, status filters &amp; sorting</li><li>Create, duplicate &amp; delete workflows</li>
+      <li>Visual builder — trigger → steps → actions</li><li>Add, remove &amp; reorder builder steps</li>
+      <li>Node inspector to edit any step</li><li>Template gallery (8 ready templates)</li>
+      <li>One-click “use template” cloning</li><li>Run simulation with step-by-step log</li>
+      <li>Live node highlighting during runs</li><li>Schedule settings with next-run preview</li>
+      <li>Conditions / if-else with branch tester</li><li>Email action configuration</li>
+      <li>WhatsApp action configuration</li><li>SMS action configuration</li>
+      <li>Approval step that pauses the run</li><li>Delay / wait step</li>
+      <li>Webhook trigger with test payload</li><li>Integrations with connect toggles</li>
+      <li>Runs history table with filters &amp; retry</li><li>Success / failure charts (bars + donut)</li>
+      <li>Error alerts centre (bell + dashboard)</li><li>Variables editor with live substitution</li>
+      <li>Export / import workflow JSON</li><li>Team roles &amp; permission matrix</li>
+      <li>Audit log of every change</li><li>Dark / light theme</li>
+    </ol>
+    <p class="small" style="color:#a9c8ef">Want automation like this for your leads, invoices or orders? <b style="color:#fff">Taha Solutions</b> — concept build, no real messages are sent.</p>
+  </footer>
+</main>
+</div>
+
+<div class="modal" id="newWfModal"><div class="box">
+  <h2 style="margin-top:0">+ New workflow</h2>
+  <div class="formgrid">
+    <label style="grid-column:1/-1">Workflow name<input id="nwName" placeholder="e.g. Abandoned cart recovery"></label>
+    <label>Trigger<select id="nwTrigger"><option>New lead submitted</option><option>Invoice overdue</option><option>New order placed</option><option>Webhook received</option><option>On a schedule</option><option>Support ticket created</option></select></label>
+    <label>First action<select id="nwAction"><option value="email">Send email</option><option value="whatsapp">Send WhatsApp</option><option value="sms">Send SMS</option><option value="condition">Check condition</option><option value="approval">Request approval</option></select></label>
+  </div>
+  <div class="row"><button class="btn" id="createWf">Create &amp; open in builder</button><button class="btn ghost" id="cancelWf">Cancel</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let uid=100; const nid=()=>"n"+(++uid);
+let toastT; function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3400)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const nowT=()=>new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
+
+const STEP_META={
+ trigger:{icon:"⚡",label:"Trigger",desc:"Starts the workflow"},
+ condition:{icon:"⑂",label:"Condition (if / else)",desc:"Branch on a value",needs:null},
+ email:{icon:"✉️",label:"Send email",desc:"Via Gmail / SMTP",needs:"Gmail / SMTP"},
+ whatsapp:{icon:"💬",label:"Send WhatsApp",desc:"Template or text message",needs:"WhatsApp Business"},
+ sms:{icon:"📱",label:"Send SMS",desc:"Via Twilio",needs:"Twilio SMS"},
+ delay:{icon:"⏱",label:"Delay / wait",desc:"Pause before next step"},
+ approval:{icon:"✋",label:"Approval step",desc:"Human must approve"},
+ crm:{icon:"🗂",label:"Update CRM",desc:"Create / update a record",needs:"HubSpot CRM"},
+ sheet:{icon:"📗",label:"Add spreadsheet row",desc:"Log to Google Sheets",needs:"Google Sheets"},
+ ai:{icon:"🤖",label:"AI summary",desc:"Summarise with AI",needs:"OpenAI"},
+ slack:{icon:"🔔",label:"Notify team (Slack)",desc:"Post to a channel",needs:"Slack"}
+};
+function step(type,title,detail,extra){return Object.assign({id:nid(),type,title,detail:detail||"",to:"",subject:"",message:"",threshold:200,operator:">=",delayVal:2,delayUnit:"hours",approver:"Manager"},extra||{})}
+function seedSteps(kind){
+ if(kind==="lead")return[step("trigger","New lead submitted","Website form · any source"),
+  step("condition","Is budget ≥ $200?","amount ≥ 200 → hot lead path"),
+  step("whatsapp","WhatsApp welcome","To {{phone}}",{to:"{{phone}}",message:"Assalam-o-Alaikum {{name}}! Thanks for contacting {{company}}. Our team will call you within 30 minutes."}),
+  step("delay","Wait 2 hours","Then check for a reply",{delayVal:2,delayUnit:"hours"}),
+  step("email","Follow-up email","If no reply yet",{to:"{{email}}",subject:"{{name}}, your quote is ready",message:"Hi {{name}}, your tailored quote of ${{amount}} is attached. Reply to book a free demo."}),
+  step("crm","Create CRM deal","Pipeline: New Leads")];
+ if(kind==="invoice")return[step("trigger","Invoice overdue","3 days past due date"),
+  step("email","Polite reminder email","To {{email}}",{to:"{{email}}",subject:"Friendly reminder: invoice ${{amount}}",message:"Hi {{name}}, invoice for ${{amount}} is now due. Pay online in one click — thank you!"}),
+  step("delay","Wait 3 days","Grace period",{delayVal:3,delayUnit:"days"}),
+  step("condition","Still unpaid & ≥ $200?","amount ≥ 200 → escalate"),
+  step("approval","Manager approval","Before firm reminder",{approver:"Finance Manager"}),
+  step("whatsapp","Firm WhatsApp reminder","To {{phone}}",{to:"{{phone}}",message:"{{name}}, your balance of ${{amount}} is overdue. Please settle today to avoid a service pause."})];
+ if(kind==="order")return[step("trigger","New order placed","Store checkout completed"),
+  step("whatsapp","Order confirmation","To {{phone}}",{to:"{{phone}}",message:"Thanks {{name}}! Order confirmed — total ${{amount}}. We will message you when it ships."}),
+  step("sheet","Log order to sheet","Orders 2026 tab"),
+  step("slack","Alert fulfilment team","#orders channel"),
+  step("delay","Wait 1 day","Shipping window",{delayVal:1,delayUnit:"days"}),
+  step("sms","Shipping SMS","To {{phone}}",{to:"{{phone}}",message:"{{company}}: your order has shipped and arrives in 2–3 days."})];
+ if(kind==="review")return[step("trigger","Order delivered","Delivery marked complete"),
+  step("delay","Wait 2 days","Let them enjoy it",{delayVal:2,delayUnit:"days"}),
+  step("email","Ask for a review","To {{email}}",{to:"{{email}}",subject:"How did we do, {{name}}?",message:"Hi {{name}}, thanks for choosing {{company}}. A 30-second review helps us a lot!"}),
+  step("condition","Rating ≥ 4 stars?","Happy path → referral offer",{threshold:4}),
+  step("whatsapp","Referral offer","To {{phone}}",{to:"{{phone}}",message:"{{name}}, share {{company}} with a friend and you both get 15% off."})];
+ if(kind==="ticket")return[step("trigger","Support ticket created","Helpdesk inbox"),
+  step("ai","AI triage summary","Urgency + topic extraction"),
+  step("condition","Priority amount ≥ $200?","VIP / high-value path"),
+  step("slack","Escalate to #support-urgent","With AI summary attached"),
+  step("email","Auto-reply to customer","To {{email}}",{to:"{{email}}",subject:"We received your ticket, {{name}}",message:"Hi {{name}}, your ticket is with our team. Expected first reply: within 2 working hours."})];
+ return[step("trigger","On a schedule","Daily 09:00 PKT"),
+  step("sheet","Pull yesterday's numbers","Sales sheet"),
+  step("ai","AI daily digest","Highlights & anomalies"),
+  step("email","Send digest to owner","To {{email}}",{to:"{{email}}",subject:"{{company}} daily digest",message:"Hi {{name}}, here is yesterday at {{company}} — sales, leads and anything needing attention."})];
+}
+let workflows=[
+ {id:"wf1",name:"Lead Follow-Up Machine",trigger:"New lead submitted",status:"active",runs:342,ok:331,steps:seedSteps("lead")},
+ {id:"wf2",name:"Invoice Reminder Ladder",trigger:"Invoice overdue",status:"active",runs:218,ok:209,steps:seedSteps("invoice")},
+ {id:"wf3",name:"Order Alerts & Shipping",trigger:"New order placed",status:"active",runs:486,ok:471,steps:seedSteps("order")},
+ {id:"wf4",name:"Review & Referral Booster",trigger:"Order delivered",status:"paused",runs:97,ok:94,steps:seedSteps("review")},
+ {id:"wf5",name:"Support Ticket Triage (AI)",trigger:"Support ticket created",status:"active",runs:164,ok:151,steps:seedSteps("ticket")},
+ {id:"wf6",name:"Daily Owner Digest",trigger:"On a schedule",status:"draft",runs:12,ok:12,steps:seedSteps("digest")}
+];
+let selectedWf="wf1", selectedNode=null, wfFilter="all", runFilter="all", tplFilter="all";
+const wfById=id=>workflows.find(w=>w.id===id);
+const curWf=()=>wfById(selectedWf)||workflows[0];
+
+let variables={name:"Ayesha Khan",email:"ayesha@example.com",phone:"+92 300 1234567",amount:"450",company:"BrightMart",city:"Lahore"};
+const subst=s=>String(s||"").replace(/\{\{(\w+)\}\}/g,(m,k)=>variables[k]!==undefined?variables[k]:m);
+
+let integrations=[
+ {name:"Gmail / SMTP",desc:"Send & receive email",icon:"✉",color:"#2563eb",on:true},
+ {name:"WhatsApp Business",desc:"Template + text messages",icon:"💬",color:"#0d9b6c",on:true},
+ {name:"Twilio SMS",desc:"SMS worldwide",icon:"📱",color:"#dc3a4b",on:true},
+ {name:"HubSpot CRM",desc:"Contacts, deals, pipelines",icon:"🗂",color:"#ea7a28",on:true},
+ {name:"Google Sheets",desc:"Log rows & read data",icon:"📗",color:"#16a34a",on:true},
+ {name:"Slack",desc:"Team channel alerts",icon:"🔔",color:"#6d5df6",on:true},
+ {name:"OpenAI",desc:"Summaries, drafting, triage",icon:"🤖",color:"#0891c7",on:true},
+ {name:"Shopify",desc:"Orders, carts, customers",icon:"🛒",color:"#65a30d",on:false},
+ {name:"Stripe",desc:"Payments & invoices",icon:"💳",color:"#635bff",on:true},
+ {name:"Google Calendar",desc:"Bookings & reminders",icon:"🗓",color:"#d97706",on:false},
+ {name:"Meta Lead Ads",desc:"Facebook / Instagram leads",icon:"📣",color:"#1877f2",on:false},
+ {name:"Zapier / Webhooks",desc:"Connect 6,000+ apps",icon:"🪝",color:"#ff4a00",on:true}
+];
+const intgOn=name=>{const i=integrations.find(x=>x.name===name);return !i||i.on};
+
+let weekData=[{d:"Fri",ok:38,fail:2},{d:"Sat",ok:24,fail:1},{d:"Sun",ok:19,fail:0},{d:"Mon",ok:52,fail:4},{d:"Tue",ok:61,fail:3},{d:"Wed",ok:57,fail:5},{d:"Thu",ok:44,fail:2}];
+let runSeq=1042;
+let runs=[];
+(function seedRuns(){
+ const seed=[["wf3","success","2.1s","Order #8812 confirmed"],["wf1","success","3.4s","Hot lead → WhatsApp sent"],["wf2","failed","1.2s","WhatsApp template rejected"],["wf5","success","4.0s","Ticket triaged: billing"],["wf1","success","2.8s","Follow-up email opened"],["wf3","failed","0.9s","Sheets quota exceeded"],["wf2","success","2.2s","Reminder paid same day"],["wf4","success","1.7s","5-star review received"],["wf5","failed","3.1s","AI timeout — retried OK"],["wf6","success","5.2s","Digest sent to owner"]];
+ seed.forEach((r,i)=>{const w=wfById(r[0]);runs.push({id:"RUN-"+(runSeq-i),wfId:r[0],wf:w.name,when:(i<3?"Today ":"Yesterday ")+["11:42","10:18","09:03","16:47","15:20","13:55","12:31","11:08","10:44","09:00"][i],dur:r[2],steps:w.steps.length,status:r[1],detail:r[3]})});
+})();
+let alerts=[
+ {id:1,level:"error",title:"WhatsApp template rejected",body:"Invoice Reminder Ladder · template “firm_reminder_v2” needs re-approval.",when:"Today 09:03",wfId:"wf2"},
+ {id:2,level:"warn",title:"Google Sheets quota at 82%",body:"Order Alerts & Shipping may fail at peak volume.",when:"Today 08:40",wfId:"wf3"},
+ {id:3,level:"error",title:"AI step timed out (auto-retried)",body:"Support Ticket Triage recovered on retry — no action needed.",when:"Yesterday 10:44",wfId:"wf5"}
+];
+let approvals=[
+ {id:1,title:"Firm invoice reminder — ${{amount}}",wf:"Invoice Reminder Ladder",who:"Finance Manager",when:"Waiting 2h"},
+ {id:2,title:"Discount offer to VIP lead",wf:"Lead Follow-Up Machine",who:"Sales Manager",when:"Waiting 35m"}
+];
+let audit=[
+ {t:"Today 11:42",who:"Tanseer (Admin)",what:"Workflow “Order Alerts & Shipping” completed run RUN-1042"},
+ {t:"Today 10:05",who:"Sara (Editor)",what:"Edited WhatsApp message in “Lead Follow-Up Machine”"},
+ {t:"Today 09:03",who:"System",what:"Alert raised: WhatsApp template rejected"},
+ {t:"Yesterday 17:21",who:"Tanseer (Admin)",what:"Connected Stripe integration"},
+ {t:"Yesterday 15:02",who:"Bilal (Approver)",what:"Approved firm reminder for invoice #INV-2291"},
+ {t:"Yesterday 12:14",who:"Sara (Editor)",what:"Duplicated “Review & Referral Booster”"}
+];
+function auditAdd(what,who){audit.unshift({t:"Today "+nowT(),who:who||"You (Admin)",what});renderAudit();renderActivity()}
+let team=[
+ {name:"Tanseer Nasir",email:"owner@brightmart.example",role:"Admin",active:"Now"},
+ {name:"Sara Ahmed",email:"sara@brightmart.example",role:"Editor",active:"12m ago"},
+ {name:"Bilal Hussain",email:"bilal@brightmart.example",role:"Approver",active:"1h ago"},
+ {name:"Mahnoor Fatima",email:"mahnoor@brightmart.example",role:"Viewer",active:"Yesterday"}
+];
+const PERMS=["Create & edit workflows","Activate / pause workflows","Approve approval steps","Manage integrations","Manage team & billing","View runs & reports"];
+let permState={Admin:[1,1,1,1,1,1],Editor:[1,1,0,0,0,1],Approver:[0,0,1,0,0,1],Viewer:[0,0,0,0,0,1]};
+
+const TEMPLATES=[
+ {icon:"🎯",cat:"Sales",name:"Lead Follow-Up Machine",desc:"Instant WhatsApp welcome, 2-hour wait, then a personalised email quote.",kind:"lead",uses:"2.4k"},
+ {icon:"🧾",cat:"Finance",name:"Invoice Reminder Ladder",desc:"Polite email → grace period → manager approval → firm WhatsApp nudge.",kind:"invoice",uses:"1.9k"},
+ {icon:"📦",cat:"Operations",name:"Order Alerts & Shipping",desc:"Confirmation, sheet log, team alert and a shipping SMS — hands-free.",kind:"order",uses:"3.1k"},
+ {icon:"⭐",cat:"Sales",name:"Review & Referral Booster",desc:"Ask for a review after delivery; happy customers get a referral offer.",kind:"review",uses:"980"},
+ {icon:"🎧",cat:"Support",name:"Support Ticket Triage (AI)",desc:"AI summarises and routes tickets; VIPs escalate straight to Slack.",kind:"ticket",uses:"1.2k"},
+ {icon:"☀️",cat:"Operations",name:"Daily Owner Digest",desc:"Yesterday's numbers, AI highlights, in your inbox by 9am.",kind:"digest",uses:"760"},
+ {icon:"🛒",cat:"Sales",name:"Abandoned Cart Recovery",desc:"WhatsApp reminder after 1 hour, 10% code after a day. (Uses order flow)",kind:"order",uses:"2.7k"},
+ {icon:"📅",cat:"Support",name:"Appointment Reminders",desc:"Email + SMS reminders that cut no-shows. (Uses review flow)",kind:"review",uses:"1.5k"}
+];
+</script>
+<script>
+"use strict";
+/* ---------- navigation ---------- */
+const TITLES={dashboard:["Automation Dashboard","Design once — let FlowForge chase leads, invoices and orders for you."],
+ workflows:["Workflows","Every automation in your workspace — toggle, duplicate or open in the builder."],
+ builder:["Visual Builder","Trigger → steps → actions. Click a node, edit it, then run a live simulation."],
+ templates:["Template Gallery","Proven automations — clone one and make it yours in seconds."],
+ runs:["Runs & Statistics","Every execution, its outcome, and your success trend."],
+ integrations:["Integrations","Connect the tools your business already uses."],
+ team:["Team & Audit","Roles, permissions and a full trail of who changed what."],
+ settings:["Settings","Schedules, variables, webhooks and JSON import / export."]};
+function goto(v){$$(".view").forEach(s=>s.classList.toggle("on",s.id==="view-"+v));
+ $$(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.view===v));
+ $("#pageTitle").textContent=TITLES[v][0];$("#pageSub").textContent=TITLES[v][1];
+ if(v==="runs"||v==="dashboard")drawCharts();window.scrollTo({top:0,behavior:"smooth"})}
+$$(".navbtn").forEach(b=>b.onclick=()=>goto(b.dataset.view));
+document.addEventListener("click",e=>{const g=e.target.closest("[data-goto]");if(g)goto(g.dataset.goto)});
+
+/* ---------- dashboard ---------- */
+function totals(){const ok=workflows.reduce((a,w)=>a+w.ok,0),all=workflows.reduce((a,w)=>a+w.runs,0);return{ok,all,fail:all-ok,rate:all?Math.round(ok/all*1000)/10:100}}
+function renderKpis(){const t=totals(),act=workflows.filter(w=>w.status==="active").length;
+ $("#kpiActive").textContent=act;$("#kpiActiveSub").textContent="of "+workflows.length+" total workflows";
+ $("#kpiRuns").textContent=weekData.reduce((a,d)=>a+d.ok+d.fail,0);
+ $("#kpiSuccess").textContent=t.rate+"%";$("#kpiSuccessSub").textContent=t.ok.toLocaleString()+" of "+t.all.toLocaleString()+" runs succeeded";
+ $("#navWfCount").textContent=workflows.length;
+ $("#dashTop").innerHTML=[...workflows].sort((a,b)=>b.runs-a.runs).slice(0,4).map(w=>
+  `<div class="item"><div><b>${esc(w.name)}</b><div class="small muted">${w.runs} runs · ${w.steps.length} steps</div>
+   <div class="bar" style="margin-top:.35rem"><i style="width:${w.runs?Math.round(w.ok/w.runs*100):0}%"></i></div></div>
+   <span class="pill ${w.status}">${w.status}</span></div>`).join("");
+ renderAlerts();renderApprovals();renderActivity()}
+function renderAlerts(){
+ const html=alerts.length?alerts.map(a=>`<div class="alertbox ${a.level==="warn"?"warnb":""}">
+  <b>${a.level==="warn"?"⚠️":"🚨"} ${esc(a.title)}</b><div class="small muted">${esc(a.body)}</div>
+  <div class="row" style="margin-top:.45rem"><span class="small muted">${esc(a.when)}</span>
+  <button class="btn ghost small" data-alert-open="${a.wfId}">Open workflow</button>
+  <button class="btn ghost small" data-alert-dismiss="${a.id}">Dismiss</button></div></div>`).join("")
+  :`<p class="muted small">✅ No open alerts — everything is running cleanly.</p>`;
+ $("#dashAlerts").innerHTML=html;$("#bellList").innerHTML=html;
+ $("#bellDot").textContent=alerts.length;$("#bellDot").style.display=alerts.length?"":"none"}
+function renderApprovals(){
+ $("#dashApprovals").innerHTML=approvals.length?approvals.map(a=>`<div class="item"><div><b>${esc(subst(a.title))}</b>
+  <div class="small muted">${esc(a.wf)} · approver: ${esc(a.who)} · ${esc(a.when)}</div></div>
+  <div class="row"><button class="btn good small" data-appr="${a.id}">✓</button><button class="btn danger small" data-rej="${a.id}">✕</button></div></div>`).join("")
+  :`<p class="muted small">Nothing waiting for approval.</p>`}
+function renderActivity(){$("#dashActivity").innerHTML=audit.slice(0,5).map(a=>
+ `<li><b>${esc(a.what)}</b><div class="small muted">${esc(a.who)} · ${esc(a.t)}</div></li>`).join("")}
+document.addEventListener("click",e=>{
+ const d=e.target.closest("[data-alert-dismiss]");if(d){alerts=alerts.filter(a=>a.id!=d.dataset.alertDismiss);renderAlerts();toast("Alert dismissed");return}
+ const o=e.target.closest("[data-alert-open]");if(o){selectedWf=o.dataset.alertOpen;syncBuilder();goto("builder");$("#bellDrop").classList.remove("open");return}
+ const ap=e.target.closest("[data-appr]");if(ap){const a=approvals.find(x=>x.id==ap.dataset.appr);approvals=approvals.filter(x=>x.id!=ap.dataset.appr);auditAdd("Approved: "+subst(a.title));renderApprovals();toast("✓ Approved — workflow continues");return}
+ const rj=e.target.closest("[data-rej]");if(rj){const a=approvals.find(x=>x.id==rj.dataset.rej);approvals=approvals.filter(x=>x.id!=rj.dataset.rej);auditAdd("Rejected: "+subst(a.title));renderApprovals();toast("✕ Rejected — run stopped safely");return}
+});
+$("#bellBtn").onclick=e=>{e.stopPropagation();$("#bellDrop").classList.toggle("open")};
+document.addEventListener("click",e=>{if(!e.target.closest("#bellDrop"))$("#bellDrop").classList.remove("open")});
+$("#clearAlerts").onclick=()=>{alerts=[];renderAlerts();toast("All alerts marked read")};
+
+/* ---------- charts ---------- */
+function drawBars(cv){if(!cv)return;const c=cv.getContext("2d"),W=cv.width,H=cv.height;c.clearRect(0,0,W,H);
+ const dark=document.documentElement.dataset.theme==="dark";
+ const max=Math.max(...weekData.map(d=>d.ok+d.fail))*1.15,bw=W/weekData.length;
+ c.strokeStyle=dark?"#2a4a7d":"#cfdff3";c.fillStyle=dark?"#a9c0dd":"#4d6482";c.font="13px system-ui";c.textAlign="center";
+ [0,.5,1].forEach(f=>{const y=H-34-(H-60)*f;c.beginPath();c.moveTo(8,y);c.lineTo(W-8,y);c.stroke()});
+ weekData.forEach((d,i)=>{const x=i*bw+bw*.24,w=bw*.52,base=H-34,scale=(H-60)/max;
+  const oh=d.ok*scale,fh=d.fail*scale;
+  c.fillStyle="#2563eb";c.fillRect(x,base-oh,w,oh);
+  c.fillStyle="#22c7e8";c.fillRect(x,base-oh,w,Math.min(5,oh));
+  if(d.fail){c.fillStyle="#dc3a4b";c.fillRect(x,base-oh-fh,w,fh)}
+  c.fillStyle=dark?"#eaf3ff":"#0a1830";c.font="bold 13px system-ui";c.fillText(d.ok+d.fail,x+w/2,base-oh-fh-7);
+  c.fillStyle=dark?"#a9c0dd":"#4d6482";c.font="13px system-ui";c.fillText(d.d+(i===weekData.length-1?" (today)":""),x+w/2,H-12)})}
+function drawDonut(){const cv=$("#donut");if(!cv)return;const c=cv.getContext("2d"),t=totals();
+ c.clearRect(0,0,cv.width,cv.height);const cx=cv.width/2,cy=125,R=88,r=56,frac=t.all?t.ok/t.all:1;
+ c.beginPath();c.arc(cx,cy,R,0,7);c.arc(cx,cy,r,0,7,true);c.fillStyle="#dc3a4b";c.fill();
+ c.beginPath();c.arc(cx,cy,R,-Math.PI/2,-Math.PI/2+frac*Math.PI*2);c.arc(cx,cy,r,-Math.PI/2+frac*Math.PI*2,-Math.PI/2,true);
+ c.fillStyle="#0891c7";c.fill();
+ const dark=document.documentElement.dataset.theme==="dark";
+ c.fillStyle=dark?"#eaf3ff":"#0a1830";c.textAlign="center";c.font="900 34px system-ui";c.fillText(t.rate+"%",cx,cy+4);
+ c.font="13px system-ui";c.fillStyle=dark?"#a9c0dd":"#4d6482";c.fillText("success rate",cx,cy+26);
+ $("#outcomeStats").innerHTML=`<div class="row between"><span>✅ Successful</span><b>${t.ok.toLocaleString()}</b></div>
+  <div class="row between"><span>❌ Failed</span><b>${t.fail.toLocaleString()}</b></div>
+  <div class="row between"><span>▶ Total runs (all time)</span><b>${t.all.toLocaleString()}</b></div>`;
+ const wk=weekData.reduce((a,d)=>({ok:a.ok+d.ok,fail:a.fail+d.fail}),{ok:0,fail:0});
+ $("#runsChartNote").textContent=`This week: ${wk.ok} successful · ${wk.fail} failed (${Math.round(wk.ok/(wk.ok+wk.fail)*1000)/10}% success). Run a simulation to add to today.`}
+function drawCharts(){drawBars($("#dashChart"));drawBars($("#runsChart"));drawDonut()}
+
+/* ---------- workflows list ---------- */
+function renderWorkflows(){
+ const q=($("#wfSearch").value||"").toLowerCase(),sort=$("#wfSort").value;
+ let list=workflows.filter(w=>(wfFilter==="all"||w.status===wfFilter)&&
+   (w.name+" "+w.trigger).toLowerCase().includes(q));
+ list.sort((a,b)=>sort==="name"?a.name.localeCompare(b.name):sort==="success"?(b.ok/(b.runs||1))-(a.ok/(a.runs||1)):b.runs-a.runs);
+ $("#wfCountLbl").textContent=list.length+" of "+workflows.length+" workflows";
+ $("#wfEmpty").style.display=list.length?"none":"";
+ $("#wfTable").innerHTML=list.map(w=>`<tr>
+  <td><b>${esc(w.name)}</b><div class="small muted">${w.steps.map(s=>STEP_META[s.type].icon).join(" → ")}</div></td>
+  <td>${esc(w.trigger)}</td><td>${w.steps.length}</td>
+  <td><span class="pill ${w.status}">${w.status}</span></td><td>${w.runs}</td>
+  <td>${w.runs?Math.round(w.ok/w.runs*100):100}%</td>
+  <td><label class="switch" title="Activate / pause"><input type="checkbox" data-toggle="${w.id}" ${w.status==="active"?"checked":""}><i></i></label></td>
+  <td><div class="row"><button class="btn small" data-open="${w.id}">Builder</button>
+  <button class="btn ghost small" data-dup="${w.id}">Duplicate</button>
+  <button class="btn ghost small" data-del="${w.id}">🗑</button></div></td></tr>`).join("")}
+$("#wfSearch").oninput=renderWorkflows;$("#wfSort").onchange=renderWorkflows;
+$$("[data-wffilter]").forEach(b=>b.onclick=()=>{wfFilter=b.dataset.wffilter;
+ $$("[data-wffilter]").forEach(x=>x.classList.toggle("on",x===b));renderWorkflows()});
+document.addEventListener("change",e=>{const t=e.target.closest("[data-toggle]");if(!t)return;
+ const w=wfById(t.dataset.toggle);w.status=t.checked?"active":"paused";
+ auditAdd((t.checked?"Activated":"Paused")+" workflow “"+w.name+"”");
+ toast((t.checked?"▶ Activated: ":"⏸ Paused: ")+w.name);renderWorkflows();renderKpis();syncBuilder(false)});
+document.addEventListener("click",e=>{
+ const o=e.target.closest("[data-open]");if(o){selectedWf=o.dataset.open;selectedNode=null;syncBuilder();goto("builder");return}
+ const d=e.target.closest("[data-dup]");if(d){const w=wfById(d.dataset.dup);
+  const copy=JSON.parse(JSON.stringify(w));copy.id="wf"+(++uid);copy.name=w.name+" (copy)";copy.status="draft";copy.runs=0;copy.ok=0;
+  copy.steps.forEach(s=>s.id=nid());workflows.unshift(copy);auditAdd("Duplicated workflow “"+w.name+"”");
+  toast("Duplicated as draft: "+copy.name);refreshAll();return}
+ const del=e.target.closest("[data-del]");if(del){const w=wfById(del.dataset.del);
+  if(!confirm("Delete workflow “"+w.name+"”? This is a demo — it only removes it from this page."))return;
+  workflows=workflows.filter(x=>x.id!==w.id);if(selectedWf===w.id&&workflows[0])selectedWf=workflows[0].id;
+  auditAdd("Deleted workflow “"+w.name+"”");toast("Deleted: "+w.name);refreshAll();return}
+});
+/* new workflow modal */
+$("#newWfBtn").onclick=()=>$("#newWfModal").classList.add("open");
+$("#cancelWf").onclick=()=>$("#newWfModal").classList.remove("open");
+$("#createWf").onclick=()=>{const name=$("#nwName").value.trim()||"Untitled workflow";
+ const trig=$("#nwTrigger").value,act=$("#nwAction").value;
+ const w={id:"wf"+(++uid),name,trigger:trig,status:"draft",runs:0,ok:0,steps:[
+  step("trigger",trig,"Configured in builder"),
+  step(act,STEP_META[act].label,STEP_META[act].desc,
+    act==="email"?{to:"{{email}}",subject:"Hello {{name}}",message:"Hi {{name}}, thanks for choosing {{company}}."}:
+    act==="whatsapp"||act==="sms"?{to:"{{phone}}",message:"Hi {{name}}, thanks for choosing {{company}}!"}:{})]};
+ workflows.unshift(w);selectedWf=w.id;selectedNode=null;
+ $("#newWfModal").classList.remove("open");$("#nwName").value="";
+ auditAdd("Created workflow “"+name+"”");toast("Created: "+name);refreshAll();goto("builder")};
+$("#globalSearch").addEventListener("keydown",e=>{if(e.key!=="Enter")return;
+ $("#wfSearch").value=e.target.value;renderWorkflows();goto("workflows")});
+</script>
+<script>
+"use strict";
+/* ---------- builder ---------- */
+function syncBuilder(rebuildSelect=true){
+ if(rebuildSelect){const opts=workflows.map(w=>`<option value="${w.id}">${esc(w.name)}</option>`).join("");
+  $("#builderSelect").innerHTML=opts;$("#schedWf").innerHTML=opts}
+ $("#builderSelect").value=selectedWf;$("#schedWf").value=selectedWf;
+ const w=curWf();if(!w)return;
+ const st=$("#builderStatus");st.textContent=w.status;st.className="pill "+w.status;
+ if(!w.steps.find(s=>s.id===selectedNode))selectedNode=w.steps[0]&&w.steps[0].id;
+ renderCanvas();renderInspector();updateWebhookUrl()}
+$("#builderSelect").onchange=e=>{selectedWf=e.target.value;selectedNode=null;syncBuilder(false)};
+function nodeDetail(s){
+ if(s.type==="condition")return `amount ${s.operator} ${s.threshold} · currently {{amount}} = ${esc(variables.amount)}`;
+ if(s.type==="delay")return `Wait ${s.delayVal} ${s.delayUnit}`;
+ if(s.type==="approval")return `Approver: ${esc(s.approver)}`;
+ if(["email","whatsapp","sms"].includes(s.type))return esc(subst(s.message||s.detail)).slice(0,90);
+ return esc(s.detail)}
+function renderCanvas(){const w=curWf();if(!w){$("#canvas").innerHTML="<p class='muted'>No workflows yet.</p>";return}
+ $("#canvas").innerHTML=w.steps.map((s,i)=>`
+  ${i?`<div class="connector"></div>${w.steps[i-1].type==="condition"?`<div class="branch"><span class="yes">✓ YES → continue</span><span class="no">✕ NO → stop / else path</span></div>`:""}`:""}
+  <div class="node ${s.type} ${s.id===selectedNode?"sel":""}" data-node="${s.id}" id="node-${s.id}" tabindex="0" role="button" aria-label="${esc(s.title)}">
+   <span class="tag pill">${STEP_META[s.type].label}</span>
+   <b>${STEP_META[s.type].icon} ${esc(s.title)}</b>
+   <div class="meta">${nodeDetail(s)}</div>
+  </div>`).join("")+
+  `<div class="connector"></div><div class="node" style="text-align:center;border-style:dashed"><b>🏁 End</b><div class="meta">Run marked successful</div></div>`;
+ $$("#canvas .node[data-node]").forEach(n=>{n.onclick=()=>{selectedNode=n.dataset.node;renderCanvas();renderInspector()};
+  n.onkeydown=e=>{if(e.key==="Enter")n.click()}})}
+$("#palette").innerHTML=Object.entries(STEP_META).filter(([k])=>k!=="trigger").map(([k,m])=>
+ `<button class="pal" data-addstep="${k}">${m.icon} ${m.label}<small>${m.desc}</small></button>`).join("");
+document.addEventListener("click",e=>{const b=e.target.closest("[data-addstep]");if(!b)return;
+ const w=curWf(),type=b.dataset.addstep;
+ const s=step(type,STEP_META[type].label,STEP_META[type].desc,
+  type==="email"?{to:"{{email}}",subject:"Hello {{name}}",message:"Hi {{name}}, an update from {{company}}."}:
+  type==="whatsapp"||type==="sms"?{to:"{{phone}}",message:"Hi {{name}}, an update from {{company}}."}:{});
+ const idx=w.steps.findIndex(x=>x.id===selectedNode);
+ w.steps.splice(idx>=0?idx+1:w.steps.length,0,s);selectedNode=s.id;
+ auditAdd("Added "+STEP_META[type].label+" step to “"+w.name+"”");
+ toast("Step added: "+STEP_META[type].label);renderCanvas();renderInspector();renderWorkflows()});
+
+function renderInspector(){const w=curWf();const s=w&&w.steps.find(x=>x.id===selectedNode);
+ if(!s){$("#inspector").innerHTML="<p class='muted small'>Select a node on the canvas.</p>";return}
+ const i=w.steps.indexOf(s);let extra="";
+ if(s.type==="condition")extra=`<div class="formgrid">
+   <label>Field<input value="amount" disabled></label>
+   <label>Operator<select id="insOp">${[">=","<=",">","<","=="].map(o=>`<option ${o===s.operator?"selected":""}>${o}</option>`).join("")}</select></label>
+   <label>Threshold<input id="insThreshold" type="number" value="${s.threshold}"></label></div>
+   <p class="small" id="condPreview"></p>`;
+ if(["email","whatsapp","sms"].includes(s.type))extra=`<div class="formgrid">
+   <label>Send to<input id="insTo" value="${esc(s.to)}"></label>
+   ${s.type==="email"?`<label>Subject<input id="insSubject" value="${esc(s.subject)}"></label>`:""}</div>
+   <label class="fld">Message<textarea id="insMessage">${esc(s.message)}</textarea></label>
+   <div class="row" style="margin:.5rem 0">${Object.keys(variables).map(k=>`<button class="chip" data-insertvar="${k}">{{${k}}}</button>`).join("")}</div>
+   <p class="small"><b>Preview:</b> <span id="msgPreview"></span></p>`;
+ if(s.type==="delay")extra=`<div class="formgrid"><label>Wait for<input id="insDelayVal" type="number" min="1" value="${s.delayVal}"></label>
+   <label>Unit<select id="insDelayUnit">${["minutes","hours","days"].map(u=>`<option ${u===s.delayUnit?"selected":""}>${u}</option>`).join("")}</select></label></div>`;
+ if(s.type==="approval")extra=`<div class="formgrid"><label>Approver<select id="insApprover">
+   ${["Manager","Finance Manager","Sales Manager","Owner"].map(a=>`<option ${a===s.approver?"selected":""}>${a}</option>`).join("")}</select></label>
+   <label>Timeout<select id="insTimeout"><option>Escalate after 4h</option><option>Escalate after 24h</option><option>Auto-reject after 48h</option></select></label></div>`;
+ $("#inspector").innerHTML=`
+  <p style="margin:0 0 .6rem"><span class="pill">${STEP_META[s.type].icon} ${STEP_META[s.type].label}</span>
+  <span class="muted small"> step ${i+1} of ${w.steps.length}</span></p>
+  <div class="formgrid"><label style="grid-column:1/-1">Step title<input id="insTitle" value="${esc(s.title)}"></label>
+  <label style="grid-column:1/-1">Detail / note<input id="insDetail" value="${esc(s.detail)}"></label></div>
+  ${extra}
+  <div class="row" style="margin-top:.7rem">
+   <button class="btn small" id="insSave">Save step</button>
+   <button class="btn ghost small" id="insUp" ${i<=1?"disabled":""}>↑ Move up</button>
+   <button class="btn ghost small" id="insDown" ${i===0||i===w.steps.length-1?"disabled":""}>↓ Move down</button>
+   <button class="btn danger small" id="insRemove" ${s.type==="trigger"?"disabled title='Trigger cannot be removed'":""}>Remove</button>
+  </div>
+  ${s.type==="trigger"?"<p class='small muted'>The trigger starts the workflow and cannot be removed — change it by creating a new workflow.</p>":""}`;
+ const updPrev=()=>{const mp=$("#msgPreview");if(mp)mp.textContent=subst($("#insMessage").value);
+  const cp=$("#condPreview");if(cp){const v=parseFloat(variables.amount),th=parseFloat($("#insThreshold").value),op=$("#insOp").value;
+   cp.innerHTML="Test with amount = <b>"+esc(variables.amount)+"</b>: "+(evalCond(v,op,th)?"✅ <b>YES</b> branch":"❌ <b>NO</b> branch")}};
+ ["insMessage","insThreshold","insOp"].forEach(id=>{const el=document.getElementById(id);if(el)el.oninput=updPrev});updPrev();
+ $$("[data-insertvar]").forEach(b=>b.onclick=()=>{const ta=$("#insMessage");ta.value+=" {{"+b.dataset.insertvar+"}}";updPrev();ta.focus()});
+ $("#insSave").onclick=()=>{s.title=$("#insTitle").value.trim()||s.title;s.detail=$("#insDetail").value;
+  if(s.type==="condition"){s.operator=$("#insOp").value;s.threshold=parseFloat($("#insThreshold").value)||0}
+  if(["email","whatsapp","sms"].includes(s.type)){s.to=$("#insTo").value;s.message=$("#insMessage").value;
+   if(s.type==="email")s.subject=$("#insSubject").value}
+  if(s.type==="delay"){s.delayVal=Math.max(1,parseInt($("#insDelayVal").value)||1);s.delayUnit=$("#insDelayUnit").value}
+  if(s.type==="approval")s.approver=$("#insApprover").value;
+  auditAdd("Edited step “"+s.title+"” in “"+w.name+"”");toast("✓ Step saved");renderCanvas();renderInspector()};
+ $("#insUp").onclick=()=>{if(i>1){[w.steps[i-1],w.steps[i]]=[w.steps[i],w.steps[i-1]];renderCanvas();renderInspector()}};
+ $("#insDown").onclick=()=>{if(i>0&&i<w.steps.length-1){[w.steps[i+1],w.steps[i]]=[w.steps[i],w.steps[i+1]];renderCanvas();renderInspector()}};
+ $("#insRemove").onclick=()=>{w.steps.splice(i,1);selectedNode=w.steps[Math.max(0,i-1)].id;
+  auditAdd("Removed step “"+s.title+"” from “"+w.name+"”");toast("Step removed");
+  renderCanvas();renderInspector();renderWorkflows()}}
+function evalCond(v,op,th){return op===">="?v>=th:op==="<="?v<=th:op===">"?v>th:op==="<"?v<th:v===th}
+$("#testCondBtn").onclick=()=>{const w=curWf(),c=w.steps.find(s=>s.type==="condition");
+ if(!c){toast("This workflow has no condition step — add one from the palette");return}
+ selectedNode=c.id;renderCanvas();renderInspector();
+ const yes=evalCond(parseFloat(variables.amount),c.operator,c.threshold);
+ logLine(`⑂ Condition test: amount (${variables.amount}) ${c.operator} ${c.threshold} → ${yes?"YES branch ✅":"NO branch ❌"}`,yes?"ok":"warnl");
+ toast("Condition → "+(yes?"YES branch":"NO branch"))};
+
+/* ---------- simulation ---------- */
+let simRunning=false,approvalResolve=null;
+function logLine(msg,cls){const el=$("#simLog");if(el.querySelector(".dim")&&el.children.length===1)el.innerHTML="";
+ el.innerHTML+=`<div class="${cls||""}">[${nowT()}] ${esc(msg)}</div>`;el.scrollTop=el.scrollHeight}
+$("#clearLog").onclick=()=>{$("#simLog").innerHTML='<span class="dim">Log cleared. Press “Run simulation”.</span>'};
+$("#approveBtn").onclick=()=>{if(approvalResolve)approvalResolve(true)};
+$("#rejectBtn").onclick=()=>{if(approvalResolve)approvalResolve(false)};
+async function runSimulation(source){
+ if(simRunning){toast("A simulation is already running");return}
+ const w=curWf();if(!w)return;
+ if(w.status==="paused"){toast("⏸ “"+w.name+"” is paused — switch it on in Workflows first");logLine("Run blocked: workflow is paused.","warnl");return}
+ simRunning=true;$("#runBtn").disabled=true;$("#runBtn").textContent="⏳ Running…";
+ const runId="RUN-"+(++runSeq),t0=Date.now();
+ const run={id:runId,wfId:w.id,wf:w.name,when:"Today "+nowT(),dur:"—",steps:w.steps.length,status:"running",detail:source||"Manual simulation"};
+ runs.unshift(run);renderRuns();
+ $$("#canvas .node").forEach(n=>n.classList.remove("done","failed","running"));
+ logLine(`▶ ${runId} started — “${w.name}”${source?" ("+source+")":""} · ${w.steps.length} steps`);
+ let outcome="success",detail="Completed all steps";
+ const failAt=$("#failToggle").checked?Math.max(1,Math.floor(w.steps.length/2)):-1;
+ for(let i=0;i<w.steps.length;i++){const s=w.steps[i],node=document.getElementById("node-"+s.id);
+  if(node){node.classList.add("running");node.scrollIntoView({block:"nearest",behavior:"smooth"})}
+  await sleep(650);
+  const needs=STEP_META[s.type].needs;
+  if(needs&&!intgOn(needs)){outcome="failed";detail=needs+" is disconnected";
+   logLine(`✕ ${s.title} — FAILED: ${needs} integration is OFF. Reconnect it in Integrations.`,"err");
+   if(node){node.classList.remove("running");node.classList.add("failed")}break}
+  if(i===failAt&&s.type!=="trigger"){outcome="failed";detail="Simulated failure at: "+s.title;
+   logLine(`✕ ${s.title} — FAILED (simulated): provider returned 503. Alert raised, retry queued.`,"err");
+   if(node){node.classList.remove("running");node.classList.add("failed")}break}
+  if(s.type==="trigger")logLine(`⚡ Trigger fired: ${s.title} — payload received for ${variables.name}.`,"ok");
+  else if(s.type==="condition"){const yes=evalCond(parseFloat(variables.amount),s.operator,s.threshold);
+   logLine(`⑂ Condition: amount ${variables.amount} ${s.operator} ${s.threshold} → ${yes?"YES ✅ continuing":"NO ❌ else path (run ends politely)"}`,yes?"ok":"warnl");
+   if(node){node.classList.remove("running");node.classList.add("done")}
+   if(!yes){detail="Took NO branch at condition";break}continue}
+  else if(s.type==="delay")logLine(`⏱ Delay: waiting ${s.delayVal} ${s.delayUnit} (fast-forwarded in simulation)…`,"dim");
+  else if(s.type==="approval"){logLine(`✋ Approval requested from ${s.approver} — waiting for your decision below…`,"warnl");
+   $("#approvalText").textContent=`“${w.name}” wants to continue past “${s.title}” (approver: ${s.approver}). Amount: $${variables.amount} · Customer: ${variables.name}.`;
+   $("#approvalBar").style.display="";
+   const ok=await new Promise(r=>approvalResolve=r);
+   $("#approvalBar").style.display="none";approvalResolve=null;
+   if(!ok){outcome="failed";detail="Rejected at approval step";
+    logLine("✕ Approval REJECTED — run stopped safely, customer not contacted.","err");
+    if(node){node.classList.remove("running");node.classList.add("failed")}break}
+   logLine(`✓ Approved by ${s.approver} — continuing.`,"ok")}
+  else if(s.type==="email")logLine(`✉️ Email → ${subst(s.to)} · “${subst(s.subject)}” · delivered (mock).`,"ok");
+  else if(s.type==="whatsapp")logLine(`💬 WhatsApp → ${subst(s.to)} · “${subst(s.message).slice(0,80)}…” · read ✓✓ (mock).`,"ok");
+  else if(s.type==="sms")logLine(`📱 SMS → ${subst(s.to)} · delivered (mock).`,"ok");
+  else if(s.type==="ai")logLine(`🤖 AI summary generated in 1.2s — topic: billing, urgency: medium.`,"ok");
+  else logLine(`${STEP_META[s.type].icon} ${s.title} — done.`,"ok");
+  if(node){node.classList.remove("running");node.classList.add("done")}}
+ const secs=((Date.now()-t0)/1000).toFixed(1)+"s";
+ run.status=outcome;run.dur=secs;run.detail=detail;
+ w.runs++;if(outcome==="success"){w.ok++;weekData[weekData.length-1].ok++}else weekData[weekData.length-1].fail++;
+ if(outcome==="success")logLine(`🏁 ${runId} SUCCEEDED in ${secs} — ${detail}.`,"ok");
+ else{logLine(`🏁 ${runId} FAILED in ${secs} — ${detail}.`,"err");
+  alerts.unshift({id:++uid,level:"error",title:"Run failed: "+w.name,body:detail+" · "+runId,when:"Today "+nowT(),wfId:w.id})}
+ auditAdd(`Run ${runId} of “${w.name}” ${outcome}`,outcome==="success"?"System":"System");
+ simRunning=false;$("#runBtn").disabled=false;$("#runBtn").textContent="▶ Run simulation";
+ /* targeted refresh only — a full re-render would wipe node done/failed highlighting */
+ renderKpis();renderWorkflows();renderRuns();drawCharts();
+ toast(outcome==="success"?"✅ Simulation succeeded — "+runId:"❌ Simulation failed — see log & alerts")}
+$("#runBtn").onclick=()=>runSimulation("Manual simulation");
+</script>
+<script>
+"use strict";
+/* ---------- templates ---------- */
+function renderTemplates(){
+ const q=($("#globalSearch").value||"").toLowerCase();
+ const list=TEMPLATES.filter(t=>(tplFilter==="all"||t.cat===tplFilter)&&
+  (!q||(t.name+" "+t.desc).toLowerCase().includes(q)));
+ $("#tplGrid").innerHTML=list.length?list.map((t,i)=>`<div class="card tpl">
+  <div class="row between"><span class="ico">${t.icon}</span><span class="pill draft">${t.cat}</span></div>
+  <h3>${esc(t.name)}</h3><p class="small muted">${esc(t.desc)}</p>
+  <p class="small">${seedSteps(t.kind).map(s=>STEP_META[s.type].icon).join(" → ")}</p>
+  <div class="row between"><span class="small muted">Used ${t.uses} times</span>
+  <button class="btn small" data-usetpl="${TEMPLATES.indexOf(t)}">Use template</button></div></div>`).join("")
+  :`<div class="card"><p class="muted">No templates match your search.</p></div>`}
+$$("[data-tplfilter]").forEach(b=>b.onclick=()=>{tplFilter=b.dataset.tplfilter;
+ $$("[data-tplfilter]").forEach(x=>x.classList.toggle("on",x===b));renderTemplates()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-usetpl]");if(!b)return;
+ const t=TEMPLATES[+b.dataset.usetpl],steps=seedSteps(t.kind);
+ const w={id:"wf"+(++uid),name:t.name,trigger:steps[0].title,status:"draft",runs:0,ok:0,steps};
+ workflows.unshift(w);selectedWf=w.id;selectedNode=null;
+ auditAdd("Created workflow from template “"+t.name+"”");
+ toast("Template cloned as draft — customise it in the builder");refreshAll();goto("builder")});
+
+/* ---------- runs ---------- */
+function renderRuns(){
+ const list=runs.filter(r=>runFilter==="all"||r.status===runFilter);
+ $("#runsTable").innerHTML=list.length?list.map(r=>`<tr>
+  <td><code>${r.id}</code></td><td><b>${esc(r.wf)}</b></td><td>${esc(r.when)}</td><td>${r.dur}</td><td>${r.steps}</td>
+  <td><span class="pill ${r.status}">${r.status}</span></td><td class="small muted">${esc(r.detail)}</td>
+  <td>${r.status==="failed"?`<button class="btn ghost small" data-retry="${r.wfId}">↻ Retry</button>`:""}</td></tr>`).join("")
+  :`<tr><td colspan="8" class="muted">No ${runFilter} runs yet — run a simulation from the builder.</td></tr>`}
+$$("[data-runfilter]").forEach(b=>b.onclick=()=>{runFilter=b.dataset.runfilter;
+ $$("[data-runfilter]").forEach(x=>x.classList.toggle("on",x===b));renderRuns()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-retry]");if(!b)return;
+ selectedWf=b.dataset.retry;selectedNode=null;$("#failToggle").checked=false;syncBuilder();goto("builder");
+ toast("Retrying in builder — failure simulation switched off");
+ setTimeout(()=>runSimulation("Retry of failed run"),450)});
+
+/* ---------- integrations ---------- */
+function renderIntegrations(){
+ $("#intgCount").textContent=integrations.filter(i=>i.on).length+" of "+integrations.length+" connected.";
+ $("#intgGrid").innerHTML=integrations.map((it,i)=>`<div class="card intg">
+  <div class="row" style="flex-wrap:nowrap"><div class="ico" style="background:${it.color}">${it.icon}</div>
+  <div><b>${esc(it.name)}</b><div class="small muted">${esc(it.desc)}</div>
+  <span class="pill ${it.on?"on":"off"}">${it.on?"Connected":"Disconnected"}</span></div></div>
+  <label class="switch"><input type="checkbox" data-intg="${i}" ${it.on?"checked":""}><i></i></label></div>`).join("")}
+document.addEventListener("change",e=>{const t=e.target.closest("[data-intg]");if(!t)return;
+ const it=integrations[+t.dataset.intg];it.on=t.checked;
+ auditAdd((it.on?"Connected":"Disconnected")+" integration: "+it.name);
+ toast(it.on?"🔌 Connected: "+it.name:"⛔ Disconnected: "+it.name+" — steps using it will now fail");
+ renderIntegrations()});
+
+/* ---------- team & audit ---------- */
+function renderTeam(){
+ $("#teamTable").innerHTML=team.map((m,i)=>`<tr><td><div class="row" style="flex-wrap:nowrap">
+  <div class="avatar">${esc(m.name.split(" ").map(x=>x[0]).join(""))}</div>
+  <div><b>${esc(m.name)}</b><div class="small muted">${esc(m.email)}</div></div></div></td>
+  <td><select data-role="${i}" ${i===0?"disabled title='Owner role is fixed'":""}>
+   ${["Admin","Editor","Approver","Viewer"].map(r=>`<option ${r===m.role?"selected":""}>${r}</option>`).join("")}</select></td>
+  <td class="small muted">${esc(m.active)}</td></tr>`).join("");
+ $("#permTable").innerHTML=PERMS.map((p,pi)=>`<tr><td>${p}</td>${["Admin","Editor","Approver","Viewer"].map(r=>
+  `<td><input type="checkbox" data-perm="${r}:${pi}" ${permState[r][pi]?"checked":""} ${r==="Admin"?"disabled":""} style="width:19px;height:19px"></td>`).join("")}</tr>`).join("")}
+document.addEventListener("change",e=>{
+ const r=e.target.closest("[data-role]");if(r){const m=team[+r.dataset.role];
+  auditAdd("Changed "+m.name+"'s role to "+r.value);m.role=r.value;toast(m.name+" is now "+r.value);return}
+ const p=e.target.closest("[data-perm]");if(p){const[role,pi]=p.dataset.perm.split(":");
+  permState[role][+pi]=p.checked?1:0;
+  auditAdd((p.checked?"Granted":"Revoked")+" “"+PERMS[+pi]+"” for role "+role);
+  toast("Permission updated for "+role)}});
+$("#inviteBtn").onclick=()=>{const em=$("#inviteEmail").value.trim();
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){toast("Enter a valid email to invite");return}
+ team.push({name:em.split("@")[0].replace(/[._-]/g," ").replace(/\b\w/g,c=>c.toUpperCase()),
+  email:em,role:$("#inviteRole").value,active:"Invited"});
+ auditAdd("Invited "+em+" as "+$("#inviteRole").value);
+ $("#inviteEmail").value="";renderTeam();toast("✉️ Invite sent (mock) to "+em)};
+function renderAudit(){$("#auditList").innerHTML=audit.map(a=>
+ `<li><b>${esc(a.what)}</b><div class="small muted">${esc(a.who)} · ${esc(a.t)}</div></li>`).join("")}
+$("#exportAudit").onclick=()=>{download("flowforge-audit-log.txt",
+ audit.map(a=>`[${a.t}] ${a.who} — ${a.what}`).join("\n"),"text/plain");toast("Audit log downloaded")};
+function download(name,text,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([text],{type:type||"application/json"}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+/* ---------- settings: schedule ---------- */
+const DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];let schedDays=new Set(["Mon","Tue","Wed","Thu","Fri"]);
+function renderDays(){$("#dayChips").innerHTML=DAYS.map(d=>
+ `<button class="chip ${schedDays.has(d)?"on":""}" data-day="${d}">${d}</button>`).join("");updateNextRun()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b)return;
+ schedDays.has(b.dataset.day)?schedDays.delete(b.dataset.day):schedDays.add(b.dataset.day);renderDays()});
+function updateNextRun(){const w=wfById($("#schedWf").value),f=$("#schedFreq").value,
+ t=$("#schedTime").value||"09:00",tz=$("#schedTz").value;
+ const days=f==="Weekdays only"?"Mon–Fri":f==="Daily"||f==="Every hour"?"every day":[...schedDays].join(", ")||"no days selected";
+ $("#nextRun").innerHTML=`▶ <b>Next run:</b> “${esc(w?w.name:"—")}” · ${esc(f)} at <b>${esc(t)}</b> (${esc(tz)}) · ${esc(days)}.
+  <span class="muted">Missed runs catch up automatically; overlapping runs queue.</span>`}
+["schedWf","schedFreq","schedTime","schedTz"].forEach(id=>document.getElementById(id).onchange=updateNextRun);
+$("#saveSched").onclick=()=>{const w=wfById($("#schedWf").value);
+ auditAdd(`Schedule saved for “${w.name}”: ${$("#schedFreq").value} at ${$("#schedTime").value} ${$("#schedTz").value}`);
+ toast("🗓 Schedule saved for "+w.name);updateNextRun()};
+
+/* ---------- settings: variables ---------- */
+function renderVars(){
+ $("#varTable").innerHTML=Object.entries(variables).map(([k,v])=>`<tr>
+  <td><code>{{${esc(k)}}}</code></td>
+  <td><input data-var="${esc(k)}" value="${esc(v)}" style="width:100%"></td>
+  <td><button class="btn ghost small" data-delvar="${esc(k)}">🗑</button></td></tr>`).join("");
+ $("#varPreview").textContent=subst("Hi {{name}} from {{city}} — your {{company}} total is ${{amount}}. We emailed {{email}}.");
+ renderCanvas()}
+document.addEventListener("input",e=>{const v=e.target.closest("[data-var]");if(!v)return;
+ variables[v.dataset.var]=v.value;
+ $("#varPreview").textContent=subst("Hi {{name}} from {{city}} — your {{company}} total is ${{amount}}. We emailed {{email}}.")});
+document.addEventListener("change",e=>{const v=e.target.closest("[data-var]");if(v)renderCanvas()});
+document.addEventListener("click",e=>{const d=e.target.closest("[data-delvar]");if(!d)return;
+ delete variables[d.dataset.delvar];auditAdd("Deleted variable {{"+d.dataset.delvar+"}}");renderVars()});
+$("#addVar").onclick=()=>{const k=$("#newVarKey").value.trim().replace(/[^\w]/g,""),v=$("#newVarVal").value.trim();
+ if(!k){toast("Give the variable a name first");return}
+ variables[k]=v||"—";$("#newVarKey").value="";$("#newVarVal").value="";
+ auditAdd("Added variable {{"+k+"}}");renderVars();toast("Variable {{"+k+"}} added")};
+
+/* ---------- settings: webhook ---------- */
+let hookKey="ff_live_demo_9f27c1";
+function updateWebhookUrl(){const w=curWf();
+ $("#webhookUrl").textContent="https://hooks.flowforge.example/w/"+(w?w.id:"wf")+"?key="+hookKey}
+$("#copyHook").onclick=async()=>{try{await navigator.clipboard.writeText($("#webhookUrl").textContent);toast("Webhook URL copied")}
+ catch(_){toast("Copy blocked by browser — select the URL manually")}};
+$("#regenHook").onclick=()=>{hookKey="ff_live_demo_"+Math.random().toString(16).slice(2,8);
+ updateWebhookUrl();auditAdd("Regenerated webhook key");toast("New webhook key generated — old URL revoked")};
+$("#sendHook").onclick=()=>{let payload;try{payload=JSON.parse($("#hookPayload").value)}
+ catch(_){$("#hookResult").textContent="❌ Invalid JSON payload";toast("Fix the JSON payload first");return}
+ if(payload.name)variables.name=String(payload.name);
+ if(payload.email)variables.email=String(payload.email);
+ if(payload.amount!==undefined)variables.amount=String(payload.amount);
+ renderVars();
+ $("#hookResult").textContent="✅ 200 OK · event “"+(payload.event||"webhook")+"” accepted at "+nowT();
+ auditAdd("Test webhook received ("+(payload.event||"webhook")+") for “"+curWf().name+"”");
+ goto("builder");logLine("🪝 Webhook received: "+JSON.stringify(payload),"dim");
+ setTimeout(()=>runSimulation("Webhook trigger"),400)};
+
+/* ---------- settings: export / import ---------- */
+function exportObj(w){return{name:w.name,trigger:w.trigger,status:w.status,
+ steps:w.steps.map(s=>({type:s.type,title:s.title,detail:s.detail,to:s.to,subject:s.subject,
+  message:s.message,operator:s.operator,threshold:s.threshold,delayVal:s.delayVal,
+  delayUnit:s.delayUnit,approver:s.approver}))}}
+$("#exportSel").onclick=()=>{$("#jsonBox").value=JSON.stringify(exportObj(curWf()),null,2);
+ $("#jsonMsg").textContent="Exported “"+curWf().name+"”."};
+$("#exportAll").onclick=()=>{$("#jsonBox").value=JSON.stringify(workflows.map(exportObj),null,2);
+ $("#jsonMsg").textContent="Exported all "+workflows.length+" workflows."};
+$("#downloadJson").onclick=()=>{if(!$("#jsonBox").value)$("#exportSel").click();
+ download("flowforge-workflows.json",$("#jsonBox").value);toast("JSON downloaded")};
+function importData(text){let data;try{data=JSON.parse(text)}catch(_){$("#jsonMsg").textContent="❌ That is not valid JSON.";return}
+ const items=Array.isArray(data)?data:[data];let added=0;
+ items.forEach(it=>{if(!it||!Array.isArray(it.steps)||!it.steps.length)return;
+  const steps=it.steps.filter(s=>STEP_META[s.type]).map(s=>step(s.type,s.title||STEP_META[s.type].label,s.detail||"",s));
+  if(!steps.length||steps[0].type!=="trigger")steps.unshift(step("trigger",it.trigger||"Webhook received","Imported workflow"));
+  workflows.unshift({id:"wf"+(++uid),name:String(it.name||"Imported workflow"),
+   trigger:String(it.trigger||steps[0].title),status:"draft",runs:0,ok:0,steps});added++});
+ if(added){selectedWf=workflows[0].id;selectedNode=null;auditAdd("Imported "+added+" workflow(s) from JSON");
+  $("#jsonMsg").textContent="✅ Imported "+added+" workflow(s) as drafts.";refreshAll();toast("Imported "+added+" workflow(s)")}
+ else $("#jsonMsg").textContent="❌ No valid workflow found in that JSON."}
+$("#importJson").onclick=()=>importData($("#jsonBox").value);
+$("#importFile").onchange=e=>{const f=e.target.files[0];if(!f)return;
+ f.text().then(importData);e.target.value=""};
+
+/* ---------- theme & init ---------- */
+function setTheme(t){document.documentElement.dataset.theme=t;
+ $("#themeBtn").textContent=t==="dark"?"☀️":"🌙";
+ try{localStorage.setItem("flowforge-theme",t)}catch(_){}
+ drawCharts()}
+$("#themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+function refreshAll(rebuild=true){renderKpis();renderWorkflows();renderTemplates();renderRuns();
+ renderIntegrations();renderTeam();renderAudit();syncBuilder(rebuild);renderVars();updateNextRun();drawCharts()}
+try{const saved=localStorage.getItem("flowforge-theme");if(saved)document.documentElement.dataset.theme=saved;
+ $("#themeBtn").textContent=document.documentElement.dataset.theme==="dark"?"☀️":"🌙"}catch(_){}
+renderDays();refreshAll();
+</script>
+</body>
+</html>

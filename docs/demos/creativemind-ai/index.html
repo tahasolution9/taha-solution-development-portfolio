@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreativeMind — AI Content &amp; Image Tools | Concept Build</title>
+<meta name="description" content="CreativeMind concept build: AI caption, ad copy, blog, email, image prompt, logo and social planning tools in one studio.">
+<style>
+:root{
+  --navy:#071633;--navy2:#0a1f4d;--blue:#2563eb;--blue2:#1d4ed8;--cyan:#06b6d4;--cyan2:#22d3ee;
+  --bg:#eef4ff;--surface:#ffffff;--surface2:#f1f6ff;--text:#0b1b3a;--muted:#5b6b8c;--border:#d7e3f8;
+  --good:#059669;--warn:#d97706;--bad:#dc2626;--shadow:0 14px 36px rgba(7,22,51,.14);--radius:18px;
+}
+body.dark{
+  --bg:#050f26;--surface:#0a1a3d;--surface2:#0d2352;--text:#eaf2ff;--muted:#9db4dd;--border:#1d3a75;
+  --shadow:0 14px 36px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .25s,color .25s}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue)}
+/* ---------- Layout ---------- */
+.sidebar{position:fixed;inset:0 auto 0 0;width:264px;background:linear-gradient(180deg,var(--navy),var(--navy2) 60%,#0b2a63);color:#eaf2ff;padding:22px 16px;overflow-y:auto;z-index:50}
+.logo{display:flex;gap:12px;align-items:center;padding:4px 6px 18px;border-bottom:1px solid rgba(255,255,255,.14)}
+.logo-mark{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;font-size:22px;color:#fff;box-shadow:0 8px 22px rgba(6,182,212,.45);flex:none}
+.logo h1{font-size:20px;letter-spacing:.2px}
+.logo p{font-size:11px;color:#9fd8f5;text-transform:uppercase;letter-spacing:1.4px;margin-top:2px}
+.concept{margin:16px 4px;background:rgba(6,182,212,.14);border:1px dashed rgba(34,211,238,.65);color:#bdefff;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.5}
+.concept b{color:#fff}
+.nav-label{font-size:11px;text-transform:uppercase;letter-spacing:1.6px;color:#7ea6e8;margin:18px 8px 8px}
+.nav-btn{display:flex;width:100%;align-items:center;gap:11px;background:transparent;border:0;color:#cfe0ff;padding:11px 12px;border-radius:12px;cursor:pointer;text-align:left;font-weight:600;font-size:14.5px;margin-bottom:3px;transition:.18s}
+.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-btn.active{background:linear-gradient(90deg,var(--blue),rgba(6,182,212,.85));color:#fff;box-shadow:0 8px 20px rgba(37,99,235,.4)}
+.nav-btn .ico{width:22px;text-align:center;flex:none}
+.nav-btn .pill{margin-left:auto;background:rgba(255,255,255,.16);font-size:11px;padding:2px 8px;border-radius:99px}
+.side-credits{margin-top:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px}
+.side-credits h4{font-size:13px;margin-bottom:4px}
+.side-credits p{font-size:12px;color:#a9c2ec;line-height:1.5}
+.meter{height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin:10px 0 6px}
+.meter i{display:block;height:100%;width:80%;background:linear-gradient(90deg,var(--cyan2),#38bdf8,var(--blue));border-radius:99px;transition:width .4s}
+.main{margin-left:264px;padding:26px clamp(16px,3vw,38px) 70px;max-width:1440px}
+.topbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.topbar h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.5px}
+.topbar .sub{color:var(--muted);margin-top:4px;font-size:14.5px;max-width:640px;line-height:1.55}
+.top-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border:0;padding:11px 18px;border-radius:12px;font-weight:700;cursor:pointer;box-shadow:0 8px 20px rgba(37,99,235,.32);transition:.18s;font-size:14px}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:none}
+.btn.small{padding:8px 13px;font-size:13px;border-radius:10px}
+.btn.danger{background:linear-gradient(135deg,#dc2626,#f97316);box-shadow:none}
+.view{display:none;animation:fade .3s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ---------- Cards & forms ---------- */
+.grid{display:grid;gap:18px}
+.grid.c2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.grid.c3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.grid.c4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.card h3{font-size:17px;margin-bottom:6px;display:flex;align-items:center;gap:9px}
+.card .desc{color:var(--muted);font-size:13.5px;line-height:1.55;margin-bottom:14px}
+.tag{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);background:rgba(6,182,212,.12);border:1px solid rgba(6,182,212,.35);padding:3px 9px;border-radius:99px}
+label.f{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 6px;text-transform:uppercase;letter-spacing:.6px}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:11px;padding:11px 13px;outline:none;transition:.15s;font-size:14.5px}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(6,182,212,.22)}
+textarea{resize:vertical;min-height:84px;line-height:1.55}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:130px}
+input[type=range]{width:100%;accent-color:var(--cyan);margin:6px 0}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-top:14px;cursor:pointer}
+.check input{width:17px;height:17px;accent-color:var(--blue)}
+.output{margin-top:16px;background:linear-gradient(180deg,var(--surface2),var(--surface));border:1px solid var(--border);border-left:4px solid var(--cyan);border-radius:13px;padding:15px 16px;font-size:14.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word;min-height:64px}
+.output:empty::before{content:"Your generated result will appear here…";color:var(--muted);font-style:italic}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.chip{border:1px solid var(--border);background:var(--surface2);padding:7px 13px;border-radius:99px;cursor:pointer;font-size:13px;font-weight:700;transition:.15s}
+.chip:hover{border-color:var(--cyan)}
+.chip.on{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;border-color:transparent}
+.stat{font-size:32px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-label{color:var(--muted);font-size:13px;font-weight:600;margin-top:2px}
+.bar-row{display:flex;align-items:center;gap:10px;font-size:13px;margin:9px 0}
+.bar-row span:first-child{width:110px;flex:none;font-weight:600}
+.bar{flex:1;height:10px;background:var(--surface2);border:1px solid var(--border);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .5s}
+.kw{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;align-items:center}
+.kw:last-child{border-bottom:0}
+.badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.badge.good{background:rgba(5,150,105,.14);color:var(--good)}
+.badge.warn{background:rgba(217,119,6,.15);color:var(--warn)}
+.badge.info{background:rgba(37,99,235,.13);color:var(--blue)}
+body.dark .badge.info{color:#93c5fd}
+/* hero */
+.hero{background:linear-gradient(120deg,var(--navy) 0%,var(--navy2) 45%,#0e3a8a 75%,#0e7490 115%);color:#fff;border-radius:24px;padding:clamp(24px,4vw,44px);position:relative;overflow:hidden;margin-bottom:20px;box-shadow:var(--shadow)}
+.hero::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.4),transparent 65%);right:-120px;top:-160px}
+.hero h2{font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.8px;max-width:640px;position:relative;z-index:1}
+.hero h2 em{font-style:normal;color:var(--cyan2)}
+.hero p{color:#c7dbff;line-height:1.65;max-width:600px;margin:14px 0 20px;position:relative;z-index:1}
+.hero .actions{position:relative;z-index:1}
+.hero .btn.ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.35)}
+/* image studio */
+canvas.art{width:100%;border-radius:14px;border:1px solid var(--border);display:block;background:#0a1f4d}
+.compare{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);height:300px;user-select:none}
+.scene{position:absolute;inset:0;background:linear-gradient(180deg,#7dd3fc 0%,#bae6fd 42%,#4ade80 43%,#16a34a 100%)}
+.scene .sun{position:absolute;top:26px;right:38px;width:56px;height:56px;border-radius:50%;background:#fde047;box-shadow:0 0 44px #fde047}
+.scene .hill{position:absolute;bottom:-70px;width:340px;height:200px;border-radius:50%;background:#15803d}
+.product{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:104px;height:186px;border-radius:22px 22px 16px 16px;background:linear-gradient(160deg,var(--blue),var(--cyan));box-shadow:0 22px 34px rgba(7,22,51,.4);display:grid;place-items:center;color:#fff;text-align:center;padding:12px}
+.product::before{content:"";position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:42px;height:28px;border-radius:8px 8px 0 0;background:var(--navy2)}
+.product b{font-size:16px;line-height:1.25}
+.product small{opacity:.85;font-size:11px}
+.after-layer{position:absolute;inset:0;background:repeating-conic-gradient(#dbeafe 0% 25%,#ffffff 0% 50%) 0 0/26px 26px;clip-path:inset(0 0 0 50%)}
+.after-layer .product{box-shadow:0 18px 28px rgba(7,22,51,.28)}
+.cmp-label{position:absolute;top:12px;background:rgba(7,22,51,.78);color:#fff;font-size:11.5px;font-weight:800;padding:4px 11px;border-radius:99px;z-index:3;letter-spacing:.6px}
+.enhance-preview{height:280px;border-radius:14px;border:1px solid var(--border);position:relative;overflow:hidden;background:linear-gradient(180deg,#312e81 0%,#2563eb 38%,#06b6d4 62%,#164e63 100%)}
+.enhance-preview .orb{position:absolute;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fef9c3,#f59e0b 65%,#b45309);top:36px;left:44px;box-shadow:0 0 60px rgba(245,158,11,.8)}
+.enhance-preview .mtn{position:absolute;bottom:0;width:0;height:0;border-left:150px solid transparent;border-right:150px solid transparent;border-bottom:150px solid #0a1f4d;opacity:.92}
+.enhance-preview .mtn.m2{left:170px;border-bottom-color:#12306e;border-bottom-width:110px}
+.enhance-preview .lake{position:absolute;bottom:0;left:0;right:0;height:44px;background:linear-gradient(180deg,rgba(34,211,238,.75),rgba(8,47,73,.95))}
+.slider-row{display:grid;grid-template-columns:110px 1fr 44px;gap:10px;align-items:center;font-size:13px;font-weight:600;margin:8px 0}
+.slider-row output{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:16px}
+.logo-grid figure{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px;text-align:center}
+.logo-grid canvas{width:100%;height:auto;display:block}
+.logo-grid figcaption{font-size:12px;color:var(--muted);margin-top:8px;font-weight:600}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.day{background:var(--surface2);border:1px solid var(--border);border-radius:14px;padding:12px;min-height:150px}
+.day h4{font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:10px}
+.post{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--cyan);border-radius:10px;padding:9px 10px;font-size:12.5px;line-height:1.45;margin-bottom:8px}
+.post b{display:block;font-size:12px;color:var(--blue)}
+body.dark .post b{color:#93c5fd}
+.post button{float:right;background:none;border:0;color:var(--bad);cursor:pointer;font-weight:900}
+.empty-note{color:var(--muted);font-size:12.5px;font-style:italic}
+/* library / templates / history */
+.lib-item{border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:12px;background:var(--surface2)}
+.lib-item h4{font-size:15px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.lib-item p{color:var(--muted);font-size:13.5px;line-height:1.6;margin:8px 0;white-space:pre-wrap;max-height:96px;overflow:hidden}
+.tpl{cursor:pointer;transition:.18s}
+.tpl:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.tpl .thumb{height:96px;border-radius:13px;margin-bottom:13px;display:grid;place-items:center;color:#fff;font-size:30px;font-weight:900}
+.hist-item{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:14px;align-items:center}
+.hist-item:last-child{border-bottom:0}
+.hist-item small{color:var(--muted);display:block;margin-top:2px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
+.vs-badge{align-self:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;font-weight:900}
+.winner{outline:3px solid rgba(5,150,105,.55)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,90px);background:var(--navy);color:#fff;padding:14px 22px;border-radius:14px;font-weight:700;font-size:14.5px;box-shadow:0 18px 40px rgba(0,0,0,.35);z-index:200;transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:92vw;text-align:center;border:1px solid rgba(34,211,238,.5)}
+.toast.show{transform:translate(-50%,0)}
+footer{margin-top:36px;color:var(--muted);font-size:13px;text-align:center;line-height:1.7}
+@media(max-width:1020px){.cal{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){
+  .sidebar{position:static;width:auto;padding:16px}
+  .main{margin-left:0;padding:18px 14px 60px}
+  .nav-wrap{display:flex;flex-wrap:wrap;gap:6px}
+  .nav-btn{width:auto}
+  .nav-btn .pill{display:none}
+  .vs{grid-template-columns:1fr}
+  .vs-badge{margin:0 auto}
+  .cal{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body class="dark">
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">C</div>
+    <div><h1>CreativeMind</h1><p>AI Content Studio</p></div>
+  </div>
+  <div class="concept"><b>Concept build.</b> A fictional demo product created to showcase AI content &amp; image tooling. All generation runs locally in your browser — no real AI service is connected.</div>
+
+  <div class="nav-label">Workspace</div>
+  <nav class="nav-wrap" id="nav">
+    <button class="nav-btn active" data-view="dashboard"><span class="ico">▦</span>Dashboard</button>
+    <button class="nav-btn" data-view="write"><span class="ico">✎</span>Write with AI<span class="pill">7 tools</span></button>
+    <button class="nav-btn" data-view="image"><span class="ico">◐</span>Image Studio<span class="pill">4 tools</span></button>
+    <button class="nav-btn" data-view="planner"><span class="ico">▤</span>Social Planner</button>
+    <button class="nav-btn" data-view="templates"><span class="ico">▧</span>Templates</button>
+    <button class="nav-btn" data-view="library"><span class="ico">▥</span>Content Library<span class="pill" id="libCount">0</span></button>
+    <button class="nav-btn" data-view="settings"><span class="ico">⚙</span>Brand &amp; Settings</button>
+  </nav>
+
+  <div class="side-credits">
+    <h4>Usage credits</h4>
+    <p><b id="creditsNum" style="color:#fff">240</b> of 300 credits left this month. Each generation uses a few credits.</p>
+    <div class="meter"><i id="creditsBar"></i></div>
+    <button class="btn small" id="refillBtn" style="width:100%;margin-top:8px">Refill demo credits</button>
+  </div>
+</aside>
+
+<main class="main">
+  <div class="topbar">
+    <div>
+      <h2 id="pageTitle">Dashboard</h2>
+      <p class="sub" id="pageSub">Create captions, copy, images and a full week of social content from one studio.</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn ghost" id="themeBtn">☀ Light mode</button>
+      <button class="btn ghost" id="exportAllBtn">⬇ Export library</button>
+      <button class="btn" data-goto="write">+ New creation</button>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD ================= -->
+  <section class="view active" id="view-dashboard">
+    <div class="hero">
+      <span class="tag" style="background:rgba(255,255,255,.14);color:#bdefff;border-color:rgba(255,255,255,.4)">Concept build · CreativeMind AI</span>
+      <h2 style="margin-top:14px">One studio for <em>words, images</em> and a week of content.</h2>
+      <p>Generate scroll-stopping captions, product copy, ad variants, blog outlines and email subjects — then build image prompts, clean up visuals, design a logo idea and plan the whole week on a calendar.</p>
+      <div class="actions">
+        <button class="btn" data-goto="write">Start writing</button>
+        <button class="btn ghost" data-goto="image">Open Image Studio</button>
+        <button class="btn ghost" data-goto="templates">Browse templates</button>
+      </div>
+    </div>
+
+    <div class="grid c4" style="margin-bottom:18px">
+      <div class="card"><div class="stat" id="statGen">0</div><div class="stat-label">Generations this session</div></div>
+      <div class="card"><div class="stat" id="statSaved">0</div><div class="stat-label">Items in content library</div></div>
+      <div class="card"><div class="stat" id="statWords">0</div><div class="stat-label">Words generated</div></div>
+      <div class="card"><div class="stat" id="statCredits">240</div><div class="stat-label">Credits remaining</div></div>
+    </div>
+
+    <div class="grid c2">
+      <div class="card">
+        <h3>⚡ Quick create</h3>
+        <p class="desc">Jump straight into the most-used tools.</p>
+        <div class="chips">
+          <button class="chip" data-goto="write">Caption generator</button>
+          <button class="chip" data-goto="write">Ad copy</button>
+          <button class="chip" data-goto="image">Image prompt builder</button>
+          <button class="chip" data-goto="image">Logo ideas</button>
+          <button class="chip" data-goto="planner">Plan my week</button>
+          <button class="chip" data-goto="templates">Templates</button>
+        </div>
+        <label class="f" for="quickTopic">Or type a topic and generate a caption instantly</label>
+        <div class="row">
+          <input type="text" id="quickTopic" placeholder="e.g. handmade candles for cosy evenings" style="flex:3">
+          <button class="btn" id="quickBtn" style="flex:1">Generate</button>
+        </div>
+        <div class="output" id="quickOut"></div>
+        <div class="actions">
+          <button class="btn small ghost" data-copy="quickOut">Copy</button>
+          <button class="btn small ghost" data-save="quickOut" data-type="Caption">Save to library</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🕘 Search &amp; generation history</h3>
+        <p class="desc">Everything you generate is remembered here (stored locally in your browser).</p>
+        <div id="historyList"><p class="empty-note">Nothing yet — generate something and it will appear here.</p></div>
+        <div class="actions"><button class="btn small ghost" id="clearHistoryBtn">Clear history</button></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h3>📊 Tool usage this session</h3>
+      <p class="desc">Live counters update as you use each generator.</p>
+      <div id="usageBars"></div>
+    </div>
+  </section>
+
+  <!-- ================= WRITE ================= -->
+  <section class="view" id="view-write">
+    <div class="grid c2">
+
+      <!-- 1 Caption generator -->
+      <div class="card">
+        <span class="tag">Tool 01</span>
+        <h3 style="margin-top:8px">✎ Caption generator</h3>
+        <p class="desc">Platform-aware captions with tone control and ready-made hashtags.</p>
+        <label class="f" for="capTopic">What is the post about?</label>
+        <input type="text" id="capTopic" value="our new handmade soy candles">
+        <div class="row">
+          <div><label class="f" for="capPlatform">Platform</label>
+            <select id="capPlatform"><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>X (Twitter)</option><option>Facebook</option></select></div>
+          <div><label class="f" for="capTone">Tone</label>
+            <select id="capTone"><option>Friendly</option><option>Bold</option><option>Luxury</option><option>Funny</option><option>Professional</option><option>Inspirational</option></select></div>
+        </div>
+        <label class="f" for="capTags">Hashtags: <span id="capTagsVal">6</span></label>
+        <input type="range" id="capTags" min="0" max="15" value="6">
+        <label class="check"><input type="checkbox" id="capEmoji" checked> Include a call to action</label>
+        <div class="actions"><button class="btn" id="capBtn">Generate 3 captions · 4 credits</button></div>
+        <div class="output" id="capOut"></div>
+        <div class="actions">
+          <button class="btn small ghost" data-copy="capOut">Copy</button>
+          <button class="btn small ghost" data-save="capOut" data-type="Caption">Save</button>
+          <button class="btn small ghost" data-export="capOut" data-name="captions">Export .txt</button>
+        </div>
+      </div>
+
+      <!-- 2 Product description -->
+      <div class="card">
+        <span class="tag">Tool 02</span>
+        <h3 style="margin-top:8px">🛍 Product description writer</h3>
+        <p class="desc">Turn features into benefit-led store copy with a headline and bullet points.</p>
+        <div class="row">
+          <div><label class="f" for="prodName">Product name</label><input type="text" id="prodName" value="Aurora Glow Candle"></div>
+          <div><label class="f" for="prodPrice">Price</label><input type="text" id="prodPrice" value="$24"></div>
+        </div>
+        <label class="f" for="prodFeatures">Key features (comma separated)</label>
+        <input type="text" id="prodFeatures" value="45-hour burn time, natural soy wax, amber &amp; vanilla scent, reusable glass jar">
+        <div class="row">
+          <div><label class="f" for="prodAudience">Audience</label><input type="text" id="prodAudience" value="busy professionals who love a calm home"></div>
+          <div><label class="f" for="prodLength">Length</label>
+            <select id="prodLength"><option>Short</option><option selected>Standard</option><option>Detailed</option></select></div>
+        </div>
+        <div class="actions"><button class="btn" id="prodBtn">Write description · 6 credits</button></div>
+        <div class="output" id="prodOut"></div>
+        <div class="actions">
+          <button class="btn small ghost" data-copy="prodOut">Copy</button>
+          <button class="btn small ghost" data-save="prodOut" data-type="Product description">Save</button>
+          <button class="btn small ghost" data-export="prodOut" data-name="product-description">Export .txt</button>
+        </div>
+      </div>
+
+      <!-- 3 Ad copy -->
+      <div class="card">
+        <span class="tag">Tool 03</span>
+        <h3 style="margin-top:8px">📣 Ad copy generator</h3>
+        <p class="desc">Multiple headline + primary-text variants, ready to test against each other.</p>
+        <label class="f" for="adProduct">Product / offer</label>
+        <input type="text" id="adProduct" value="Aurora Glow Candle — 20% off this week">
+        <label class="f" for="adBenefit">Main benefit</label>
+        <input type="text" id="adBenefit" value="turn any room into a calm, spa-like retreat in minutes">
+        <div class="row">
+          <div><label class="f" for="adCta">Call to action</label>
+            <select id="adCta"><option>Shop now</option><option>Learn more</option><option>Book a free demo</option><option>Sign up free</option><option>Get the offer</option></select></div>
+          <div><label class="f" for="adCount">Variants</label>
+            <select id="adCount"><option>2</option><option selected>3</option><option>5</option></select></div>
+        </div>
+        <div class="actions"><button class="btn" id="adBtn">Generate ad variants · 6 credits</button></div>
+        <div class="output" id="adOut"></div>
+        <div class="actions">
+          <button class="btn small ghost" data-copy="adOut">Copy</button>
+          <button class="btn small ghost" data-save="adOut" data-type="Ad copy">Save</button>
+          <button class="btn small ghost" id="adToAbBtn">Send first two to A/B compare</button>
+        </div>
+      </div>
+
+      <!-- 4 Blog outline -->
+      <div class="card">
+        <span class="tag">Tool 04</span>
+        <h3 style="margin-top:8px">📝 Blog outline generator</h3>
+        <p class="desc">A structured H2/H3 outline with intro hook, FAQs and a closing CTA.</p>
+        <label class="f" for="blogTopic">Blog topic</label>
+        <input type="text" id="blogTopic" value="how to make your home feel calm after a long workday">
+        <div class="row">
+          <div><label class="f" for="blogAudience">Audience</label><input type="text" id="blogAudience" value="remote workers"></div>
+          <div><label class="f" for="blogSections">Sections</label>
+            <select id="blogSections"><option>4</option><option selected>6</option><option>8</option></select></div>
+        </div>
+        <div class="actions"><button class="btn" id="blogBtn">Build outline · 5 credits</button></div>
+        <div class="output" id="blogOut"></div>
+        <div class="actions">
+          <button class="btn small ghost" data-copy="blogOut">Copy</button>
+          <button class="btn small ghost" data-save="blogOut" data-type="Blog outline">Save</button>
+          <button class="btn small ghost" data-export="blogOut" data-name="blog-outline">Export .txt</button>
+        </div>
+      </div>
+
+      <!-- 5 Email subjects -->
+      <div class="card">
+        <span class="tag">Tool 05</span>
+        <h3 style="margin-top:8px">✉ Email subject lines</h3>
+        <p class="desc">Ten subject lines scored for curiosity, clarity and length.</p>
+        <label class="f" for="mailTopic">Email topic</label>
+        <input type="text" id="mailTopic" value="our autumn candle collection launch">
+        <label class="f" for="mailGoal">Goal</label>
+        <select id="mailGoal"><option>Drive sales</option><option>Get replies</option><option>Announce news</option><option>Win back customers</option><option>Invite to an event</option></select>
+        <div class="actions"><button class="btn" id="mailBtn">Generate subject lines · 3 credits</button></div>
+        <div class="output" id="mailOut"></div>
+        <div class="actions">
+          <button class="btn small ghost" data-copy="mailOut">Copy</button>
+          <button class="btn small ghost" data-save="mailOut" data-type="Email subjects">Save</button>
+        </div>
+      </div>
+
+      <!-- 6 Rewrite -->
+      <div class="card">
+        <span class="tag">Tool 06</span>
+        <h3 style="margin-top:8px">↻ Rewrite / paraphrase</h3>
+        <p class="desc">Rephrase any text in a new style while keeping the meaning.</p>
+        <label class="f" for="rwInput">Your text</label>
+        <textarea id="rwInput">Our candles are made by hand in small batches. They help you relax after a busy day and make your home smell great.</textarea>
+        <label class="f" for="rwStyle">Rewrite style</label>
+        <select id="rwStyle"><option>More professional</option><option>More playful</option><option>Shorter &amp; punchier</option><option>More persuasive</option><option>Simpler English</option></select>
+        <div class="actions"><button class="btn" id="rwBtn">Rewrite · 3 credits</button></div>
+        <div class="output" id="rwOut"></div>
+        <div class="actions">
+          <button class="btn small ghost" data-copy="rwOut">Copy</button>
+          <button class="btn small ghost" data-save="rwOut" data-type="Rewrite">Save</button>
+        </div>
+      </div>
+
+      <!-- 7 Grammar fix -->
+      <div class="card">
+        <span class="tag">Tool 07</span>
+        <h3 style="margin-top:8px">✓ Grammar fix</h3>
+        <p class="desc">Cleans up capitalisation, spacing, apostrophes and common mistakes — with a change list.</p>
+        <label class="f" for="gramInput">Text to check</label>
+        <textarea id="gramInput">i dont think  this candle is just a product , its a experience that you will definately love .their is nothing like it</textarea>
+        <div class="actions"><button class="btn" id="gramBtn">Fix grammar · 2 credits</button></div>
+        <div class="output" id="gramOut"></div>
+        <div class="actions">
+          <button class="btn small ghost" data-copy="gramOut">Copy</button>
+          <button class="btn small ghost" data-save="gramOut" data-type="Grammar fix">Save</button>
+        </div>
+      </div>
+
+      <!-- 8 Keywords -->
+      <div class="card">
+        <span class="tag">Tool 08</span>
+        <h3 style="margin-top:8px">🔎 Keyword suggestions</h3>
+        <p class="desc">Related search terms with estimated volume and difficulty.</p>
+        <label class="f" for="kwSeed">Seed keyword</label>
+        <div class="row">
+          <input type="text" id="kwSeed" value="soy candles" style="flex:3">
+          <button class="btn" id="kwBtn" style="flex:1">Research · 3cr</button>
+        </div>
+        <div id="kwOut" style="margin-top:10px"><p class="empty-note">Run a search to see keyword ideas with volume and difficulty.</p></div>
+        <div class="actions">
+          <button class="btn small ghost" id="kwCopyBtn">Copy keyword list</button>
+          <button class="btn small ghost" id="kwSaveBtn">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9 A/B compare -->
+    <div class="card" style="margin-top:18px">
+      <span class="tag">Tool 09</span>
+      <h3 style="margin-top:8px">⚖ A/B variants compare</h3>
+      <p class="desc">Paste two headlines or ad variants. CreativeMind scores hook strength, clarity, emotion and length, then picks a winner.</p>
+      <div class="vs">
+        <div class="card" id="abCardA" style="box-shadow:none">
+          <h3>Variant A</h3>
+          <textarea id="abA">Your evenings deserve better. Hand-poured soy candles, now 20% off.</textarea>
+          <div id="abScoreA" style="margin-top:12px"></div>
+        </div>
+        <div class="vs-badge">VS</div>
+        <div class="card" id="abCardB" style="box-shadow:none">
+          <h3>Variant B</h3>
+          <textarea id="abB">Buy candles online. We sell many scents at good prices for your home.</textarea>
+          <div id="abScoreB" style="margin-top:12px"></div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="abBtn">Compare variants · 2 credits</button>
+        <button class="btn ghost" id="abSwapBtn">Swap A / B</button>
+      </div>
+      <div class="output" id="abOut"></div>
+    </div>
+  </section>
+
+  <!-- ================= IMAGE STUDIO ================= -->
+  <section class="view" id="view-image">
+    <div class="grid c2">
+
+      <!-- 10 Image prompt builder -->
+      <div class="card">
+        <span class="tag">Tool 10</span>
+        <h3 style="margin-top:8px">◐ Image prompt builder</h3>
+        <p class="desc">Build a production-ready image prompt with style presets — and preview generated gradient art on canvas.</p>
+        <label class="f" for="imgSubject">Subject</label>
+        <input type="text" id="imgSubject" value="a glowing soy candle on a wooden table by a window">
+        <label class="f">Style preset</label>
+        <div class="chips" id="styleChips">
+          <button class="chip on" data-style="Photorealistic">Photorealistic</button>
+          <button class="chip" data-style="3D Render">3D Render</button>
+          <button class="chip" data-style="Watercolour">Watercolour</button>
+          <button class="chip" data-style="Cyberpunk">Cyberpunk</button>
+          <button class="chip" data-style="Minimalist">Minimalist</button>
+          <button class="chip" data-style="Anime">Anime</button>
+          <button class="chip" data-style="Cinematic">Cinematic</button>
+        </div>
+        <div class="row">
+          <div><label class="f" for="imgLight">Lighting</label>
+            <select id="imgLight"><option>Golden-hour glow</option><option>Soft studio light</option><option>Dramatic rim light</option><option>Neon night light</option><option>Bright daylight</option></select></div>
+          <div><label class="f" for="imgRatio">Aspect ratio</label>
+            <select id="imgRatio"><option>Square 1:1</option><option>Portrait 4:5</option><option>Story 9:16</option><option>Wide 16:9</option></select></div>
+        </div>
+        <div class="actions"><button class="btn" id="imgBtn">Build prompt &amp; preview · 8 credits</button></div>
+        <canvas class="art" id="artCanvas" width="720" height="480" style="margin-top:16px"></canvas>
+        <div class="output" id="imgOut"></div>
+        <div class="actions">
+          <button class="btn small ghost" data-copy="imgOut">Copy prompt</button>
+          <button class="btn small ghost" data-save="imgOut" data-type="Image prompt">Save prompt</button>
+          <button class="btn small ghost" id="artDownloadBtn">Download preview PNG</button>
+          <button class="btn small ghost" id="artRandomBtn">↻ New variation</button>
+        </div>
+      </div>
+
+      <div>
+        <!-- 11 Background remover -->
+        <div class="card" style="margin-bottom:18px">
+          <span class="tag">Tool 11</span>
+          <h3 style="margin-top:8px">✂ Background remover <span class="badge info">mock</span></h3>
+          <p class="desc">Drag the slider to compare the original scene with the transparent-background cut-out.</p>
+          <div class="compare" id="compareBox">
+            <div class="scene"><div class="sun"></div><div class="hill" style="left:-90px"></div><div class="hill" style="right:-90px;background:#166534"></div>
+              <div class="product"><div><b>AURORA<br>GLOW</b><br><small>soy candle · 220g</small></div></div>
+            </div>
+            <div class="after-layer" id="afterLayer">
+              <div class="product"><div><b>AURORA<br>GLOW</b><br><small>soy candle · 220g</small></div></div>
+            </div>
+            <span class="cmp-label" style="left:12px">BEFORE</span>
+            <span class="cmp-label" style="right:12px">AFTER · PNG</span>
+          </div>
+          <label class="f" for="bgSlider">Before / after</label>
+          <input type="range" id="bgSlider" min="0" max="100" value="50">
+          <div class="actions">
+            <button class="btn small" id="bgRemoveBtn">Remove background · 5 credits</button>
+            <button class="btn small ghost" id="bgResetBtn">Reset slider</button>
+          </div>
+          <div class="output" id="bgOut"></div>
+        </div>
+
+        <!-- 12 Enhancer -->
+        <div class="card">
+          <span class="tag">Tool 12</span>
+          <h3 style="margin-top:8px">✦ Image enhancer</h3>
+          <p class="desc">Fine-tune brightness, contrast, saturation and warmth with live preview and one-tap presets.</p>
+          <div class="enhance-preview" id="enhancePreview">
+            <div class="orb"></div><div class="mtn"></div><div class="mtn m2"></div><div class="lake"></div>
+          </div>
+          <div style="margin-top:16px">
+            <div class="slider-row"><span>Brightness</span><input type="range" id="enhBright" min="50" max="160" value="100"><output id="enhBrightVal">100%</output></div>
+            <div class="slider-row"><span>Contrast</span><input type="range" id="enhContrast" min="50" max="180" value="100"><output id="enhContrastVal">100%</output></div>
+            <div class="slider-row"><span>Saturation</span><input type="range" id="enhSat" min="0" max="220" value="100"><output id="enhSatVal">100%</output></div>
+            <div class="slider-row"><span>Warmth</span><input type="range" id="enhWarm" min="0" max="80" value="0"><output id="enhWarmVal">0%</output></div>
+            <div class="slider-row"><span>Sharpness*</span><input type="range" id="enhSharp" min="0" max="100" value="0"><output id="enhSharpVal">0%</output></div>
+          </div>
+          <div class="chips" id="enhPresets">
+            <button class="chip" data-preset="vivid">Vivid</button>
+            <button class="chip" data-preset="warm">Golden warm</button>
+            <button class="chip" data-preset="mono">Mono</button>
+            <button class="chip" data-preset="soft">Soft dream</button>
+            <button class="chip" data-preset="reset">Reset</button>
+          </div>
+          <p class="desc" style="margin:8px 0 0">*Sharpness is simulated with contrast in this concept build.</p>
+          <div class="actions"><button class="btn small" id="enhApplyBtn">Apply enhancement · 4 credits</button></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13 Logo generator -->
+    <div class="card" style="margin-top:18px">
+      <span class="tag">Tool 13</span>
+      <h3 style="margin-top:8px">⬢ Logo idea generator</h3>
+      <p class="desc">Four instant logo directions drawn on canvas — shapes, monograms and wordmarks in your brand colour.</p>
+      <div class="row">
+        <div><label class="f" for="logoName">Brand name</label><input type="text" id="logoName" value="Aurora Glow"></div>
+        <div><label class="f" for="logoIndustry">Industry</label>
+          <select id="logoIndustry"><option>Home &amp; lifestyle</option><option>Technology</option><option>Food &amp; drink</option><option>Fitness</option><option>Fashion</option><option>Finance</option></select></div>
+        <div><label class="f" for="logoColor">Colour theme</label>
+          <select id="logoColor"><option value="blue">Navy / blue / cyan</option><option value="teal">Teal / mint</option><option value="violet">Violet / pink</option><option value="amber">Amber / orange</option><option value="mono">Black / white</option></select></div>
+      </div>
+      <div class="actions"><button class="btn" id="logoBtn">Generate 4 logo ideas · 10 credits</button></div>
+      <div class="logo-grid" id="logoGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= PLANNER ================= -->
+  <section class="view" id="view-planner">
+    <div class="card" style="margin-bottom:18px">
+      <span class="tag">Tool 14</span>
+      <h3 style="margin-top:8px">▤ Social post calendar planner</h3>
+      <p class="desc">Plan a week of posts across platforms. Add posts manually, or let CreativeMind auto-fill a balanced week from one topic. Saved locally.</p>
+      <div class="row">
+        <div><label class="f" for="planDay">Day</label>
+          <select id="planDay"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div>
+        <div><label class="f" for="planPlatform">Platform</label>
+          <select id="planPlatform"><option>Instagram</option><option>TikTok</option><option>LinkedIn</option><option>X (Twitter)</option><option>Facebook</option><option>YouTube</option></select></div>
+        <div><label class="f" for="planTime">Best time</label>
+          <select id="planTime"><option>08:00</option><option selected>12:30</option><option>18:00</option><option>20:30</option></select></div>
+      </div>
+      <label class="f" for="planTopic">Post idea</label>
+      <input type="text" id="planTopic" value="Behind the scenes: pouring this week's candle batch">
+      <div class="actions">
+        <button class="btn" id="planAddBtn">Add to calendar</button>
+        <button class="btn ghost" id="planAutoBtn">✦ Auto-fill my week · 8 credits</button>
+        <button class="btn ghost" id="planExportBtn">Export plan .txt</button>
+        <button class="btn ghost" id="planClearBtn">Clear week</button>
+      </div>
+    </div>
+    <div class="cal" id="calendar"></div>
+  </section>
+
+  <!-- ================= TEMPLATES ================= -->
+  <section class="view" id="view-templates">
+    <div class="card" style="margin-bottom:18px">
+      <h3>▧ Templates gallery</h3>
+      <p class="desc">Proven starting points. Click any template to load it into the right tool, pre-filled and ready to generate.</p>
+      <div class="chips" id="tplFilters">
+        <button class="chip on" data-filter="All">All</button>
+        <button class="chip" data-filter="Social">Social</button>
+        <button class="chip" data-filter="Sales">Sales</button>
+        <button class="chip" data-filter="Content">Content</button>
+        <button class="chip" data-filter="Image">Image</button>
+      </div>
+    </div>
+    <div class="grid c4" id="tplGrid"></div>
+  </section>
+
+  <!-- ================= LIBRARY ================= -->
+  <section class="view" id="view-library">
+    <div class="card">
+      <h3>▥ Content library</h3>
+      <p class="desc">Everything you save lives here in your browser (localStorage). Search, copy, export or delete items.</p>
+      <div class="row">
+        <input type="text" id="libSearch" placeholder="Search saved content…" style="flex:3">
+        <button class="btn ghost" id="libExportBtn" style="flex:1">Export all .txt</button>
+        <button class="btn danger" id="libClearBtn" style="flex:1">Clear library</button>
+      </div>
+      <div id="libList" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- ================= SETTINGS ================= -->
+  <section class="view" id="view-settings">
+    <div class="grid c2">
+      <div class="card">
+        <span class="tag">Tool 15</span>
+        <h3 style="margin-top:8px">🎙 Brand voice settings</h3>
+        <p class="desc">Teach CreativeMind how your brand sounds. Saved voices are applied to captions, copy and rewrites.</p>
+        <label class="f" for="voiceBrand">Brand name</label>
+        <input type="text" id="voiceBrand" value="Aurora Glow">
+        <label class="f" for="voiceDesc">Describe your voice in a sentence</label>
+        <input type="text" id="voiceDesc" value="Warm, calm and a little poetic — never pushy.">
+        <div class="slider-row"><span>Formal ↔ Playful</span><input type="range" id="voicePlayful" min="0" max="100" value="65"><output id="voicePlayfulVal">65</output></div>
+        <div class="slider-row"><span>Short ↔ Detailed</span><input type="range" id="voiceDetail" min="0" max="100" value="45"><output id="voiceDetailVal">45</output></div>
+        <div class="slider-row"><span>Calm ↔ Energetic</span><input type="range" id="voiceEnergy" min="0" max="100" value="40"><output id="voiceEnergyVal">40</output></div>
+        <label class="f" for="voiceUse">Words to use (comma separated)</label>
+        <input type="text" id="voiceUse" value="hand-poured, calm, glow, ritual">
+        <label class="f" for="voiceAvoid">Words to avoid</label>
+        <input type="text" id="voiceAvoid" value="cheap, hurry, buy buy buy">
+        <div class="actions">
+          <button class="btn" id="voiceSaveBtn">Save brand voice</button>
+          <button class="btn ghost" id="voiceTestBtn">Test voice with a caption</button>
+        </div>
+        <div class="output" id="voiceOut"></div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom:18px">
+          <h3>◐ Appearance</h3>
+          <p class="desc">Switch between the navy dark studio and a bright light workspace. Your choice is remembered.</p>
+          <div class="actions">
+            <button class="btn ghost" id="darkBtn">🌙 Dark mode</button>
+            <button class="btn ghost" id="lightBtn">☀ Light mode</button>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:18px">
+          <h3>⬢ Usage &amp; credits</h3>
+          <p class="desc">Demo plan: <b>Studio</b> · 300 credits / month. Generations deduct credits exactly like a real AI tool would.</p>
+          <div class="bar-row"><span>Credits used</span><div class="bar"><i id="settingsCreditBar" style="width:20%"></i></div><b id="settingsCreditNum">60 / 300</b></div>
+          <div class="actions"><button class="btn ghost" id="refillBtn2">Refill demo credits</button></div>
+        </div>
+        <div class="card">
+          <h3>🗂 Your data</h3>
+          <p class="desc">Library, calendar, history, brand voice and theme are stored only in this browser via localStorage. Nothing is uploaded.</p>
+          <div class="actions">
+            <button class="btn ghost" id="exportAllBtn2">Export library .txt</button>
+            <button class="btn danger" id="wipeBtn">Erase all local data</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <b>CreativeMind</b> — AI Content &amp; Image Tools · <b>Concept build</b> demo with a fictional brand.<br>
+    All text and artwork are generated locally in your browser for demonstration. No real AI service, account or payment is connected.
+  </footer>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect){
+  CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();return this};
+}
+/* ============ helpers ============ */
+const $=id=>document.getElementById(id);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=(arr,seed)=>arr[Math.abs(seed)%arr.length];
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+function hash(str){let h=0;for(let i=0;i<str.length;i++){h=(h<<5)-h+str.charCodeAt(i);h|=0}return h}
+function rng(seed){let s=Math.abs(seed)||12345;return()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648}}
+let toastTimer;
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),2800)}
+function copyText(text){
+  if(!text||!text.trim()){toast("Nothing to copy yet — generate something first.");return}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>toast("Copied to clipboard ✓")).catch(()=>fallbackCopy(text))}
+  else fallbackCopy(text);
+}
+function fallbackCopy(text){const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Copied to clipboard ✓")}catch(e){toast("Copy blocked by browser — select the text manually.")}ta.remove()}
+function download(name,text,type="text/plain"){
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800);
+}
+
+/* ============ state (localStorage) ============ */
+const LS={lib:"creativemind_library_v1",hist:"creativemind_history_v1",cal:"creativemind_calendar_v1",voice:"creativemind_voice_v1",theme:"creativemind_theme_v1",credits:"creativemind_credits_v1"};
+const load=(k,f)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?f:v}catch(e){return f}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let library=load(LS.lib,[]);
+let history=load(LS.hist,[]);
+let calendar=load(LS.cal,[]);
+let credits=load(LS.credits,240);
+let voice=load(LS.voice,null);
+const stats={gen:0,words:0,byTool:{}};
+
+/* ============ credits / stats / history ============ */
+function renderCredits(){
+  credits=Math.max(0,Math.min(300,credits));store(LS.credits,credits);
+  $("creditsNum").textContent=credits;
+  $("creditsBar").style.width=(credits/300*100)+"%";
+  $("statCredits").textContent=credits;
+  $("settingsCreditBar").style.width=((300-credits)/300*100)+"%";
+  $("settingsCreditNum").textContent=(300-credits)+" / 300";
+}
+function spend(n,tool){
+  if(credits<n){toast("Not enough demo credits — hit “Refill demo credits” in the sidebar.");return false}
+  credits-=n;renderCredits();
+  stats.gen++;stats.byTool[tool]=(stats.byTool[tool]||0)+1;
+  $("statGen").textContent=stats.gen;renderUsage();
+  return true;
+}
+function countWords(text){stats.words+=String(text).trim().split(/\s+/).filter(Boolean).length;$("statWords").textContent=stats.words}
+function renderUsage(){
+  const tools=["Captions","Product copy","Ad copy","Blog outline","Email subjects","Rewrite","Grammar","Keywords","A/B compare","Image prompt","Background","Enhancer","Logo","Calendar"];
+  const max=Math.max(1,...tools.map(t=>stats.byTool[t]||0));
+  $("usageBars").innerHTML=tools.map(t=>`<div class="bar-row"><span>${t}</span><div class="bar"><i style="width:${(stats.byTool[t]||0)/max*100}%"></i></div><b>${stats.byTool[t]||0}</b></div>`).join("");
+}
+function addHistory(type,text){
+  history.unshift({type,text:String(text).slice(0,140),at:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})});
+  history=history.slice(0,14);store(LS.hist,history);renderHistory();
+}
+function renderHistory(){
+  $("historyList").innerHTML=history.length?history.map(h=>`<div class="hist-item"><div><b>${esc(h.type)}</b><small>${esc(h.text)}…</small></div><span class="badge info">${esc(h.at)}</span></div>`).join(""):'<p class="empty-note">Nothing yet — generate something and it will appear here.</p>';
+}
+$("clearHistoryBtn").onclick=()=>{history=[];store(LS.hist,history);renderHistory();toast("History cleared.")};
+function refill(){credits=300;renderCredits();toast("Demo credits refilled to 300 ✓")}
+$("refillBtn").onclick=refill;$("refillBtn2").onclick=refill;
+
+/* ============ navigation (sidebar views) ============ */
+const titles={
+  dashboard:["Dashboard","Create captions, copy, images and a full week of social content from one studio."],
+  write:["Write with AI","Captions, product copy, ads, blog outlines, email subjects, rewrites, grammar, keywords and A/B testing."],
+  image:["Image Studio","Prompt builder with canvas previews, background remover, enhancer sliders and logo ideas."],
+  planner:["Social Planner","Plan seven days of posts across every platform — manually or auto-filled."],
+  templates:["Templates","Proven starting points that load straight into the right tool."],
+  library:["Content Library","Your saved creations, stored locally in this browser."],
+  settings:["Brand & Settings","Brand voice, appearance, credits and your local data."]
+};
+function goto(view){
+  $$(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));
+  $$(".nav-btn").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+  $("pageTitle").textContent=titles[view][0];$("pageSub").textContent=titles[view][1];
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$$(".nav-btn").forEach(b=>b.onclick=()=>goto(b.dataset.view));
+$$("[data-goto]").forEach(b=>b.onclick=()=>goto(b.dataset.goto));
+
+/* ============ theme (dark/light) ============ */
+function setTheme(mode){
+  document.body.classList.toggle("dark",mode==="dark");
+  $("themeBtn").textContent=mode==="dark"?"☀ Light mode":"🌙 Dark mode";
+  store(LS.theme,mode);
+}
+$("themeBtn").onclick=()=>setTheme(document.body.classList.contains("dark")?"light":"dark");
+$("darkBtn").onclick=()=>{setTheme("dark");toast("Dark studio theme on 🌙")};
+$("lightBtn").onclick=()=>{setTheme("light");toast("Light workspace theme on ☀")};
+setTheme(load(LS.theme,"dark"));
+
+/* ============ generic copy / save / export buttons ============ */
+function saveToLibrary(type,content){
+  if(!content||!content.trim()){toast("Nothing to save yet — generate something first.");return}
+  library.unshift({id:Date.now(),type,title:type+" — "+content.trim().split("\n")[0].slice(0,52),content:content.trim(),at:new Date().toLocaleDateString()});
+  store(LS.lib,library);renderLibrary();toast("Saved to your content library ✓");
+}
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-copy]"),s=e.target.closest("[data-save]"),x=e.target.closest("[data-export]");
+  if(c)copyText($(c.dataset.copy).textContent);
+  if(s)saveToLibrary(s.dataset.type||"Content",$(s.dataset.save).textContent);
+  if(x){const t=$(x.dataset.export).textContent;if(!t.trim())toast("Nothing to export yet.");else{download("creativemind-"+x.dataset.name+".txt",t);toast("Exported as .txt ✓")}}
+});
+function exportLibrary(){
+  if(!library.length){toast("Your library is empty — save a generation first.");return}
+  download("creativemind-library.txt",library.map(i=>"=== "+i.title+" ("+i.at+") ===\n"+i.content).join("\n\n"));
+  toast("Library exported ✓");
+}
+$("exportAllBtn").onclick=exportLibrary;$("exportAllBtn2").onclick=exportLibrary;$("libExportBtn").onclick=exportLibrary;
+
+/* ============ 1. Caption generator ============ */
+const toneOpeners={
+  Friendly:["Say hello to","We made this for you:","Little moments, big feelings — meet"],
+  Bold:["Stop scrolling.","This changes everything:","No more boring. Meet"],
+  Luxury:["An indulgence, refined.","Crafted for those who notice detail:","Quiet luxury, bottled —"],
+  Funny:["Warning: side effects include","POV: you finally found","My wallet said no. I said"],
+  Professional:["Introducing","Now available:","Designed for modern routines:"],
+  Inspirational:["Every day is a fresh start with","Small rituals, big change:","Believe in better evenings —"]
+};
+const platformCta={Instagram:"Tap the link in bio to shop yours.",TikTok:"Link in bio — go go go!",LinkedIn:"Learn more via the link in comments.","X (Twitter)":"Link below. Thoughts?",Facebook:"Message us to order yours today."};
+function hashtags(topic,count){
+  const base=topic.toLowerCase().replace(/[^a-z0-9 ]/g,"").split(/\s+/).filter(w=>w.length>3);
+  const pool=[...new Set([...base,"smallbusiness","handmade","shopsmall","newlaunch","musthave","dailymoments","giftideas","homedecor","selfcare","trending","creatorlife","brandstory","limitededition","weekendvibes"])];
+  return pool.slice(0,count).map(w=>"#"+w).join(" ");
+}
+function makeCaptions(topic,platform,tone,tagCount,withCta){
+  const h=hash(topic+platform+tone),openers=toneOpeners[tone]||toneOpeners.Friendly;
+  const middles=[
+    `crafted in small batches so every detail feels personal.`,
+    `made to turn ordinary moments into something you actually look forward to.`,
+    `the upgrade your feed — and your routine — has been waiting for.`,
+    `thoughtfully designed, honestly priced, and ready to ship.`
+  ];
+  const closers=["Which one would you pick? Tell us below.","Save this for later — you'll thank yourself.","Tag someone who needs this in their life.","Double-tap if this is your vibe."];
+  return [0,1,2].map(i=>{
+    let line=`${pick(openers,h+i)} ${topic} — ${pick(middles,h+i*3)} ${pick(closers,h+i*7)}`;
+    if(withCta)line+=" "+platformCta[platform];
+    if(tagCount>0)line+="\n"+hashtags(topic,tagCount);
+    return `Caption ${i+1} (${platform} · ${tone})\n${line}`;
+  }).join("\n\n");
+}
+$("capTags").oninput=e=>$("capTagsVal").textContent=e.target.value;
+$("capBtn").onclick=()=>{
+  if(!spend(4,"Captions"))return;
+  const out=makeCaptions($("capTopic").value.trim()||"our new launch",$("capPlatform").value,$("capTone").value,+$("capTags").value,$("capEmoji").checked);
+  $("capOut").textContent=out;countWords(out);addHistory("Caption generator",$("capTopic").value);
+};
+$("quickBtn").onclick=()=>{
+  const topic=$("quickTopic").value.trim();if(!topic){toast("Type a topic first.");return}
+  if(!spend(4,"Captions"))return;
+  const out=makeCaptions(topic,"Instagram","Friendly",6,true);
+  $("quickOut").textContent=out;countWords(out);addHistory("Quick caption",topic);
+};
+
+/* ============ 2. Product description ============ */
+$("prodBtn").onclick=()=>{
+  if(!spend(6,"Product copy"))return;
+  const name=$("prodName").value.trim()||"Our product",price=$("prodPrice").value.trim();
+  const feats=$("prodFeatures").value.split(",").map(s=>s.trim()).filter(Boolean);
+  const aud=$("prodAudience").value.trim()||"people who appreciate quality";
+  const len=$("prodLength").value;
+  let out=`${name}${price?" — "+price:""}\n\nMeet the ${name}: made for ${aud}. ${cap(feats[0]||"Thoughtfully crafted")} means you get the result you want without the fuss — just open, enjoy, and wonder how you managed without it.`;
+  if(len!=="Short")out+=`\n\nWhy you'll love it:\n`+feats.map(f=>"• "+cap(f)).join("\n");
+  if(len==="Detailed")out+=`\n\nEvery ${name} is checked by hand before it ships, packaged plastic-free, and backed by our 30-day happiness guarantee. Join thousands of happy customers who made the switch — your future self is already smiling.`;
+  out+=`\n\n${price?"Order today for "+price+" — ":"Order today — "}stock is made in small batches and sells out fast.`;
+  $("prodOut").textContent=out;countWords(out);addHistory("Product description",name);
+};
+
+/* ============ 3. Ad copy variants ============ */
+let lastAds=[];
+$("adBtn").onclick=()=>{
+  if(!spend(6,"Ad copy"))return;
+  const p=$("adProduct").value.trim()||"Our offer",b=$("adBenefit").value.trim()||"get more from every day";
+  const cta=$("adCta").value,n=+$("adCount").value,h=hash(p+b);
+  const heads=[`Your evenings deserve better`,`Stop settling. Start glowing.`,`The upgrade everyone is talking about`,`Made for people who notice quality`,`Small change. Big difference.`,`You will feel it in minutes`];
+  const bodies=[
+    `${p}. Designed to ${b} — without the premium price tag.`,
+    `Join 10,000+ happy customers who switched. ${cap(b)} with ${p.split("—")[0].trim()}.`,
+    `Tired of the same old routine? ${p} helps you ${b}, starting today.`,
+    `Limited batch, honest price, real results. ${cap(b)} — or your money back.`,
+    `We made ${p.split("—")[0].trim()} so you can ${b}. Simple as that.`
+  ];
+  lastAds=Array.from({length:n},(_,i)=>({head:pick(heads,h+i*2),body:pick(bodies,h+i*5)}));
+  const out=lastAds.map((a,i)=>`Variant ${String.fromCharCode(65+i)}\nHeadline: ${a.head}\nPrimary text: ${a.body}\nCTA button: ${cta}`).join("\n\n");
+  $("adOut").textContent=out;countWords(out);addHistory("Ad copy generator",p);
+};
+$("adToAbBtn").onclick=()=>{
+  if(lastAds.length<2){toast("Generate ad variants first.");return}
+  $("abA").value=lastAds[0].head+". "+lastAds[0].body;
+  $("abB").value=lastAds[1].head+". "+lastAds[1].body;
+  toast("First two variants loaded into A/B compare ↓");
+  $("abCardA").scrollIntoView({behavior:"smooth",block:"center"});
+};
+
+/* ============ 4. Blog outline ============ */
+$("blogBtn").onclick=()=>{
+  if(!spend(5,"Blog outline"))return;
+  const topic=$("blogTopic").value.trim()||"your topic",aud=$("blogAudience").value.trim()||"busy readers",n=+$("blogSections").value;
+  const angles=["Why it matters more than you think","The 10-minute reset anyone can do","What the experts get wrong","Small changes with outsized results","A simple routine that actually sticks","Common mistakes (and easy fixes)","Tools and products worth your money","Your questions, answered honestly"];
+  let out=`Title idea: ${cap(topic)} — A Practical Guide for ${cap(aud)}\nMeta description: Discover ${topic} with simple, proven steps made for ${aud}. No fluff, just what works.\n\nIntroduction — hook with a relatable moment, promise the payoff, preview the steps.`;
+  for(let i=0;i<n;i++)out+=`\n\nH2 ${i+1}. ${angles[i%angles.length]}\n   H3: The key idea in one sentence\n   H3: A real example ${aud} will recognise\n   H3: One action to try today`;
+  out+=`\n\nFAQ section — 4 questions ${aud} actually search for.\nConclusion — recap the win, then CTA: download the free checklist / shop the collection.`;
+  $("blogOut").textContent=out;countWords(out);addHistory("Blog outline",topic);
+};
+
+/* ============ 5. Email subject lines ============ */
+$("mailBtn").onclick=()=>{
+  if(!spend(3,"Email subjects"))return;
+  const t=$("mailTopic").value.trim()||"our latest news",goal=$("mailGoal").value,h=hash(t+goal);
+  const lines=[
+    `It's here: ${t}`,`You asked, we listened — ${t}`,`48 hours only: ${t}`,
+    `The story behind ${t}`,`Open for a little surprise inside`,`Your first look at ${t}`,
+    `We made something you'll love`,`Last chance before it sells out`,
+    `A calmer inbox starts with this`,`Psst… ${t} just dropped`
+  ];
+  const out=lines.map((l,i)=>{
+    const score=72+Math.abs(hash(l+h))%27;
+    return `${String(i+1).padStart(2,"0")}. ${l}  —  predicted open score ${score}/100${l.length<=45?" · ideal length":""}`;
+  }).join("\n")+`\n\nGoal: ${goal}. Tip: lines under 45 characters display fully on mobile.`;
+  $("mailOut").textContent=out;countWords(out);addHistory("Email subjects",t);
+};
+
+/* ============ 6. Rewrite / paraphrase ============ */
+const swaps=[[/\bgreat\b/gi,"wonderful"],[/\bgood\b/gi,"excellent"],[/\bhelp(s)?\b/gi,"support$1"],[/\bmake(s)?\b/gi,"create$1"],[/\bbuy\b/gi,"shop"],[/\bnew\b/gi,"fresh"],[/\bbig\b/gi,"generous"],[/\bfast\b/gi,"swift"],[/\bhome\b/gi,"space"],[/\bbusy\b/gi,"full"],[/\blove\b/gi,"adore"],[/\buse\b/gi,"enjoy"]];
+$("rwBtn").onclick=()=>{
+  const src=$("rwInput").value.trim();if(!src){toast("Paste some text to rewrite.");return}
+  if(!spend(3,"Rewrite"))return;
+  const style=$("rwStyle").value;let out=src;
+  swaps.forEach(([re,to])=>out=out.replace(re,to));
+  if(style==="More professional")out="We are pleased to share that "+out.charAt(0).toLowerCase()+out.slice(1)+" We would be delighted to help you get started.";
+  else if(style==="More playful")out="Okay, real talk: "+out+" Honestly? Your future self says thanks.";
+  else if(style==="Shorter & punchier")out=out.split(".").map(s=>s.trim()).filter(Boolean).map(s=>s.split(" ").slice(0,9).join(" ")).join(". ")+".";
+  else if(style==="More persuasive")out=out+" Join thousands who already made the switch — try it risk-free for 30 days.";
+  else out=out.replace(/\butilise\b/gi,"use").replace(/\bpurchase\b/gi,"buy").replace(/\bapproximately\b/gi,"about");
+  const result=`${style} version:\n${out}\n\n(${src.split(/\s+/).length} words → ${out.split(/\s+/).length} words)`;
+  $("rwOut").textContent=result;countWords(result);addHistory("Rewrite",src);
+};
+
+/* ============ 7. Grammar fix (mock) ============ */
+$("gramBtn").onclick=()=>{
+  let t=$("gramInput").value;if(!t.trim()){toast("Paste some text to check.");return}
+  if(!spend(2,"Grammar"))return;
+  const fixes=[];const apply=(re,to,label)=>{const before=t;t=t.replace(re,to);if(before!==t)fixes.push(label)};
+  apply(/\s+/g," ","Removed extra spaces");
+  apply(/\s+([,.!?;:])/g,"$1","Fixed spacing before punctuation");
+  apply(/\bi\b/g,"I","Capitalised “I”");
+  apply(/\bdont\b/gi,"don't","Added apostrophe: don't");
+  apply(/\bcant\b/gi,"can't","Added apostrophe: can't");
+  apply(/\bwont\b/gi,"won't","Added apostrophe: won't");
+  apply(/\bits a\b/gi,"it's a","Corrected its → it's");
+  apply(/\ba experience\b/gi,"an experience","Corrected a → an before a vowel");
+  apply(/\bdefinately\b/gi,"definitely","Spelling: definitely");
+  apply(/\btheir is\b/gi,"there is","Corrected their → there");
+  apply(/\bteh\b/gi,"the","Spelling: the");
+  apply(/\brecieve\b/gi,"receive","Spelling: receive");
+  t=t.trim();if(t)t=t.charAt(0).toUpperCase()+t.slice(1);
+  if(t&&!/[.!?]$/.test(t)){t+=".";fixes.push("Added final full stop")}
+  const out=`Corrected text:\n${t}\n\nChanges made (${fixes.length}):\n`+(fixes.length?fixes.map(f=>"• "+f).join("\n"):"• None — your text already looks clean!");
+  $("gramOut").textContent=out;countWords(out);addHistory("Grammar fix",t);
+};
+
+/* ============ 8. Keyword suggestions ============ */
+let lastKeywords=[];
+$("kwBtn").onclick=()=>{
+  const seed=$("kwSeed").value.trim().toLowerCase();if(!seed){toast("Enter a seed keyword.");return}
+  if(!spend(3,"Keywords"))return;
+  const mods=[`best ${seed}`,`${seed} near me`,`${seed} for gifts`,`handmade ${seed}`,`${seed} benefits`,`how to choose ${seed}`,`${seed} vs alternatives`,`cheap ${seed} online`,`${seed} subscription`,`eco friendly ${seed}`];
+  lastKeywords=mods.map(k=>{const h=Math.abs(hash(k));return{kw:k,vol:(2+h%48)+"K/mo",diff:h%3===0?"Low":h%3===1?"Medium":"High"}});
+  $("kwOut").innerHTML=lastKeywords.map(k=>`<div class="kw"><span><b>${esc(k.kw)}</b><br><small style="color:var(--muted)">Est. volume ${k.vol}</small></span><span class="badge ${k.diff==="Low"?"good":k.diff==="Medium"?"warn":"info"}">${k.diff} difficulty</span></div>`).join("");
+  addHistory("Keyword research",seed);
+};
+$("kwCopyBtn").onclick=()=>copyText(lastKeywords.map(k=>k.kw).join("\n"));
+$("kwSaveBtn").onclick=()=>saveToLibrary("Keywords",lastKeywords.map(k=>`${k.kw} — ${k.vol}, ${k.diff} difficulty`).join("\n"));
+
+/* ============ 9. A/B compare ============ */
+function scoreCopy(text){
+  const words=text.trim().split(/\s+/).filter(Boolean).length;
+  const hook=/^(your|stop|meet|introducing|new|free|save|discover|imagine)/i.test(text.trim())?88:64;
+  const emotion=Math.min(96,58+((text.match(/love|feel|deserve|calm|glow|happy|better|dream|amazing/gi)||[]).length*11));
+  const clarity=words>=8&&words<=26?92:words<8?70:66;
+  const cta=/off|shop|now|today|free|link|join|try/i.test(text)?90:58;
+  const total=Math.round((hook+emotion+clarity+cta)/4);
+  return{hook,emotion,clarity,cta,total,words};
+}
+function scoreBars(s){
+  return [["Hook strength",s.hook],["Emotion",s.emotion],["Clarity",s.clarity],["CTA power",s.cta]].map(([l,v])=>`<div class="bar-row"><span>${l}</span><div class="bar"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join("")+`<p style="margin-top:8px"><b>Overall: ${s.total}/100</b> · ${s.words} words</p>`;
+}
+$("abBtn").onclick=()=>{
+  if(!spend(2,"A/B compare"))return;
+  const a=scoreCopy($("abA").value),b=scoreCopy($("abB").value);
+  $("abScoreA").innerHTML=scoreBars(a);$("abScoreB").innerHTML=scoreBars(b);
+  $("abCardA").classList.toggle("winner",a.total>b.total);
+  $("abCardB").classList.toggle("winner",b.total>a.total);
+  const winner=a.total===b.total?"It's a tie — test both live with a small budget.":`Winner: Variant ${a.total>b.total?"A":"B"} (${Math.max(a.total,b.total)} vs ${Math.min(a.total,b.total)}). ${a.total>b.total?"A":"B"} hooks faster and carries more emotional pull. Run it as the control and iterate on the loser.`;
+  $("abOut").textContent=winner;addHistory("A/B compare",$("abA").value);
+};
+$("abSwapBtn").onclick=()=>{const t=$("abA").value;$("abA").value=$("abB").value;$("abB").value=t;toast("Variants swapped.")};
+
+/* ============ 10. Image prompt builder + gradient art canvas ============ */
+let imgStyle="Photorealistic",artSeed=7;
+$$("#styleChips .chip").forEach(ch=>ch.onclick=()=>{$$("#styleChips .chip").forEach(c=>c.classList.remove("on"));ch.classList.add("on");imgStyle=ch.dataset.style});
+const stylePalettes={
+  "Photorealistic":["#0ea5e9","#f59e0b","#164e63","#fef3c7"],
+  "3D Render":["#2563eb","#06b6d4","#1e3a8a","#a5f3fc"],
+  "Watercolour":["#38bdf8","#f9a8d4","#fef9c3","#ffffff"],
+  "Cyberpunk":["#0f0529","#ec4899","#22d3ee","#7c3aed"],
+  "Minimalist":["#e0f2fe","#2563eb","#f8fafc","#06b6d4"],
+  "Anime":["#fda4af","#60a5fa","#fde68a","#ffffff"],
+  "Cinematic":["#111827","#b45309","#0e7490","#f5f5f4"]
+};
+function drawArt(){
+  const cv=$("artCanvas"),ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+  const pal=stylePalettes[imgStyle]||stylePalettes["Photorealistic"];
+  const rand=rng(hash($("imgSubject").value+imgStyle)+artSeed*997);
+  const g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,pal[2]);g.addColorStop(.55,pal[0]);g.addColorStop(1,pal[1]);
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  for(let i=0;i<26;i++){ // soft glowing orbs
+    const x=rand()*W,y=rand()*H,r=18+rand()*130;
+    const rg=ctx.createRadialGradient(x,y,0,x,y,r);
+    rg.addColorStop(0,pal[i%pal.length]+"cc");rg.addColorStop(1,"transparent");
+    ctx.fillStyle=rg;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
+  }
+  ctx.globalAlpha=.85; // layered hills / waves
+  for(let layer=0;layer<3;layer++){
+    ctx.fillStyle=pal[layer%pal.length];ctx.beginPath();ctx.moveTo(0,H);
+    for(let x=0;x<=W;x+=24)ctx.lineTo(x,H-40-layer*46-Math.sin(x/90+layer*2+artSeed)*34-rand()*10);
+    ctx.lineTo(W,H);ctx.closePath();ctx.globalAlpha=.34+layer*.2;ctx.fill();
+  }
+  ctx.globalAlpha=1;
+  const sx=W*(.25+rand()*.5),sy=H*(.22+rand()*.25); // hero glow
+  const sun=ctx.createRadialGradient(sx,sy,0,sx,sy,120);
+  sun.addColorStop(0,"rgba(255,255,255,.95)");sun.addColorStop(.35,pal[3]+"aa");sun.addColorStop(1,"transparent");
+  ctx.fillStyle=sun;ctx.beginPath();ctx.arc(sx,sy,120,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.92)";ctx.font="700 21px system-ui,sans-serif";
+  ctx.fillText(imgStyle+" preview",26,H-24);
+  ctx.font="500 14px system-ui,sans-serif";ctx.globalAlpha=.85;
+  ctx.fillText("CreativeMind concept art — generated on canvas",26,H-48);ctx.globalAlpha=1;
+}
+$("imgBtn").onclick=()=>{
+  if(!spend(8,"Image prompt"))return;
+  const subj=$("imgSubject").value.trim()||"a beautiful product scene";
+  const prompt=`${subj}, ${imgStyle.toLowerCase()} style, ${$("imgLight").value.toLowerCase()}, ultra-detailed, sharp focus, rich colour grading, professional composition, ${$("imgRatio").value} --style raw --quality high`;
+  $("imgOut").textContent="Image prompt:\n"+prompt+"\n\nNegative prompt: blurry, distorted, watermark, low resolution, cluttered background.";
+  drawArt();countWords(prompt);addHistory("Image prompt",subj);
+};
+$("artRandomBtn").onclick=()=>{artSeed++;drawArt();toast("New art variation generated 🎨")};
+$("artDownloadBtn").onclick=()=>{const a=document.createElement("a");a.href=$("artCanvas").toDataURL("image/png");a.download="creativemind-art.png";a.click();toast("Preview PNG downloaded ✓")};
+drawArt();
+
+/* ============ 11. Background remover mock ============ */
+$("bgSlider").oninput=e=>{$("afterLayer").style.clipPath=`inset(0 0 0 ${e.target.value}%)`};
+$("bgResetBtn").onclick=()=>{$("bgSlider").value=50;$("afterLayer").style.clipPath="inset(0 0 0 50%)"};
+$("bgRemoveBtn").onclick=()=>{
+  if(!spend(5,"Background"))return;
+  let v=50;const anim=setInterval(()=>{v+=4;$("bgSlider").value=Math.min(v,92);$("afterLayer").style.clipPath=`inset(0 0 0 ${Math.min(v,92)}%)`;if(v>=92)clearInterval(anim)},24);
+  $("bgOut").textContent="Background removed ✓\nOutput: transparent PNG · 2000 × 2000 px · edges refined · ready for store listings, ads and social posts. (Mock result in this concept build — drag the slider to compare.)";
+  addHistory("Background remover","Aurora Glow product shot");
+};
+
+/* ============ 12. Image enhancer sliders ============ */
+const enhIds=[["enhBright","enhBrightVal"],["enhContrast","enhContrastVal"],["enhSat","enhSatVal"],["enhWarm","enhWarmVal"],["enhSharp","enhSharpVal"]];
+function applyEnhance(){
+  const b=+$("enhBright").value,c=+$("enhContrast").value+(+$("enhSharp").value)*.35,s=+$("enhSat").value,w=+$("enhWarm").value;
+  $("enhancePreview").style.filter=`brightness(${b}%) contrast(${c}%) saturate(${s}%) sepia(${w}%)`;
+  enhIds.forEach(([i,o])=>$(o).textContent=$(i).value+"%");
+}
+enhIds.forEach(([i])=>$(i).oninput=applyEnhance);
+const presets={vivid:[108,118,165,8,35],warm:[106,105,125,48,20],mono:[102,122,0,0,30],soft:[114,88,82,14,0],reset:[100,100,100,0,0]};
+$$("#enhPresets .chip").forEach(ch=>ch.onclick=()=>{
+  const p=presets[ch.dataset.preset];if(!p)return;
+  enhIds.forEach(([i],idx)=>$(i).value=p[idx]);applyEnhance();toast("Preset applied: "+ch.textContent);
+});
+$("enhApplyBtn").onclick=()=>{
+  if(!spend(4,"Enhancer"))return;
+  toast("Enhancement applied ✓ Brightness "+$("enhBright").value+"% · Saturation "+$("enhSat").value+"%");
+  addHistory("Image enhancer","Brightness "+$("enhBright").value+"%, contrast "+$("enhContrast").value+"%");
+};
+applyEnhance();
+
+/* ============ 13. Logo idea generator (canvas) ============ */
+const logoThemes={blue:["#071633","#2563eb","#06b6d4"],teal:["#042f2e","#0d9488","#5eead4"],violet:["#2e1065","#7c3aed","#ec4899"],amber:["#451a03","#d97706","#fbbf24"],mono:["#111827","#374151","#f9fafb"]};
+function drawLogo(ctx,W,H,name,theme,variant){
+  const[dark,mid,light]=logoThemes[theme]||logoThemes.blue;
+  const initials=name.split(/\s+/).map(w=>w[0]||"").join("").slice(0,2).toUpperCase()||"CM";
+  ctx.clearRect(0,0,W,H);
+  const cx=W/2,cy=variant===3?H/2-14:74;
+  const grad=ctx.createLinearGradient(cx-52,cy-52,cx+52,cy+52);grad.addColorStop(0,mid);grad.addColorStop(1,light);
+  ctx.fillStyle=grad;ctx.strokeStyle=grad;
+  if(variant===0){ctx.beginPath();ctx.arc(cx,cy,50,0,Math.PI*2);ctx.fill()}
+  else if(variant===1){ctx.beginPath();ctx.roundRect(cx-50,cy-50,100,100,26);ctx.fill()}
+  else if(variant===2){ctx.lineWidth=9;ctx.beginPath();for(let i=0;i<6;i++){const a=Math.PI/3*i-Math.PI/6;const x=cx+54*Math.cos(a),y=cy+54*Math.sin(a);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.closePath();ctx.stroke()}
+  else{ctx.beginPath();ctx.moveTo(cx,cy-56);ctx.lineTo(cx+52,cy+40);ctx.lineTo(cx-52,cy+40);ctx.closePath();ctx.fill()}
+  ctx.fillStyle=variant===2?mid:"#ffffff";ctx.font="900 40px system-ui,sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+  ctx.fillText(initials,cx,variant===3?cy+12:cy+2);
+  const darkMode=document.body.classList.contains("dark");
+  ctx.fillStyle=darkMode?"#eaf2ff":dark;ctx.font="800 25px system-ui,sans-serif";
+  ctx.fillText(name,cx,variant===3?H-34:158);
+  ctx.fillStyle=darkMode?"#9db4dd":"#5b6b8c";ctx.font="600 12px system-ui,sans-serif";
+  ctx.fillText($("logoIndustry").value.toUpperCase(),cx,variant===3?H-12:180);
+  ctx.textAlign="left";ctx.textBaseline="alphabetic";
+}
+$("logoBtn").onclick=()=>{
+  if(!spend(10,"Logo"))return;
+  const name=$("logoName").value.trim()||"Your Brand",theme=$("logoColor").value;
+  const labels=["Circle monogram","Rounded app icon","Hexagon outline","Peak mark"];
+  $("logoGrid").innerHTML=labels.map((l,i)=>`<figure><canvas width="300" height="210" id="logoCv${i}"></canvas><figcaption>${l}</figcaption><div class="actions" style="justify-content:center"><button class="btn small ghost" data-logo-dl="${i}">Download PNG</button></div></figure>`).join("");
+  labels.forEach((_,i)=>drawLogo($("logoCv"+i).getContext("2d"),300,210,name,theme,i));
+  $$("[data-logo-dl]").forEach(b=>b.onclick=()=>{const a=document.createElement("a");a.href=$("logoCv"+b.dataset.logoDl).toDataURL("image/png");a.download="creativemind-logo-"+(+b.dataset.logoDl+1)+".png";a.click();toast("Logo PNG downloaded ✓")});
+  addHistory("Logo generator",name);
+};
+
+/* ============ 14. Social calendar planner ============ */
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+function renderCalendar(){
+  $("calendar").innerHTML=DAYS.map(day=>{
+    const posts=calendar.filter(p=>p.day===day);
+    return `<div class="day"><h4>${day}</h4>${posts.length?posts.map(p=>`<div class="post"><button data-del-post="${p.id}" title="Delete">×</button><b>${esc(p.platform)} · ${esc(p.time)}</b>${esc(p.topic)}</div>`).join(""):'<p class="empty-note">No posts planned</p>'}</div>`;
+  }).join("");
+  $$("[data-del-post]").forEach(b=>b.onclick=()=>{calendar=calendar.filter(p=>p.id!=b.dataset.delPost);store(LS.cal,calendar);renderCalendar();toast("Post removed.")});
+}
+$("planAddBtn").onclick=()=>{
+  const topic=$("planTopic").value.trim();if(!topic){toast("Write a post idea first.");return}
+  calendar.push({id:Date.now(),day:$("planDay").value,platform:$("planPlatform").value,time:$("planTime").value,topic});
+  store(LS.cal,calendar);renderCalendar();toast("Added to "+$("planDay").value+" ✓");addHistory("Calendar post",topic);
+};
+$("planAutoBtn").onclick=()=>{
+  if(!spend(8,"Calendar"))return;
+  const base=$("planTopic").value.trim()||"our latest launch";
+  const ideas=[
+    ["Instagram","12:30","Hook post: "+base+" — before/after reveal"],
+    ["TikTok","18:00","60-second behind-the-scenes of "+base],
+    ["LinkedIn","08:00","Founder story: what we learned building this"],
+    ["Instagram","20:30","Customer spotlight + testimonial carousel"],
+    ["X (Twitter)","12:30","Thread: 5 lessons from "+base],
+    ["Facebook","18:00","Weekend offer reminder + community question"],
+    ["YouTube","12:30","Short: unboxing / first impressions"]
+  ];
+  calendar=DAYS.map((day,i)=>({id:Date.now()+i,day,platform:ideas[i][0],time:ideas[i][1],topic:ideas[i][2]}));
+  store(LS.cal,calendar);renderCalendar();toast("Your week is planned ✦ 7 posts scheduled.");addHistory("Auto-filled calendar",base);
+};
+$("planExportBtn").onclick=()=>{
+  if(!calendar.length){toast("Calendar is empty — add or auto-fill posts first.");return}
+  download("creativemind-content-plan.txt",DAYS.map(d=>d.toUpperCase()+"\n"+(calendar.filter(p=>p.day===d).map(p=>"- "+p.time+" "+p.platform+": "+p.topic).join("\n")||"- (nothing planned)")).join("\n\n"));
+  toast("Content plan exported ✓");
+};
+$("planClearBtn").onclick=()=>{calendar=[];store(LS.cal,calendar);renderCalendar();toast("Calendar cleared.")};
+renderCalendar();
+
+/* ============ 15. Templates gallery ============ */
+const templates=[
+  {cat:"Social",icon:"✎",grad:"linear-gradient(135deg,#2563eb,#06b6d4)",title:"Product launch caption",desc:"Instagram caption with hook, CTA and hashtags.",load(){goto("write");$("capTopic").value="our brand-new product launch";$("capPlatform").value="Instagram";$("capTone").value="Bold"}},
+  {cat:"Social",icon:"▤",grad:"linear-gradient(135deg,#0e7490,#22d3ee)",title:"7-day content week",desc:"Auto-fill a balanced week of posts in one click.",load(){goto("planner");$("planTopic").value="our new seasonal collection"}},
+  {cat:"Sales",icon:"📣",grad:"linear-gradient(135deg,#1d4ed8,#7c3aed)",title:"Flash-sale ad set",desc:"Three ad variants with urgency and a clear CTA.",load(){goto("write");$("adProduct").value="Flash sale — up to 40% off, ends Sunday";$("adBenefit").value="grab the pieces you love before they are gone";$("adCount").value="3"}},
+  {cat:"Sales",icon:"🛍",grad:"linear-gradient(135deg,#0369a1,#06b6d4)",title:"Store product page",desc:"Benefit-led description with bullets and guarantee.",load(){goto("write");$("prodLength").value="Detailed"}},
+  {cat:"Sales",icon:"✉",grad:"linear-gradient(135deg,#155e75,#2563eb)",title:"Win-back email",desc:"Subject lines that bring quiet customers back.",load(){goto("write");$("mailTopic").value="we miss you — here is 15% off to come back";$("mailGoal").value="Win back customers"}},
+  {cat:"Content",icon:"📝",grad:"linear-gradient(135deg,#1e40af,#0891b2)",title:"SEO blog outline",desc:"Six-section outline with FAQs and meta description.",load(){goto("write");$("blogSections").value="6"}},
+  {cat:"Content",icon:"🔎",grad:"linear-gradient(135deg,#0f766e,#06b6d4)",title:"Keyword cluster",desc:"Ten related keywords with volume and difficulty.",load(){goto("write");$("kwSeed").value="handmade gifts"}},
+  {cat:"Image",icon:"◐",grad:"linear-gradient(135deg,#312e81,#db2777)",title:"Cyberpunk product shot",desc:"Neon image prompt with matching canvas preview.",load(){goto("image");$$("#styleChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.style==="Cyberpunk"));imgStyle="Cyberpunk";$("imgLight").value="Neon night light";drawArt()}},
+  {cat:"Image",icon:"⬢",grad:"linear-gradient(135deg,#071633,#2563eb)",title:"Startup logo kit",desc:"Four logo directions in navy, blue and cyan.",load(){goto("image");$("logoIndustry").value="Technology";$("logoColor").value="blue"}}
+];
+function renderTemplates(filter="All"){
+  $("tplGrid").innerHTML=templates.filter(t=>filter==="All"||t.cat===filter).map(t=>{
+    const i=templates.indexOf(t);
+    return `<div class="card tpl" data-tpl="${i}"><div class="thumb" style="background:${t.grad}">${t.icon}</div><span class="tag">${t.cat}</span><h3 style="margin-top:9px">${t.title}</h3><p class="desc" style="margin:0">${t.desc}</p><div class="actions"><button class="btn small">Use template</button></div></div>`;
+  }).join("");
+  $$("[data-tpl]").forEach(card=>card.onclick=()=>{templates[+card.dataset.tpl].load();toast("Template loaded — hit Generate ✓")});
+}
+$$("#tplFilters .chip").forEach(ch=>ch.onclick=()=>{$$("#tplFilters .chip").forEach(c=>c.classList.remove("on"));ch.classList.add("on");renderTemplates(ch.dataset.filter)});
+renderTemplates();
+
+/* ============ 16. Content library ============ */
+function renderLibrary(){
+  $("libCount").textContent=library.length;$("statSaved").textContent=library.length;
+  const q=($("libSearch").value||"").toLowerCase();
+  const items=library.filter(i=>(i.title+i.content+i.type).toLowerCase().includes(q));
+  $("libList").innerHTML=items.length?items.map(i=>`
+    <div class="lib-item"><h4>${esc(i.title)} <span class="badge info">${esc(i.type)}</span> <span class="badge good">${esc(i.at)}</span></h4>
+    <p>${esc(i.content)}</p>
+    <div class="actions">
+      <button class="btn small ghost" data-lib-copy="${i.id}">Copy</button>
+      <button class="btn small ghost" data-lib-export="${i.id}">Export .txt</button>
+      <button class="btn small danger" data-lib-del="${i.id}">Delete</button>
+    </div></div>`).join("")
+    :'<p class="empty-note">No saved content yet. Generate something and press “Save”.</p>';
+  $$("[data-lib-copy]").forEach(b=>b.onclick=()=>copyText((library.find(i=>i.id==b.dataset.libCopy)||{}).content||""));
+  $$("[data-lib-export]").forEach(b=>b.onclick=()=>{const i=library.find(x=>x.id==b.dataset.libExport);if(i)download("creativemind-"+i.type.toLowerCase().replace(/\s+/g,"-")+".txt",i.content)});
+  $$("[data-lib-del]").forEach(b=>b.onclick=()=>{library=library.filter(i=>i.id!=b.dataset.libDel);store(LS.lib,library);renderLibrary();toast("Deleted from library.")});
+}
+$("libSearch").oninput=renderLibrary;
+$("libClearBtn").onclick=()=>{library=[];store(LS.lib,library);renderLibrary();toast("Library cleared.")};
+renderLibrary();
+
+/* ============ 17. Brand voice settings ============ */
+[["voicePlayful","voicePlayfulVal"],["voiceDetail","voiceDetailVal"],["voiceEnergy","voiceEnergyVal"]].forEach(([i,o])=>$(i).oninput=e=>$(o).textContent=e.target.value);
+if(voice){
+  $("voiceBrand").value=voice.brand||"";$("voiceDesc").value=voice.desc||"";
+  $("voicePlayful").value=voice.playful;$("voiceDetail").value=voice.detail;$("voiceEnergy").value=voice.energy;
+  $("voiceUse").value=voice.use||"";$("voiceAvoid").value=voice.avoid||"";
+  ["voicePlayful","voiceDetail","voiceEnergy"].forEach(id=>$(id).dispatchEvent(new Event("input")));
+}
+$("voiceSaveBtn").onclick=()=>{
+  voice={brand:$("voiceBrand").value.trim(),desc:$("voiceDesc").value.trim(),playful:+$("voicePlayful").value,detail:+$("voiceDetail").value,energy:+$("voiceEnergy").value,use:$("voiceUse").value.trim(),avoid:$("voiceAvoid").value.trim()};
+  store(LS.voice,voice);
+  $("voiceOut").textContent=`Brand voice saved for ${voice.brand||"your brand"} ✓\nStyle: ${voice.playful>60?"playful":voice.playful<40?"formal":"balanced"}, ${voice.detail>60?"detailed":voice.detail<40?"concise":"medium-length"}, ${voice.energy>60?"energetic":voice.energy<40?"calm":"steady"}.\nWords we will use: ${voice.use||"—"}\nWords we will avoid: ${voice.avoid||"—"}`;
+  toast("Brand voice saved 🎙");
+};
+$("voiceTestBtn").onclick=()=>{
+  const brand=$("voiceBrand").value.trim()||"Our brand";
+  const use=($("voiceUse").value.split(",")[0]||"crafted").trim();
+  const playful=+$("voicePlayful").value;
+  $("voiceOut").textContent=playful>60
+    ?`Test caption in your voice:\nOkay ${brand} fam — this one is ${use}, cosy, and honestly a whole mood. Your evening ritual just levelled up.`
+    :`Test caption in your voice:\n${brand} presents a ${use} collection, designed with care for customers who value quality and calm.`;
+};
+$("wipeBtn").onclick=()=>{
+  Object.values(LS).forEach(k=>localStorage.removeItem(k));
+  library=[];history=[];calendar=[];credits=240;voice=null;
+  renderLibrary();renderHistory();renderCalendar();renderCredits();setTheme("dark");
+  toast("All local CreativeMind data erased.");
+};
+
+/* ============ init ============ */
+renderCredits();renderHistory();renderUsage();
+</script>
+</body>
+</html>

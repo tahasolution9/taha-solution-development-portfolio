@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SmartLayer — AI Integration Concept Build | Taha Solutions</title>
+<meta name="description" content="SmartLayer concept build: add semantic search, summarization, smart replies, translation, moderation and more to an existing product. Interactive demo by Taha Solutions.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#07142e;--navy2:#0b2148;--blue:#1663d9;--cyan:#06b6d4;--cyan2:#22d3ee;--bg:#eaf1f9;--card:#fff;--ink:#10233f;--mut:#5b6f89;--line:#d8e4f2;--ok:#0e9f6e;--warn:#d97706;--bad:#dc2626;--r:16px;--sh:0 10px 30px rgba(7,20,46,.09)}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+a{color:var(--blue)}button{font:inherit;cursor:pointer}input,select,textarea{font:inherit;color:var(--ink)}
+.app{display:flex;min-height:100vh}
+/* Sidebar */
+.side{width:262px;flex:0 0 262px;background:linear-gradient(180deg,var(--navy),var(--navy2) 60%,#0a2a5e);color:#cfe2fb;position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px 28px;z-index:40}
+.logo{display:flex;gap:11px;align-items:center;padding:2px 8px 16px}
+.logoMark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:21px;color:#fff;box-shadow:0 8px 20px rgba(6,182,212,.45)}
+.logo b{color:#fff;font-size:19px;letter-spacing:.2px;display:block;line-height:1.15}
+.logo span{font-size:11.5px;color:#8fb3e0}
+.concept{margin:0 4px 16px;background:rgba(34,211,238,.13);border:1px solid rgba(34,211,238,.45);color:#a5f3fc;border-radius:11px;padding:9px 11px;font-size:12px;line-height:1.45}
+.concept b{color:#fff;text-transform:uppercase;letter-spacing:.8px;font-size:11px}
+.navGroup{font-size:10.5px;text-transform:uppercase;letter-spacing:1.4px;color:#7d9cc6;margin:16px 10px 6px}
+.navBtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;color:#cfe2fb;padding:9px 10px;border-radius:10px;font-size:14px}
+.navBtn:hover{background:rgba(255,255,255,.08);color:#fff}
+.navBtn.on{background:linear-gradient(90deg,var(--blue),rgba(6,182,212,.75));color:#fff;box-shadow:0 6px 16px rgba(22,99,217,.4)}
+.navBtn .ic{width:20px;text-align:center;flex:0 0 20px}
+.navBtn .pill{margin-left:auto;background:rgba(255,255,255,.16);color:#fff;font-size:10.5px;padding:1px 7px;border-radius:99px}
+.sideFoot{margin:22px 6px 0;font-size:11.5px;color:#7d9cc6;border-top:1px solid rgba(255,255,255,.12);padding-top:14px}
+/* Main */
+.main{flex:1;min-width:0}
+.top{position:sticky;top:0;z-index:30;background:rgba(234,241,249,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:13px 26px;display:flex;gap:14px;align-items:center}
+.burger{display:none;background:var(--navy);color:#fff;border:0;border-radius:10px;width:40px;height:40px;font-size:18px}
+.top h1{font-size:20px;line-height:1.2}.top .sub{color:var(--mut);font-size:12.5px}
+.topRight{margin-left:auto;display:flex;gap:9px;align-items:center}
+.searchBox{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 12px;color:var(--mut);font-size:13px;min-width:210px}
+.searchBox kbd{background:var(--bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 5px;font-size:11px;margin-left:auto}
+.iconBtn{position:relative;width:40px;height:40px;border-radius:11px;border:1px solid var(--line);background:#fff;font-size:17px}
+.iconBtn .dot{position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--bad)}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;font-weight:700}
+.wrap{padding:24px 26px 60px;max-width:1240px;margin:0 auto}
+.view{display:none;animation:fade .25s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.hero{background:linear-gradient(120deg,var(--navy),#0d3478 55%,#0e7490);color:#fff;border-radius:20px;padding:28px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.5),transparent 65%)}
+.hero h2{font-size:28px;line-height:1.2;max-width:640px;position:relative;z-index:1}
+.hero p{color:#bcd6f7;max-width:640px;margin:9px 0 16px;position:relative;z-index:1}
+.hero .row{position:relative;z-index:1}
+.badge{display:inline-block;background:rgba(34,211,238,.2);border:1px solid rgba(34,211,238,.6);color:#a5f3fc;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:12px;position:relative;z-index:1}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:19px;box-shadow:var(--sh)}
+.card h3{font-size:16px;margin-bottom:4px}.card .hint{color:var(--mut);font-size:13px;margin-bottom:13px}
+.mt{margin-top:16px}.mb{margin-bottom:16px}
+.kpi .lab{color:var(--mut);font-size:12.5px;text-transform:uppercase;letter-spacing:.7px}
+.kpi .val{font-size:30px;font-weight:800;color:var(--navy);line-height:1.2}
+.kpi .delta{font-size:12.5px;font-weight:700}.up{color:var(--ok)}.down{color:var(--bad)}
+.btn{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#fff;border:0;border-radius:11px;padding:10px 17px;font-weight:700;box-shadow:0 7px 18px rgba(22,99,217,.3)}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid #b9d2f2;box-shadow:none}
+.btn.dark{background:var(--navy);box-shadow:none}.btn.sm{padding:6px 12px;font-size:13px;border-radius:9px}
+.btn.danger{background:#fff;color:var(--bad);border:1.5px solid #f3c2c2;box-shadow:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.field{margin-bottom:13px}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
+.inp,select.inp,textarea.inp{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:#fbfdff;outline:none}
+.inp:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(6,182,212,.18)}
+textarea.inp{resize:vertical;min-height:110px}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#e3eefc;color:#0d3a7d;border:1px solid #c3d9f6;border-radius:99px;padding:4px 11px;font-size:12.5px;font-weight:600}
+.chip button{background:none;border:0;color:inherit;font-weight:800}
+.chipBtn{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:6px 13px;font-size:13px}
+.chipBtn:hover{border-color:var(--cyan);color:var(--blue)}
+.chipBtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.4px;padding:2px 8px;border-radius:99px;text-transform:uppercase}
+.tag.blue{background:#dbeafe;color:#1d4ed8}.tag.cyan{background:#cffafe;color:#0e7490}.tag.green{background:#d1fae5;color:#047857}
+.tag.amber{background:#fef3c7;color:#b45309}.tag.red{background:#fee2e2;color:#b91c1c}.tag.grey{background:#e5edf6;color:#47617f}
+.bar{height:9px;background:#e2ecf7;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .6s ease}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.6px;padding:8px 9px;border-bottom:2px solid var(--line)}
+td{padding:10px 9px;border-bottom:1px solid #e7eff8;vertical-align:middle}
+tr:hover td{background:#f6faff}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12.5px;word-break:break-all}
+.mut{color:var(--mut)}.small{font-size:12.5px}.right{margin-left:auto}
+.out{background:linear-gradient(180deg,#f2f8ff,#eaf6fb);border:1px solid #c9e2f5;border-radius:13px;padding:15px;min-height:70px}
+.out:empty:before{content:"Result will appear here…";color:var(--mut)}
+.switch{position:relative;width:48px;height:27px;flex:0 0 48px}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.switch i{position:absolute;inset:0;background:#c4d4e8;border-radius:99px;transition:.25s}
+.switch i:after{content:"";position:absolute;width:21px;height:21px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch input:checked+i{background:linear-gradient(90deg,var(--blue),var(--cyan))}
+.switch input:checked+i:after{left:24px}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.seg{display:inline-flex;background:#e2ecf7;border-radius:11px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:600;font-size:13.5px;color:var(--mut)}
+.seg button.on{background:#fff;color:var(--navy);box-shadow:0 2px 8px rgba(7,20,46,.14)}
+.stars{color:#f59e0b;letter-spacing:2px}
+.featGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.feat{display:flex;gap:10px;align-items:center;text-align:left;background:#f6faff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:13.5px;font-weight:600}
+.feat:hover{border-color:var(--cyan)}
+.feat .n{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.act{display:flex;gap:11px;padding:10px 0;border-bottom:1px solid #e7eff8;font-size:13.5px}
+.act:last-child{border:0}.act .ic{width:32px;height:32px;flex:0 0 32px;border-radius:9px;background:#e3eefc;display:grid;place-items:center}
+canvas.chart{width:100%;height:230px;display:block}
+.resultCard{border:1px solid var(--line);border-radius:13px;padding:15px;background:#fff}
+.resultCard:hover{border-color:#9fc6ee;box-shadow:var(--sh)}
+.score{font-weight:800;color:var(--blue)}
+.toastWrap{position:fixed;bottom:20px;right:20px;z-index:200;display:flex;flex-direction:column;gap:9px}
+.toast{background:var(--navy);color:#fff;border-left:4px solid var(--cyan2);border-radius:12px;padding:13px 16px;box-shadow:0 14px 34px rgba(0,0,0,.3);font-size:14px;max-width:340px;animation:fade .25s}
+.modalBg{position:fixed;inset:0;background:rgba(7,20,46,.55);z-index:150;display:none;place-items:start center;padding:12vh 16px 16px}
+.modalBg.on{display:grid}
+.palette{background:#fff;border-radius:16px;width:100%;max-width:560px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.palette input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font-size:16px;outline:none}
+.paletteList{max-height:340px;overflow:auto;padding:8px}
+.paletteList button{display:flex;width:100%;gap:10px;text-align:left;background:none;border:0;padding:10px 12px;border-radius:10px;font-size:14px}
+.paletteList button:hover{background:#eef5ff}
+.notif{position:absolute;top:66px;right:22px;width:330px;max-width:92vw;background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 20px 50px rgba(7,20,46,.22);z-index:120;display:none;padding:8px}
+.notif.on{display:block}
+.notif .act{padding:10px 8px}
+.tour{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:180;background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px;width:min(480px,92vw);box-shadow:0 22px 55px rgba(0,0,0,.4);display:none}
+.tour.on{display:block}.tour p{color:#bcd6f7;font-size:13.5px;margin:5px 0 13px}
+/* Chat preview */
+.phone{max-width:360px;margin:0 auto;border:9px solid var(--navy);border-radius:32px;overflow:hidden;background:#f4f8fd;box-shadow:var(--sh)}
+.phoneHead{color:#fff;padding:15px 17px;display:flex;gap:11px;align-items:center}
+.phoneHead .dotOn{width:9px;height:9px;border-radius:50%;background:#34d399}
+.chatBody{height:320px;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:82%;padding:10px 13px;border-radius:15px;font-size:13.5px;line-height:1.45}
+.msg.bot{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px;align-self:flex-start}
+.msg.me{color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.chatFoot{display:flex;gap:8px;padding:11px;background:#fff;border-top:1px solid var(--line)}
+.chatFoot input{flex:1;border:1.5px solid var(--line);border-radius:99px;padding:9px 14px;outline:none;min-width:0}
+.swatches{display:flex;gap:9px}
+.swatch{width:36px;height:36px;border-radius:11px;border:3px solid transparent;cursor:pointer}
+.swatch.on{border-color:var(--navy);transform:scale(1.08)}
+.plan{border:2px solid var(--line);border-radius:15px;padding:17px;cursor:pointer;background:#fff}
+.plan.on{border-color:var(--cyan);background:#f0fbfe;box-shadow:var(--sh)}
+.plan .price{font-size:27px;font-weight:800;color:var(--navy)}
+.model{border:2px solid var(--line);border-radius:15px;padding:17px;cursor:pointer;background:#fff}
+.model.on{border-color:var(--blue);background:#f2f8ff;box-shadow:var(--sh)}
+.intCard{display:flex;gap:13px;align-items:flex-start}
+.intLogo{width:46px;height:46px;flex:0 0 46px;border-radius:13px;display:grid;place-items:center;font-size:21px;color:#fff;font-weight:800}
+.progressLab{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut);margin:4px 0}
+.rtl{direction:rtl;text-align:right;font-size:17px;line-height:1.9}
+.footNote{text-align:center;color:var(--mut);font-size:12.5px;margin-top:34px}
+@media(max-width:1020px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){
+ .side{position:fixed;left:0;top:0;transform:translateX(-105%);transition:.3s;box-shadow:0 0 60px rgba(0,0,0,.4)}
+ .side.open{transform:none}.burger{display:block}.searchBox{display:none}
+ .g2,.g3{grid-template-columns:1fr}.wrap{padding:17px 14px 50px}.top{padding:11px 14px}.hero h2{font-size:23px}
+ table{display:block;overflow-x:auto;white-space:nowrap}
+}
+@media(max-width:480px){.g4{grid-template-columns:1fr}}
+</style></head>
+<body>
+<div class="app">
+<aside class="side" id="sidebar">
+ <div class="logo"><div class="logoMark">✦</div><div><b>SmartLayer</b><span>AI for your existing product</span></div></div>
+ <div class="concept"><b>Concept build</b><br>Fictional brand &amp; demo data by Taha Solutions. Everything runs in your browser — no real AI or API calls.</div>
+ <nav id="nav"></nav>
+ <div class="sideFoot">SmartLayer v2.4 · Workspace: <b style="color:#fff" id="wsNameSide">Northwind Store</b><br>Plan: Growth · Region: auto<br><br>Press <b style="color:#fff">Ctrl + K</b> to jump anywhere.</div>
+</aside>
+<div class="main">
+ <header class="top">
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <div><h1 id="pageTitle">Dashboard</h1><div class="sub" id="pageSub">Your AI layer at a glance</div></div>
+  <div class="topRight">
+   <button class="searchBox" id="openPalette">🔍 Search features… <kbd>Ctrl K</kbd></button>
+   <button class="btn ghost sm" id="tourBtn">▶ Tour</button>
+   <button class="iconBtn" id="bell" aria-label="Notifications">🔔<span class="dot" id="bellDot"></span></button>
+   <div class="avatar" title="Workspace admin">N</div>
+  </div>
+  <div class="notif" id="notifPanel"></div>
+ </header>
+ <div class="wrap">
+
+<!-- ===== DASHBOARD ===== -->
+<section class="view on" id="view-dashboard">
+ <div class="hero">
+  <span class="badge">✦ Concept build · AI Integration</span>
+  <h2>Add an AI layer to the product you already have — no rebuild.</h2>
+  <p>SmartLayer plugs semantic search, summarization, smart replies, translation, moderation and recommendations into your existing website, store or app through one API and a few toggles. Try every feature live below.</p>
+  <div class="row">
+   <button class="btn" data-goto="search">Try semantic search →</button>
+   <button class="btn ghost" data-goto="chatbot">Preview chatbot embed</button>
+   <button class="btn ghost" data-goto="integrations">Connect integrations</button>
+  </div>
+ </div>
+ <div class="grid g4 mt" id="kpis"></div>
+ <div class="grid g2 mt">
+  <div class="card"><h3>API requests — last 14 days</h3><p class="hint">All features combined. Hover-free demo chart, drawn live.</p><canvas class="chart" id="dashChart" width="640" height="230"></canvas></div>
+  <div class="card"><h3>Most-used AI features</h3><p class="hint">Share of this month's requests by feature.</p><div id="featureBars"></div></div>
+ </div>
+ <div class="grid g2 mt">
+  <div class="card"><h3>Live activity</h3><p class="hint">Latest events across your connected product.</p><div id="activityList"></div></div>
+  <div class="card"><h3>System health</h3><p class="hint">Model status, latency and error budget.</p><div id="healthList"></div>
+   <div class="row mt"><button class="btn ghost sm" data-goto="errors">View error log</button><button class="btn ghost sm" data-goto="webhooks">Webhook deliveries</button><button class="btn ghost sm" data-goto="usage">Usage &amp; billing</button></div>
+  </div>
+ </div>
+ <div class="card mt"><h3>What's inside — 24 interactive features</h3><p class="hint">Click any feature to open it. Every one works with demo data in your browser.</p><div class="featGrid" id="featGrid"></div></div>
+</section>
+
+<!-- ===== SEMANTIC SEARCH ===== -->
+<section class="view" id="view-search">
+ <div class="card">
+  <h3>🔎 Smart semantic search</h3>
+  <p class="hint">Searches by <b>meaning</b>, not just keywords — try “something warm for winter”, “gift for a runner” or “how do I return an item”. Synonyms are expanded and every result shows a relevance score.</p>
+  <div class="row">
+   <input class="inp" id="qSearch" style="flex:2;min-width:220px" placeholder="Search products &amp; articles by meaning…" value="comfortable shoes for running">
+   <select class="inp" id="searchCat" style="flex:1;min-width:150px"><option value="">All categories</option><option>Products</option><option>Articles</option><option>Help</option></select>
+   <select class="inp" id="searchSort" style="flex:1;min-width:150px"><option value="rel">Sort: relevance</option><option value="priceAsc">Price: low → high</option><option value="priceDesc">Price: high → low</option><option value="rating">Top rated</option></select>
+   <button class="btn" id="searchBtn">Search</button>
+  </div>
+  <div class="row mt" id="searchChips"></div>
+  <p class="small mut mt" id="searchMeta"></p>
+ </div>
+ <div class="grid g3 mt" id="searchResults"></div>
+</section>
+
+<!-- ===== SUMMARIZER ===== -->
+<section class="view" id="view-summarizer">
+ <div class="grid g2">
+  <div class="card">
+   <h3>📝 AI summarizer</h3><p class="hint">Paste any article, report or long email. SmartLayer extracts the key sentences, key points and keywords.</p>
+   <div class="field"><label>Your text</label><textarea class="inp" id="sumInput" style="min-height:210px"></textarea></div>
+   <div class="row"><span class="small mut" id="sumCount"></span><span class="right"></span>
+    <div class="seg" id="sumLen"><button data-len="2">Short</button><button data-len="4" class="on">Medium</button><button data-len="7">Detailed</button></div>
+   </div>
+   <div class="row mt"><button class="btn" id="sumBtn">✦ Summarize</button>
+    <button class="btn ghost" id="sumSample">Load sample article</button>
+    <button class="btn ghost" id="sumClear">Clear</button></div>
+  </div>
+  <div class="card">
+   <h3>Summary</h3><p class="hint" id="sumStats">Run the summarizer to see compression and reading-time saved.</p>
+   <div class="out" id="sumOut"></div>
+   <h3 class="mt">Key points</h3><div id="sumKeys" class="mt"></div>
+   <h3 class="mt">Keywords</h3><div class="row mt" id="sumKeywords"></div>
+   <div class="row mt"><button class="btn ghost sm" id="copySum">📋 Copy summary</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== SMART REPLIES ===== -->
+<section class="view" id="view-replies">
+ <div class="grid g2">
+  <div class="card">
+   <h3>💬 Smart replies generator</h3><p class="hint">Paste a customer message — intent is detected automatically and three ready-to-send replies are drafted in your chosen tone.</p>
+   <div class="field"><label>Customer message</label><textarea class="inp" id="repInput">Hi, I ordered a jacket last week and it still hasn't arrived. The tracking hasn't updated in 3 days. This is really frustrating, can someone please check?</textarea></div>
+   <div class="grid g2">
+    <div class="field"><label>Tone</label><select class="inp" id="repTone"><option>Friendly</option><option>Professional</option><option>Apologetic</option><option>Short &amp; direct</option></select></div>
+    <div class="field"><label>Channel</label><select class="inp" id="repChannel"><option>Email</option><option>WhatsApp</option><option>Live chat</option><option>Instagram DM</option></select></div>
+   </div>
+   <div class="row" id="repChips"></div>
+   <div class="row mt"><button class="btn" id="repBtn">✦ Generate replies</button><span id="intentBadge"></span></div>
+  </div>
+  <div class="card"><h3>Suggested replies</h3><p class="hint">Click copy, or “Use” to load one into the editor and tweak it.</p>
+   <div id="repOut"></div>
+   <div class="field mt"><label>Editor</label><textarea class="inp" id="repEditor" placeholder="Chosen reply appears here…"></textarea></div>
+   <button class="btn ghost sm" id="copyRep">📋 Copy edited reply</button>
+  </div>
+ </div>
+</section>
+
+<!-- ===== AUTO-TAGGING ===== -->
+<section class="view" id="view-tagging">
+ <div class="grid g2">
+  <div class="card">
+   <h3>🏷️ Auto-tagging</h3><p class="hint">Describe a product, article or ticket. SmartLayer suggests tags with confidence scores from your taxonomy.</p>
+   <div class="field"><label>Title</label><input class="inp" id="tagTitle" value="Waterproof trail running shoes with extra grip"></div>
+   <div class="field"><label>Description</label><textarea class="inp" id="tagDesc">Lightweight breathable mesh upper, cushioned foam sole for long-distance comfort, and a rugged outsole built for muddy mountain trails in rain. Unisex, sizes 6–12, free shipping this week.</textarea></div>
+   <div class="row" id="tagChips"></div>
+   <div class="row mt"><button class="btn" id="tagBtn">✦ Suggest tags</button></div>
+  </div>
+  <div class="card"><h3>Suggested tags</h3><p class="hint">Click a suggestion to apply it. Applied tags can be removed with ×.</p>
+   <div id="tagOut"></div>
+   <h3 class="mt">Applied to this item</h3><div class="row mt" id="appliedTags"><span class="mut small">None yet.</span></div>
+   <div class="row mt"><button class="btn ghost sm" id="tagApplyAll">Apply all above 70%</button><button class="btn ghost sm" id="tagClear">Clear applied</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== SENTIMENT ===== -->
+<section class="view" id="view-sentiment">
+ <div class="grid g4" id="sentKpis"></div>
+ <div class="card mt">
+  <h3>❤️ Sentiment on reviews</h3><p class="hint">Every review is scored positive / neutral / negative with the words that drove the score. Add your own review to test it.</p>
+  <div class="row">
+   <input class="inp" id="revInput" style="flex:2;min-width:230px" placeholder="Write a review to analyse, e.g. Delivery was fast but quality is poor…">
+   <select class="inp" id="revStars" style="width:130px;flex:0 0 130px"><option value="5">★★★★★</option><option value="4">★★★★</option><option value="3">★★★</option><option value="2">★★</option><option value="1">★</option></select>
+   <button class="btn" id="revAdd">Analyse &amp; add</button>
+  </div>
+  <div class="row mt" id="sentFilter">
+   <button class="chipBtn on" data-f="all">All reviews</button><button class="chipBtn" data-f="positive">😊 Positive</button>
+   <button class="chipBtn" data-f="neutral">😐 Neutral</button><button class="chipBtn" data-f="negative">😞 Negative</button>
+   <span class="right small mut" id="sentMeta"></span>
+  </div>
+  <div id="sentList" class="mt"></div>
+ </div>
+</section>
+
+<!-- ===== TRANSLATION ===== -->
+<section class="view" id="view-translate">
+ <div class="card">
+  <h3>🌐 Translation tool — English / Urdu / Arabic</h3>
+  <p class="hint">Mock dictionary engine for the demo: common support &amp; shopping phrases translate fully; other words fall back word-by-word. Urdu and Arabic render right-to-left.</p>
+  <div class="row">
+   <select class="inp" id="trFrom" style="width:170px;flex:0 0 170px"><option value="en">English</option><option value="ur">Urdu (اردو)</option><option value="ar">Arabic (العربية)</option></select>
+   <button class="btn ghost" id="trSwap" title="Swap languages">⇄ Swap</button>
+   <select class="inp" id="trTo" style="width:170px;flex:0 0 170px"><option value="ur">Urdu (اردو)</option><option value="ar">Arabic (العربية)</option><option value="en">English</option></select>
+   <span class="right"></span><span class="tag cyan" id="trDetect">Auto-detect: English</span>
+  </div>
+  <div class="grid g2 mt">
+   <div class="field"><label>Original</label><textarea class="inp" id="trInput">Thank you for your order. Your delivery will arrive tomorrow. Please contact us if you need help.</textarea></div>
+   <div class="field"><label>Translation</label><div class="out" id="trOut" style="min-height:110px"></div></div>
+  </div>
+  <div class="row"><button class="btn" id="trBtn">✦ Translate</button><button class="btn ghost" id="copyTr">📋 Copy translation</button></div>
+  <h3 class="mt">Try a phrase</h3><div class="row mt" id="trChips"></div>
+ </div>
+</section>
+
+<!-- ===== MODERATION ===== -->
+<section class="view" id="view-moderation">
+ <div class="grid g2">
+  <div class="card">
+   <h3>🛡️ Content moderation checker</h3><p class="hint">Scores comments for spam, abuse, scams and personal data before they publish — with the exact signals found.</p>
+   <div class="field"><label>Comment / message to check</label><textarea class="inp" id="modInput">WINNER!! You won FREE MONEY, click here now to claim your prize!!! Send your bank details to claim-fast.example</textarea></div>
+   <div class="row" id="modChips"></div>
+   <div class="row mt"><button class="btn" id="modBtn">✦ Check content</button></div>
+   <div class="out mt" id="modOut"></div>
+  </div>
+  <div class="card"><h3>Moderation queue</h3><p class="hint">Flagged items waiting for a human. Approve or remove — the queue updates live.</p>
+   <div id="modQueue"></div>
+   <p class="small mut mt" id="modMeta"></p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== DUPLICATES ===== -->
+<section class="view" id="view-duplicates">
+ <div class="card">
+  <h3>🧬 Duplicate detection</h3><p class="hint">Finds near-duplicate products, tickets and records by text similarity — even when wording differs. Merge or keep both.</p>
+  <div class="row">
+   <input class="inp" id="dupInput" style="flex:2;min-width:230px" placeholder="Check a new record, e.g. Wireless bluetooth headphones black…" value="Wireless Bluetooth Headphones - Black Edition">
+   <button class="btn" id="dupCheck">Check against catalogue</button>
+  </div>
+  <div class="out mt" id="dupOut"></div>
+ </div>
+ <div class="grid g2 mt">
+  <div class="card"><h3>Suspected duplicate pairs</h3><p class="hint">Sorted by similarity. Merging keeps the first record.</p><div id="dupPairs"></div></div>
+  <div class="card"><h3>Catalogue records</h3><p class="hint">The records SmartLayer is watching.</p><div id="dupList"></div></div>
+ </div>
+</section>
+
+<!-- ===== RECOMMENDATIONS ===== -->
+<section class="view" id="view-recommend">
+ <div class="card">
+  <h3>🎯 Recommendation widget</h3><p class="hint">“You may also like” powered by tags, category and shopper persona — exactly as it would embed on a product page.</p>
+  <div class="grid g3">
+   <div class="field"><label>Shopper is viewing</label><select class="inp" id="recSeed"></select></div>
+   <div class="field"><label>Persona</label><select class="inp" id="recPersona"><option value="">No persona (item only)</option><option value="runner">Runner</option><option value="budget">Budget hunter</option><option value="premium">Premium buyer</option><option value="gift">Gift buyer</option></select></div>
+   <div class="field"><label>Show <b id="recCountLab">4</b> recommendations</label><input type="range" id="recCount" min="2" max="6" value="4"></div>
+  </div>
+  <button class="btn" id="recBtn">✦ Refresh recommendations</button>
+ </div>
+ <div class="card mt" style="border:2px dashed #9fc6ee">
+  <div class="row"><span class="tag cyan">Embedded widget preview</span><h3 id="recTitle">You may also like</h3><span class="right small mut" id="recWhy"></span></div>
+  <div class="grid g4 mt" id="recGrid"></div>
+ </div>
+</section>
+
+<!-- ===== CHATBOT ===== -->
+<section class="view" id="view-chatbot">
+ <div class="grid g2">
+  <div class="card">
+   <h3>🤖 Chatbot embed preview</h3><p class="hint">Customise the widget, chat with it, then copy the one-line embed code into any existing site.</p>
+   <div class="field"><label>Bot name</label><input class="inp" id="botName" value="Nora — Northwind Assistant"></div>
+   <div class="field"><label>Greeting</label><input class="inp" id="botGreet" value="Hi there! 👋 Ask me about delivery, returns, prices or opening hours."></div>
+   <div class="field"><label>Brand colour</label><div class="swatches" id="botColors">
+     <button class="swatch on" data-c="#1663d9" style="background:#1663d9" aria-label="Blue"></button>
+     <button class="swatch" data-c="#0e7490" style="background:#0e7490" aria-label="Teal"></button>
+     <button class="swatch" data-c="#07142e" style="background:#07142e" aria-label="Navy"></button>
+     <button class="swatch" data-c="#0369a1" style="background:#0369a1" aria-label="Sky"></button>
+     <button class="swatch" data-c="#155e75" style="background:#155e75" aria-label="Deep cyan"></button>
+   </div></div>
+   <div class="grid g2">
+    <div class="field"><label>Position</label><select class="inp" id="botPos"><option>Bottom right</option><option>Bottom left</option></select></div>
+    <div class="field"><label>Language</label><select class="inp" id="botLang"><option>English</option><option>Urdu</option><option>Arabic</option><option>Auto-detect</option></select></div>
+   </div>
+   <div class="field"><label>Embed code (generated live)</label><textarea class="inp mono" id="embedCode" readonly style="min-height:86px"></textarea></div>
+   <div class="row"><button class="btn" id="copyEmbed">📋 Copy embed code</button><button class="btn ghost" id="botReset">Restart chat</button></div>
+   <p class="small mut mt">Try asking: “delivery time?”, “how do returns work?”, “price of headphones”, “opening hours”, “talk to a human”.</p>
+  </div>
+  <div>
+   <div class="phone">
+    <div class="phoneHead" id="phoneHead"><div class="avatar" style="background:rgba(255,255,255,.22)">✦</div>
+     <div style="flex:1"><b id="phoneName">Nora — Northwind Assistant</b><div class="small" style="opacity:.85">Online · replies instantly</div></div><span class="dotOn"></span></div>
+    <div class="chatBody" id="chatBox"></div>
+    <div class="chatFoot"><input id="chatInput" placeholder="Type a message…"><button class="btn sm" id="chatSend">Send</button></div>
+   </div>
+   <p class="small mut" style="text-align:center;margin-top:10px" id="botPosNote">Widget position: bottom right · Language: English</p>
+  </div>
+ </div>
+</section>
+
+<!-- ===== API KEYS ===== -->
+<section class="view" id="view-keys">
+ <div class="card">
+  <h3>🔑 API keys manager</h3><p class="hint">Create scoped keys for your website, app or a client. Demo keys are generated locally — never use them anywhere real.</p>
+  <div class="row">
+   <input class="inp" id="keyName" style="flex:2;min-width:200px" placeholder="Key name, e.g. Shopify storefront">
+   <select class="inp" id="keyScope" style="flex:1;min-width:170px"><option>Read + write</option><option>Read only</option><option>Search only</option><option>Chat only</option><option>Admin</option></select>
+   <button class="btn" id="keyCreate">+ Create key</button>
+  </div>
+  <div class="out mt" id="keyNew" style="display:none"></div>
+ </div>
+ <div class="card mt"><h3>Your keys</h3><p class="hint">Reveal, copy or revoke. Revoked keys stop working immediately.</p>
+  <table><thead><tr><th>Name</th><th>Key</th><th>Scope</th><th>Created</th><th>Last used</th><th>Status</th><th></th></tr></thead><tbody id="keyList"></tbody></table>
+ </div>
+</section>
+
+<!-- ===== USAGE & BILLING ===== -->
+<section class="view" id="view-usage">
+ <div class="grid g4" id="usageKpis"></div>
+ <div class="card mt">
+  <div class="row"><div><h3>📊 Usage</h3><p class="hint" style="margin:0">Requests and estimated cost over time.</p></div><span class="right"></span>
+   <div class="seg" id="usageRange"><button data-days="7">7 days</button><button data-days="14" class="on">14 days</button><button data-days="30">30 days</button></div>
+   <div class="seg" id="usageType"><button data-t="bar" class="on">Bars</button><button data-t="line">Line</button></div>
+   <button class="btn ghost sm" id="exportCsv">⬇ Export CSV</button>
+  </div>
+  <canvas class="chart mt" id="usageChart" width="900" height="230"></canvas>
+ </div>
+ <div class="grid g2 mt">
+  <div class="card"><h3>Cost by feature (this month)</h3><p class="hint">Where your budget is going.</p>
+   <table><thead><tr><th>Feature</th><th>Requests</th><th>Cost</th></tr></thead><tbody id="billingTable"></tbody></table></div>
+  <div class="card"><h3>💡 Cost calculator</h3><p class="hint">Estimate a monthly bill before you commit. Blended demo rate: $0.0018 / request.</p>
+   <div class="field"><label>Requests per month: <b id="calcLab">50,000</b></label><input type="range" id="calcReq" min="1000" max="500000" step="1000" value="50000"></div>
+   <div class="out" id="calcOut"></div>
+   <h3 class="mt">Plans</h3><div class="grid g3 mt" id="planGrid"></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== INTEGRATIONS ===== -->
+<section class="view" id="view-integrations">
+ <div class="card mb"><h3>🔌 Integrations</h3><p class="hint" style="margin:0">Switch SmartLayer on inside the tools you already use. Toggling simulates connecting, syncing and testing — watch the status change.</p></div>
+ <div class="grid g2" id="intGrid"></div>
+</section>
+
+<!-- ===== WEBHOOKS ===== -->
+<section class="view" id="view-webhooks">
+ <div class="card">
+  <div class="row"><div><h3>🪝 Webhook log</h3><p class="hint" style="margin:0">Every event SmartLayer sent to your product. Retry failures, or fire a test event.</p></div><span class="right"></span>
+   <select class="inp" id="whFilter" style="width:170px;flex:0 0 170px"><option value="">All statuses</option><option value="delivered">Delivered</option><option value="failed">Failed</option><option value="retrying">Retrying</option></select>
+   <button class="btn" id="whTest">⚡ Send test webhook</button>
+  </div>
+  <table class="mt"><thead><tr><th>Event</th><th>Endpoint</th><th>Status</th><th>Code</th><th>Time</th><th>Latency</th><th></th></tr></thead><tbody id="whList"></tbody></table>
+  <p class="small mut mt" id="whMeta"></p>
+ </div>
+</section>
+
+<!-- ===== MODELS ===== -->
+<section class="view" id="view-models">
+ <div class="card mb"><h3>🧠 Model selector</h3><p class="hint" style="margin:0">Pick the model behind every feature — balance speed, quality and cost. Selecting one updates Settings and the playground.</p></div>
+ <div class="grid g4" id="modelGrid"></div>
+ <div class="grid g2 mt">
+  <div class="card"><h3>Playground</h3><p class="hint">Test the selected model with your own prompt and settings.</p>
+   <div class="field"><label>Prompt</label><textarea class="inp" id="modelPrompt">Write a one-line product description for noise-cancelling headphones.</textarea></div>
+   <div class="grid g2">
+    <div class="field"><label>Creativity (temperature): <b id="tempLab">0.7</b></label><input type="range" id="tempRange" min="0" max="1" step="0.1" value="0.7"></div>
+    <div class="field"><label>Max output tokens: <b id="tokLab">256</b></label><input type="range" id="tokRange" min="32" max="1024" step="32" value="256"></div>
+   </div>
+   <button class="btn" id="modelTest">▶ Run test</button>
+   <div class="out mt" id="modelOut"></div>
+  </div>
+  <div class="card"><h3>Compare models</h3><p class="hint">Demo figures for planning.</p>
+   <table><thead><tr><th>Model</th><th>Speed</th><th>Quality</th><th>Cost / 1k req</th><th>Best for</th></tr></thead><tbody id="modelTable"></tbody></table>
+  </div>
+ </div>
+</section>
+
+<!-- ===== TEMPLATES ===== -->
+<section class="view" id="view-templates">
+ <div class="card">
+  <h3>🗂️ Prompt templates library</h3><p class="hint">Reusable, tested prompts for support, marketing and catalogue work. Use one, copy it, favourite it — or add your own.</p>
+  <div class="row">
+   <input class="inp" id="tplSearch" style="flex:2;min-width:200px" placeholder="Search templates…">
+   <select class="inp" id="tplCat" style="flex:1;min-width:160px"><option value="">All categories</option><option>Support</option><option>Marketing</option><option>Catalogue</option><option>Content</option><option>Favourites</option></select>
+  </div>
+ </div>
+ <div class="grid g3 mt" id="tplGrid"></div>
+ <div class="grid g2 mt">
+  <div class="card"><h3>+ Add your template</h3><p class="hint">Saved to this demo session and added to the grid above.</p>
+   <div class="field"><label>Name</label><input class="inp" id="tplName" placeholder="e.g. Polite payment reminder"></div>
+   <div class="field"><label>Category</label><select class="inp" id="tplNewCat"><option>Support</option><option>Marketing</option><option>Catalogue</option><option>Content</option></select></div>
+   <div class="field"><label>Prompt — use {variables} in braces</label><textarea class="inp" id="tplBody" placeholder="Write a {tone} reminder to {customer} that invoice {number} is due on {date}."></textarea></div>
+   <button class="btn" id="tplAdd">Add template</button>
+  </div>
+  <div class="card"><h3>Template playground</h3><p class="hint">“Use” loads a template here. Fill the variables and preview the final prompt.</p>
+   <div class="field"><label>Loaded template</label><textarea class="inp mono" id="tplPlay" placeholder="No template loaded yet…"></textarea></div>
+   <div id="tplVars"></div>
+   <div class="out" id="tplPreview"></div>
+   <div class="row mt"><button class="btn ghost sm" id="copyTpl">📋 Copy final prompt</button></div>
+  </div>
+ </div>
+</section>
+
+<!-- ===== BATCH ===== -->
+<section class="view" id="view-batch">
+ <div class="grid g4" id="batchKpis"></div>
+ <div class="card mt">
+  <h3>📦 Batch processing queue</h3><p class="hint">Run AI over thousands of items at once — tag a whole catalogue, translate every product, score all reviews. Jobs process live in this demo.</p>
+  <div class="row">
+   <select class="inp" id="batchType" style="flex:1;min-width:190px"><option>Auto-tag catalogue</option><option>Translate products EN → UR</option><option>Sentiment-score reviews</option><option>Summarize help articles</option><option>Moderate comments</option><option>Find duplicates</option></select>
+   <input class="inp" id="batchItems" type="number" value="1200" min="10" max="50000" style="width:150px;flex:0 0 150px" aria-label="Items">
+   <button class="btn" id="batchAdd">+ Queue job</button>
+  </div>
+  <div id="batchList" class="mt"></div>
+ </div>
+</section>
+
+<!-- ===== ERRORS ===== -->
+<section class="view" id="view-errors">
+ <div class="card">
+  <div class="row"><div><h3>⚠️ Error log</h3><p class="hint" style="margin:0">Failed requests with plain-English causes. Filter, search and mark resolved.</p></div><span class="right"></span>
+   <input class="inp" id="errSearch" style="width:200px;flex:0 0 200px" placeholder="Search errors…">
+   <select class="inp" id="errFilter" style="width:160px;flex:0 0 160px"><option value="">All severities</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="info">Info</option></select>
+   <button class="btn ghost" id="errClear">Clear resolved</button>
+  </div>
+  <div id="errList" class="mt"></div>
+  <p class="small mut mt" id="errMeta"></p>
+ </div>
+</section>
+
+<!-- ===== SETTINGS ===== -->
+<section class="view" id="view-settings">
+ <div class="grid g2">
+  <div class="card"><h3>⚙️ Workspace settings</h3><p class="hint">Saved in your browser for this demo.</p>
+   <div class="field"><label>Workspace name</label><input class="inp" id="setWorkspace" value="Northwind Store"></div>
+   <div class="grid g2">
+    <div class="field"><label>Default model</label><select class="inp" id="setModel"></select></div>
+    <div class="field"><label>Default language</label><select class="inp" id="setLang"><option>English</option><option>Urdu</option><option>Arabic</option><option>Auto-detect</option></select></div>
+   </div>
+   <div class="field"><label>Rate limit: <b id="rateLab">600</b> requests / minute</label><input type="range" id="rateRange" min="60" max="3000" step="60" value="600"></div>
+   <div class="field"><label>Monthly budget alert at ($)</label><input class="inp" id="setBudget" type="number" value="250" min="0"></div>
+   <div id="setToggles"></div>
+   <div class="row mt"><button class="btn" id="saveSettings">Save settings</button>
+    <button class="btn ghost" id="exportSettings">⬇ Export settings JSON</button>
+    <button class="btn danger" id="resetDemo">Reset demo data</button></div>
+  </div>
+  <div class="card"><h3>About this concept build</h3><p class="hint">What you are looking at — and what a real build would add.</p>
+   <div id="aboutBox"></div>
+   <h3 class="mt">Keyboard shortcuts</h3>
+   <table><tbody>
+    <tr><td class="mono">Ctrl / ⌘ + K</td><td>Command palette — jump to any feature</td></tr>
+    <tr><td class="mono">Esc</td><td>Close palette / panels</td></tr>
+    <tr><td class="mono">Enter</td><td>Send chat message / run search</td></tr>
+   </tbody></table>
+  </div>
+ </div>
+</section>
+
+<p class="footNote">SmartLayer is a fictional brand in a <b>concept build by Taha Solutions</b> — demo data only, no real AI, API keys or billing.<br>
+Want AI added to your existing website, store or app? This is the kind of layer we build.</p>
+ </div>
+</div>
+</div>
+
+<div class="modalBg" id="paletteBg"><div class="palette">
+ <input id="paletteInput" placeholder="Jump to a feature… (type to filter)">
+ <div class="paletteList" id="paletteList"></div>
+</div></div>
+<div class="tour" id="tourBox"></div>
+<div class="toastWrap" id="toasts"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n).toLocaleString("en-US");
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;$("#toasts").appendChild(t);setTimeout(()=>t.remove(),3600)}
+function copyText(txt,label){const done=()=>toast("📋 "+(label||"Copied to clipboard"));
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallback())}else fallback();
+ function fallback(){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed — select and copy manually")}ta.remove()}}
+function download(name,content,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),800)}
+
+/* ---------- Navigation & feature registry (24 features) ---------- */
+const VIEWS=[
+ ["dashboard","Dashboard","▦","Overview","Your AI layer at a glance"],
+ ["search","Semantic Search","🔎","AI Tools","Search by meaning, not keywords"],
+ ["summarizer","AI Summarizer","📝","AI Tools","Long text → summary + key points"],
+ ["replies","Smart Replies","💬","AI Tools","Draft replies in your tone"],
+ ["tagging","Auto-Tagging","🏷️","AI Tools","Tags with confidence scores"],
+ ["sentiment","Sentiment","❤️","AI Tools","How customers really feel"],
+ ["translate","Translation EN/UR/AR","🌐","AI Tools","English · Urdu · Arabic"],
+ ["moderation","Moderation","🛡️","AI Tools","Spam & abuse checked before publish"],
+ ["duplicates","Duplicate Detection","🧬","AI Tools","Near-duplicates found automatically"],
+ ["recommend","Recommendations","🎯","AI Tools","“You may also like” widget"],
+ ["chatbot","Chatbot Embed","🤖","AI Tools","Customise, chat, copy embed code"],
+ ["templates","Prompt Templates","🗂️","AI Tools","Reusable prompt library"],
+ ["integrations","Integrations","🔌","Platform","WordPress, Shopify, WhatsApp, CRM…"],
+ ["models","Model Selector","🧠","Platform","Speed vs quality vs cost"],
+ ["batch","Batch Queue","📦","Platform","AI over thousands of items"],
+ ["keys","API Keys","🔑","Platform","Scoped keys for every surface"],
+ ["usage","Usage & Billing","📊","Platform","Charts, plans, cost calculator"],
+ ["webhooks","Webhook Log","🪝","Platform","Deliveries, retries, test events"],
+ ["errors","Error Log","⚠️","Platform","Plain-English failure causes"],
+ ["settings","Settings","⚙️","Platform","Workspace, limits, alerts"]
+];
+const FEATURES=[
+ ["Dashboard analytics","dashboard"],["Semantic search","search"],["AI summarizer","summarizer"],["Smart replies","replies"],
+ ["Auto-tagging","tagging"],["Sentiment on reviews","sentiment"],["Translation EN/UR/AR","translate"],["Content moderation","moderation"],
+ ["Duplicate detection","duplicates"],["Recommendation widget","recommend"],["Chatbot embed preview","chatbot"],["Prompt templates library","templates"],
+ ["Integration toggles","integrations"],["Model selector + playground","models"],["Batch processing queue","batch"],["API keys manager","keys"],
+ ["Usage & billing chart","usage"],["Cost calculator & plans","usage"],["Webhook log + test/retry","webhooks"],["Error log","errors"],
+ ["Workspace settings","settings"],["Command palette (Ctrl+K)","dashboard"],["Notifications panel","dashboard"],["Guided tour + CSV/JSON export","dashboard"]
+];
+let currentView="dashboard";
+function buildNav(){let html="",group="";
+ VIEWS.forEach(v=>{if(v[3]!==group){group=v[3];html+='<div class="navGroup">'+group+"</div>"}
+  const pill=v[0]==="errors"?'<span class="pill" id="errPill">3</span>':v[0]==="batch"?'<span class="pill" id="batchPill">2 running</span>':"";
+  html+='<button class="navBtn'+(v[0]===currentView?" on":"")+'" data-goto="'+v[0]+'"><span class="ic">'+v[2]+"</span>"+v[1]+pill+"</button>"});
+ $("#nav").innerHTML=html}
+function goto(id){const v=VIEWS.find(x=>x[0]===id);if(!v)return;currentView=id;
+ $$(".view").forEach(s=>s.classList.toggle("on",s.id==="view-"+id));
+ $$(".navBtn").forEach(b=>b.classList.toggle("on",b.dataset.goto===id));
+ $("#pageTitle").textContent=v[1];$("#pageSub").textContent=v[4];
+ $("#sidebar").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"});
+ if(id==="dashboard")drawDash();if(id==="usage")drawUsage()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(b)goto(b.dataset.goto)});
+$("#burger").onclick=()=>$("#sidebar").classList.toggle("open");
+
+/* ---------- Catalogue data ---------- */
+const CATALOG=[
+ {id:1,type:"Products",icon:"👟",name:"Trail Running Shoes — Waterproof",price:89,rating:4.8,tags:["running","shoes","waterproof","outdoor","trail","grip","comfortable","winter","rain"],desc:"Cushioned, breathable trail shoes with rugged grip for muddy, wet routes."},
+ {id:2,type:"Products",icon:"🎧",name:"Noise-Cancelling Headphones",price:129,rating:4.9,tags:["headphones","music","audio","noise","travel","gift","wireless","bluetooth"],desc:"Wireless over-ear headphones with 40-hour battery and deep bass."},
+ {id:3,type:"Products",icon:"🧥",name:"Insulated Winter Jacket",price:119,rating:4.7,tags:["jacket","winter","warm","coat","cold","waterproof","outdoor","clothing"],desc:"Warm, windproof jacket for freezing days, with fleece-lined pockets."},
+ {id:4,type:"Products",icon:"⌚",name:"Fitness Smart Watch",price:149,rating:4.6,tags:["watch","fitness","running","health","heart","gift","sport","tracker"],desc:"Tracks heart rate, sleep, steps and workouts with a bright AMOLED screen."},
+ {id:5,type:"Products",icon:"🎒",name:"Anti-Theft Laptop Backpack",price:64,rating:4.8,tags:["backpack","laptop","bag","travel","work","school","gift"],desc:"Padded 15.6-inch laptop sleeve, USB port and hidden zips for commuters."},
+ {id:6,type:"Products",icon:"🧦",name:"Merino Wool Running Socks (3-pack)",price:24,rating:4.7,tags:["socks","running","wool","warm","winter","comfortable","sport"],desc:"Blister-free merino socks that keep feet warm in winter and cool in summer."},
+ {id:7,type:"Products",icon:"🍼",name:"Insulated Steel Water Bottle 1L",price:19,rating:4.8,tags:["bottle","water","gym","running","sport","travel","gift","budget"],desc:"Keeps drinks cold 24 hours or hot 12 hours. Leak-proof, BPA-free."},
+ {id:8,type:"Products",icon:"🕶️",name:"Polarised Sport Sunglasses",price:39,rating:4.5,tags:["sunglasses","sport","running","summer","outdoor","gift"],desc:"Lightweight polarised lenses for bright runs, rides and drives."},
+ {id:9,type:"Products",icon:"🏋️",name:"Adjustable Dumbbell Set",price:179,rating:4.9,tags:["gym","weights","fitness","home","strength","workout"],desc:"Space-saving adjustable dumbbells from 2.5kg to 24kg for home training."},
+ {id:10,type:"Products",icon:"🧘",name:"Non-Slip Yoga Mat 6mm",price:29,rating:4.6,tags:["yoga","mat","fitness","home","stretch","comfortable","budget"],desc:"Extra-thick cushioned mat with alignment lines and carry strap."},
+ {id:11,type:"Articles",icon:"📰",name:"How to Choose Running Shoes for Your Foot Type",price:0,rating:4.9,tags:["running","shoes","guide","foot","comfortable","sport"],desc:"Pronation, cushioning and fit explained — pick shoes that prevent injury."},
+ {id:12,type:"Articles",icon:"📰",name:"Winter Layering Guide: Stay Warm Without Bulk",price:0,rating:4.7,tags:["winter","warm","jacket","clothing","guide","cold"],desc:"Base, mid and shell layers explained for runners and commuters."},
+ {id:13,type:"Articles",icon:"📰",name:"10 Gifts Under $50 for Fitness Lovers",price:0,rating:4.8,tags:["gift","fitness","budget","sport","ideas"],desc:"Thoughtful, affordable gift ideas for runners, lifters and yogis."},
+ {id:14,type:"Help",icon:"↩️",name:"Returns & Refunds Policy",price:0,rating:4.4,tags:["return","refund","exchange","policy","help","money back"],desc:"Return any item within 30 days for a full refund. Free return label included."},
+ {id:15,type:"Help",icon:"🚚",name:"Delivery Times & Tracking",price:0,rating:4.5,tags:["delivery","shipping","tracking","order","arrive","help"],desc:"Standard delivery 2–4 days, express next day. Track your parcel live."},
+ {id:16,type:"Help",icon:"🔐",name:"Warranty & Repairs",price:0,rating:4.6,tags:["warranty","repair","broken","guarantee","help"],desc:"Every product includes a 2-year warranty with free repairs."},
+ {id:17,type:"Products",icon:"🧢",name:"Breathable Running Cap",price:22,rating:4.5,tags:["cap","running","summer","sun","sport","budget","gift"],desc:"Feather-light cap with sweatband for hot-weather training."},
+ {id:18,type:"Products",icon:"🔦",name:"Rechargeable Head Torch",price:34,rating:4.7,tags:["torch","light","running","night","outdoor","winter","safety"],desc:"400-lumen head torch for dark winter runs and camping trips."}
+];
+const SYN={warm:["winter","insulated","wool","jacket"],cold:["winter","warm"],rain:["waterproof"],wet:["waterproof"],runner:["running","sport"],jogging:["running"],trainers:["shoes","running"],sneakers:["shoes"],present:["gift"],cheap:["budget"],affordable:["budget"],comfy:["comfortable"],cosy:["warm","comfortable"],cozy:["warm","comfortable"],music:["headphones","audio"],earphones:["headphones"],send:["delivery","shipping"],parcel:["delivery","tracking"],money:["refund"],broken:["warranty","repair"],exercise:["fitness","workout","gym"],dark:["night","torch"],night:["torch"],sunny:["summer","sunglasses"]};
+const STOP=new Set("the a an for and or of to in on with is are i me my something thing things please want need looking get you your we our us if will do how can this that it".split(" "));
+function expandQuery(q){const words=q.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w&&!STOP.has(w));
+ const terms=new Map();words.forEach(w=>{terms.set(w,3);(SYN[w]||[]).forEach(s=>{if(!terms.has(s))terms.set(s,2)})});return terms}
+function scoreItem(item,terms){let s=0;const hay=(item.name+" "+item.desc+" "+item.tags.join(" ")).toLowerCase();
+ terms.forEach((w,t)=>{if(item.tags.includes(t))s+=w*2;else if(hay.includes(t))s+=w});return s}
+function runSearch(){const q=$("#qSearch").value.trim(),cat=$("#searchCat").value,sort=$("#searchSort").value;
+ const terms=expandQuery(q);
+ let rows=CATALOG.map(it=>({...it,score:q?scoreItem(it,terms):1})).filter(it=>(!cat||it.type===cat)&&(!q||it.score>0));
+ const max=Math.max(...rows.map(r=>r.score),1);
+ rows.forEach(r=>r.rel=q?Math.min(99,Math.round(45+55*r.score/(max+2))):100);
+ if(sort==="priceAsc")rows.sort((a,b)=>a.price-b.price);else if(sort==="priceDesc")rows.sort((a,b)=>b.price-a.price);
+ else if(sort==="rating")rows.sort((a,b)=>b.rating-a.rating);else rows.sort((a,b)=>b.score-a.score||b.rating-a.rating);
+ const expanded=[...terms.keys()].filter(t=>!q.toLowerCase().includes(t));
+ $("#searchMeta").innerHTML=rows.length+" result"+(rows.length===1?"":"s")+(q?' for “'+esc(q)+'”':"")+(expanded.length?' · AI also matched: <b>'+expanded.map(esc).join(", ")+"</b>":"")+" · "+(18+Math.floor(Math.random()*40))+" ms";
+ $("#searchResults").innerHTML=rows.length?rows.map(r=>'<div class="resultCard"><div class="row"><span style="font-size:30px">'+r.icon+'</span><span class="tag '+(r.type==="Products"?"blue":r.type==="Articles"?"cyan":"amber")+'">'+r.type+'</span><span class="right score">'+r.rel+'% match</span></div>'+
+  "<h3 style='margin:9px 0 4px;font-size:15.5px'>"+esc(r.name)+"</h3><p class='small mut'>"+esc(r.desc)+"</p>"+
+  '<div class="bar mt"><i style="width:'+r.rel+'%"></i></div>'+
+  '<div class="row mt"><span class="stars">★</span><b>'+r.rating+"</b>"+(r.price?'<span class="right" style="font-size:18px;font-weight:800;color:var(--navy)">$'+r.price+"</span>":'<span class="right tag green">Free to read</span>')+"</div>"+
+  '<div class="row mt">'+r.tags.slice(0,4).map(t=>'<span class="chip">'+esc(t)+"</span>").join("")+"</div></div>").join("")
+  :'<div class="card" style="grid-column:1/-1;text-align:center;padding:38px">🤔 No matches. Try “warm winter gear”, “gift for a runner” or “returns”.</div>'}
+$("#searchBtn").onclick=runSearch;
+$("#qSearch").addEventListener("keydown",e=>{if(e.key==="Enter")runSearch()});
+["searchCat","searchSort"].forEach(id=>$("#"+id).onchange=runSearch);
+["something warm for winter","gift for a runner","how do I return an item","cheap gym gear","music for travel"].forEach(q=>{
+ const b=document.createElement("button");b.className="chipBtn";b.textContent="“"+q+"”";
+ b.onclick=()=>{$("#qSearch").value=q;runSearch()};$("#searchChips").appendChild(b)});
+
+/* ---------- Dashboard ---------- */
+const usage14=[4200,4650,3980,5120,5890,6340,5980,6610,7020,6840,7450,7910,7680,8230];
+function drawBars(cv,data,colorA,colorB,line){
+ const ctx=cv.getContext("2d"),W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+ const max=Math.max(...data)*1.15,pad=34,bw=(W-pad*2)/data.length;
+ ctx.strokeStyle="#d8e4f2";ctx.fillStyle="#5b6f89";ctx.font="11px system-ui";
+ for(let i=0;i<=4;i++){const y=H-26-(H-56)*i/4;ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(W-8,y);ctx.stroke();ctx.fillText(fmt(Math.round(max*i/4)),2,y+4)}
+ const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,colorB);grad.addColorStop(1,colorA);
+ if(line){ctx.beginPath();data.forEach((v,i)=>{const x=pad+bw*(i+.5),y=H-26-(H-56)*v/max;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});
+  ctx.strokeStyle=colorA;ctx.lineWidth=3;ctx.stroke();
+  ctx.lineTo(pad+bw*(data.length-.5),H-26);ctx.lineTo(pad+bw*.5,H-26);ctx.closePath();
+  ctx.fillStyle="rgba(6,182,212,.16)";ctx.fill();
+  data.forEach((v,i)=>{const x=pad+bw*(i+.5),y=H-26-(H-56)*v/max;ctx.beginPath();ctx.arc(x,y,3.5,0,7);ctx.fillStyle=colorA;ctx.fill()});
+ }else data.forEach((v,i)=>{const h=(H-56)*v/max,x=pad+bw*i+bw*.18;
+  ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(x,H-26-h,bw*.64,h,[5,5,0,0]);ctx.fill()});
+ ctx.fillStyle="#5b6f89";data.forEach((v,i)=>{if(data.length<=14||i%5===0)ctx.fillText("D"+(i+1),pad+bw*i+bw*.2,H-8)})}
+function drawDash(){drawBars($("#dashChart"),usage14,"#1663d9","#22d3ee",false)}
+function animateKpis(){$$("#kpis .val").forEach(el=>{const target=+el.dataset.count,suffix=el.dataset.suffix||"",prefix=el.dataset.prefix||"";
+ let cur=0;const step=Math.max(1,Math.round(target/45));const iv=setInterval(()=>{cur+=step;if(cur>=target){cur=target;clearInterval(iv)}
+  el.textContent=prefix+fmt(cur)+suffix},24)})}
+$("#kpis").innerHTML=[
+ ["API requests (30d)",184230,"","","▲ 18.2% vs last month","up"],
+ ["AI features live",11,"","","search · chat · replies +8","up"],
+ ["Avg. response time",212," ms","","▼ 34 ms faster this week","up"],
+ ["Est. cost (30d)",332,"","$","⚠ passed your $250 budget alert","down"]
+].map(k=>'<div class="card kpi"><div class="lab">'+k[0]+'</div><div class="val" data-count="'+k[1]+'" data-suffix="'+k[2]+'" data-prefix="'+k[3]+'">0</div><div class="delta '+k[5]+'">'+k[4]+"</div></div>").join("");
+$("#featureBars").innerHTML=[["Semantic search",34],["Chatbot",26],["Smart replies",15],["Translation",10],["Summarizer",8],["Moderation & other",7]]
+ .map(f=>'<div class="progressLab"><span>'+f[0]+'</span><b>'+f[1]+'%</b></div><div class="bar" style="margin-bottom:11px"><i style="width:'+f[1]+'%"></i></div>').join("");
+let activity=[
+ ["🔎","Semantic search","“warm jacket for rain” → 6 results, top match 96%","2 min ago"],
+ ["🤖","Chatbot","Answered a delivery question in Urdu","9 min ago"],
+ ["🛡️","Moderation","Blocked a spam comment (risk 92/100)","21 min ago"],
+ ["🏷️","Auto-tagging","Tagged 48 new products in batch job #1042","44 min ago"],
+ ["❤️","Sentiment","Negative review flagged for support follow-up","1 hr ago"],
+ ["🪝","Webhook","order.created delivered to Shopify (200 OK)","1 hr ago"]
+];
+function renderActivity(){$("#activityList").innerHTML=activity.slice(0,6).map(a=>
+ '<div class="act"><div class="ic">'+a[0]+'</div><div style="flex:1"><b>'+a[1]+"</b> — "+esc(a[2])+'</div><span class="small mut">'+a[3]+"</span></div>").join("")}
+let booting=true;
+function pushActivity(ic,title,text){if(booting)return;activity.unshift([ic,title,text,"just now"]);renderActivity()}
+$("#healthList").innerHTML=[["SmartLayer Balanced model","Operational","green",99],["Embeddings (search)","Operational","green",100],
+ ["Translation EN/UR/AR","Operational","green",98],["Webhook delivery","2 retries in last hour","amber",94]]
+ .map(h=>'<div class="progressLab"><span><b style="color:var(--ink)">'+h[0]+'</b> · '+h[1]+'</span><span class="tag '+h[2]+'">'+h[3]+'%</span></div><div class="bar" style="margin-bottom:11px"><i style="width:'+h[3]+'%"></i></div>').join("");
+$("#featGrid").innerHTML=FEATURES.map((f,i)=>'<button class="feat" data-goto="'+f[1]+'"><span class="n">'+(i+1)+"</span>"+f[0]+"</button>").join("");
+
+/* ---------- Summarizer (extractive) ---------- */
+const SAMPLE_ARTICLE="Online stores lose a large share of shoppers at the search box. When a customer types a natural phrase such as warm shoes for rainy runs, a traditional keyword search often returns nothing, because product titles rarely contain those exact words. Semantic search solves this problem by understanding meaning instead of matching letters. It converts products and queries into numerical representations called embeddings, then ranks items by how close their meaning is to the shopper's intent. Stores that switch to semantic search typically see higher conversion, because shoppers find relevant products on the first try. The same technology also powers recommendations, duplicate detection and smart support replies. Adding these features used to require a specialist machine learning team and months of work. Modern AI integration layers change that equation: a store can connect its existing catalogue through an API and switch features on one by one. Costs are predictable because pricing is per request, and owners can start with search before adding chat or translation. The main risks are poor product data and unclear privacy rules, so clean titles, honest descriptions and a clear data policy matter. For most small and mid-sized stores, the practical path is to start with search and support replies, measure the improvement for a month, and then expand into recommendations and moderation.";
+$("#sumInput").value=SAMPLE_ARTICLE;
+let sumLen=4;
+function sumCountUpdate(){const w=$("#sumInput").value.trim().split(/\s+/).filter(Boolean).length;
+ $("#sumCount").textContent=w+" words · ~"+Math.max(1,Math.round(w/200))+" min read"}
+$("#sumInput").addEventListener("input",sumCountUpdate);sumCountUpdate();
+$("#sumLen").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ $$("#sumLen button").forEach(x=>x.classList.toggle("on",x===b));sumLen=+b.dataset.len});
+$("#sumSample").onclick=()=>{$("#sumInput").value=SAMPLE_ARTICLE;sumCountUpdate();toast("Sample article loaded")};
+$("#sumClear").onclick=()=>{$("#sumInput").value="";sumCountUpdate();$("#sumOut").innerHTML="";$("#sumKeys").innerHTML="";$("#sumKeywords").innerHTML=""};
+function summarize(){const text=$("#sumInput").value.trim();
+ const sentences=text.match(/[^.!?]+[.!?]+/g)||[];
+ if(sentences.length<3){toast("⚠️ Paste at least 3 sentences to summarize");return}
+ const freq={};text.toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).forEach(w=>{if(w.length>3&&!STOP.has(w))freq[w]=(freq[w]||0)+1});
+ const scored=sentences.map((s,i)=>{const words=s.toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/).filter(Boolean);
+  let sc=words.reduce((a,w)=>a+(freq[w]||0),0)/Math.max(words.length,1);
+  if(i===0)sc*=1.35;if(i===sentences.length-1)sc*=1.15;return{s:s.trim(),i,sc}});
+ const top=[...scored].sort((a,b)=>b.sc-a.sc).slice(0,Math.min(sumLen,sentences.length));
+ const summary=[...top].sort((a,b)=>a.i-b.i).map(x=>x.s).join(" ");
+ $("#sumOut").textContent=summary;
+ $("#sumKeys").innerHTML=top.map(x=>'<div class="act"><div class="ic">✦</div><div>'+esc(x.s)+"</div></div>").join("");
+ const kw=Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ $("#sumKeywords").innerHTML=kw.map(k=>'<span class="chip">'+esc(k[0])+" ×"+k[1]+"</span>").join("");
+ const orig=text.split(/\s+/).length,now=summary.split(/\s+/).length;
+ $("#sumStats").innerHTML="Compressed <b>"+orig+" → "+now+" words</b> ("+Math.round(100-100*now/orig)+"% shorter) · reading time saved ≈ <b>"+Math.max(1,Math.round((orig-now)/200*60))+" seconds</b>.";
+ pushActivity("📝","Summarizer","Summarized "+orig+" words into "+now,"just now")}
+$("#sumBtn").onclick=summarize;
+$("#copySum").onclick=()=>{const t=$("#sumOut").textContent.trim();t?copyText(t,"Summary copied"):toast("Run the summarizer first")};
+
+/* ---------- Smart replies ---------- */
+const INTENTS=[
+ ["delivery",/deliver|shipping|arriv|tracking|parcel|order.*(late|where|not)/i,"your order"],
+ ["refund",/refund|money back|return|exchange/i,"your return"],
+ ["price",/price|cost|discount|offer|cheaper|deal/i,"pricing"],
+ ["complaint",/frustrat|angry|terrible|worst|complain|damaged|broken|poor/i,"your experience"],
+ ["thanks",/thank|great|love|excellent|happy|amazing/i,"your kind words"],
+ ["booking",/book|appointment|reserve|table|slot/i,"your booking"],
+ ["hours",/open|hours|timing|close/i,"our opening hours"],
+ ["general",/./,"your message"]
+];
+function detectIntent(t){for(const[name,re,topic]of INTENTS)if(re.test(t))return{name,topic};return{name:"general",topic:"your message"}}
+function genReplies(){const msg=$("#repInput").value.trim();if(!msg){toast("Paste a customer message first");return}
+ const tone=$("#repTone").value,channel=$("#repChannel").value,{name,topic}=detectIntent(msg);
+ $("#intentBadge").innerHTML='<span class="tag cyan">Detected intent: '+name+"</span>";
+ const greet=channel==="Email"?"Hello,\n\n":"Hi there! ";
+ const sign=channel==="Email"?"\n\nKind regards,\nNorthwind Support":"";
+ const core={
+  delivery:["I've checked on "+topic+" — it's with our courier and the tracking should update within 24 hours. I'll personally keep an eye on it and message you the moment it moves.",
+            "Sorry for the wait. Your parcel is in transit; I've asked the courier for a priority update and will confirm the delivery date today.",
+            "Thanks for flagging this. Let me trace your order right now — if it hasn't moved by tomorrow, we'll reship it free of charge."],
+  refund:["Of course — you can return it within 30 days for a full refund. I've emailed you a free return label; once we receive the item, the refund lands in 3–5 working days.",
+          "No problem at all. I'll start your refund today and send the return instructions. Anything else I can help with?",
+          "Sorry it wasn't right for you. Your refund is approved — just pop the item in the post with the label I've sent."],
+  price:["Great question! That item is currently at its best price, and orders over $50 ship free. I can also check if a bundle saves you more.",
+         "The price includes our 2-year warranty and free returns. If you spot it cheaper elsewhere within 14 days, we'll match it.",
+         "We don't have a discount running today, but joining our newsletter gives 10% off your first order."],
+  complaint:["I'm really sorry — that's not the experience we want for you. I've escalated this to our team lead and we'll make it right, starting with a replacement or full refund, your choice.",
+             "Thank you for telling us, and I'm sorry we let you down. Could you share a photo of the issue? I'll sort a fix today.",
+             "I understand your frustration completely. Let me take ownership of this and update you within a few hours."],
+  thanks:["That means a lot — thank you! I'll pass your kind words to the team. Anything else we can do for you?",
+          "So glad you're happy! If you have a moment, a short review really helps other shoppers.",
+          "Wonderful to hear. Thanks for choosing us — we're here whenever you need anything."],
+  booking:["Absolutely, I can help with "+topic+". We have slots tomorrow at 11:00 and 15:00 — which suits you best?",
+           "Thanks! I've noted your request and will confirm your booking within the hour.",
+           "Of course. Could you share your preferred date and party size, and I'll lock it in?"],
+  hours:["We're open Monday to Saturday, 9am–8pm, and Sunday 10am–4pm. Anything else I can help with?",
+         "Our hours are 9–8 on weekdays. Online ordering is available 24/7, of course!",
+         "We close at 8pm today — but I'm here on chat until 10pm if you need anything."],
+  general:["Thanks for reaching out about "+topic+" — I'm looking into it now and will reply with details shortly.",
+           "Got it, thank you! Could you share your order number so I can help faster?",
+           "Happy to help with that. Here's what I found, and I'll follow up if anything changes."]
+ }[name];
+ const shaped=core.map(c=>{
+  if(tone==="Short & direct")return c.split(". ")[0]+".";
+  if(tone==="Apologetic"&&!/sorry/i.test(c))return "I'm so sorry for the trouble. "+c;
+  if(tone==="Professional")return c.replace("Hi there! ","").replace(/! /g,". ");
+  return c});
+ $("#repOut").innerHTML=shaped.map((r,i)=>{const full=greet+r+sign;
+  return '<div class="resultCard" style="margin-bottom:11px"><div class="row"><span class="tag blue">Option '+(i+1)+'</span><span class="small mut">'+esc(tone)+" · "+esc(channel)+'</span></div>'+
+  '<p style="white-space:pre-line;margin:9px 0">'+esc(full)+'</p><div class="row"><button class="btn ghost sm" data-copy="'+i+'">📋 Copy</button><button class="btn ghost sm" data-use="'+i+'">Use in editor</button></div></div>'}).join("");
+ $$("#repOut [data-copy]").forEach(b=>b.onclick=()=>copyText(greet+shaped[+b.dataset.copy]+sign,"Reply copied"));
+ $$("#repOut [data-use]").forEach(b=>b.onclick=()=>{$("#repEditor").value=greet+shaped[+b.dataset.use]+sign;toast("Loaded into editor — tweak away")});
+ pushActivity("💬","Smart replies","Drafted 3 "+tone.toLowerCase()+" replies ("+name+")","just now")}
+$("#repBtn").onclick=genReplies;
+$("#copyRep").onclick=()=>{const t=$("#repEditor").value.trim();t?copyText(t,"Reply copied"):toast("Choose a reply first")};
+[["Late delivery","My parcel is 4 days late and tracking shows nothing. Where is it?"],
+ ["Refund please","The shoes don't fit. How do I return them and get a refund?"],
+ ["Discount?","Is there any discount or offer on the headphones right now?"],
+ ["Happy customer","Just wanted to say thank you, the jacket is excellent quality!"]
+].forEach(([lab,txt])=>{const b=document.createElement("button");b.className="chipBtn";b.textContent=lab;
+ b.onclick=()=>{$("#repInput").value=txt;genReplies()};$("#repChips").appendChild(b)});
+
+/* ---------- Auto-tagging ---------- */
+const TAXONOMY={Footwear:["shoes","sneakers","boots","sole","laces"],Running:["running","trail","marathon","jogging","race"],
+ Outdoor:["trail","mountain","camping","hiking","outdoor"],Waterproof:["waterproof","rain","wet","sealed"],
+ Winter:["winter","warm","insulated","fleece","cold","snow"],Summer:["summer","breathable","lightweight","sun"],
+ "Free shipping":["free shipping","free delivery"],Sale:["sale","discount","offer","% off","deal"],
+ Unisex:["unisex","men and women"],Fitness:["gym","workout","training","yoga","fitness"],
+ Electronics:["wireless","bluetooth","battery","usb","rechargeable","led"],Gift:["gift","present","birthday"],
+ Comfort:["comfortable","cushioned","soft","foam","breathable"],Budget:["budget","affordable","cheap","value"],
+ Premium:["premium","leather","handmade","luxury"],Home:["home","kitchen","living","bedroom"]};
+let appliedTags=new Set(),lastSuggested=[];
+function suggestTags(){const text=($("#tagTitle").value+" "+$("#tagDesc").value).toLowerCase();
+ lastSuggested=Object.entries(TAXONOMY).map(([tag,keys])=>{
+  const hits=keys.filter(k=>text.includes(k)).length;
+  return{tag,conf:hits?Math.min(98,52+hits*17):0}}).filter(t=>t.conf>0).sort((a,b)=>b.conf-a.conf);
+ $("#tagOut").innerHTML=lastSuggested.length?lastSuggested.map(t=>
+  '<div class="progressLab"><button class="chip" data-tag="'+esc(t.tag)+'" title="Click to apply">+ '+esc(t.tag)+'</button><b>'+t.conf+'%</b></div><div class="bar" style="margin-bottom:11px"><i style="width:'+t.conf+'%"></i></div>').join("")
+  :'<p class="mut">No confident tags — add more detail to the description.</p>';
+ $$("#tagOut [data-tag]").forEach(b=>b.onclick=()=>applyTag(b.dataset.tag))}
+function applyTag(t){appliedTags.add(t);renderApplied();toast("🏷️ Tag applied: "+t)}
+function renderApplied(){$("#appliedTags").innerHTML=appliedTags.size?
+ [...appliedTags].map(t=>'<span class="chip">'+esc(t)+'<button data-rm="'+esc(t)+'">×</button></span>').join(""):'<span class="mut small">None yet.</span>';
+ $$("#appliedTags [data-rm]").forEach(b=>b.onclick=()=>{appliedTags.delete(b.dataset.rm);renderApplied()})}
+$("#tagBtn").onclick=suggestTags;
+$("#tagApplyAll").onclick=()=>{lastSuggested.filter(t=>t.conf>=70).forEach(t=>appliedTags.add(t.tag));renderApplied();toast(appliedTags.size+" tags applied")};
+$("#tagClear").onclick=()=>{appliedTags.clear();renderApplied()};
+[["Winter jacket","Insulated Winter Jacket","Warm fleece-lined waterproof coat for cold snow days. Premium handmade finish, unisex."],
+ ["Headphones","Wireless Bluetooth Headphones","Rechargeable battery, USB charging, soft comfortable ear cushions. Perfect gift, now on sale with discount."],
+ ["Yoga mat","Non-Slip Yoga Mat","Lightweight breathable mat for home workout and fitness training. Budget friendly, free shipping."]
+].forEach(([lab,title,desc])=>{const b=document.createElement("button");b.className="chipBtn";b.textContent=lab;
+ b.onclick=()=>{$("#tagTitle").value=title;$("#tagDesc").value=desc;suggestTags()};$("#tagChips").appendChild(b)});
+
+/* ---------- Sentiment ---------- */
+const POS="love great excellent amazing fantastic happy perfect best wonderful brilliant fast quick easy comfortable quality recommend glad superb awesome pleased beautiful sturdy".split(" ");
+const NEG="poor bad terrible worst hate slow late damaged broken disappointed awful frustrating useless cheap flimsy rude never refund problem issue wrong dirty noisy uncomfortable".split(" ");
+let reviews=[
+ {name:"Ayesha K.",stars:5,text:"Absolutely love these shoes, so comfortable and delivery was super fast. Best purchase this year!"},
+ {name:"Daniel M.",stars:2,text:"Quality is poor and delivery was late. The sole already feels damaged after one week."},
+ {name:"Sara L.",stars:4,text:"Good jacket, warm and sturdy. Zips feel a bit cheap but overall I am happy."},
+ {name:"Omar F.",stars:1,text:"Terrible experience. Item arrived broken and support was slow and rude. Never again."},
+ {name:"Priya S.",stars:5,text:"Excellent headphones, amazing sound and beautiful design. Highly recommend!"},
+ {name:"Tom H.",stars:3,text:"It is okay. Does the job, nothing special, delivery took a while."}
+];
+let sentFilter="all";
+function sentimentOf(text){const words=text.toLowerCase().replace(/[^a-z ]/g," ").split(/\s+/);
+ const pos=words.filter(w=>POS.includes(w)),neg=words.filter(w=>NEG.includes(w));
+ const score=pos.length-neg.length;
+ const label=score>0?"positive":score<0?"negative":"neutral";
+ const conf=Math.min(97,58+Math.abs(score)*13);
+ return{label,score,conf,pos:[...new Set(pos)],neg:[...new Set(neg)]}}
+function renderSentiment(){const scored=reviews.map(r=>({...r,s:sentimentOf(r.text)}));
+ const counts={positive:0,neutral:0,negative:0};scored.forEach(r=>counts[r.s.label]++);
+ const avg=(reviews.reduce((a,r)=>a+r.stars,0)/reviews.length).toFixed(1);
+ $("#sentKpis").innerHTML=[["Reviews analysed",reviews.length,""],["Positive 😊",counts.positive,"up"],
+  ["Negative 😞",counts.negative,"down"],["Average rating",avg+" ★",""]]
+  .map((k,idx)=>'<div class="card kpi"><div class="lab">'+k[0]+'</div><div class="val" style="font-size:26px">'+k[1]+'</div><div class="delta '+k[2]+'">'+((idx===1||idx===2)&&reviews.length?Math.round(100*k[1]/reviews.length)+"% of reviews":idx===0?"scored automatically":"from "+reviews.length+" reviews")+"</div></div>").join("");
+ const rows=scored.filter(r=>sentFilter==="all"||r.s.label===sentFilter);
+ $("#sentMeta").textContent="Showing "+rows.length+" of "+reviews.length+" reviews";
+ $("#sentList").innerHTML=rows.length?rows.map(r=>'<div class="resultCard" style="margin-bottom:11px"><div class="row"><b>'+esc(r.name)+'</b><span class="stars">'+"★".repeat(r.stars)+"☆".repeat(5-r.stars)+'</span>'+
+  '<span class="tag '+(r.s.label==="positive"?"green":r.s.label==="negative"?"red":"amber")+'">'+r.s.label+" · "+r.s.conf+'% confident</span><span class="right small mut">score '+(r.s.score>0?"+":"")+r.s.score+"</span></div>"+
+  "<p style='margin:8px 0'>"+esc(r.text)+"</p><div class='row'>"+
+  r.s.pos.map(w=>'<span class="chip" style="background:#d1fae5;border-color:#a7f3d0;color:#065f46">+ '+esc(w)+"</span>").join("")+
+  r.s.neg.map(w=>'<span class="chip" style="background:#fee2e2;border-color:#fecaca;color:#991b1b">− '+esc(w)+"</span>").join("")+
+  (r.s.label==="negative"?'<button class="btn ghost sm right" data-followup="'+esc(r.name)+'">Draft follow-up reply</button>':"")+"</div></div>").join("")
+  :'<p class="mut">No reviews in this bucket yet.</p>';
+ $$("#sentList [data-followup]").forEach(b=>b.onclick=()=>{goto("replies");
+  $("#repInput").value="I left a negative review and nobody has contacted me. This is frustrating.";
+  $("#repTone").value="Apologetic";genReplies();toast("Drafting an apologetic follow-up for "+b.dataset.followup)})}
+$("#sentFilter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;
+ $$("#sentFilter .chipBtn").forEach(x=>x.classList.toggle("on",x===b));sentFilter=b.dataset.f;renderSentiment()});
+$("#revAdd").onclick=()=>{const t=$("#revInput").value.trim();if(!t){toast("Write a review first");return}
+ reviews.unshift({name:"You (demo)",stars:+$("#revStars").value,text:t});$("#revInput").value="";
+ sentFilter="all";$$("#sentFilter .chipBtn").forEach(x=>x.classList.toggle("on",x.dataset.f==="all"));
+ renderSentiment();toast("❤️ Review analysed: "+sentimentOf(t).label);
+ pushActivity("❤️","Sentiment","New review scored "+sentimentOf(t).label,"just now")};
+
+/* ---------- Translation (mock dictionary) ---------- */
+const PHRASES=[
+ ["thank you for your order","آپ کے آرڈر کا شکریہ","شكرًا لطلبك"],
+ ["your delivery will arrive tomorrow","آپ کی ڈیلیوری کل پہنچے گی","سيصل طلبك غدًا"],
+ ["please contact us if you need help","اگر آپ کو مدد چاہیے تو ہم سے رابطہ کریں","يرجى التواصل معنا إذا احتجت إلى مساعدة"],
+ ["hello","السلام علیکم","مرحبًا"],["thank you","شکریہ","شكرًا لك"],["welcome","خوش آمدید","أهلاً وسهلاً"],
+ ["good morning","صبح بخیر","صباح الخير"],["how are you","آپ کیسے ہیں؟","كيف حالك؟"],
+ ["what is the price","قیمت کیا ہے؟","ما هو السعر؟"],["free delivery","مفت ڈیلیوری","توصيل مجاني"],
+ ["cash on delivery","کیش آن ڈیلیوری","الدفع عند الاستلام"],["order now","ابھی آرڈر کریں","اطلب الآن"],
+ ["your order has been shipped","آپ کا آرڈر بھیج دیا گیا ہے","تم شحن طلبك"],
+ ["we are open today","ہم آج کھلے ہیں","نحن مفتوحون اليوم"],
+ ["see you soon","جلد ملاقات ہوگی","أراك قريبًا"],["goodbye","خدا حافظ","مع السلامة"],
+ ["i need help","مجھے مدد چاہیے","أحتاج إلى مساعدة"],["where is my order","میرا آرڈر کہاں ہے؟","أين طلبي؟"]
+];
+const WORDS={order:["آرڈر","طلب"],delivery:["ڈیلیوری","توصيل"],price:["قیمت","السعر"],shop:["دکان","متجر"],store:["اسٹور","متجر"],
+ shoes:["جوتے","أحذية"],jacket:["جیکٹ","سترة"],headphones:["ہیڈ فون","سماعات"],new:["نیا","جديد"],best:["بہترین","الأفضل"],
+ today:["آج","اليوم"],tomorrow:["کل","غدًا"],please:["براہ کرم","من فضلك"],help:["مدد","مساعدة"],customer:["گاہک","عميل"],
+ quality:["معیار","جودة"],discount:["رعایت","خصم"],sale:["سیل","تخفيض"],winter:["سردی","شتاء"],summer:["گرمی","صيف"],
+ gift:["تحفہ","هدية"],home:["گھر","المنزل"],fast:["تیز","سريع"],good:["اچھا","جيد"],great:["بہترین","رائع"]};
+const LANGNAME={en:"English",ur:"Urdu",ar:"Arabic"};
+function detectLang(t){if(/[\u0600-\u06FF]/.test(t)){return /[پچڑگےھٹڈ]/.test(t)?"ur":"ar"}return "en"}
+function translate(){const from=$("#trFrom").value,to=$("#trTo").value,raw=$("#trInput").value.trim();
+ if(!raw){toast("Type something to translate");return}
+ if(from===to){$("#trOut").textContent=raw;toast("Source and target are the same language");return}
+ $("#trDetect").textContent="Auto-detect: "+LANGNAME[detectLang(raw)];
+ let out="",rest=" "+raw.toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim()+" ";
+ if(from==="en"){
+  const sorted=[...PHRASES].sort((a,b)=>b[0].length-a[0].length);const found=[];
+  sorted.forEach(p=>{const key=" "+p[0]+" ";const at=rest.indexOf(key);
+   if(at>=0){found.push([at,p[to==="ur"?1:2]]);rest=rest.replace(key," ")}});
+  out=found.sort((a,b)=>a[0]-b[0]).map(f=>f[1]+".").join(" ");
+  const leftover=rest.trim().split(/\s+/).filter(w=>w&&!STOP.has(w)&&w.length>2);
+  const wordBits=leftover.map(w=>WORDS[w]?(to==="ur"?WORDS[w][0]:WORDS[w][1]):null).filter(Boolean);
+  if(wordBits.length)out+=(out?" ":"")+wordBits.join(" ");
+  const unknown=leftover.filter(w=>!WORDS[w]);
+  if(unknown.length)out+=(out?" ":"")+"["+unknown.join(" ")+"]";
+ }else{
+  const idx=from==="ur"?1:2;let found=false;
+  PHRASES.forEach(p=>{if(raw.includes(p[idx].replace(/[؟?]/g,""))){out+=(out?" ":"")+p[to==="en"?0:(to==="ur"?1:2)]+".";found=true}});
+  if(!found)out="(Demo dictionary: try one of the phrases below — a real build uses a full translation model.)";
+ }
+ const box=$("#trOut");box.textContent=out||"(Nothing translatable found — try a sample phrase.)";
+ box.classList.toggle("rtl",to!=="en");
+ pushActivity("🌐","Translation",LANGNAME[from]+" → "+LANGNAME[to],"just now")}
+$("#trBtn").onclick=translate;
+$("#trSwap").onclick=()=>{const a=$("#trFrom").value;$("#trFrom").value=$("#trTo").value;$("#trTo").value=a;
+ const prev=$("#trOut").textContent;if(prev&&!prev.startsWith("("))$("#trInput").value=prev;translate()};
+$("#copyTr").onclick=()=>{const t=$("#trOut").textContent.trim();t?copyText(t,"Translation copied"):toast("Translate something first")};
+["Hello, thank you for your order","What is the price? Free delivery","Where is my order? I need help","Good morning, we are open today","Cash on delivery, order now"]
+ .forEach(p=>{const b=document.createElement("button");b.className="chipBtn";b.textContent=p;
+  b.onclick=()=>{$("#trFrom").value="en";$("#trInput").value=p;translate()};$("#trChips").appendChild(b)});
+
+/* ---------- Moderation ---------- */
+const MOD_RULES=[
+ ["Scam / prize bait",/free money|winner|you won|claim your prize|lottery|inheritance/i,34],
+ ["Spam link / call to action",/click here|visit now|http|www\.|\.example|bit\.ly/i,24],
+ ["Asks for bank / card details",/bank details|card number|cvv|password|send money|wire transfer/i,36],
+ ["Abusive language",/stupid|idiot|shut up|hate you|loser/i,26],
+ ["Excessive shouting (CAPS)",/[A-Z]{6,}/,12],
+ ["Repeated punctuation",/!{3,}|\?{3,}/,8],
+ ["Phone / personal data",/(\+?\d[\d -]{8,}\d)/,18],
+ ["Too-good-to-be-true offer",/100% free|guaranteed income|earn \$\d+|no risk/i,22]
+];
+function moderate(text){let risk=0;const hits=[];
+ MOD_RULES.forEach(([lab,re,pts])=>{if(re.test(text)){risk+=pts;hits.push([lab,pts])}});
+ risk=Math.min(99,risk);
+ const verdict=risk>=55?["Block — do not publish","red"]:risk>=25?["Hold for human review","amber"]:["Safe to publish","green"];
+ return{risk,hits,verdict}}
+function runModeration(){const t=$("#modInput").value.trim();if(!t){toast("Paste a comment to check");return}
+ const{risk,hits,verdict}=moderate(t);
+ $("#modOut").innerHTML='<div class="row"><span class="tag '+verdict[1]+'" style="font-size:12.5px;padding:5px 12px">'+verdict[0]+'</span><b class="right">Risk score: '+risk+"/100</b></div>"+
+  '<div class="bar mt"><i style="width:'+risk+'%;background:linear-gradient(90deg,#f59e0b,#dc2626)"></i></div>'+
+  (hits.length?'<div class="mt">'+hits.map(h=>'<div class="act"><div class="ic">⚠️</div><div style="flex:1">'+h[0]+'</div><b>+'+h[1]+"</b></div>").join("")+"</div>"
+   :'<p class="mt">✅ No spam, abuse, scam or personal-data signals found.</p>');
+ if(risk>=25)pushActivity("🛡️","Moderation","Flagged content, risk "+risk+"/100","just now")}
+$("#modBtn").onclick=runModeration;
+[["Obvious spam","WINNER!! You won FREE MONEY, click here now to claim your prize!!!"],
+ ["Normal comment","Really happy with my jacket, delivery was quick and quality is great."],
+ ["Borderline","Check my shop www.deals.example for 100% free offers!!!"],
+ ["Abusive","You are stupid, shut up, worst shop ever, I hate you"]
+].forEach(([lab,txt])=>{const b=document.createElement("button");b.className="chipBtn";b.textContent=lab;
+ b.onclick=()=>{$("#modInput").value=txt;runModeration()};$("#modChips").appendChild(b)});
+let modQueue=[
+ {user:"@dealz_king99",text:"Earn $500 a day guaranteed income, click here, no risk!!!",risk:88},
+ {user:"@fatima.r",text:"Does this jacket come in a smaller size for teenagers?",risk:31},
+ {user:"@anon_441",text:"Send your bank details to claim your refund faster",risk:74},
+ {user:"@runner_joe",text:"Great shoes!! Ran a marathon in them, zero blisters.",risk:28}
+];
+function renderQueue(){$("#modQueue").innerHTML=modQueue.length?modQueue.map((q,i)=>
+ '<div class="resultCard" style="margin-bottom:11px"><div class="row"><b>'+esc(q.user)+'</b><span class="tag '+(q.risk>=55?"red":"amber")+'">risk '+q.risk+'</span></div>'+
+ "<p style='margin:7px 0'>"+esc(q.text)+'</p><div class="row"><button class="btn ghost sm" data-approve="'+i+'">✓ Approve</button><button class="btn danger sm" data-remove="'+i+'">✕ Remove</button></div></div>').join("")
+ :'<p class="mut">🎉 Queue clear — nothing waiting for review.</p>';
+ $("#modMeta").textContent=modQueue.length+" item(s) awaiting a decision.";
+ $$("#modQueue [data-approve]").forEach(b=>b.onclick=()=>{const q=modQueue.splice(+b.dataset.approve,1)[0];renderQueue();toast("✓ Approved comment from "+q.user)});
+ $$("#modQueue [data-remove]").forEach(b=>b.onclick=()=>{const q=modQueue.splice(+b.dataset.remove,1)[0];renderQueue();toast("✕ Removed comment from "+q.user)})}
+
+/* ---------- Duplicate detection ---------- */
+let records=["Wireless Bluetooth Headphones — Black","Bluetooth Wireless Headphones (Black Edition)",
+ "Trail Running Shoes Waterproof","Waterproof Trail Shoes for Running","Insulated Winter Jacket — Navy",
+ "Winter Jacket Insulated Navy Blue","Noise-Cancelling Headphones","Yoga Mat Non-Slip 6mm","Non-Slip Yoga Mat (6 mm)"];
+function tokens(s){return new Set(s.toLowerCase().replace(/[^a-z0-9 ]/g," ").split(/\s+/).filter(w=>w.length>1&&!STOP.has(w)))}
+function similarity(a,b){const A=tokens(a),B=tokens(b);if(!A.size||!B.size)return 0;
+ const inter=[...A].filter(x=>B.has(x)).length;return Math.round(100*inter/Math.max(A.size,B.size))}
+function renderDup(){const pairs=[];
+ for(let i=0;i<records.length;i++)for(let j=i+1;j<records.length;j++){
+  const s=similarity(records[i],records[j]);if(s>=55)pairs.push({i,j,s})}
+ pairs.sort((a,b)=>b.s-a.s);
+ $("#dupPairs").innerHTML=pairs.length?pairs.map(p=>
+  '<div class="resultCard" style="margin-bottom:11px"><div class="row"><span class="tag '+(p.s>=80?"red":"amber")+'">'+p.s+'% similar</span></div>'+
+  "<p style='margin:8px 0'><b>A:</b> "+esc(records[p.i])+"<br><b>B:</b> "+esc(records[p.j])+"</p>"+
+  '<div class="bar"><i style="width:'+p.s+'%"></i></div><div class="row mt"><button class="btn sm" data-merge="'+p.j+'">Merge (keep A)</button><button class="btn ghost sm" data-keep="'+p.i+"-"+p.j+'">Keep both</button></div></div>').join("")
+  :'<p class="mut">✅ No suspected duplicates left.</p>';
+ $$("#dupPairs [data-merge]").forEach(b=>b.onclick=()=>{const removed=records.splice(+b.dataset.merge,1)[0];renderDup();toast("🧬 Merged — removed duplicate: "+removed)});
+ $$("#dupPairs [data-keep]").forEach(b=>b.onclick=()=>{b.closest(".resultCard").remove();toast("Kept both — pair dismissed for this session")});
+ $("#dupList").innerHTML=records.map((r,i)=>'<div class="act"><div class="ic">'+(i+1)+'</div><div style="flex:1">'+esc(r)+"</div></div>").join("")}
+$("#dupCheck").onclick=()=>{const t=$("#dupInput").value.trim();if(!t){toast("Type a record to check");return}
+ const ranked=records.map(r=>({r,s:similarity(t,r)})).sort((a,b)=>b.s-a.s).slice(0,3);
+ const best=ranked[0];
+ $("#dupOut").innerHTML='<div class="row"><span class="tag '+(best.s>=80?"red":best.s>=55?"amber":"green")+'">'+
+  (best.s>=80?"Likely duplicate":best.s>=55?"Possible duplicate":"Looks unique")+" — best match "+best.s+"%</span></div>"+
+  ranked.map(x=>'<div class="progressLab mt"><span>'+esc(x.r)+"</span><b>"+x.s+'%</b></div><div class="bar"><i style="width:'+x.s+'%"></i></div>').join("")+
+  (best.s<80?'<div class="row mt"><button class="btn ghost sm" id="dupAdd">+ Add as new record</button></div>':"");
+ const add=$("#dupAdd");if(add)add.onclick=()=>{records.push(t);renderDup();toast("Record added to catalogue")}};
+
+/* ---------- Recommendations ---------- */
+const PERSONA={runner:["running","sport","fitness"],budget:["budget","gift"],premium:["premium","quality"],gift:["gift"]};
+function renderRecommend(){const seedId=+$("#recSeed").value,persona=$("#recPersona").value,count=+$("#recCount").value;
+ const seed=CATALOG.find(c=>c.id===seedId)||CATALOG[0];
+ $("#recCountLab").textContent=count;
+ const scored=CATALOG.filter(c=>c.id!==seed.id&&c.type==="Products").map(c=>{
+  let s=c.tags.filter(t=>seed.tags.includes(t)).length*3;
+  if(c.type===seed.type)s+=2;
+  (PERSONA[persona]||[]).forEach(t=>{if(c.tags.includes(t))s+=4});
+  if(persona==="budget"&&c.price<50)s+=4;
+  if(persona==="premium"&&c.price>100)s+=4;
+  s+=c.rating;return{...c,s,shared:c.tags.filter(t=>seed.tags.includes(t))}})
+  .sort((a,b)=>b.s-a.s).slice(0,count);
+ $("#recTitle").textContent="You may also like — with "+seed.name;
+ $("#recWhy").textContent="Because you viewed: "+seed.tags.slice(0,3).join(", ")+(persona?" · persona: "+persona:"");
+ $("#recGrid").innerHTML=scored.map(r=>'<div class="resultCard"><div style="font-size:34px">'+r.icon+"</div>"+
+  "<h3 style='font-size:14.5px;margin:7px 0 3px'>"+esc(r.name)+"</h3><div class='stars'>★★★★★</div>"+
+  '<div class="row mt"><b style="font-size:17px;color:var(--navy)">$'+r.price+'</b><span class="right tag cyan">'+Math.min(98,62+Math.round(r.s*2))+'% fit</span></div>'+
+  '<p class="small mut mt">'+(r.shared.length?"Matches: "+r.shared.slice(0,3).join(", "):"Popular with similar shoppers")+"</p>"+
+  '<button class="btn ghost sm mt" data-addcart="'+esc(r.name)+'">Add to cart</button></div>').join("");
+ $$("#recGrid [data-addcart]").forEach(b=>b.onclick=()=>toast("🛒 Added to cart: "+b.dataset.addcart))}
+$("#recSeed").innerHTML=CATALOG.filter(c=>c.type==="Products").map(c=>'<option value="'+c.id+'">'+c.icon+" "+esc(c.name)+"</option>").join("");
+["recSeed","recPersona","recCount"].forEach(id=>$("#"+id).addEventListener("input",renderRecommend));
+$("#recBtn").onclick=()=>{renderRecommend();toast("🎯 Recommendations refreshed")};
+
+/* ---------- Chatbot embed ---------- */
+let botColor="#1663d9";
+function botReply(q){const t=q.toLowerCase();
+ if(/deliver|shipping|arriv|tracking/.test(t))return "🚚 Standard delivery takes 2–4 working days and express is next-day. Orders over $50 ship free, and you'll get live tracking by SMS and email.";
+ if(/return|refund|exchange/.test(t))return "↩️ You can return anything within 30 days for a full refund — I'll email you a free return label. Want me to start that now?";
+ if(/price|cost|headphone/.test(t))return "🎧 Our Noise-Cancelling Headphones are $129 with a 2-year warranty. Orders over $50 ship free!";
+ if(/open|hours|timing|close/.test(t))return "🕘 We're open Mon–Sat 9am–8pm and Sun 10am–4pm. I'm here on chat 24/7 though!";
+ if(/human|agent|person|call/.test(t))return "🙋 Of course — connecting you to a human teammate. Average wait right now is about 2 minutes. Anything I should pass on?";
+ if(/discount|offer|sale|coupon/.test(t))return "🏷️ Joining our newsletter gives 10% off your first order. Want the signup link?";
+ if(/urdu|اردو/.test(t))return "جی بالکل! میں اردو میں بھی مدد کر سکتا ہوں۔ آپ کو ڈیلیوری، ریٹرن یا قیمت کے بارے میں کیا جاننا ہے؟";
+ if(/^(hi|hello|hey|salam)/.test(t))return "Hello! 👋 How can I help — delivery, returns, prices or opening hours?";
+ if(/thank/.test(t))return "You're very welcome! Anything else I can do for you? 😊";
+ return "Good question! In a real build I'd answer from your product catalogue and help articles. Try asking about delivery, returns, prices or opening hours."}
+function addMsg(text,who){const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ if(who==="me")d.style.background=botColor;$("#chatBox").appendChild(d);$("#chatBox").scrollTop=99999;return d}
+function botSay(text){const typing=addMsg("✦ typing…","bot");
+ setTimeout(()=>{typing.textContent=text;$("#chatBox").scrollTop=99999},650)}
+function sendChat(){const v=$("#chatInput").value.trim();if(!v)return;$("#chatInput").value="";
+ addMsg(v,"me");botSay(botReply(v))}
+$("#chatSend").onclick=sendChat;
+$("#chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendChat()});
+function refreshBot(){$("#phoneName").textContent=$("#botName").value||"Assistant";
+ $("#phoneHead").style.background="linear-gradient(90deg,"+botColor+",#06b6d4)";
+ $("#botPosNote").textContent="Widget position: "+$("#botPos").value.toLowerCase()+" · Language: "+$("#botLang").value;
+ $("#embedCode").value='<script src="https://cdn.smartlayer.example/widget.js"\n  data-workspace="northwind-store"\n  data-bot-name="'+($("#botName").value||"Assistant")+'"\n  data-color="'+botColor+'"\n  data-position="'+$("#botPos").value.toLowerCase().replace(" ","-")+'"\n  data-language="'+$("#botLang").value.toLowerCase()+'" async><\/script>';
+ $$("#chatBox .msg.me").forEach(m=>m.style.background=botColor)}
+["botName","botPos","botLang"].forEach(id=>$("#"+id).addEventListener("input",refreshBot));
+$("#botColors").addEventListener("click",e=>{const b=e.target.closest(".swatch");if(!b)return;
+ $$("#botColors .swatch").forEach(x=>x.classList.toggle("on",x===b));botColor=b.dataset.c;refreshBot()});
+function resetChat(){$("#chatBox").innerHTML="";addMsg($("#botGreet").value,"bot")}
+$("#botReset").onclick=resetChat;
+$("#botGreet").addEventListener("change",resetChat);
+$("#copyEmbed").onclick=()=>copyText($("#embedCode").value,"Embed code copied — paste before </body>");
+
+/* ---------- API keys ---------- */
+let keys=[
+ {name:"Main website",key:"sl_live_9fK2mQ7xP4vR8tN1",scope:"Read + write",created:"12 Nov 2026",used:"2 min ago",active:true},
+ {name:"Mobile app",key:"sl_live_3bH8wZ5cL9dF2sK6",scope:"Chat only",created:"28 Nov 2026",used:"1 hr ago",active:true},
+ {name:"Old test key",key:"sl_test_7qP1nM4xV8kR3tW9",scope:"Read only",created:"03 Oct 2026",used:"—",active:false}
+];
+function renderKeys(){$("#keyList").innerHTML=keys.map((k,i)=>"<tr><td><b>"+esc(k.name)+'</b></td><td class="mono" id="keyVal'+i+'">'+
+  (k.shown?esc(k.key):esc(k.key.slice(0,12))+"••••••••")+"</td><td>"+esc(k.scope)+"</td><td>"+k.created+"</td><td>"+k.used+"</td>"+
+  '<td><span class="tag '+(k.active?"green":"red")+'">'+(k.active?"Active":"Revoked")+"</span></td>"+
+  '<td style="white-space:nowrap"><button class="btn ghost sm" data-reveal="'+i+'">'+(k.shown?"Hide":"Reveal")+'</button> '+
+  '<button class="btn ghost sm" data-copykey="'+i+'">Copy</button> '+
+  (k.active?'<button class="btn danger sm" data-revoke="'+i+'">Revoke</button>':"")+"</td></tr>").join("");
+ $$("#keyList [data-reveal]").forEach(b=>b.onclick=()=>{keys[+b.dataset.reveal].shown=!keys[+b.dataset.reveal].shown;renderKeys()});
+ $$("#keyList [data-copykey]").forEach(b=>b.onclick=()=>copyText(keys[+b.dataset.copykey].key,"API key copied"));
+ $$("#keyList [data-revoke]").forEach(b=>b.onclick=()=>{keys[+b.dataset.revoke].active=false;renderKeys();toast("🔑 Key revoked: "+keys[+b.dataset.revoke].name)})}
+$("#keyCreate").onclick=()=>{const name=$("#keyName").value.trim()||"Untitled key";
+ const rand=Array.from({length:16},()=>"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789"[Math.floor(Math.random()*55)]).join("");
+ const key="sl_live_"+rand;
+ keys.unshift({name,key,scope:$("#keyScope").value,created:"Today",used:"—",active:true,shown:true});
+ $("#keyName").value="";renderKeys();
+ const box=$("#keyNew");box.style.display="block";
+ box.innerHTML="✅ <b>Key created for “"+esc(name)+"”.</b> Copy it now — for safety it is only shown in full once.<br><span class='mono'>"+esc(key)+"</span> "+
+  '<button class="btn ghost sm" id="copyNewKey">📋 Copy</button>';
+ $("#copyNewKey").onclick=()=>copyText(key,"New API key copied");
+ toast("🔑 API key created");pushActivity("🔑","API keys","Created key “"+name+"”","just now")};
+
+/* ---------- Usage & billing ---------- */
+let usageDays=14,usageLine=false;
+function usageData(days){const base=[4200,4650,3980,5120,5890,6340,5980,6610,7020,6840,7450,7910,7680,8230];
+ if(days<=14)return base.slice(-days);
+ return Array.from({length:days},(_,i)=>Math.round(3400+i*165+Math.sin(i*1.7)*620))}
+function drawUsage(){drawBars($("#usageChart"),usageData(usageDays),"#1663d9","#22d3ee",usageLine)}
+$("#usageRange").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ $$("#usageRange button").forEach(x=>x.classList.toggle("on",x===b));usageDays=+b.dataset.days;drawUsage()});
+$("#usageType").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ $$("#usageType button").forEach(x=>x.classList.toggle("on",x===b));usageLine=b.dataset.t==="line";drawUsage()});
+const BILLING=[["Semantic search",62600,112.7],["Chatbot",47900,86.2],["Smart replies",27600,49.7],
+ ["Translation",18400,33.1],["Summarizer",14700,26.5],["Moderation, tagging & other",13030,23.5]];
+$("#usageKpis").innerHTML=[["Requests (30d)","184,230"],["Estimated bill","$331.70"],["Avg. cost / request","$0.0018"],["Budget alert","$250 ⚠️ exceeded"]]
+ .map(k=>'<div class="card kpi"><div class="lab">'+k[0]+'</div><div class="val" style="font-size:25px">'+k[1]+"</div></div>").join("");
+$("#billingTable").innerHTML=BILLING.map(b=>"<tr><td>"+b[0]+"</td><td>"+fmt(b[1])+"</td><td><b>$"+b[2].toFixed(2)+"</b></td></tr>").join("")+
+ '<tr><td><b>Total</b></td><td><b>184,230</b></td><td><b>$331.70</b></td></tr>';
+function calcCost(){const n=+$("#calcReq").value;$("#calcLab").textContent=fmt(n);
+ const cost=n*0.0018,plan=cost<=29?"Starter ($29) covers it":cost<=99?"Growth ($99) is your best fit":cost<=299?"Scale ($299) is your best fit":"Talk to us about Enterprise";
+ $("#calcOut").innerHTML="At <b>"+fmt(n)+" requests/month</b> your estimated bill is <b style='font-size:19px;color:var(--navy)'>$"+cost.toFixed(2)+"/month</b>.<br><span class='small mut'>"+plan+" · includes search, chat, replies, translation &amp; moderation.</span>"}
+$("#calcReq").addEventListener("input",calcCost);
+let currentPlan="Growth";
+function renderPlans(){$("#planGrid").innerHTML=[["Starter",29,"25k requests"],["Growth",99,"120k requests"],["Scale",299,"500k requests"]]
+ .map(p=>'<div class="plan'+(p[0]===currentPlan?" on":"")+'" data-plan="'+p[0]+'"><b>'+p[0]+'</b><div class="price">$'+p[1]+'<span class="small mut">/mo</span></div><div class="small mut">'+p[2]+"</div>"+
+ (p[0]===currentPlan?'<span class="tag green mt" style="display:inline-block;margin-top:8px">Current plan</span>':'<span class="tag blue" style="display:inline-block;margin-top:8px">Switch</span>')+"</div>").join("");
+ $$("#planGrid [data-plan]").forEach(el=>el.onclick=()=>{currentPlan=el.dataset.plan;renderPlans();toast("💳 Plan switched to "+currentPlan+" (demo — no charge)")})}
+$("#exportCsv").onclick=()=>{const rows=[["day","requests","est_cost_usd"]].concat(usageData(usageDays).map((v,i)=>["Day "+(i+1),v,(v*0.0018).toFixed(2)]));
+ download("smartlayer-usage.csv",rows.map(r=>r.join(",")).join("\n"),"text/csv");toast("⬇ Usage CSV downloaded")};
+
+/* ---------- Integrations ---------- */
+let integrations=[
+ {name:"WordPress",icon:"W",color:"#21759b",desc:"AI search, summaries & chat on your WordPress / WooCommerce site.",on:true,status:"Connected · synced 12 min ago"},
+ {name:"Shopify",icon:"S",color:"#5e8e3e",desc:"Semantic product search, recommendations & smart replies in Shopify.",on:true,status:"Connected · 1,248 products indexed"},
+ {name:"WhatsApp Business",icon:"✆",color:"#128c7e",desc:"AI replies and order updates inside WhatsApp conversations.",on:false,status:"Not connected"},
+ {name:"CRM (HubSpot-style)",icon:"◎",color:"#c2410c",desc:"Auto-tag leads, summarize tickets, draft follow-ups in your CRM.",on:false,status:"Not connected"},
+ {name:"Slack",icon:"#",color:"#611f69",desc:"Moderation alerts, daily sentiment digest and error pings in Slack.",on:true,status:"Connected · #support-ai channel"},
+ {name:"Zapier / Webhooks",icon:"⚡",color:"#b45309",desc:"Trigger 6,000+ apps when SmartLayer detects intent or sentiment.",on:false,status:"Not connected"}
+];
+function renderIntegrations(){$("#intGrid").innerHTML=integrations.map((g,i)=>
+ '<div class="card intCard"><div class="intLogo" style="background:'+g.color+'">'+g.icon+'</div><div style="flex:1">'+
+ '<div class="row"><h3>'+g.name+'</h3><span class="tag '+(g.on?"green":"grey")+'">'+(g.on?"On":"Off")+'</span><span class="right"></span>'+
+ '<label class="switch"><input type="checkbox" data-int="'+i+'" '+(g.on?"checked":"")+'><i></i></label></div>'+
+ '<p class="hint" style="margin:4px 0 8px">'+g.desc+'</p><p class="small mut" id="intStatus'+i+'">'+g.status+"</p>"+
+ (g.on?'<div class="row mt"><button class="btn ghost sm" data-testint="'+i+'">Test connection</button><button class="btn ghost sm" data-syncint="'+i+'">Sync now</button></div>':"")+
+ "</div></div>").join("");
+ $$("#intGrid [data-int]").forEach(t=>t.onchange=()=>{const g=integrations[+t.dataset.int];
+  if(t.checked){g.status="Connecting…";renderIntegrations();
+   setTimeout(()=>{g.on=true;g.status="Connected · just now";renderIntegrations();toast("🔌 "+g.name+" connected");
+    pushActivity("🔌","Integrations",g.name+" connected","just now")},900)}
+  else{g.on=false;g.status="Not connected";renderIntegrations();toast(g.name+" disconnected")}});
+ $$("#intGrid [data-testint]").forEach(b=>b.onclick=()=>{const g=integrations[+b.dataset.testint];
+  b.textContent="Testing…";setTimeout(()=>{b.textContent="✓ Connection OK ("+(90+Math.floor(Math.random()*160))+" ms)";toast("✓ "+g.name+" connection healthy")},700)});
+ $$("#intGrid [data-syncint]").forEach(b=>b.onclick=()=>{const g=integrations[+b.dataset.syncint];
+  const el=$("#intStatus"+b.dataset.syncint);el.textContent="Syncing…";
+  setTimeout(()=>{g.status="Connected · synced just now";el.textContent=g.status;toast("🔄 "+g.name+" synced")},900)})}
+
+/* ---------- Webhooks ---------- */
+let webhooks=[
+ {event:"order.created",url:"https://shop.example/hooks/smartlayer",status:"delivered",code:200,time:"2 min ago",ms:184},
+ {event:"chat.escalated",url:"https://crm.example/webhooks/ai",status:"delivered",code:200,time:"18 min ago",ms:231},
+ {event:"review.negative",url:"https://shop.example/hooks/smartlayer",status:"failed",code:500,time:"41 min ago",ms:2004},
+ {event:"comment.flagged",url:"https://blog.example/wp-json/hooks",status:"delivered",code:201,time:"1 hr ago",ms:156},
+ {event:"lead.hot",url:"https://crm.example/webhooks/ai",status:"retrying",code:429,time:"1 hr ago",ms:890},
+ {event:"batch.completed",url:"https://shop.example/hooks/smartlayer",status:"delivered",code:200,time:"3 hrs ago",ms:142}
+];
+function renderWebhooks(){const f=$("#whFilter").value;
+ const rows=webhooks.filter(w=>!f||w.status===f);
+ $("#whList").innerHTML=rows.length?rows.map(w=>{const i=webhooks.indexOf(w);
+  return "<tr><td class='mono'><b>"+esc(w.event)+"</b></td><td class='mono small'>"+esc(w.url)+"</td>"+
+  '<td><span class="tag '+(w.status==="delivered"?"green":w.status==="failed"?"red":"amber")+'">'+w.status+"</span></td>"+
+  "<td>"+w.code+"</td><td>"+w.time+"</td><td>"+fmt(w.ms)+" ms</td>"+
+  "<td>"+(w.status!=="delivered"?'<button class="btn ghost sm" data-retry="'+i+'">Retry</button>':'<button class="btn ghost sm" data-payload="'+i+'">Payload</button>')+"</td></tr>"}).join("")
+  :'<tr><td colspan="7" class="mut">No deliveries with this status.</td></tr>';
+ $("#whMeta").textContent=webhooks.filter(w=>w.status==="delivered").length+" delivered · "+
+  webhooks.filter(w=>w.status==="failed").length+" failed · "+webhooks.filter(w=>w.status==="retrying").length+" retrying (of "+webhooks.length+" shown in log).";
+ $$("#whList [data-retry]").forEach(b=>b.onclick=()=>{const w=webhooks[+b.dataset.retry];w.status="retrying";renderWebhooks();
+  setTimeout(()=>{w.status="delivered";w.code=200;w.ms=120+Math.floor(Math.random()*200);w.time="just now";renderWebhooks();
+   toast("🪝 Webhook redelivered: "+w.event)},1100)});
+ $$("#whList [data-payload]").forEach(b=>b.onclick=()=>{const w=webhooks[+b.dataset.payload];
+  copyText(JSON.stringify({event:w.event,workspace:"northwind-store",data:{id:"evt_demo_123",demo:true}},null,2),"Webhook payload copied as JSON")})}
+$("#whFilter").onchange=renderWebhooks;
+$("#whTest").onclick=()=>{const events=["order.created","chat.resolved","review.positive","lead.hot","search.zero_results"];
+ const ev=events[Math.floor(Math.random()*events.length)];
+ webhooks.unshift({event:ev+" (test)",url:"https://shop.example/hooks/smartlayer",status:"retrying",code:0,time:"just now",ms:0});
+ renderWebhooks();
+ setTimeout(()=>{webhooks[0].status="delivered";webhooks[0].code=200;webhooks[0].ms=110+Math.floor(Math.random()*180);renderWebhooks();
+  toast("⚡ Test webhook delivered: "+ev);pushActivity("🪝","Webhook","Test event "+ev+" delivered (200)","just now")},900)};
+
+/* ---------- Models ---------- */
+const MODELS=[
+ {id:"fast",name:"SmartLayer Fast",icon:"⚡",desc:"Snappy replies & tagging at the lowest cost.",speed:"~180 ms",quality:3,cost:"$0.60",best:"Chat, tagging"},
+ {id:"balanced",name:"SmartLayer Balanced",icon:"✦",desc:"Best all-rounder for search, replies & summaries.",speed:"~420 ms",quality:4,cost:"$1.80",best:"Most features"},
+ {id:"pro",name:"SmartLayer Pro",icon:"🧠",desc:"Deepest reasoning for long documents & tricky cases.",speed:"~1.4 s",quality:5,cost:"$6.50",best:"Summaries, analysis"},
+ {id:"embed",name:"SmartLayer Embed",icon:"🧬",desc:"Embeddings engine behind semantic search & duplicates.",speed:"~90 ms",quality:4,cost:"$0.20",best:"Search, matching"}
+];
+let activeModel="balanced";
+function renderModels(){$("#modelGrid").innerHTML=MODELS.map(m=>
+ '<div class="model'+(m.id===activeModel?" on":"")+'" data-model="'+m.id+'"><div style="font-size:26px">'+m.icon+"</div>"+
+ "<h3 style='margin:6px 0 3px'>"+m.name+"</h3><p class='small mut'>"+m.desc+"</p>"+
+ '<div class="row mt"><span class="tag blue">'+m.speed+"</span><span class='stars'>"+"★".repeat(m.quality)+"☆".repeat(5-m.quality)+"</span></div>"+
+ '<p class="small mt"><b>'+m.cost+"</b> / 1k requests · "+m.best+"</p>"+
+ (m.id===activeModel?'<span class="tag green" style="display:inline-block;margin-top:9px">Active model</span>':'<span class="tag grey" style="display:inline-block;margin-top:9px">Click to activate</span>')+"</div>").join("");
+ $("#modelTable").innerHTML=MODELS.map(m=>"<tr><td><b>"+m.name+"</b></td><td>"+m.speed+"</td><td class='stars'>"+"★".repeat(m.quality)+"☆".repeat(5-m.quality)+"</td><td>"+m.cost+"</td><td>"+m.best+"</td></tr>").join("");
+ $("#setModel").innerHTML=MODELS.map(m=>'<option value="'+m.id+'"'+(m.id===activeModel?" selected":"")+">"+m.name+"</option>").join("");
+ $$("#modelGrid [data-model]").forEach(el=>el.onclick=()=>{activeModel=el.dataset.model;renderModels();
+  toast("🧠 Active model: "+MODELS.find(m=>m.id===activeModel).name)})}
+$("#tempRange").addEventListener("input",e=>$("#tempLab").textContent=(+e.target.value).toFixed(1));
+$("#tokRange").addEventListener("input",e=>$("#tokLab").textContent=e.target.value);
+$("#modelTest").onclick=()=>{const p=$("#modelPrompt").value.trim();if(!p){toast("Write a prompt first");return}
+ const m=MODELS.find(x=>x.id===activeModel),temp=+$("#tempRange").value;
+ const flavours=temp<0.3?"Hear every detail. Silence the world.":temp<0.8?"Your world, beautifully quiet — studio sound wherever you go.":"🎧✨ Dive into an ocean of sound while the chaos outside melts away…";
+ $("#modelOut").innerHTML="<span class='mut small'>Running on "+m.name+"…</span>";
+ setTimeout(()=>{const ms=m.id==="fast"?180:m.id==="pro"?1400:m.id==="embed"?90:420;
+  $("#modelOut").innerHTML="<p style='font-size:16px'>“"+esc(/headphone/i.test(p)?flavours:"Demo response from "+m.name+" — in a real build this is generated by the model from your prompt: “"+p.slice(0,90)+"…”")+"”</p>"+
+  '<p class="small mut mt">'+m.name+" · temperature "+temp.toFixed(1)+" · max "+$("#tokRange").value+" tokens · "+ms+" ms · est. cost $"+(m.id==="pro"?"0.0065":"0.0018")+"</p>"},700)};
+
+/* ---------- Prompt templates ---------- */
+let templates=[
+ {name:"Polite delivery update",cat:"Support",fav:true,body:"Write a {tone} update to {customer} explaining their order {order_id} arrives on {date}, and offer help if that date does not work."},
+ {name:"Product description (SEO)",cat:"Catalogue",fav:true,body:"Write a 60-word SEO product description for {product}, highlighting {benefit_1} and {benefit_2}, in a {tone} voice for {audience}."},
+ {name:"Review reply — happy",cat:"Support",fav:false,body:"Reply to this 5-star review from {customer} about {product}: thank them, mention {detail}, and invite them back. Keep it under 40 words."},
+ {name:"Review reply — unhappy",cat:"Support",fav:false,body:"Reply apologetically to {customer} who said: {complaint}. Offer {remedy} and a direct contact. Never blame the customer."},
+ {name:"Instagram caption",cat:"Marketing",fav:false,body:"Write 3 Instagram captions for {product} aimed at {audience}, each with 5 hashtags and a call to action: {cta}."},
+ {name:"Blog outline",cat:"Content",fav:false,body:"Create a blog outline titled {title} for {audience}: intro hook, 5 sections with sub-points, and a conclusion with CTA {cta}."},
+ {name:"Translate listing EN→UR",cat:"Catalogue",fav:false,body:"Translate this product listing into natural Urdu for Pakistani shoppers, keeping prices and sizes unchanged: {listing}"},
+ {name:"Abandoned cart nudge",cat:"Marketing",fav:true,body:"Write a friendly WhatsApp message to {customer} who left {product} in their cart. Offer {incentive} if they order within {hours} hours."},
+ {name:"FAQ from tickets",cat:"Content",fav:false,body:"Turn these support tickets into 5 clear FAQ entries with short answers: {tickets}"}
+];
+function renderTemplates(){const q=$("#tplSearch").value.toLowerCase(),cat=$("#tplCat").value;
+ const rows=templates.filter(t=>(!cat||(cat==="Favourites"?t.fav:t.cat===cat))&&(!q||(t.name+" "+t.body).toLowerCase().includes(q)));
+ $("#tplGrid").innerHTML=rows.length?rows.map(t=>{const i=templates.indexOf(t);
+  return '<div class="resultCard"><div class="row"><span class="tag blue">'+t.cat+'</span><button class="btn ghost sm right" data-fav="'+i+'" title="Favourite">'+(t.fav?"★":"☆")+"</button></div>"+
+  "<h3 style='font-size:15px;margin:8px 0 4px'>"+esc(t.name)+"</h3><p class='small mut mono'>"+esc(t.body)+"</p>"+
+  '<div class="row mt"><button class="btn sm" data-usetpl="'+i+'">Use template</button><button class="btn ghost sm" data-copytpl="'+i+'">📋 Copy</button></div></div>'}).join("")
+  :'<div class="card" style="grid-column:1/-1;text-align:center">No templates match — clear the search or add your own below.</div>';
+ $$("#tplGrid [data-fav]").forEach(b=>b.onclick=()=>{templates[+b.dataset.fav].fav=!templates[+b.dataset.fav].fav;renderTemplates()});
+ $$("#tplGrid [data-copytpl]").forEach(b=>b.onclick=()=>copyText(templates[+b.dataset.copytpl].body,"Template copied"));
+ $$("#tplGrid [data-usetpl]").forEach(b=>b.onclick=()=>loadTemplate(templates[+b.dataset.usetpl]))}
+function loadTemplate(t){$("#tplPlay").value=t.body;
+ const vars=[...new Set([...t.body.matchAll(/\{(\w+)\}/g)].map(m=>m[1]))];
+ $("#tplVars").innerHTML=vars.map(v=>'<div class="field"><label>{'+v+'}</label><input class="inp" data-var="'+v+'" placeholder="Value for '+v.replace(/_/g," ")+'"></div>').join("");
+ $$("#tplVars [data-var]").forEach(inp=>inp.addEventListener("input",previewTemplate));
+ previewTemplate();toast("🗂️ Template loaded: "+t.name);
+ $("#tplPlay").scrollIntoView({behavior:"smooth",block:"center"})}
+function previewTemplate(){let out=$("#tplPlay").value;
+ $$("#tplVars [data-var]").forEach(inp=>{if(inp.value.trim())out=out.split("{"+inp.dataset.var+"}").join(inp.value.trim())});
+ $("#tplPreview").innerHTML="<b>Final prompt:</b><br>"+esc(out||"—")}
+$("#tplPlay").addEventListener("input",previewTemplate);
+$("#copyTpl").onclick=()=>{const t=$("#tplPreview").textContent.replace("Final prompt:","").trim();
+ t&&t!=="—"?copyText(t,"Final prompt copied"):toast("Load a template first")};
+$("#tplSearch").addEventListener("input",renderTemplates);$("#tplCat").onchange=renderTemplates;
+$("#tplAdd").onclick=()=>{const name=$("#tplName").value.trim(),body=$("#tplBody").value.trim();
+ if(!name||!body){toast("Give your template a name and a prompt");return}
+ templates.unshift({name,cat:$("#tplNewCat").value,fav:false,body});
+ $("#tplName").value="";$("#tplBody").value="";$("#tplSearch").value="";$("#tplCat").value="";
+ renderTemplates();toast("🗂️ Template added: "+name)};
+
+/* ---------- Batch queue ---------- */
+let batchJobs=[
+ {id:1042,type:"Auto-tag catalogue",items:12480,done:12480,status:"completed"},
+ {id:1043,type:"Translate products EN → UR",items:3200,done:1980,status:"running"},
+ {id:1044,type:"Sentiment-score reviews",items:860,done:210,status:"running"},
+ {id:1045,type:"Moderate comments",items:5400,done:0,status:"queued"},
+ {id:1041,type:"Find duplicates",items:2100,done:2100,status:"failed"}
+];
+let batchTimer=null;
+function renderBatch(){const running=batchJobs.filter(j=>j.status==="running").length;
+ const doneItems=batchJobs.reduce((a,j)=>a+j.done,0);
+ $("#batchKpis").innerHTML=[["Jobs total",batchJobs.length],["Running now",running],
+  ["Items processed",fmt(doneItems)],["Queued",batchJobs.filter(j=>j.status==="queued").length]]
+  .map(k=>'<div class="card kpi"><div class="lab">'+k[0]+'</div><div class="val" style="font-size:26px">'+k[1]+"</div></div>").join("");
+ const pill=$("#batchPill");if(pill)pill.textContent=running+" running";
+ $("#batchList").innerHTML=batchJobs.map((j,i)=>{const pct=Math.round(100*j.done/j.items);
+  const tag=j.status==="completed"?"green":j.status==="running"?"blue":j.status==="failed"?"red":j.status==="paused"?"amber":"grey";
+  return '<div class="resultCard" style="margin-bottom:11px"><div class="row"><b>#'+j.id+" · "+esc(j.type)+'</b><span class="tag '+tag+'">'+j.status+"</span>"+
+  '<span class="right small mut">'+fmt(j.done)+" / "+fmt(j.items)+" items · "+pct+"%</span></div>"+
+  '<div class="bar mt"><i style="width:'+pct+'%"></i></div><div class="row mt">'+
+  (j.status==="running"?'<button class="btn ghost sm" data-pause="'+i+'">⏸ Pause</button>':"")+
+  (j.status==="paused"?'<button class="btn ghost sm" data-resume="'+i+'">▶ Resume</button>':"")+
+  (j.status==="failed"?'<button class="btn ghost sm" data-retryjob="'+i+'">↻ Retry job</button>':"")+
+  (j.status==="completed"?'<button class="btn ghost sm" data-dljob="'+i+'">⬇ Download results CSV</button>':"")+
+  (j.status==="queued"||j.status==="running"?'<button class="btn danger sm" data-canceljob="'+i+'">Cancel</button>':"")+
+  "</div></div>"}).join("");
+ $$("#batchList [data-pause]").forEach(b=>b.onclick=()=>{batchJobs[+b.dataset.pause].status="paused";renderBatch()});
+ $$("#batchList [data-resume]").forEach(b=>b.onclick=()=>{batchJobs[+b.dataset.resume].status="running";renderBatch();startBatch()});
+ $$("#batchList [data-retryjob]").forEach(b=>b.onclick=()=>{const j=batchJobs[+b.dataset.retryjob];j.done=0;j.status="running";renderBatch();startBatch();toast("↻ Job #"+j.id+" restarted")});
+ $$("#batchList [data-canceljob]").forEach(b=>b.onclick=()=>{const j=batchJobs.splice(+b.dataset.canceljob,1)[0];renderBatch();toast("Job #"+j.id+" cancelled")});
+ $$("#batchList [data-dljob]").forEach(b=>b.onclick=()=>{const j=batchJobs[+b.dataset.dljob];
+  download("batch-"+j.id+"-results.csv","item,result\nSKU-001,tagged: running; waterproof\nSKU-002,tagged: winter; comfort\n(demo sample rows)","text/csv");
+  toast("⬇ Results downloaded for job #"+j.id)})}
+function startBatch(){if(batchTimer)return;
+ batchTimer=setInterval(()=>{let any=false;
+  batchJobs.forEach(j=>{if(j.status==="running"){any=true;
+   j.done=Math.min(j.items,j.done+Math.ceil(j.items*0.045));
+   if(j.done>=j.items){j.status="completed";toast("📦 Batch job #"+j.id+" completed: "+j.type);
+    pushActivity("📦","Batch queue","Job #"+j.id+" completed ("+fmt(j.items)+" items)","just now");
+    const q=batchJobs.find(x=>x.status==="queued");if(q)q.status="running"}}});
+  renderBatch();
+  if(!any&&!batchJobs.some(j=>j.status==="running")){clearInterval(batchTimer);batchTimer=null}
+ },900)}
+$("#batchAdd").onclick=()=>{const items=Math.max(10,Math.min(50000,+$("#batchItems").value||1000));
+ const id=Math.max(...batchJobs.map(j=>j.id))+1;
+ const running=batchJobs.some(j=>j.status==="running");
+ batchJobs.unshift({id,type:$("#batchType").value,items,done:0,status:running?"queued":"running"});
+ renderBatch();startBatch();toast("📦 Job #"+id+" "+(running?"queued":"started")+" — "+fmt(items)+" items")};
+
+/* ---------- Error log ---------- */
+let errors=[
+ {sev:"critical",code:"E_CONN_502",msg:"Shopify webhook endpoint returned 500 — delivery retried automatically.",when:"41 min ago",resolved:false},
+ {sev:"warning",code:"E_RATE_429",msg:"Rate limit hit on chat endpoint (600/min). Requests queued, none lost.",when:"1 hr ago",resolved:false},
+ {sev:"warning",code:"E_LANG_UR",msg:"Urdu translation fell back to dictionary for 3 rare phrases.",when:"3 hrs ago",resolved:false},
+ {sev:"info",code:"E_MODEL_SWITCH",msg:"Workspace switched from Fast to Balanced model.",when:"Yesterday",resolved:true},
+ {sev:"critical",code:"E_KEY_REVOKED",msg:"Requests rejected: an old test API key was used after revocation.",when:"Yesterday",resolved:true},
+ {sev:"info",code:"E_BATCH_DONE",msg:"Batch job #1042 finished: 12,480 products tagged.",when:"Yesterday",resolved:true}
+];
+function renderErrors(){const q=$("#errSearch").value.toLowerCase(),f=$("#errFilter").value;
+ const rows=errors.filter(e=>(!f||e.sev===f)&&(!q||(e.code+" "+e.msg).toLowerCase().includes(q)));
+ $("#errList").innerHTML=rows.length?rows.map(e=>{const i=errors.indexOf(e);
+  return '<div class="act" style="'+(e.resolved?"opacity:.55":"")+'"><div class="ic">'+(e.sev==="critical"?"🔴":e.sev==="warning"?"🟠":"🔵")+"</div>"+
+  '<div style="flex:1"><span class="tag '+(e.sev==="critical"?"red":e.sev==="warning"?"amber":"blue")+'">'+e.sev+'</span> <b class="mono">'+e.code+"</b> "+
+  '<span class="small mut">'+e.when+"</span><br>"+esc(e.msg)+"</div>"+
+  (e.resolved?'<span class="tag green">Resolved</span>':'<button class="btn ghost sm" data-resolve="'+i+'">Mark resolved</button>')+"</div>"}).join("")
+  :'<p class="mut">No errors match — nice and quiet. 🎉</p>';
+ const open=errors.filter(e=>!e.resolved).length;
+ $("#errMeta").textContent=open+" open · "+errors.filter(e=>e.resolved).length+" resolved.";
+ const pill=$("#errPill");if(pill)pill.textContent=open;
+ $$("#errList [data-resolve]").forEach(b=>b.onclick=()=>{errors[+b.dataset.resolve].resolved=true;renderErrors();toast("✓ Error marked resolved")})}
+$("#errSearch").addEventListener("input",renderErrors);$("#errFilter").onchange=renderErrors;
+$("#errClear").onclick=()=>{const n=errors.filter(e=>e.resolved).length;errors=errors.filter(e=>!e.resolved);renderErrors();toast("Cleared "+n+" resolved error(s)")};
+
+/* ---------- Settings ---------- */
+const SET_TOGGLES=[["emailAlerts","Email me about critical errors",true],["weeklyDigest","Weekly sentiment & usage digest",true],
+ ["autoModerate","Auto-block comments with risk ≥ 55",true],["humanHandoff","Chatbot hands off to a human when unsure",true],
+ ["betaFeatures","Try beta AI features early",false]];
+$("#setToggles").innerHTML=SET_TOGGLES.map(t=>'<div class="row" style="padding:9px 0;border-bottom:1px solid #e7eff8"><span style="flex:1">'+t[1]+
+ '</span><label class="switch"><input type="checkbox" id="set_'+t[0]+'" '+(t[2]?"checked":"")+'><i></i></label></div>').join("");
+$("#rateRange").addEventListener("input",e=>$("#rateLab").textContent=fmt(+e.target.value));
+$("#setModel").addEventListener("change",e=>{activeModel=e.target.value;renderModels()});
+$("#saveSettings").onclick=()=>{const ws=$("#setWorkspace").value.trim()||"Northwind Store";
+ $("#wsNameSide").textContent=ws;
+ try{localStorage.setItem("smartlayer-settings",JSON.stringify({ws,model:activeModel,lang:$("#setLang").value,
+  rate:$("#rateRange").value,budget:$("#setBudget").value,
+  toggles:Object.fromEntries(SET_TOGGLES.map(t=>[t[0],$("#set_"+t[0]).checked]))}))}catch(e){}
+ toast("⚙️ Settings saved for "+ws);pushActivity("⚙️","Settings","Workspace settings updated","just now")};
+$("#exportSettings").onclick=()=>{download("smartlayer-settings.json",JSON.stringify({
+ workspace:$("#setWorkspace").value,defaultModel:activeModel,language:$("#setLang").value,
+ rateLimitPerMin:+$("#rateRange").value,budgetAlertUsd:+$("#setBudget").value,
+ toggles:Object.fromEntries(SET_TOGGLES.map(t=>[t[0],$("#set_"+t[0]).checked])),
+ note:"SmartLayer concept build — demo settings"},null,2),"application/json");toast("⬇ Settings JSON downloaded")};
+$("#resetDemo").onclick=()=>{try{localStorage.removeItem("smartlayer-settings")}catch(e){}location.reload()};
+$("#aboutBox").innerHTML=[["What this is","A clickable concept build showing how AI features layer onto an existing store, site or app — search, chat, replies, translation, moderation and more, behind one dashboard."],
+ ["How the demo works","Every feature runs locally in your browser with demo data and small rule-based engines (synonyms, lexicons, dictionaries, similarity scoring). No real AI, API keys or billing."],
+ ["What a real build adds","Live model APIs, your real catalogue and orders, user accounts & permissions, payment billing, and deployment on your domain with monitoring."]]
+ .map(a=>'<div class="act"><div class="ic">✦</div><div><b>'+a[0]+"</b><br><span class='mut'>"+a[1]+"</span></div></div>").join("");
+try{const saved=JSON.parse(localStorage.getItem("smartlayer-settings")||"null");
+ if(saved){$("#setWorkspace").value=saved.ws||"Northwind Store";$("#wsNameSide").textContent=saved.ws||"Northwind Store";
+  if(saved.model)activeModel=saved.model;$("#setLang").value=saved.lang||"English";
+  if(saved.rate){$("#rateRange").value=saved.rate;$("#rateLab").textContent=fmt(+saved.rate)}
+  if(saved.budget)$("#setBudget").value=saved.budget;
+  if(saved.toggles)SET_TOGGLES.forEach(t=>{const el=$("#set_"+t[0]);if(el&&t[0] in saved.toggles)el.checked=!!saved.toggles[t[0]]})}}catch(e){}
+
+/* ---------- Notifications, palette, tour ---------- */
+let notifs=[
+ ["⚠️","Budget alert","Estimated bill $331.70 passed your $250 alert.","12 min ago",true],
+ ["❤️","Negative review","Omar F. left a 1-star review — draft a follow-up?","1 hr ago",true],
+ ["📦","Batch completed","Job #1042 tagged 12,480 products.","2 hrs ago",true],
+ ["🔌","Integration","Slack connected to #support-ai.","Yesterday",false]
+];
+function renderNotifs(){$("#notifPanel").innerHTML='<div class="row" style="padding:8px 10px"><b>Notifications</b><span class="right"></span><button class="btn ghost sm" id="notifRead">Mark all read</button></div>'+
+ notifs.map(n=>'<div class="act" style="'+(n[4]?"":"opacity:.55")+'"><div class="ic">'+n[0]+'</div><div style="flex:1"><b>'+n[1]+"</b><br><span class='small mut'>"+n[2]+'</span></div><span class="small mut">'+n[3]+"</span></div>").join("");
+ $("#bellDot").style.display=notifs.some(n=>n[4])?"block":"none";
+ $("#notifRead").onclick=()=>{notifs.forEach(n=>n[4]=false);renderNotifs();toast("All notifications marked read")}}
+$("#bell").onclick=e=>{e.stopPropagation();$("#notifPanel").classList.toggle("on")};
+document.addEventListener("click",e=>{if(!e.target.closest("#notifPanel"))$("#notifPanel").classList.remove("on")});
+function renderPalette(q){const rows=VIEWS.filter(v=>(v[1]+" "+v[4]).toLowerCase().includes((q||"").toLowerCase()));
+ $("#paletteList").innerHTML=rows.length?rows.map(v=>'<button data-pal="'+v[0]+'"><span>'+v[2]+"</span><b>"+v[1]+"</b><span class='mut small'>"+v[4]+"</span></button>").join("")
+ :'<p class="mut" style="padding:14px">No feature matches “'+esc(q)+'”.</p>';
+ $$("#paletteList [data-pal]").forEach(b=>b.onclick=()=>{closePalette();goto(b.dataset.pal)})}
+function openPalette(){$("#paletteBg").classList.add("on");$("#paletteInput").value="";renderPalette("");setTimeout(()=>$("#paletteInput").focus(),30)}
+function closePalette(){$("#paletteBg").classList.remove("on")}
+$("#openPalette").onclick=openPalette;
+$("#paletteInput").addEventListener("input",e=>renderPalette(e.target.value));
+$("#paletteBg").addEventListener("click",e=>{if(e.target.id==="paletteBg")closePalette()});
+document.addEventListener("keydown",e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()}
+ if(e.key==="Escape"){closePalette();$("#notifPanel").classList.remove("on");$("#tourBox").classList.remove("on")}});
+const TOUR=[["dashboard","Welcome to SmartLayer 👋","One dashboard to add AI to your existing product. The 24-feature map is at the bottom of this page."],
+ ["search","Semantic search 🔎","Shoppers search by meaning — try “something warm for winter” and watch synonyms expand."],
+ ["replies","Smart replies 💬","Intent is detected and three replies drafted in your tone, ready to copy."],
+ ["chatbot","Chatbot embed 🤖","Customise the widget, chat with it, then copy one line of code into any site."],
+ ["integrations","Integrations 🔌","WordPress, Shopify, WhatsApp and CRM switch on with a toggle — no rebuild."],
+ ["usage","Usage & billing 📊","Charts, per-feature costs and a calculator keep spend predictable."]];
+let tourStep=0;
+function showTour(){const[view,title,text]=TOUR[tourStep];goto(view);
+ const box=$("#tourBox");box.classList.add("on");
+ box.innerHTML="<b>"+title+"</b> <span class='small' style='color:#8fb3e0'>Step "+(tourStep+1)+" of "+TOUR.length+"</span><p>"+text+"</p>"+
+ '<div class="row"><button class="btn sm" id="tourNext">'+(tourStep===TOUR.length-1?"Finish tour ✓":"Next →")+'</button>'+
+ '<button class="btn ghost sm" id="tourSkip">Skip tour</button></div>';
+ $("#tourNext").onclick=()=>{tourStep++;if(tourStep>=TOUR.length){box.classList.remove("on");tourStep=0;goto("dashboard");toast("🎉 Tour complete — explore any feature from the sidebar")}else showTour()};
+ $("#tourSkip").onclick=()=>{box.classList.remove("on");tourStep=0}}
+$("#tourBtn").onclick=()=>{tourStep=0;showTour()};
+
+/* ---------- Init ---------- */
+buildNav();renderActivity();animateKpis();drawDash();
+runSearch();summarize();genReplies();suggestTags();renderSentiment();translate();
+runModeration();renderQueue();renderDup();renderRecommend();
+refreshBot();resetChat();renderKeys();calcCost();renderPlans();
+renderIntegrations();renderWebhooks();renderModels();renderTemplates();
+renderBatch();startBatch();renderErrors();renderNotifs();booting=false;renderActivity();
+</script>
+</body></html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PredictIQ — AI & Machine Learning Solutions | Concept Build</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#071426;color:#eaf2ff}
+[data-theme=light] body{background:#eef4ff;color:#0b1e3a}
+a{color:#22d3ee}.app{display:flex;min-height:100vh}
+aside{width:248px;background:linear-gradient(180deg,#0a1f3f,#06142b);color:#dbeafe;padding:22px 16px;position:sticky;top:0;height:100vh;flex-shrink:0}
+[data-theme=light] aside{background:linear-gradient(180deg,#0b2a5b,#123a7a)}
+.logo{font-size:28px;font-weight:900}.logo span{color:#22d3ee}.tag{font-size:12px;opacity:.75;margin:4px 0 18px}
+.badge{display:inline-block;background:#164e63;color:#a5f3fc;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:700;letter-spacing:.06em}
+nav{margin-top:20px;display:grid;gap:6px}nav button{text-align:left;background:transparent;border:0;color:inherit;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:600}nav button:hover,nav button.on{background:#123a7a;color:#fff}
+main{flex:1;padding:26px;max-width:1280px;margin:auto;width:100%}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}h1{margin:4px 0;font-size:34px}h2{margin:0 0 14px}h3{margin:0 0 10px}.sub{opacity:.75}
+.btn{background:linear-gradient(135deg,#2563eb,#06b6d4);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}.btn2{background:#13294d;color:#dbeafe;border:1px solid #2b4a7a;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+[data-theme=light] .btn2{background:#fff;color:#123a7a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:18px 0}.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin:16px 0}
+.card{background:#0d2142;border:1px solid #1e3a66;border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+[data-theme=light] .card{background:#fff;border-color:#d6e4ff}
+.kpi{font-size:32px;font-weight:900}.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.7}.up{color:#34d399}.down{color:#fb7185}.cyan{color:#22d3ee}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #23406e;text-align:left}[data-theme=light] th,[data-theme=light] td{border-color:#e2e8f0}
+.pill{padding:4px 9px;border-radius:99px;font-size:12px;font-weight:800}.hi{background:#4c0519;color:#fda4af}.med{background:#451a03;color:#fcd34d}.low{background:#052e16;color:#86efac}
+.bar{height:10px;background:#1e3a66;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#22d3ee)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:10px 0}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #2b4a7a;background:#081a36;color:#eaf2ff;margin:6px 0 12px}
+[data-theme=light] input,[data-theme=light] select,[data-theme=light] textarea{background:#fff;color:#0b1e3a}
+input[type=range]{padding:0}.view{display:none}.view.on{display:block}
+.cluster{display:flex;gap:10px;flex-wrap:wrap}.dot{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;text-align:center;font-weight:800;font-size:12px;color:#fff;padding:8px}
+.alert{border-left:4px solid #f59e0b;background:rgba(245,158,11,.12);padding:12px;border-radius:10px;margin:10px 0}.alert.red{border-color:#f43f5e;background:rgba(244,63,94,.12)}
+.chip{display:inline-block;background:#123a7a;color:#bae6fd;padding:6px 10px;border-radius:99px;margin:4px;font-size:13px}
+.heat td{text-align:center;font-weight:700}.heat td:nth-child(n+2){color:#fff}
+canvas{width:100%;height:300px;background:rgba(255,255,255,.03);border-radius:12px}
+footer{opacity:.7;font-size:13px;margin:28px 0}
+@media(max-width:800px){.app{flex-direction:column}aside{width:100%;height:auto;position:static}nav{grid-template-columns:repeat(3,1fr)}main{padding:16px}}
+</style></head><body><div class="app">
+<aside><div class="logo">Predict<span>IQ</span></div><div class="tag">AI &amp; Machine Learning Solutions</div><span class="badge">✦ CONCEPT BUILD</span>
+<nav id="nav">
+<button class="on" data-v="overview">📈 Forecast</button><button data-v="customers">👥 Customers</button><button data-v="products">🛒 Products & Pricing</button><button data-v="nlp">💬 NLP & Vision Lab</button><button data-v="models">🧠 Models & Tests</button><button data-v="settings">⚙️ Settings & Export</button>
+</nav><p style="font-size:13px;opacity:.75;margin-top:22px">Demo data only. Built by Taha Solutions to show AI/ML capability — forecasting, churn, recommendations & more.</p>
+<button class="btn2" onclick="toggleTheme()">🌗 Dark / Light</button></aside>
+
+<main>
+<div class="top"><div><span class="badge">CONCEPT BUILD • FICTIONAL BRAND</span><h1 id="title">Sales Forecast</h1><div class="sub">Predict what happens next — then act before competitors do.</div></div>
+<div><button class="btn2" onclick="retrain(this)">↻ Retrain Models</button> <button class="btn" onclick="exportReport()">⬇ Export Report</button></div></div>
+
+<!-- OVERVIEW -->
+<section class="view on" id="overview">
+<div class="grid">
+<div class="card"><div class="lbl">Forecast Revenue (90d)</div><div class="kpi" id="kRev">$284,500</div><span class="up">▲ 18.2%</span> vs last quarter</div>
+<div class="card"><div class="lbl">Model Accuracy</div><div class="kpi">94.6%</div><span class="cyan">MAPE 5.4%</span> • XGBoost v3.2</div>
+<div class="card"><div class="lbl">Churn Risk Accounts</div><div class="kpi">37</div><span class="down">12 high risk</span> need action</div>
+<div class="card"><div class="lbl">Anomalies Today</div><div class="kpi">4</div><span class="cyan">2 critical</span> alerts</div>
+</div>
+
+<div class="card"><div class="row"><h2>1. Sales Forecast Chart</h2><div><label>Horizon
+<select id="horizon" onchange="drawForecast()" style="width:auto"><option value="30">30 days</option><option value="90" selected>90 days</option><option value="180">180 days</option><option value="365">12 months</option></select></label></div></div>
+<canvas id="chart" width="1000" height="300"></canvas><p class="sub" id="forecastNote"></p></div>
+
+<div class="grid2">
+<div class="card"><h2>9. Anomaly Detection Alerts</h2><div id="anomalies"></div><button class="btn2" onclick="addAnomaly()">Simulate New Anomaly</button></div>
+<div class="card"><h2>5. Demand Prediction (Next 14 Days)</h2><table><tr><th>Product</th><th>Predicted</th><th>Trend</th><th>Confidence</th></tr>
+<tr><td>Wireless Headphones</td><td>1,240 units</td><td class="up">▲ 32%</td><td>96%</td></tr><tr><td>Smart Watch S2</td><td>860 units</td><td class="up">▲ 18%</td><td>93%</td></tr><tr><td>Laptop Stand</td><td>420 units</td><td class="down">▼ 6%</td><td>89%</td></tr><tr><td>USB-C Hub</td><td>1,510 units</td><td class="up">▲ 11%</td><td>95%</td></tr></table></div>
+</div></section>
+
+<!-- CUSTOMERS -->
+<section class="view" id="customers">
+<div class="card"><h2>2. Churn Prediction — Risk Scores</h2><input id="churnSearch" placeholder="Search customer…" oninput="renderChurn()">
+<table><thead><tr><th>Customer</th><th>Plan</th><th>Last Active</th><th>Risk Score</th><th>Level</th><th>Action</th></tr></thead><tbody id="churnBody"></tbody></table></div>
+
+<div class="grid2">
+<div class="card"><h2>3. Customer Segmentation Clusters</h2><div class="cluster">
+<div class="dot" style="background:#2563eb">Champions<br>18%</div><div class="dot" style="background:#0891b2">Loyal<br>27%</div><div class="dot" style="background:#7c3aed">Potential<br>24%</div><div class="dot" style="background:#d97706">At Risk<br>19%</div><div class="dot" style="background:#e11d48">Hibernating<br>12%</div></div>
+<p class="sub">K-Means clustering on spend, frequency, recency & engagement. Click a segment in RFM below for playbooks.</p></div>
+
+<div class="card"><h2>15. RFM Segments</h2><table><tr><th>Segment</th><th>R</th><th>F</th><th>M</th><th>Customers</th></tr>
+<tr><td>🏆 Champions</td><td>5</td><td>5</td><td>5</td><td>1,842</td></tr><tr><td>💎 Loyal</td><td>4</td><td>4</td><td>4</td><td>2,764</td></tr><tr><td>🌱 New</td><td>5</td><td>1</td><td>2</td><td>1,105</td></tr><tr><td>⚠️ At Risk</td><td>2</td><td>4</td><td>4</td><td>936</td></tr><tr><td>😴 Lost</td><td>1</td><td>1</td><td>1</td><td>1,228</td></tr></table></div>
+</div>
+
+<div class="card"><h2>17. Lead Scoring</h2><table><tr><th>Lead</th><th>Company</th><th>Score</th><th>Intent Signals</th><th></th></tr>
+<tr><td>Sarah Mitchell</td><td>Northwind Retail</td><td><b class="cyan">92</b></td><td>Pricing page ×4, demo booked</td><td><span class="pill low">Hot</span></td></tr>
+<tr><td>Ahmed Khan</td><td>Khan Logistics</td><td><b class="cyan">81</b></td><td>Case study download</td><td><span class="pill low">Hot</span></td></tr>
+<tr><td>Emma Wilson</td><td>Wilson Clinics</td><td><b>64</b></td><td>Webinar attended</td><td><span class="pill med">Warm</span></td></tr>
+<tr><td>James Lee</td><td>Lee & Co</td><td><b>38</b></td><td>Newsletter only</td><td><span class="pill hi">Cold</span></td></tr></table></div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="view" id="products">
+<div class="grid2">
+<div class="card"><h2>4. Product Recommendations Engine</h2><label>Pick a customer</label>
+<select id="recCustomer" onchange="renderRecs()"><option>Ayesha — Tech Lover</option><option>David — Fitness Focused</option><option>Maria — Home Office</option><option>Omar — Gamer</option></select>
+<div id="recs"></div><p class="sub">Collaborative filtering + content similarity. Match % = predicted purchase probability.</p></div>
+
+<div class="card"><h2>6. Price Optimization Slider</h2><label>Product: Wireless Headphones — Price $<span id="priceVal">79</span></label>
+<input type="range" min="49" max="129" value="79" id="priceRange" oninput="priceOpt()">
+<div class="row"><span>Predicted units / month</span><b id="units">1,240</b></div><div class="row"><span>Predicted revenue</span><b class="cyan" id="prev">$97,960</b></div><div class="row"><span>Margin</span><b id="margin">42%</b></div>
+<p id="priceTip" class="sub"></p></div>
+</div>
+
+<div class="card"><h2>16. Inventory Reorder Predictions</h2><table><tr><th>SKU</th><th>Stock</th><th>Days Left</th><th>Reorder Qty</th><th>Order By</th><th>Status</th></tr>
+<tr><td>WH-100 Headphones</td><td>340</td><td>9</td><td>1,200</td><td>Tomorrow</td><td><span class="pill hi">Urgent</span></td></tr>
+<tr><td>SW-S2 Smart Watch</td><td>512</td><td>16</td><td>800</td><td>In 5 days</td><td><span class="pill med">Plan</span></td></tr>
+<tr><td>USB-C Hub Pro</td><td>1,890</td><td>34</td><td>1,500</td><td>In 3 weeks</td><td><span class="pill low">Healthy</span></td></tr></table>
+<button class="btn" onclick="alert('Purchase orders drafted for urgent SKUs (demo).')">Generate Purchase Orders</button></div>
+</section>
+
+<!-- NLP -->
+<section class="view" id="nlp"><div class="grid2">
+<div class="card"><h2>7. Sentiment Analysis Tool</h2><textarea id="sentText" rows="4" placeholder="Type a review, tweet or support message…">I absolutely love this product, delivery was fast and quality is amazing!</textarea>
+<button class="btn" onclick="sentiment()">Analyse Sentiment</button><div id="sentOut" style="margin-top:14px"></div></div>
+
+<div class="card"><h2>8. Document Classification Demo</h2><textarea id="docText" rows="4" placeholder="Paste document text…">Invoice #1042 — payment due within 30 days for consulting services rendered.</textarea>
+<button class="btn" onclick="classify()">Classify Document</button><div id="docOut" style="margin-top:14px"></div></div>
+
+<div class="card"><h2>18. Image Tagging (Mock Vision AI)</h2>
+<div style="height:170px;border-radius:12px;background:linear-gradient(135deg,#0ea5e9,#1e3a8a);display:grid;place-items:center;font-size:54px">🏖️</div>
+<button class="btn" style="margin-top:12px" onclick="tagImage()">Run Image Tagging</button><div id="tags" style="margin-top:10px"></div></div>
+
+<div class="card"><h2>Try These Examples</h2><p class="sub">Sentiment: “Terrible support, waited 3 days, very disappointed.”<br><br>Document: “Dear candidate, we are pleased to offer you the position…”<br><br>Document: “The patient presents with fever and requires blood tests…”</p></div>
+</div></section>
+
+<!-- MODELS -->
+<section class="view" id="models">
+<div class="grid">
+<div class="card"><div class="lbl">10. Accuracy</div><div class="kpi">94.6%</div>Precision 93.1% • Recall 92.4%</div>
+<div class="card"><div class="lbl">F1 Score</div><div class="kpi">0.927</div>AUC-ROC 0.971</div>
+<div class="card"><div class="lbl">11. Training Rows</div><div class="kpi">2.4M</div>48 features • updated daily</div>
+<div class="card"><div class="lbl">Data Quality</div><div class="kpi">98.2%</div>Missing values 0.8%</div>
+</div>
+<div class="grid2">
+<div class="card"><h2>12. Feature Importance</h2><div id="features"></div></div>
+<div class="card"><h2>11. Training Data Stats</h2><table><tr><td>Sources</td><td>CRM, Store, Support, Web Analytics</td></tr><tr><td>Date range</td><td>Jan 2023 — Dec 2026</td></tr><tr><td>Train / Test split</td><td>80% / 20%</td></tr><tr><td>Last trained</td><td id="lastTrained">Today, 06:00 PKT</td></tr><tr><td>Drift detected</td><td class="up">None</td></tr></table></div>
+<div class="card"><h2>13. A/B Test Results</h2><table><tr><th>Variant</th><th>Visitors</th><th>Conversion</th><th>Revenue</th></tr>
+<tr><td>A — Control</td><td>12,400</td><td>3.2%</td><td>$38,200</td></tr><tr><td><b>B — AI Recommendations</b></td><td>12,380</td><td class="up"><b>4.7% ▲</b></td><td>$56,900</td></tr></table><p class="sub">95% confidence • p = 0.003 • Winner: Variant B ✅</p></div>
+<div class="card"><h2>14. Cohort Analysis — Retention %</h2><table class="heat"><tr><th>Cohort</th><th>M0</th><th>M1</th><th>M2</th><th>M3</th></tr>
+<tr><td>Sep</td><td style="background:#2563eb">100</td><td style="background:#0891b2">68</td><td style="background:#0e7490">54</td><td style="background:#155e75">47</td></tr>
+<tr><td>Oct</td><td style="background:#2563eb">100</td><td style="background:#0891b2">72</td><td style="background:#0e7490">59</td><td style="background:#164e63">—</td></tr>
+<tr><td>Nov</td><td style="background:#2563eb">100</td><td style="background:#06b6d4">76</td><td style="background:#164e63">—</td><td style="background:#164e63">—</td></tr></table></div>
+</div></section>
+
+<!-- SETTINGS -->
+<section class="view" id="settings"><div class="grid2">
+<div class="card"><h2>20. Settings & Thresholds</h2>
+<label>Churn alert threshold: <b id="thVal">70%</b></label><input type="range" min="40" max="95" value="70" oninput="document.getElementById('thVal').textContent=this.value+'%'">
+<label>Anomaly sensitivity</label><select><option>High</option><option selected>Balanced</option><option>Low (fewer alerts)</option></select>
+<label>Forecast model</label><select><option>XGBoost (recommended)</option><option>Prophet</option><option>LSTM Neural Net</option><option>Random Forest</option></select>
+<label><input type="checkbox" checked style="width:auto"> Auto-retrain daily</label><br>
+<label><input type="checkbox" checked style="width:auto"> Email alerts for critical anomalies</label><br><br>
+<button class="btn" onclick="alert('Settings saved (demo).')">Save Settings</button></div>
+
+<div class="card"><h2>19. Report Export</h2><p class="sub">Export forecast, churn, segmentation & model metrics.</p>
+<button class="btn" onclick="exportReport()">⬇ Download CSV Report</button> <button class="btn2" onclick="window.print()">🖨 Print / PDF</button>
+<p class="sub" style="margin-top:14px">21. Dark / Light theme toggle is in the sidebar. 22. Sidebar views organise all modules.</p></div>
+</div></section>
+
+<footer>PredictIQ is a fictional concept build by <b>Taha Solutions</b> demonstrating AI &amp; Machine Learning services. All data is simulated.</footer>
+</main></div>
+
+<script>
+const titles={overview:'Sales Forecast',customers:'Customer Intelligence',products:'Products & Pricing AI',nlp:'NLP & Vision Lab',models:'Models & Experiments',settings:'Settings & Export'};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(b.dataset.v).classList.add('on');document.getElementById('title').textContent=titles[b.dataset.v];window.scrollTo(0,0)});
+function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';drawForecast()}
+function retrain(btn){btn.textContent='⏳ Training…';setTimeout(()=>{btn.textContent='✅ Retrained — 94.8%';document.getElementById('lastTrained').textContent='Just now'},1400)}
+
+// 1 Forecast canvas
+function drawForecast(){const days=+document.getElementById('horizon').value,c=document.getElementById('chart'),x=c.getContext('2d');x.clearRect(0,0,1000,300);
+x.strokeStyle='rgba(148,197,255,.25)';for(let i=0;i<5;i++){x.beginPath();x.moveTo(50,30+i*60);x.lineTo(970,30+i*60);x.stroke()}
+const pts=[];for(let i=0;i<=40;i++){const t=i/40;pts.push([50+t*920,240-t*150-Math.sin(t*9)*28-t*t*30])}
+// confidence band
+x.fillStyle='rgba(34,211,238,.15)';x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]-22):x.moveTo(p[0],p[1]-22));[...pts].reverse().forEach(p=>x.lineTo(p[0],p[1]+22));x.closePath();x.fill();
+// historical (first half solid) + forecast dashed
+x.lineWidth=3;x.strokeStyle='#38bdf8';x.beginPath();pts.slice(0,21).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
+x.strokeStyle='#22d3ee';x.setLineDash([8,6]);x.beginPath();pts.slice(20).forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.setLineDash([]);
+x.fillStyle='#93c5fd';x.font='14px Arial';x.fillText('Historical',60,285);x.fillText('Forecast → '+days+' days (shaded = confidence interval)',560,285);
+const rev=Math.round(days*3161);document.getElementById('kRev').textContent='$'+rev.toLocaleString();
+document.getElementById('forecastNote').textContent=`Projected revenue next ${days} days: $${rev.toLocaleString()} (±6%). Peak demand expected around day ${Math.round(days*.7)}.`}
+drawForecast();
+
+// 2 Churn
+const churn=[['Acme Retail','Enterprise','2 days ago',88],['BlueSky Travel','Pro','12 days ago',76],['City Pharmacy','Pro','1 day ago',42],['Delta Fitness','Starter','21 days ago',91],['Everline Foods','Enterprise','3 days ago',35],['FreshMart','Pro','8 days ago',67],['Glow Salon','Starter','15 days ago',83]];
+function renderChurn(){const q=(document.getElementById('churnSearch').value||'').toLowerCase();
+document.getElementById('churnBody').innerHTML=churn.filter(c=>c[0].toLowerCase().includes(q)).map(c=>{const lvl=c[3]>=75?['High','hi']:c[3]>=55?['Medium','med']:['Low','low'];
+return `<tr><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2]}</td><td><div class="bar" style="width:110px"><i style="width:${c[3]}%"></i></div>${c[3]}%</td><td><span class="pill ${lvl[1]}">${lvl[0]}</span></td><td><button class="btn2" onclick="alert('Retention offer sent to ${c[0]} (demo)')">Send Offer</button></td></tr>`}).join('')||'<tr><td colspan=6>No matches</td></tr>'}
+renderChurn();
+
+// 4 Recommendations
+const recData={'Ayesha — Tech Lover':[['Noise-Cancelling Headphones',96],['Smart Watch S2',91],['Mechanical Keyboard',84]],'David — Fitness Focused':[['Heart-Rate Band',95],['Smart Water Bottle',87],['Recovery Massager',82]],'Maria — Home Office':[['Ergonomic Chair',94],['Monitor Light Bar',90],['Laptop Stand Pro',86]],'Omar — Gamer':[['RGB Gaming Mouse',97],['144Hz Monitor',92],['Gaming Headset',89]]};
+function renderRecs(){const k=document.getElementById('recCustomer').value;document.getElementById('recs').innerHTML=recData[k].map(r=>`<div class="row"><span>🎯 <b>${r[0]}</b></span><span class="cyan"><b>${r[1]}% match</b></span></div><div class="bar"><i style="width:${r[1]}%"></i></div>`).join('')}
+renderRecs();
+
+// 6 Price optimization
+function priceOpt(){const p=+document.getElementById('priceRange').value;document.getElementById('priceVal').textContent=p;
+const units=Math.round(1240*Math.pow(79/p,1.35));const rev=units*p;document.getElementById('units').textContent=units.toLocaleString();
+document.getElementById('prev').textContent='$'+rev.toLocaleString();document.getElementById('margin').textContent=Math.round((p-46)/p*100)+'%';
+document.getElementById('priceTip').textContent=p>=84&&p<=92?'✅ Near-optimal price: revenue maximised in this range.':p<84?'💡 Price may be too low — demand is strong, try $86–$90.':'⚠️ Demand drops sharply above $95 — consider a bundle instead.'}
+priceOpt();
+
+// 7 Sentiment
+function sentiment(){const t=document.getElementById('sentText').value.toLowerCase();
+const pos=['love','great','amazing','excellent','fast','happy','best','good','fantastic','pleased'],neg=['terrible','bad','disappointed','slow','hate','worst','poor','broken','angry','waited'];
+let s=0;pos.forEach(w=>{if(t.includes(w))s++});neg.forEach(w=>{if(t.includes(w))s--});
+const score=Math.max(-100,Math.min(100,s*34));const label=score>15?'😊 Positive':score<-15?'😠 Negative':'😐 Neutral';
+document.getElementById('sentOut').innerHTML=`<div class="kpi" style="font-size:26px">${label} <span class="cyan">${score>0?'+':''}${score}</span></div><div class="bar"><i style="width:${(score+100)/2}%"></i></div><p class="sub">Confidence ${Math.min(98,72+Math.abs(score)/4).toFixed(0)}% • Model: fine-tuned BERT (demo lexicon)</p>`}
+sentiment();
+
+// 8 Document classification
+function classify(){const t=document.getElementById('docText').value.toLowerCase();let cat='General Correspondence',conf=71;
+if(/invoice|payment due|billing|amount due/.test(t)){cat='💰 Invoice / Finance';conf=96}
+else if(/offer you|position|salary|joining|dear candidate/.test(t)){cat='🧑‍💼 HR / Offer Letter';conf=94}
+else if(/patient|fever|blood|diagnosis|clinical/.test(t)){cat='🏥 Medical Report';conf=93}
+else if(/agreement|contract|parties|clause|hereby/.test(t)){cat='⚖️ Legal Contract';conf=92}
+else if(/support|ticket|error|not working|help/.test(t)){cat='🎧 Support Ticket';conf=90}
+document.getElementById('docOut').innerHTML=`<div class="kpi" style="font-size:24px">${cat}</div><div class="bar"><i style="width:${conf}%"></i></div><p class="sub">${conf}% confidence • Auto-routed to the right team</p>`}
+classify();
+
+// 9 Anomalies
+let anomalies=[['🔴 Critical','Checkout conversion dropped 38% in last hour','red'],['🟠 Warning','Traffic spike +240% from unknown referrer',''],['🟠 Warning','Refund rate above seasonal baseline','']];
+function renderAnom(){document.getElementById('anomalies').innerHTML=anomalies.map(a=>`<div class="alert ${a[2]}"><b>${a[0]}</b> — ${a[1]}</div>`).join('')}
+function addAnomaly(){anomalies.unshift(['🔴 Critical','Payment failures spiked in EU region (simulated)','red']);renderAnom()}
+renderAnom();
+
+// 12 Feature importance
+document.getElementById('features').innerHTML=[['Purchase frequency',92],['Days since last login',84],['Support tickets',71],['Discount usage',58],['Session duration',47],['Device type',29]].map(f=>`<div class="row"><span>${f[0]}</span><b>${f[1]}%</b></div><div class="bar"><i style="width:${f[1]}%"></i></div>`).join('');
+
+// 18 Image tagging
+function tagImage(){document.getElementById('tags').innerHTML=[['beach',98],['ocean',96],['sunset',91],['palm trees',88],['vacation',85],['outdoor',82]].map(t=>`<span class="chip">${t[0]} ${t[1]}%</span>`).join('')}
+
+// 19 Export
+function exportReport(){const csv='PredictIQ Report (Concept Build)\nMetric,Value\nForecast Revenue 90d,284500\nModel Accuracy,94.6%\nChurn Risk Accounts,37\nAnomalies Today,4\n\nCustomer,Churn Risk %\n'+churn.map(c=>c[0]+','+c[3]).join('\n');
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='predictiq-report.csv';a.click()}
+</script></body></html>
