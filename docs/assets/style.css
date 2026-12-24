@@ -996,6 +996,10 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
 .orbit2:has(.n5:hover) .s5,.orbit2:has(.n5.active) .s5{stroke:#20C5D8;stroke-width:2.5}
 .orbit2:has(.n6:hover) .s6,.orbit2:has(.n6.active) .s6{stroke:#20C5D8;stroke-width:2.5}
 .orbit2:has(.n7:hover) .s7,.orbit2:has(.n7.active) .s7{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n8:hover) .s8,.orbit2:has(.n8.active) .s8{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n9:hover) .s9,.orbit2:has(.n9.active) .s9{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n10:hover) .s10,.orbit2:has(.n10.active) .s10{stroke:#20C5D8;stroke-width:2.5}
+.orbit2:has(.n11:hover) .s11,.orbit2:has(.n11.active) .s11{stroke:#20C5D8;stroke-width:2.5}
 @keyframes orbit-spin{to{transform:rotate(360deg)}}
 @keyframes orbit-counter{to{transform:rotate(-360deg)}}
 
