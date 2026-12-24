@@ -821,3 +821,35 @@
 /* Service orbit active node (spoke highlight is CSS :has) */
 (function(){var nodes=document.querySelectorAll(".orbit-node");if(!nodes.length)return;function show(n){nodes.forEach(function(x){x.classList.toggle("active",x===n)});}
 var orb=document.getElementById("service-orbit");if(orb)orb.addEventListener("mouseleave",function(){nodes.forEach(function(x){x.classList.remove("active")})});nodes.forEach(function(n){n.addEventListener("mouseenter",function(){show(n)});n.addEventListener("focus",function(){show(n)});n.addEventListener("click",function(){show(n)});});})();
+
+/* Euro-style mega menu + utility slots */
+(function(){
+ var ub=document.querySelector('.utility-bar .ub-left');
+ if(ub) ub.innerHTML='LAHORE <span class="ub-dot">·</span> SERVING US, UK, UAE &amp; WORLDWIDE';
+ var ubr=document.querySelector('.utility-bar .ub-right');
+ if(ubr && !ubr.querySelector('.ub-slots')) ubr.insertAdjacentHTML('afterbegin','<span class="ub-slots"><span class="ub-live-dot"></span> PROJECT SLOTS OPEN</span>');
+ var nav=document.querySelector('.topnav'); if(!nav) return;
+ var link=[].slice.call(nav.querySelectorAll('a')).filter(function(a){return /services\.html$/.test(a.getAttribute('href')||'')&&a.textContent.trim()==='Services'})[0];
+ if(!link) return;
+ var base=(link.getAttribute('href').indexOf('../')===0)?'../':'';
+ function item(h,t,d){return '<a class="mega-item" href="'+base+h+'"><strong>'+t+'</strong><span>'+d+'</span></a>'}
+ var mega=document.createElement('div'); mega.className='mega-menu';
+ mega.innerHTML='<div class="mega-intro"><p class="mega-eyebrow">— EVERYTHING WE DO</p><h3>54 services, one team that owns the result.</h3><p>Most clients start with one service and add a second. Both sit under the same roof here.</p><a href="'+base+'services.html">See all services →</a></div>'
+ +'<div class="mega-col"><p class="mega-head">BUILD</p>'
+ +item('services.html?room=web','Web Development','PHP, Laravel, Django, WordPress, Shopify')
+ +item('services.html?room=mobile','Mobile Apps','Android, iOS & cross-platform')
+ +item('services.html?room=uiux','UI/UX Design','Figma design & prototyping')+'</div>'
+ +'<div class="mega-col"><p class="mega-head">AUTOMATE</p>'
+ +item('services.html?room=ai','AI & Chatbots','Chatbots, ML & workflow automation')
+ +item('services.html?room=cloud','Cloud & DevOps','Setup, deployment & automation')
+ +item('services.html?room=iot','IoT & Embedded','Connected devices & systems')
+ +item('services.html?room=qa','QA Testing','Web & mobile, real devices')+'</div>'
+ +'<div class="mega-col"><p class="mega-head">GROW</p>'
+ +item('services.html?room=design','Graphic Design','Logos, branding & social posts')
+ +item('services.html?room=video','Video & Animation','AI video, editing & 3D')
+ +item('services.html?room=writing','Writing & Documents','SEO articles, resumes & decks')
+ +item('services.html?room=marketing','Marketing & Data','Ads, lead generation & scraping')+'</div>';
+ var wrap=document.createElement('span'); wrap.className='nav-services';
+ link.parentNode.insertBefore(wrap,link); wrap.appendChild(link); wrap.appendChild(mega);
+ link.innerHTML='Services <span class="mega-caret">▾</span>';
+})();
