@@ -199,9 +199,10 @@ Each project has:
 
 ## Services — the Studio Rooms
 
-The site's services section ("Studio Rooms") lists 42 services in 7 rooms:
-the 41 services from Taha's Guru profile (snapshot 2026-12-22) plus QA
-testing (3 years of experience; not yet listed on Guru). Visitors can
+The site's services section lists 54 services in 11 groups: web
+development, graphic design, UI/UX, video & animation, writing &
+documents, marketing & data, QA testing, AI & automation, mobile app
+development, cloud & DevOps, and IoT & embedded. Visitors can
 filter by room or search; Client Lounge shows plain-language benefits,
 Developer Workshop shows tools/stack, and development cards link to the
 live concept demos above where one exists.
