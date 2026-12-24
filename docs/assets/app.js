@@ -685,6 +685,21 @@
           encodeURIComponent("Quote request — " + service) + "&body=" + encodeURIComponent(text);
       }
     }
+    var cancelBtn = document.getElementById("quote-cancel");
+    if (cancelBtn) {
+      cancelBtn.addEventListener("click", function () {
+        form.reset();
+        var summary = document.getElementById("quote-summary");
+        if (summary) summary.value = "";
+        var status = document.getElementById("quote-copy-status");
+        if (status) status.textContent = "";
+        ["err-name", "err-email", "err-service", "err-desc"].forEach(function (id) { fieldError(id, false); });
+        var result = document.getElementById("quote-result");
+        if (result) result.hidden = true;
+        var first = document.getElementById("q-name");
+        if (first) first.focus();
+      });
+    }
     var waBtn = document.getElementById("quote-whatsapp");
     if (waBtn) waBtn.addEventListener("click", function () { sendEnquiry("whatsapp"); });
     var emBtn = document.getElementById("quote-email");
