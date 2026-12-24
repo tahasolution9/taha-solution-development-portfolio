@@ -851,17 +851,39 @@
 (function(){var nodes=document.querySelectorAll(".orbit-node");if(!nodes.length)return;function show(n){nodes.forEach(function(x){x.classList.toggle("active",x===n)});}
 var orb=document.getElementById("service-orbit");if(orb)orb.addEventListener("mouseleave",function(){nodes.forEach(function(x){x.classList.remove("active")})});nodes.forEach(function(n){n.addEventListener("mouseenter",function(){show(n)});n.addEventListener("focus",function(){show(n)});n.addEventListener("click",function(){show(n)});});})();
 
-/* Services mega dropdown: menu is in HTML, JS only toggles */
+/* Services mega dropdown: hover-stay like More dropdown — opens on hover,
+   stays while mouse moves down into menu (bridge + close delay),
+   click pins, second click goes to Services page, outside/Escape closes */
 (function(){
  var wrap=document.querySelector(".nav-services");
  if(!wrap)return;
  var link=wrap.querySelector(":scope > a");
  if(!link)return;
+ var pinned=false,timer=null;
+ function setOpen(o){wrap.classList.toggle("open",o);link.setAttribute("aria-expanded",o?"true":"false");}
+ function desktop(){return window.innerWidth>860&&window.matchMedia&&window.matchMedia("(hover:hover)").matches;}
+ wrap.addEventListener("mouseenter",function(){if(!desktop())return;if(timer){clearTimeout(timer);timer=null;}setOpen(true);});
+ wrap.addEventListener("mouseleave",function(){if(!desktop()||pinned)return;timer=setTimeout(function(){setOpen(false);},300);});
  link.addEventListener("click",function(e){
-   if(window.innerWidth>860){
-     if(!wrap.classList.contains("open")){e.preventDefault();wrap.classList.add("open");link.setAttribute("aria-expanded","true");}
-   }
+   if(window.innerWidth>860&&!pinned){e.preventDefault();pinned=true;setOpen(true);}
  });
- document.addEventListener("click",function(e){if(!wrap.contains(e.target)){wrap.classList.remove("open");link.setAttribute("aria-expanded","false");}});
- document.addEventListener("keydown",function(e){if(e.key==="Escape"){wrap.classList.remove("open");link.setAttribute("aria-expanded","false");}});
+ document.addEventListener("click",function(e){if(!wrap.contains(e.target)){pinned=false;setOpen(false);}});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"){pinned=false;setOpen(false);}});
+})();
+
+/* Past Work technology filter */
+(function(){
+ var btns=document.querySelectorAll(".pw-filter");
+ if(!btns.length)return;
+ var cards=document.querySelectorAll(".project-card[data-tech]");
+ var count=document.querySelector(".pw-count");
+ function apply(f){
+   var shown=0;
+   cards.forEach(function(c){var show=(f==="all"||c.getAttribute("data-tech")===f);c.classList.toggle("pw-hidden",!show);if(show)shown++;});
+   btns.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-filter")===f);});
+   if(count)count.textContent=(f==="all"?"Showing all "+shown+" builds":"Showing "+shown+" build"+(shown===1?"":"s"));
+ }
+ btns.forEach(function(b){b.addEventListener("click",function(){apply(b.getAttribute("data-filter"));});});
+ var q=new URLSearchParams(location.search).get("tech");
+ if(q)apply(q);
 })();

@@ -1048,3 +1048,14 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
 @media(min-width:861px){
  .nav-dropdown::before{content:"";position:absolute;top:-.9rem;left:0;right:0;height:.9rem}
 }
+
+/* Past Work technology filter + Services mega menu hover-stay 2026-12-24 */
+.pw-filters{display:flex;flex-wrap:wrap;gap:.55rem;margin:1.4rem 0 .6rem}
+.pw-filter{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.55rem 1.05rem;font:inherit;font-weight:700;transition:.2s var(--ease)}
+.pw-filter span{display:inline-block;margin-left:.35rem;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border-radius:999px;padding:.05rem .5rem;font-size:.8rem}
+.pw-filter:hover{border-color:#3978FF;transform:translateY(-1px)}
+.pw-filter.active{background:linear-gradient(120deg,#3978FF,#20C5D8);border-color:transparent;color:#fff}
+.pw-filter.active span{background:rgba(255,255,255,.25);color:#fff}
+.pw-count{color:var(--muted);font-size:.92rem;margin:0 0 1.2rem}
+.project-card.pw-hidden{display:none}
+@media(min-width:861px){.mega-menu{top:calc(100% + 6px)}.mega-menu::before{top:-24px;height:24px}}
