@@ -36,7 +36,7 @@ switch re-renders the whole experience for two audiences:
 
 Same projects, same builder — presented the way each visitor thinks.
 
-## Concept projects (10–24 working features each)
+## Concept projects (10–28 working features each)
 
 | Project | Stack | What it is | Features |
 |---|---|---|---|
@@ -57,6 +57,18 @@ Same projects, same builder — presented the way each visitor thinks.
 | [CareAxis](projects/careaxis-laravel/) | Laravel | Hospital management system | 24 |
 | [LearnPro LMS](projects/learnpro-django/) | Django | Learning management system | 22 |
 | [DinePOS](projects/dinepos-php/) | PHP · MySQL | Restaurant POS & inventory | 22 |
+| [NexaBot](projects/nexabot-ai/) | AI & Automation | AI chatbot for e-commerce support | 26 |
+| [PredictIQ](projects/predictiq-ai/) | AI & Automation | ML forecasting & recommendations | 22 |
+| [SmartLayer](projects/smartlayer-ai/) | AI & Automation | AI integration layer | 24 |
+| [FlowForge](projects/flowforge-ai/) | AI & Automation | Workflow automation builder | 28 |
+| [CreativeMind](projects/creativemind-ai/) | AI & Automation | AI content & image studio | 24 |
+| [PulseFit](projects/pulsefit-android/) | Android · Kotlin | Android fitness & health app | 28 |
+| [AuraBank](projects/aurabank-ios/) | iOS · SwiftUI | iOS mobile banking app | 26 |
+| [Wanderly](projects/wanderly-crossplatform/) | Cross-Platform · Flutter | Cross-platform travel app — Android + iOS | 28 |
+| [NimbusOps](projects/nimbusops-cloud/) | Cloud · Terraform | Cloud management & deployment dashboard | 24 |
+| [DeployFlow](projects/deployflow-devops/) | DevOps · CI/CD | DevOps CI/CD & monitoring platform | 24 |
+| [SenseGrid](projects/sensegrid-iot/) | IoT · MQTT | IoT smart factory dashboard | 24 |
+| [VoltEdge](projects/voltedge-embedded/) | Embedded · C / ESP32 | Embedded systems control & simulator | 26 |
 
 Each project has:
 

@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wanderly — Cross-Platform Travel App (Concept build)</title>
+<meta name="description" content="Wanderly: a fictional Flutter / React Native style travel app shown on Android and iOS side by side with shared, synced state. Concept build by Taha Solutions.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#07182e;--ink:#eaf4ff;--muted:#9db8d2;--teal:#14b8a6;--coral:#ff6b4a;--gold:#f5b942}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1100px 520px at 15% -10%,#11456e 0,transparent 60%),radial-gradient(900px 500px at 90% 0,#0b4f4a 0,transparent 55%),var(--navy);color:var(--ink);min-height:100vh}
+a{color:#7dd3fc}
+.topbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;padding:1rem clamp(1rem,4vw,2.5rem);max-width:1440px;margin:auto}
+.logo{font-size:1.55rem;font-weight:900;letter-spacing:-.02em}.logo span{color:var(--teal)}
+.tag{display:inline-block;vertical-align:middle;margin-left:.6rem;background:var(--coral);color:#fff;font-size:.68rem;font-weight:900;letter-spacing:.12em;padding:.28rem .6rem;border-radius:999px}
+.back{border:1px solid #2b4a6b;background:#0b243f;color:var(--ink);text-decoration:none;font-weight:800;padding:.55rem 1rem;border-radius:999px}
+.back:hover{border-color:var(--teal)}
+.hero{max-width:1440px;margin:auto;padding:.4rem clamp(1rem,4vw,2.5rem) 1.2rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:end;justify-content:space-between}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.6rem);letter-spacing:-.03em;line-height:1.08;max-width:720px}
+.hero h1 em{color:var(--teal);font-style:normal}
+.hero p{color:var(--muted);max-width:720px;margin-top:.55rem;line-height:1.55}
+.stats{display:flex;gap:.6rem;flex-wrap:wrap}
+.stat{background:#0b243fcc;border:1px solid #21425f;border-radius:16px;padding:.7rem 1rem;text-align:center;min-width:104px}
+.stat b{display:block;font-size:1.25rem;color:#fff}.stat small{color:var(--muted);font-weight:700}
+.stage{max-width:1440px;margin:auto;padding:0 clamp(.6rem,3vw,2.5rem) 3rem;display:flex;gap:1.4rem;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+/* ---------- phones ---------- */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.plabel{font-weight:900;letter-spacing:.04em;background:#0b243f;border:1px solid #21425f;padding:.45rem 1.1rem;border-radius:999px}
+.plabel small{color:var(--muted);font-weight:700}
+.phone{width:min(378px,94vw);height:min(782px,88vh);min-height:640px;background:#0a0a0c;border-radius:44px;padding:11px;box-shadow:0 34px 80px rgba(0,0,0,.55),inset 0 0 0 2px #2c2c30;position:relative;flex:none}
+.phone.ios{border-radius:54px}
+.screen{height:100%;border-radius:34px;overflow:hidden;display:flex;flex-direction:column;position:relative;background:var(--bg);color:var(--tx);
+ --bg:#f4f8f7;--card:#ffffff;--tx:#10222e;--mu:#5b7183;--ln:#dde8e6;--ac:#0e7c86;--ac2:#ff6b4a;--soft:#e2f2f0;--gold2:#b7791f}
+.phone.ios .screen{border-radius:44px}
+.screen.dark{--bg:#0c1a24;--card:#142836;--tx:#e8f3f5;--mu:#93aebc;--ln:#23404f;--ac:#2dd4bf;--soft:#12333a;--gold2:#f5b942}
+.punch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#000;z-index:30;box-shadow:inset 0 0 3px #335}
+.island{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:104px;height:26px;border-radius:999px;background:#000;z-index:30}
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:.55rem 1.3rem .25rem;font-size:.78rem;font-weight:800;color:var(--tx);flex:none}
+.statusbar .icons{letter-spacing:.14em;font-size:.72rem}
+.appbar{display:flex;align-items:center;gap:.55rem;padding:.45rem 1rem .6rem;flex:none}
+.appbar .brand{font-weight:900;font-size:1.18rem;letter-spacing:-.02em}.appbar .brand span{color:var(--ac)}
+.iconbtn{position:relative;margin-left:auto;border:1px solid var(--ln);background:var(--card);color:var(--tx);width:38px;height:38px;border-radius:50%;font-size:1rem;cursor:pointer;flex:none}
+.iconbtn+.iconbtn{margin-left:0}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--ac2);color:#fff;font-size:.62rem;font-weight:900;min-width:17px;height:17px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--ac),#14b8a6);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;flex:none}
+.offlinebar{background:#7c2d12;color:#ffedd5;font-size:.78rem;font-weight:800;text-align:center;padding:.42rem .6rem;flex:none}
+.scroll{flex:1;overflow-y:auto;padding:.4rem 1rem 1rem;scrollbar-width:thin}
+.scroll::-webkit-scrollbar{width:4px}.scroll::-webkit-scrollbar-thumb{background:var(--ln);border-radius:4px}
+.bottomnav{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:1px solid var(--ln);padding:.45rem .3rem .7rem}
+.bottomnav button{border:0;background:none;color:var(--mu);font:inherit;font-size:.66rem;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:.25rem 0;border-radius:12px;position:relative}
+.bottomnav button .ic{font-size:1.15rem;line-height:1}
+.bottomnav button.active{color:var(--ac)}
+.homebar{position:absolute;bottom:5px;left:50%;transform:translateX(-50%);width:120px;height:4px;border-radius:4px;background:var(--mu);opacity:.55;z-index:20}
+/* ---------- app UI ---------- */
+h2.scr{font-size:1.35rem;letter-spacing:-.02em;margin:.35rem 0 .2rem}
+.sub{color:var(--mu);font-size:.86rem;line-height:1.45;margin-bottom:.8rem}
+.searchrow{display:flex;gap:.5rem;margin:.6rem 0}
+input,select,textarea{font:inherit;color:var(--tx);background:var(--card);border:1.5px solid var(--ln);border-radius:13px;padding:.62rem .75rem;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.chips{display:flex;gap:.45rem;overflow-x:auto;padding:.15rem 0 .6rem;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1.5px solid var(--ln);background:var(--card);color:var(--mu);font:inherit;font-size:.8rem;font-weight:800;padding:.42rem .8rem;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.screen.dark .chip.on{color:#06251f}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:.8rem}
+.filters select{padding:.5rem .6rem;font-size:.84rem;font-weight:700}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;overflow:hidden;margin-bottom:.9rem;box-shadow:0 6px 18px rgba(10,40,50,.06)}
+.art{height:128px;position:relative;display:flex;align-items:center;justify-content:center;font-size:3.4rem;cursor:pointer}
+.art .heart{position:absolute;top:.6rem;right:.6rem;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:1.05rem;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.art .wx{position:absolute;left:.6rem;bottom:.6rem;background:rgba(6,24,32,.72);color:#fff;font-size:.72rem;font-weight:800;padding:.28rem .55rem;border-radius:999px}
+.art .cat{position:absolute;left:.6rem;top:.6rem;background:rgba(255,255,255,.9);color:#0b3b42;font-size:.68rem;font-weight:900;letter-spacing:.06em;padding:.26rem .55rem;border-radius:999px;text-transform:uppercase}
+.cbody{padding:.85rem 1rem 1rem}
+.cbody h3{font-size:1.05rem;letter-spacing:-.01em}
+.meta{color:var(--mu);font-size:.82rem;margin:.18rem 0 .5rem}
+.stars{color:var(--gold2);font-weight:900}
+.pricerow{display:flex;align-items:end;justify-content:space-between;gap:.6rem}
+.price b{font-size:1.18rem}.price small{color:var(--mu);font-weight:700}
+.btn{border:0;background:var(--ac);color:#fff;font:inherit;font-weight:900;padding:.62rem 1.05rem;border-radius:13px;cursor:pointer}
+.screen.dark .btn{color:#06251f}
+.btn.coral{background:var(--ac2);color:#fff}
+.btn.ghost{background:var(--soft);color:var(--ac)}
+.btn.block{width:100%;padding:.85rem;font-size:1rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.sm{padding:.45rem .8rem;font-size:.84rem;border-radius:11px}
+.rowbtns{display:flex;gap:.5rem;margin-top:.7rem}.rowbtns .btn{flex:1}
+.empty{text-align:center;color:var(--mu);padding:2.2rem 1rem;line-height:1.6}.empty .big{font-size:2.6rem;display:block;margin-bottom:.4rem}
+.backbtn{border:0;background:none;color:var(--ac);font:inherit;font-weight:900;cursor:pointer;padding:.3rem 0}
+.heroart{height:190px;border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:5rem;position:relative;margin-bottom:.9rem}
+.hl{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0}
+.hl span{background:var(--soft);color:var(--ac);font-size:.78rem;font-weight:800;padding:.34rem .65rem;border-radius:999px}
+.panel{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:1rem;margin-bottom:.9rem}
+.panel h3{font-size:.98rem;margin-bottom:.6rem}
+.wxrow{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;text-align:center}
+.wxrow div{background:var(--soft);border-radius:13px;padding:.55rem .2rem;font-size:.78rem;font-weight:800}
+.wxrow small{display:block;color:var(--mu);font-weight:700}
+.review{border-top:1px solid var(--ln);padding:.65rem 0;font-size:.88rem;line-height:1.45}
+.review:first-of-type{border-top:0}
+.review b{font-size:.88rem}.review .when{color:var(--mu);font-size:.76rem}
+.mapbox{position:relative;height:330px;border-radius:20px;overflow:hidden;border:1px solid var(--ln);margin-bottom:.9rem;
+ background:linear-gradient(160deg,#bfe6dd 0,#d8f0e4 45%,#cfe8f5 100%)}
+.screen.dark .mapbox{background:linear-gradient(160deg,#0d2f38,#123a34 50%,#102c42)}
+.mapbox:before{content:"";position:absolute;inset:0;background:
+ radial-gradient(180px 90px at 22% 30%,rgba(20,184,166,.35),transparent 70%),
+ radial-gradient(220px 110px at 78% 72%,rgba(56,150,220,.35),transparent 70%),
+ repeating-linear-gradient(0deg,transparent 0 34px,rgba(255,255,255,.35) 34px 35px),
+ repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.35) 34px 35px)}
+.road{position:absolute;height:5px;border-radius:4px;background:rgba(255,255,255,.85);transform-origin:left center}
+.pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;cursor:pointer;font-size:1.55rem;filter:drop-shadow(0 4px 5px rgba(0,0,0,.3));z-index:2;transition:transform .15s}
+.pin:hover,.pin.sel{transform:translate(-50%,-100%) scale(1.3)}
+.pinlbl{position:absolute;transform:translate(-50%,2px);background:rgba(6,24,32,.78);color:#fff;font-size:.62rem;font-weight:800;padding:.14rem .42rem;border-radius:999px;white-space:nowrap;z-index:2}
+.listrow{display:flex;gap:.75rem;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:.7rem .85rem;margin-bottom:.6rem;width:100%;text-align:left;font:inherit;color:var(--tx);cursor:pointer}
+.listrow .thumb{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex:none}
+.listrow .grow{flex:1;min-width:0}.listrow b{display:block;font-size:.93rem}.listrow small{color:var(--mu);font-weight:600}
+.pill{display:inline-block;font-size:.68rem;font-weight:900;padding:.18rem .55rem;border-radius:999px;background:var(--soft);color:var(--ac)}
+.pill.coral{background:#ffe4da;color:#c2410c}.pill.grey{background:var(--ln);color:var(--mu)}
+.steps{display:flex;gap:.4rem;margin:.5rem 0 1rem}
+.steps div{flex:1;text-align:center;font-size:.72rem;font-weight:900;color:var(--mu);padding:.5rem .2rem;border-radius:11px;background:var(--soft)}
+.steps div.on{background:var(--ac);color:#fff}.screen.dark .steps div.on{color:#06251f}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dow{font-size:.68rem;font-weight:900;color:var(--mu);padding:.3rem 0}
+.cal button{border:0;background:none;font:inherit;font-weight:700;color:var(--tx);padding:.5rem 0;border-radius:10px;cursor:pointer}
+.cal button:disabled{color:var(--mu);opacity:.35;cursor:default}
+.cal button.inrange{background:var(--soft);border-radius:0}
+.cal button.edge{background:var(--ac);color:#fff;border-radius:10px}
+.stepper{display:flex;align-items:center;gap:.8rem}
+.stepper button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--ln);background:var(--card);color:var(--ac);font-size:1.1rem;font-weight:900;cursor:pointer}
+.stepper b{min-width:20px;text-align:center}
+.kv{display:flex;justify-content:space-between;gap:1rem;padding:.34rem 0;font-size:.9rem}
+.kv span{color:var(--mu);font-weight:600}.kv.total{border-top:1.5px dashed var(--ln);margin-top:.45rem;padding-top:.65rem;font-size:1.05rem}
+.kv.total span{color:var(--tx);font-weight:900}
+.field{margin-bottom:.75rem}.field label{display:block;font-size:.8rem;font-weight:800;color:var(--mu);margin-bottom:.32rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.err{color:#dc2626;font-size:.8rem;font-weight:800;margin-top:.3rem;display:none}
+.toggle{position:relative;width:50px;height:29px;flex:none;border:0;border-radius:999px;background:var(--ln);cursor:pointer;transition:background .2s}
+.toggle:after{content:"";position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .2s}
+.toggle.on{background:var(--ac)}.toggle.on:after{left:24px}
+.menurow{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:.85rem 1rem;margin-bottom:.6rem;font:inherit;color:var(--tx);cursor:pointer}
+.menurow .ic{font-size:1.3rem}.menurow .grow{flex:1}.menurow b{display:block;font-size:.94rem}.menurow small{color:var(--mu);font-weight:600}
+.notif{display:flex;gap:.7rem;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:.85rem;margin-bottom:.6rem;font-size:.88rem;line-height:1.45}
+.notif.unread{border-left:4px solid var(--ac2)}
+.notif small{color:var(--mu);font-weight:700}
+.chat{display:flex;flex-direction:column;gap:.55rem;margin-bottom:.8rem}
+.msg{max-width:82%;padding:.62rem .85rem;border-radius:17px;font-size:.89rem;line-height:1.45}
+.msg.me{align-self:flex-end;background:var(--ac);color:#fff;border-bottom-right-radius:5px}
+.screen.dark .msg.me{color:#06251f}
+.msg.them{align-self:flex-start;background:var(--card);border:1px solid var(--ln);border-bottom-left-radius:5px}
+.success{text-align:center;padding:1.6rem .6rem}
+.success .tick{width:78px;height:78px;margin:0 auto 1rem;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:2.2rem}
+.ref{font-family:ui-monospace,Menlo,monospace;font-weight:900;background:var(--soft);color:var(--ac);padding:.4rem .9rem;border-radius:11px;display:inline-block;margin:.5rem 0}
+.dayhead{font-weight:900;margin:.9rem 0 .5rem;color:var(--ac)}
+.act{display:flex;gap:.65rem;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:.65rem .8rem;margin-bottom:.5rem;font-size:.89rem}
+.act .time{font-weight:900;color:var(--ac);flex:none}.act .grow{flex:1}
+.act button{border:0;background:none;color:#dc2626;font-weight:900;cursor:pointer;font-size:1rem}
+.points{background:linear-gradient(120deg,#0e7c86,#14b8a6 60%,#38bdf8);color:#fff;border-radius:20px;padding:1.05rem;margin-bottom:.9rem}
+.points b{font-size:1.5rem}.points small{opacity:.85;font-weight:700}
+/* ---------- sync panel ---------- */
+.syncpanel{width:min(330px,94vw);background:#0b243fcc;border:1px solid #21425f;border-radius:24px;padding:1.2rem;position:sticky;top:1rem}
+.syncpanel h2{font-size:1.05rem;margin-bottom:.4rem}
+.syncpanel p{color:var(--muted);font-size:.86rem;line-height:1.55}
+.synclog{margin:.9rem 0;display:flex;flex-direction:column;gap:.5rem;max-height:300px;overflow:auto}
+.synclog div{background:#0e2c4b;border:1px solid #21425f;border-radius:13px;padding:.55rem .75rem;font-size:.8rem;line-height:1.45;animation:pop .3s}
+.synclog small{color:#7dd3fc;font-weight:900;display:block}
+@keyframes pop{from{opacity:0;transform:translateY(-5px)}to{opacity:1}}
+.feat{list-style:none;margin:.7rem 0;font-size:.83rem;color:var(--muted);line-height:1.9}
+.feat b{color:var(--ink)}
+.resetbtn{width:100%;border:1px solid #2b4a6b;background:none;color:var(--ink);font:inherit;font-weight:800;padding:.65rem;border-radius:13px;cursor:pointer}
+.resetbtn:hover{border-color:var(--coral);color:#ffb59f}
+#toasts{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:.5rem;align-items:center;width:min(94vw,430px)}
+.toast{background:#0b243f;color:#fff;border:1px solid #2b4a6b;border-left:5px solid var(--teal);border-radius:14px;padding:.75rem 1rem;font-weight:700;font-size:.9rem;box-shadow:0 14px 36px rgba(0,0,0,.45);animation:pop .25s;text-align:center}
+.toast.err2{border-left-color:#ef4444}
+footer{max-width:1440px;margin:auto;padding:0 clamp(1rem,4vw,2.5rem) 2.5rem;color:var(--muted);font-size:.86rem;line-height:1.6;text-align:center}
+@media(max-width:1180px){.syncpanel{position:static;order:3;width:min(760px,94vw)}}
+@media(max-width:640px){.phone{height:min(760px,92vh)}.hero h1{font-size:1.55rem}}
+</style></head><body>
+<header class="topbar">
+  <div class="logo">Wander<span>ly</span><span class="tag">CONCEPT BUILD</span></div>
+  <a class="back" href="../../past-work.html">← Taha Solutions past work</a>
+</header>
+<section class="hero">
+  <div>
+    <h1>One travel app. <em>Android + iOS</em>, in perfect sync.</h1>
+    <p>Wanderly is a fictional cross-platform travel app (Flutter / React Native style) running in two phone frames with <strong>one shared state</strong>. Heart a destination, book a trip or switch language on either phone — watch the other phone update instantly. All places, prices and reviews are sample data; no real bookings or payments.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>28</b><small>working features</small></div>
+    <div class="stat"><b>2</b><small>platforms, 1 codebase</small></div>
+    <div class="stat"><b>8</b><small>destinations</small></div>
+  </div>
+</section>
+<main class="stage">
+  <div class="phone-wrap">
+    <div class="plabel">🤖 Android <small>· Material style</small></div>
+    <div class="phone android"><div class="punch"></div><div class="screen" id="phone-android"></div></div>
+  </div>
+  <aside class="syncpanel">
+    <h2>🔄 Live sync activity</h2>
+    <p>Every shared action on either phone is mirrored to the other — the same way a real cross-platform app syncs through one account &amp; backend.</p>
+    <div class="synclog" id="synclog"></div>
+    <p><strong style="color:var(--ink)">Try it:</strong> tap ♥ on Android, then check Saved on iOS. Or start a booking on one phone and finish it on the other.</p>
+    <ul class="feat">
+      <li>🎟️ Promo codes: <b>WANDER10</b> (10% off) · <b>FLYFREE</b> (free airport transfer)</li>
+      <li>🌐 Language: <b>EN ⇄ اردو</b> labels, synced</li>
+      <li>💱 Prices convert: <b>USD · PKR · EUR · GBP · AED</b></li>
+      <li>📴 Offline mode, 🌙 dark mode, 🔔 notifications</li>
+    </ul>
+    <button class="resetbtn" id="reset">↺ Reset demo data</button>
+  </aside>
+  <div class="phone-wrap">
+    <div class="plabel">🍎 iOS <small>· Cupertino style</small></div>
+    <div class="phone ios"><div class="island"></div><div class="screen" id="phone-ios"></div></div>
+  </div>
+</main>
+<footer>Wanderly is a <strong>concept build</strong> created by Taha Solutions for portfolio demonstration. Fictional brand and sample data — no real travel bookings, payments or accounts. Built as a single self-contained page; the companion project folder contains representative Flutter/Dart source.</footer>
+<div id="toasts"></div>
+<script>
+"use strict";
+/* ================= data ================= */
+const DEST=[
+{id:"hunza",name:"Hunza Valley",country:"Pakistan",cat:"Mountains",emoji:"🏔️",grad:"linear-gradient(135deg,#0e7c86,#38bdf8 60%,#a5f3fc)",price:64,rating:4.9,reviews:1284,temp:"14°C ⛅",x:58,y:22,desc:"Terraced villages under Rakaposhi, apricot orchards and the turquoise Attabad Lake — the Karakoram at its gentlest.",hl:["Attabad Lake boat ride","Baltit Fort","Eagle's Nest sunrise","Free breakfast","Mountain-view rooms"]},
+{id:"skardu",name:"Skardu",country:"Pakistan",cat:"Mountains",emoji:"🏞️",grad:"linear-gradient(135deg,#155e75,#0ea5e9 55%,#bae6fd)",price:72,rating:4.8,reviews:964,temp:"11°C ☀️",x:66,y:16,desc:"Gateway to K2: cold deserts, Shangrila's heart-shaped lake and some of the clearest night skies on Earth.",hl:["Shangrila Lake","Katpana cold desert","Shigar Fort","Stargazing deck","Airport transfer"]},
+{id:"swat",name:"Swat Valley",country:"Pakistan",cat:"Mountains",emoji:"🌲",grad:"linear-gradient(135deg,#166534,#22c55e 55%,#bbf7d0)",price:48,rating:4.7,reviews:811,temp:"18°C 🌤️",x:50,y:28,desc:"Emerald rivers, pine forests and Malam Jabba's chairlift — Pakistan's own Switzerland, an easy drive from Islamabad.",hl:["Malam Jabba chairlift","Mahodand Lake","White Palace","River-view café","Family suites"]},
+{id:"istanbul",name:"Istanbul",country:"Türkiye",cat:"Culture",emoji:"🕌",grad:"linear-gradient(135deg,#7c2d12,#f59e0b 55%,#fde68a)",price:118,rating:4.8,reviews:3412,temp:"21°C ☀️",x:34,y:34,desc:"Two continents, one skyline: Hagia Sophia at dawn, Grand Bazaar haggling and a Bosphorus cruise at golden hour.",hl:["Bosphorus cruise","Grand Bazaar tour","Hagia Sophia skip-line","Turkish breakfast","Old-town stay"]},
+{id:"dubai",name:"Dubai",country:"UAE",cat:"City",emoji:"🏙️",grad:"linear-gradient(135deg,#312e81,#8b5cf6 55%,#f0abfc)",price:164,rating:4.7,reviews:4205,temp:"34°C ☀️",x:44,y:48,desc:"Burj Khalifa views, desert safaris and souks beside supertalls — a city break that never slows down.",hl:["Burj Khalifa deck","Desert safari","Dubai Mall access","Marina cruise","Late checkout"]},
+{id:"maldives",name:"Maldives",country:"Maldives",cat:"Beach",emoji:"🏝️",grad:"linear-gradient(135deg,#0369a1,#06b6d4 55%,#a5f3fc)",price:289,rating:5.0,reviews:1876,temp:"29°C 🏖️",x:52,y:74,desc:"Overwater villas, house-reef snorkelling with turtles and sandbanks that vanish at high tide.",hl:["Overwater villa","Snorkel with turtles","Sunset dolphin cruise","Private sandbank","Spa credit"]},
+{id:"baku",name:"Baku",country:"Azerbaijan",cat:"Culture",emoji:"🔥",grad:"linear-gradient(135deg,#831843,#ec4899 55%,#fbcfe8)",price:86,rating:4.6,reviews:733,temp:"23°C 🌤️",x:40,y:26,desc:"Flame Towers over a medieval old city, mud volcanoes and Caspian promenades — underrated and great value.",hl:["Flame Towers view","Old City walk","Mud volcano trip","Caspian boulevard","e-Visa help"]},
+{id:"bangkok",name:"Bangkok",country:"Thailand",cat:"City",emoji:"🛺",grad:"linear-gradient(135deg,#9a3412,#fb923c 55%,#fed7aa)",price:57,rating:4.6,reviews:3980,temp:"32°C 🌦️",x:78,y:58,desc:"Temples, floating markets and the best street food on the planet — chaotic in the best possible way.",hl:["Grand Palace tour","Floating market","Street-food crawl","Rooftop pool","BTS pass included"]}
+];
+const RATES={USD:1,PKR:280,EUR:0.92,GBP:0.79,AED:3.67};
+const SYM={USD:"$",PKR:"Rs ",EUR:"€",GBP:"£",AED:"AED "};
+const I18N={
+en:{explore:"Explore",map:"Map",saved:"Saved",trips:"Trips",more:"More",where:"Where to next?",search:"Search Hunza, Dubai, beach…",pernight:"/ night",book:"Book now",wishlist:"Wishlist",mytrips:"My Trips",hello:"Assalam-o-Alaikum",all:"All"},
+ur:{explore:"دریافت",map:"نقشہ",saved:"محفوظ",trips:"سفر",more:"مزید",where:"اگلی منزل کہاں؟",search:"ہنزہ، دبئی، ساحل تلاش کریں…",pernight:"/ رات",book:"ابھی بک کریں",wishlist:"پسندیدہ",mytrips:"میرے سفر",hello:"السلام علیکم",all:"تمام"}};
+const SEED_REVIEWS={
+hunza:[["Ayesha K.","★★★★★","Attabad Lake at sunrise is unreal. Hotel staff arranged everything.","2 weeks ago"],["Bilal R.","★★★★★","Roads were smooth, views insane. Best trip of our year.","1 month ago"]],
+maldives:[["Sara M.","★★★★★","Snorkelled with turtles before breakfast. Worth every rupee.","5 days ago"]],
+istanbul:[["Usman T.","★★★★☆","Bosphorus cruise at sunset — book the evening slot!","3 weeks ago"]],
+dubai:[["Fatima N.","★★★★★","Desert safari + Burj deck in one package, zero hassle.","1 week ago"]]};
+/* ================= shared state (one account, both phones) ================= */
+function freshState(){return{
+ wishlist:["hunza"],lang:"en",currency:"USD",dark:false,offline:false,
+ profile:{name:"Tanseer Nasir",email:"traveller@example.com",points:1240},
+ trips:[{ref:"WND-7K2QX",dest:"swat",checkin:20,checkout:23,adults:2,children:0,total:158,status:"Confirmed"}],
+ itinerary:[{day:1,time:"09:00",title:"Attabad Lake boat ride",cost:18},{day:1,time:"16:30",title:"Baltit Fort guided walk",cost:9},{day:2,time:"06:00",title:"Eagle's Nest sunrise",cost:0}],
+ notifications:[
+  {icon:"🎉",text:"Welcome to Wanderly! Use WANDER10 for 10% off your first booking.",when:"Just now",read:false},
+  {icon:"✈️",text:"Price drop: Hunza Valley stays are 12% cheaper this week.",when:"2h ago",read:false},
+  {icon:"🧳",text:"Your Swat Valley trip starts Jan 20 — check-in opens 24h before.",when:"Yesterday",read:true}],
+ reviews:JSON.parse(JSON.stringify(SEED_REVIEWS)),
+ chat:[{from:"them",text:"Assalam-o-Alaikum! 👋 Wanderly support here. Ask us about bookings, refunds or visas."}],
+ draft:{dest:"hunza",checkin:12,checkout:15,adults:2,children:0,rooms:1,promo:"",transfer:false,pay:"card"},
+ syncLog:[{src:"System",text:"Android and iOS signed in to the same Wanderly account."}]
+};}
+let S;
+try{const saved=localStorage.getItem("wanderly-v1");S=saved?JSON.parse(saved):freshState();if(!S.draft)S=freshState();}catch(e){S=freshState();}
+const P={android:{view:"explore",detail:null,search:"",cat:"All",sort:"pop",maxPrice:300,minRating:0,pin:"hunza",step:1},
+         ios:{view:"explore",detail:null,search:"",cat:"All",sort:"pop",maxPrice:300,minRating:0,pin:"hunza",step:1}};
+function save(){try{localStorage.setItem("wanderly-v1",JSON.stringify(S));}catch(e){}}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dest=id=>DEST.find(d=>d.id===id);
+const t=k=>I18N[S.lang][k]||k;
+function money(usd){const v=usd*RATES[S.currency];return SYM[S.currency]+(S.currency==="PKR"?Math.round(v).toLocaleString():v.toFixed(v<100?2:0));}
+function toast(msg,err){const d=document.createElement("div");d.className="toast"+(err?" err2":"");d.textContent=msg;$("#toasts").appendChild(d);setTimeout(()=>d.remove(),3600);}
+function logSync(src,text){S.syncLog.unshift({src:src==="android"?"🤖 Android":src==="ios"?"🍎 iOS":"System",text});S.syncLog=S.syncLog.slice(0,14);renderLog();}
+function renderLog(){$("#synclog").innerHTML=S.syncLog.map(l=>`<div><small>${esc(l.src)}</small>${esc(l.text)}</div>`).join("");}
+function notify(icon,text){S.notifications.unshift({icon,text,when:"Just now",read:false});}
+const unread=()=>S.notifications.filter(n=>!n.read).length;
+function nights(){return Math.max(0,S.draft.checkout-S.draft.checkin);}
+function quote(){const d=dest(S.draft.dest),n=nights(),base=d.price*n*S.draft.rooms;
+ const transfer=S.draft.transfer?(S.draft.promo==="FLYFREE"?0:25):0;
+ const discount=S.draft.promo==="WANDER10"?Math.round(base*0.10):0;
+ const taxes=Math.round((base-discount)*0.12),fee=Math.round((base-discount)*0.05);
+ return{base,transfer,discount,taxes,fee,total:base-discount+transfer+taxes+fee,n};}
+const fmtDate=day=>"Jan "+day+", 2027";
+
+/* ================= rendering ================= */
+function renderAll(){renderPhone("android");renderPhone("ios");renderLog();save();}
+function renderPhone(pl){
+ const el=$("#phone-"+pl),p=P[pl];
+ el.className="screen"+(S.dark?" dark":"");
+ el.innerHTML=`
+ <div class="statusbar"><span>${pl==="ios"?"9:41":"9:41"}</span><span class="icons">${S.offline?"✈️ 📴":"📶 📡"} 🔋</span></div>
+ <div class="appbar"><div class="brand">Wander<span>ly</span></div>
+   <button class="iconbtn" data-action="lang" title="Language EN / اردو" style="font-size:.72rem;font-weight:900">${S.lang==="en"?"اردو":"EN"}</button>
+   <button class="iconbtn" data-action="go" data-view="notifications" title="Notifications">🔔${unread()?`<span class="badge">${unread()}</span>`:""}</button>
+   <button class="avatar" data-action="go" data-view="more" title="Profile">${esc(S.profile.name.trim()[0]||"W")}</button>
+ </div>
+ ${S.offline?`<div class="offlinebar">📴 Offline mode — showing cached trips &amp; saved places. Booking paused.</div>`:""}
+ <div class="scroll" id="scroll-${pl}">${screen(pl)}</div>
+ <nav class="bottomnav">${[["explore","🧭",t("explore")],["map","🗺️",t("map")],["saved","❤️",t("saved")],["trips","🧳",t("trips")],["more","☰",t("more")]].map(([v,ic,lb])=>
+   `<button data-action="go" data-view="${v}" class="${p.view===v?"active":""}"><span class="ic">${ic}</span>${lb}${v==="saved"&&S.wishlist.length?`<span class="badge">${S.wishlist.length}</span>`:""}</button>`).join("")}
+ </nav>${pl==="ios"?'<div class="homebar"></div>':""}`;
+}
+function screen(pl){const p=P[pl];
+ if(p.view==="detail")return detailScr(pl);
+ if(p.view==="booking")return bookingScr(pl);
+ if(p.view==="success")return successScr(pl);
+ if(p.view==="map")return mapScr(pl);
+ if(p.view==="saved")return savedScr(pl);
+ if(p.view==="trips")return tripsScr(pl);
+ if(p.view==="itinerary")return itinScr(pl);
+ if(p.view==="notifications")return notifScr(pl);
+ if(p.view==="currency")return currencyScr(pl);
+ if(p.view==="support")return supportScr(pl);
+ if(p.view==="more")return moreScr(pl);
+ return exploreScr(pl);}
+function filtered(pl){const p=P[pl];let list=DEST.filter(d=>
+ (p.cat==="All"||d.cat===p.cat)&&d.price<=p.maxPrice&&d.rating>=p.minRating&&
+ (d.name+" "+d.country+" "+d.cat).toLowerCase().includes(p.search.toLowerCase()));
+ if(p.sort==="low")list.sort((a,b)=>a.price-b.price);
+ if(p.sort==="high")list.sort((a,b)=>b.price-a.price);
+ if(p.sort==="rating")list.sort((a,b)=>b.rating-a.rating);
+ if(p.sort==="pop")list.sort((a,b)=>b.reviews-a.reviews);
+ return list;}
+function card(pl,d){const wished=S.wishlist.includes(d.id);return`
+ <article class="card">
+  <div class="art" style="background:${d.grad}" data-action="detail" data-id="${d.id}">${d.emoji}
+    <span class="cat">${d.cat}</span><span class="wx">${d.temp}</span>
+    <button class="heart" data-action="wish" data-id="${d.id}" title="Wishlist">${wished?"❤️":"🤍"}</button></div>
+  <div class="cbody"><h3>${d.name}, ${d.country}</h3>
+   <p class="meta"><span class="stars">★ ${d.rating.toFixed(1)}</span> (${d.reviews.toLocaleString()} reviews) · Free cancellation</p>
+   <div class="pricerow"><div class="price"><b>${money(d.price)}</b> <small>${t("pernight")}</small></div>
+   <button class="btn sm" data-action="book" data-id="${d.id}">${t("book")}</button></div>
+  </div></article>`;}
+function exploreScr(pl){const p=P[pl];return`
+ <h2 class="scr">${t("hello")}, ${esc(S.profile.name.split(" ")[0])} 👋</h2>
+ <p class="sub">${t("where")} ${S.lang==="en"?"Hand-picked stays &amp; experiences, one account on every device.":"ہر ڈیوائس پر ایک ہی اکاؤنٹ۔"}</p>
+ <div class="searchrow"><input type="search" data-input="search" placeholder="🔍 ${t("search")}" value="${esc(p.search)}" aria-label="Search destinations"></div>
+ <div class="chips">${["All","Mountains","Beach","City","Culture"].map(c=>`<button class="chip ${p.cat===c?"on":""}" data-action="cat" data-cat="${c}">${c==="All"?t("all"):c}</button>`).join("")}</div>
+ <div class="filters">
+  <select data-change="sort" aria-label="Sort"><option value="pop" ${p.sort==="pop"?"selected":""}>Sort: Most popular</option><option value="low" ${p.sort==="low"?"selected":""}>Price: low → high</option><option value="high" ${p.sort==="high"?"selected":""}>Price: high → low</option><option value="rating" ${p.sort==="rating"?"selected":""}>Top rated</option></select>
+  <select data-change="budget" aria-label="Budget"><option value="300" ${p.maxPrice===300?"selected":""}>Any budget</option><option value="60" ${p.maxPrice===60?"selected":""}>Under $60/night</option><option value="100" ${p.maxPrice===100?"selected":""}>Under $100/night</option><option value="200" ${p.maxPrice===200?"selected":""}>Under $200/night</option></select>
+  <select data-change="rating" aria-label="Minimum rating"><option value="0" ${p.minRating===0?"selected":""}>Any rating</option><option value="4.7" ${p.minRating===4.7?"selected":""}>★ 4.7 &amp; up</option><option value="4.9" ${p.minRating===4.9?"selected":""}>★ 4.9 &amp; up</option></select>
+  <select data-change="currency" aria-label="Currency">${Object.keys(RATES).map(c=>`<option ${S.currency===c?"selected":""}>${c}</option>`).join("")}</select>
+ </div>
+ <div id="results-${pl}">${resultsHtml(pl)}</div>`;}
+function resultsHtml(pl){const list=filtered(pl);
+ return list.length?`<p class="sub"><strong>${list.length}</strong> destination${list.length>1?"s":""} found</p>`+list.map(d=>card(pl,d)).join("")
+ :`<div class="empty"><span class="big">🧭</span>No destinations match.<br>Try a different search or budget.</div>`;}
+function detailScr(pl){const d=dest(P[pl].detail)||DEST[0];const wished=S.wishlist.includes(d.id);
+ const revs=S.reviews[d.id]||[];const wx=[["Today",d.temp],["Tue","☀️"],["Wed","🌤️"],["Thu","⛅"]];
+ return`<button class="backbtn" data-action="go" data-view="explore">← ${t("explore")}</button>
+ <div class="heroart" style="background:${d.grad}">${d.emoji}<span class="cat" style="position:absolute;left:.8rem;top:.8rem;background:rgba(255,255,255,.9);color:#0b3b42;font-size:.68rem;font-weight:900;padding:.26rem .55rem;border-radius:999px">${d.cat.toUpperCase()}</span></div>
+ <h2 class="scr">${d.name}, ${d.country}</h2>
+ <p class="meta"><span class="stars">★ ${d.rating.toFixed(1)}</span> · ${d.reviews.toLocaleString()} reviews · ${d.temp} now</p>
+ <p class="sub">${d.desc}</p>
+ <div class="hl">${d.hl.map(h=>`<span>✓ ${h}</span>`).join("")}</div>
+ <div class="panel"><h3>🌦️ 4-day weather (mock)</h3><div class="wxrow">${wx.map(w=>`<div><small>${w[0]}</small>${w[1]}</div>`).join("")}</div></div>
+ <div class="pricerow" style="margin-bottom:.7rem"><div class="price"><b>${money(d.price)}</b> <small>${t("pernight")} · taxes at checkout</small></div></div>
+ <div class="rowbtns">
+   <button class="btn ghost" data-action="wish" data-id="${d.id}">${wished?"❤️ Saved":"🤍 Save"}</button>
+   <button class="btn ghost" data-action="additin" data-id="${d.id}">🗓️ Itinerary</button>
+   <button class="btn coral" data-action="book" data-id="${d.id}">${t("book")}</button></div>
+ <div class="rowbtns"><button class="btn ghost" data-action="pinmap" data-id="${d.id}">📍 Show on map</button>
+   <button class="btn ghost" data-action="share" data-id="${d.id}">↗ Share destination</button></div>
+ <div class="panel" style="margin-top:.9rem"><h3>⭐ Traveller reviews</h3>
+  ${revs.length?revs.map(r=>`<div class="review"><b>${esc(r[0])}</b> <span class="stars">${r[1]}</span> <span class="when">· ${esc(r[3])}</span><br>${esc(r[2])}</div>`).join(""):`<p class="sub">No reviews yet — be the first.</p>`}
+  <div class="grid2" style="margin-top:.7rem">
+    <select id="revstars-${pl}" aria-label="Your rating"><option value="5">★★★★★</option><option value="4">★★★★☆</option><option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option></select>
+    <button class="btn sm" data-action="review" data-id="${d.id}">Post review</button></div>
+  <input id="revtext-${pl}" placeholder="Write your review…" style="margin-top:.55rem" maxlength="140">
+ </div>`;}
+function mapScr(pl){const p=P[pl],sel=dest(p.pin)||DEST[0];return`
+ <h2 class="scr">🗺️ ${t("map")}</h2><p class="sub">Mock map — tap a pin to preview. Real build: Google Maps / Mapbox SDK.</p>
+ <div class="mapbox">
+   <div class="road" style="left:8%;top:62%;width:78%;transform:rotate(-18deg)"></div>
+   <div class="road" style="left:20%;top:18%;width:64%;transform:rotate(24deg)"></div>
+   ${DEST.map(d=>`<button class="pin ${sel.id===d.id?"sel":""}" style="left:${d.x}%;top:${d.y}%" data-action="pin" data-id="${d.id}" title="${d.name}">📍</button><span class="pinlbl" style="left:${d.x}%;top:${d.y}%">${d.name.split(" ")[0]}</span>`).join("")}
+ </div>
+ ${card(pl,sel)}
+ <h3 style="margin:.4rem 0 .6rem">All destinations</h3>
+ ${DEST.map(d=>`<button class="listrow" data-action="pin" data-id="${d.id}"><span class="thumb" style="background:${d.grad}">${d.emoji}</span><span class="grow"><b>${d.name}, ${d.country}</b><small>★ ${d.rating.toFixed(1)} · ${d.temp}</small></span><b>${money(d.price)}</b></button>`).join("")}`;}
+function savedScr(pl){const list=S.wishlist.map(dest).filter(Boolean);return`
+ <h2 class="scr">❤️ ${t("wishlist")}</h2>
+ <p class="sub">Synced across Android &amp; iOS — save on one phone, it appears on the other instantly.</p>
+ ${list.length?list.map(d=>card(pl,d)).join(""):`<div class="empty"><span class="big">🤍</span>Nothing saved yet.<br>Tap the heart on any destination.</div>`}`;}
+function tripsScr(pl){return`
+ <h2 class="scr">🧳 ${t("mytrips")}</h2><p class="sub">Bookings made on either phone live here, on both.</p>
+ ${S.trips.length?S.trips.map((tr,i)=>{const d=dest(tr.dest);const n=tr.checkout-tr.checkin;return`
+  <article class="card"><div class="art" style="background:${d.grad};height:92px;font-size:2.4rem" data-action="detail" data-id="${d.id}">${d.emoji}
+   <span class="cat">${tr.status}</span></div>
+  <div class="cbody"><h3>${d.name}, ${d.country}</h3>
+   <p class="meta">📅 ${fmtDate(tr.checkin)} → ${fmtDate(tr.checkout)} · ${n} night${n>1?"s":""}<br>
+   👥 ${tr.adults} adult${tr.adults>1?"s":""}${tr.children?` · ${tr.children} child${tr.children>1?"ren":""}`:""} · Ref <strong>${tr.ref}</strong></p>
+   <div class="pricerow"><div class="price"><b>${money(tr.total)}</b> <small>paid (mock)</small></div>
+   ${tr.status==="Confirmed"?`<span class="pill">Free cancel till Jan ${Math.max(1,tr.checkin-3)}</span>`:`<span class="pill grey">Refunded</span>`}</div>
+   <div class="rowbtns"><button class="btn ghost sm" data-action="go" data-view="itinerary">🗓️ Itinerary</button>
+   <button class="btn ghost sm" data-action="sharetrip" data-i="${i}">↗ Share trip</button>
+   ${tr.status==="Confirmed"?`<button class="btn sm" style="background:#dc2626;color:#fff" data-action="cancel" data-i="${i}">Cancel · refund</button>`:""}</div>
+  </div></article>`;}).join(""):`<div class="empty"><span class="big">🧳</span>No trips yet.<br>Book a destination to see it here.</div>`}`;}
+function itinScr(pl){const total=S.itinerary.reduce((a,x)=>a+x.cost,0);return`
+ <button class="backbtn" data-action="go" data-view="trips">← ${t("mytrips")}</button>
+ <h2 class="scr">🗓️ Itinerary builder</h2><p class="sub">Plan each day. Edits sync to the other phone immediately.</p>
+ ${[1,2,3].map(day=>`<div class="dayhead">Day ${day}</div>`+
+   (S.itinerary.map((a,i)=>({a,i})).filter(x=>x.a.day===day).sort((x,y)=>x.a.time.localeCompare(y.a.time))
+     .map(({a,i})=>`<div class="act"><span class="time">${a.time}</span><span class="grow">${esc(a.title)}</span><b>${a.cost?money(a.cost):"Free"}</b><button data-action="delact" data-i="${i}" title="Remove">✕</button></div>`).join("")
+     ||`<p class="sub">Nothing planned yet.</p>`)).join("")}
+ <div class="panel" style="margin-top:1rem"><h3>➕ Add activity</h3>
+  <div class="field"><label>Activity</label><input id="act-title-${pl}" placeholder="e.g. Sunset boat ride" maxlength="60"></div>
+  <div class="grid2">
+   <div class="field"><label>Day</label><select id="act-day-${pl}"><option>1</option><option>2</option><option>3</option></select></div>
+   <div class="field"><label>Time</label><input id="act-time-${pl}" type="time" value="10:00"></div>
+   <div class="field"><label>Cost (USD)</label><input id="act-cost-${pl}" type="number" min="0" value="0"></div>
+   <div class="field"><label>&nbsp;</label><button class="btn block" data-action="addact">Add to plan</button></div>
+  </div>
+  <div class="kv total"><span>Estimated activities total</span><b>${money(total)}</b></div>
+  <div class="rowbtns"><button class="btn ghost" data-action="shareitin">↗ Copy itinerary</button>
+  <button class="btn ghost" data-action="clearitin">Clear plan</button></div>
+ </div>`;}
+function notifScr(pl){return`
+ <button class="backbtn" data-action="go" data-view="explore">← ${t("explore")}</button>
+ <h2 class="scr">🔔 Notifications</h2><p class="sub">Push-notification inbox (mock). Read state syncs across devices.</p>
+ ${S.notifications.map(n=>`<div class="notif ${n.read?"":"unread"}"><span style="font-size:1.3rem">${n.icon}</span><div>${esc(n.text)}<br><small>${esc(n.when)}${n.read?"":" · unread"}</small></div></div>`).join("")}
+ <button class="btn block ghost" data-action="readall">Mark all as read</button>`;}
+function currencyScr(pl){return`
+ <button class="backbtn" data-action="go" data-view="more">← ${t("more")}</button>
+ <h2 class="scr">💱 Currency converter</h2><p class="sub">Sample rates. Setting a display currency re-prices the whole app on both phones.</p>
+ <div class="panel">
+  <div class="field"><label>Amount</label><input id="fx-amt-${pl}" type="number" value="100" min="0"></div>
+  <div class="grid2">
+   <div class="field"><label>From</label><select id="fx-from-${pl}">${Object.keys(RATES).map(c=>`<option ${c==="USD"?"selected":""}>${c}</option>`).join("")}</select></div>
+   <div class="field"><label>To</label><select id="fx-to-${pl}">${Object.keys(RATES).map(c=>`<option ${c==="PKR"?"selected":""}>${c}</option>`).join("")}</select></div>
+  </div>
+  <button class="btn block" data-action="convert">Convert</button>
+  <p id="fx-out-${pl}" style="text-align:center;font-weight:900;font-size:1.15rem;margin-top:.8rem"></p>
+ </div>
+ <div class="panel"><h3>Display currency</h3>
+  <div class="chips">${Object.keys(RATES).map(c=>`<button class="chip ${S.currency===c?"on":""}" data-action="setcurrency" data-cur="${c}">${c}</button>`).join("")}</div>
+  <p class="sub" style="margin:0">Example: Hunza Valley = <strong>${money(dest("hunza").price)}</strong> / night</p>
+ </div>`;}
+function supportScr(pl){return`
+ <button class="backbtn" data-action="go" data-view="more">← ${t("more")}</button>
+ <h2 class="scr">💬 Support</h2><p class="sub">In-app chat (mock agent). Conversation syncs across devices.</p>
+ <div class="chips">${["Refund policy?","Visa help","Change my dates"].map(q=>`<button class="chip" data-action="faq" data-q="${q}">${q}</button>`).join("")}</div>
+ <div class="chat">${S.chat.map(m=>`<div class="msg ${m.from}">${esc(m.text)}</div>`).join("")}</div>
+ <div class="searchrow"><input id="chat-in-${pl}" placeholder="Type a message…" maxlength="200" ${S.offline?"disabled":""}>
+ <button class="btn" data-action="sendchat" ${S.offline?"disabled":""}>Send</button></div>
+ ${S.offline?`<p class="sub">📴 You're offline — chat will resume when you reconnect.</p>`:""}`;}
+function moreScr(pl){return`
+ <h2 class="scr">☰ ${t("more")}</h2>
+ <div class="points"><small>WANDERLY REWARDS</small><br><b>${S.profile.points.toLocaleString()} pts</b> <small>· Gold member · worth ${money(S.profile.points/100)}</small></div>
+ <div class="panel"><h3>👤 Profile</h3>
+  <div class="field"><label>Full name</label><input id="prof-name-${pl}" value="${esc(S.profile.name)}" maxlength="40"></div>
+  <div class="field"><label>Email</label><input id="prof-email-${pl}" type="email" value="${esc(S.profile.email)}" maxlength="60"></div>
+  <button class="btn block ghost" data-action="saveprofile">Save profile (syncs)</button>
+ </div>
+ <button class="menurow" data-action="go" data-view="notifications"><span class="ic">🔔</span><span class="grow"><b>Notifications</b><small>${unread()} unread</small></span>›</button>
+ <button class="menurow" data-action="go" data-view="itinerary"><span class="ic">🗓️</span><span class="grow"><b>Itinerary builder</b><small>${S.itinerary.length} activities planned</small></span>›</button>
+ <button class="menurow" data-action="go" data-view="currency"><span class="ic">💱</span><span class="grow"><b>Currency</b><small>Showing prices in ${S.currency}</small></span>›</button>
+ <button class="menurow" data-action="go" data-view="support"><span class="ic">💬</span><span class="grow"><b>Support chat</b><small>Typically replies in minutes</small></span>›</button>
+ <div class="menurow"><span class="ic">🌐</span><span class="grow"><b>Language / زبان</b><small>${S.lang==="en"?"English":"اردو (Urdu labels)"}</small></span>
+   <button class="btn sm ghost" data-action="lang">${S.lang==="en"?"اردو":"EN"}</button></div>
+ <div class="menurow"><span class="ic">🌙</span><span class="grow"><b>Dark mode</b><small>Applies on both phones</small></span>
+   <button class="toggle ${S.dark?"on":""}" data-action="dark" aria-label="Toggle dark mode"></button></div>
+ <div class="menurow"><span class="ic">📴</span><span class="grow"><b>Offline mode</b><small>Cached trips &amp; saved places only</small></span>
+   <button class="toggle ${S.offline?"on":""}" data-action="offline" aria-label="Toggle offline mode"></button></div>
+ <div class="panel"><h3>🎟️ Promo codes</h3>
+  <p class="sub" style="margin:0"><strong>WANDER10</strong> — 10% off stays<br><strong>FLYFREE</strong> — free airport transfer</p></div>
+ <p class="sub" style="text-align:center">Wanderly v1.0 · Concept build<br>One Flutter/React Native codebase → Android + iOS</p>`;}
+function calendarHtml(){const dr=S.draft;let cells=["Mo","Tu","We","Th","Fr","Sa","Su"].map(d=>`<span class="dow">${d}</span>`).join("");
+ cells+=`<span></span><span></span><span></span><span></span>`; /* Jan 1 2027 = Friday */
+ for(let day=1;day<=31;day++){const cls=day===dr.checkin||day===dr.checkout?"edge":(day>dr.checkin&&day<dr.checkout?"inrange":"");
+  cells+=`<button class="${cls}" data-action="pickdate" data-day="${day}" ${day<5?"disabled":""}>${day}</button>`;}
+ return `<div class="cal">${cells}</div>`;}
+function stepper(label,key,min,max){return`<div class="kv"><span>${label}</span>
+ <span class="stepper"><button data-action="step" data-key="${key}" data-d="-1">−</button><b>${S.draft[key]}</b><button data-action="step" data-key="${key}" data-d="1">+</button></span></div>`;}
+function pricePanel(){const q=quote(),d=dest(S.draft.dest);return`<div class="panel"><h3>🧾 Price breakdown</h3>
+ <div class="kv"><span>${money(d.price)} × ${q.n} night${q.n>1?"s":""} × ${S.draft.rooms} room${S.draft.rooms>1?"s":""}</span><b>${money(q.base)}</b></div>
+ ${q.discount?`<div class="kv"><span>Promo WANDER10 (−10%)</span><b style="color:var(--ac)">−${money(q.discount)}</b></div>`:""}
+ ${S.draft.transfer?`<div class="kv"><span>Airport transfer${S.draft.promo==="FLYFREE"?" (FLYFREE)":""}</span><b>${q.transfer?money(q.transfer):"Free"}</b></div>`:""}
+ <div class="kv"><span>Taxes (12%)</span><b>${money(q.taxes)}</b></div>
+ <div class="kv"><span>Service fee (5%)</span><b>${money(q.fee)}</b></div>
+ <div class="kv total"><span>Total (${S.currency})</span><b>${money(q.total)}</b></div></div>`;}
+function bookingScr(pl){const p=P[pl],d=dest(S.draft.dest),dr=S.draft;
+ const head=`<button class="backbtn" data-action="detail" data-id="${d.id}">← ${d.name}</button>
+ <h2 class="scr">Book ${d.name}</h2>
+ <div class="steps">${["1 · Dates & guests","2 · Payment","3 · Review"].map((s,i)=>`<div class="${p.step===i+1?"on":""}">${s}</div>`).join("")}</div>
+ ${S.offline?`<div class="panel" style="border-color:#f59e0b">📴 <strong>Offline.</strong> You can plan dates, but payment needs a connection. Turn offline mode off in More.</div>`:""}`;
+ if(p.step===1)return head+`
+  <div class="panel"><h3>📅 January 2027 — tap check-in, then check-out</h3>${calendarHtml()}
+   <p class="sub" style="margin:.6rem 0 0;text-align:center"><strong>${fmtDate(dr.checkin)} → ${fmtDate(dr.checkout)}</strong> · ${nights()} night${nights()>1?"s":""}</p></div>
+  <div class="panel"><h3>👥 Travellers</h3>
+   ${stepper("Adults","adults",1,6)}${stepper("Children","children",0,4)}${stepper("Rooms","rooms",1,3)}
+   <div class="kv"><span>✈️ Airport transfer (+${money(25)})</span>
+    <button class="toggle ${dr.transfer?"on":""}" data-action="transfer" aria-label="Airport transfer"></button></div></div>
+  <div class="panel"><h3>🎟️ Promo code</h3>
+   <div class="searchrow" style="margin:0"><input id="promo-${pl}" placeholder="WANDER10 or FLYFREE" value="${esc(dr.promo)}" style="text-transform:uppercase">
+   <button class="btn ghost" data-action="promo">Apply</button></div>
+   <p class="err" id="promo-err-${pl}">That code isn't valid. Try WANDER10.</p></div>
+  ${pricePanel()}
+  <button class="btn block coral" data-action="tostep" data-step="2">Continue to payment →</button>
+  <p class="sub" style="text-align:center;margin-top:.6rem">Draft is shared — continue this booking on the other phone.</p>`;
+ if(p.step===2)return head+`
+  <div class="chips">
+   <button class="chip ${dr.pay==="card"?"on":""}" data-action="paymethod" data-m="card">💳 Card</button>
+   <button class="chip ${dr.pay==="wallet"?"on":""}" data-action="paymethod" data-m="wallet">👛 Wallet</button>
+   <button class="chip ${dr.pay==="points"?"on":""}" data-action="paymethod" data-m="points">⭐ Points + card</button></div>
+  ${dr.pay==="wallet"?`<div class="panel"><h3>👛 Wanderly Wallet</h3><p class="sub">Balance <strong>${money(420)}</strong> (mock). Covers this booking in full.</p></div>`
+   :`<div class="panel"><h3>💳 Card details (mock — never charged)</h3>
+    <div class="field"><label>Name on card</label><input id="cc-name-${pl}" value="${esc(S.profile.name)}"></div>
+    <div class="field"><label>Card number</label><input id="cc-num-${pl}" inputmode="numeric" placeholder="4242 4242 4242 4242" maxlength="19"></div>
+    <div class="grid2"><div class="field"><label>Expiry (MM/YY)</label><input id="cc-exp-${pl}" placeholder="12/28" maxlength="5"></div>
+    <div class="field"><label>CVC</label><input id="cc-cvc-${pl}" inputmode="numeric" placeholder="123" maxlength="4"></div></div>
+    <p class="err" id="cc-err-${pl}"></p>
+    ${dr.pay==="points"?`<p class="sub">⭐ ${S.profile.points.toLocaleString()} points (${money(S.profile.points/100)}) will be applied at review.</p>`:""}</div>`}
+  ${pricePanel()}
+  <div class="rowbtns"><button class="btn ghost" data-action="tostep" data-step="1">← Back</button>
+  <button class="btn coral" data-action="pay" ${S.offline?"disabled":""}>${S.offline?"Offline — payment paused":"Review booking →"}</button></div>`;
+ const q=quote();return head+`
+  <div class="panel"><h3>🧳 Trip summary</h3>
+   <div class="kv"><span>Destination</span><b>${d.emoji} ${d.name}, ${d.country}</b></div>
+   <div class="kv"><span>Dates</span><b>${fmtDate(dr.checkin)} → ${fmtDate(dr.checkout)}</b></div>
+   <div class="kv"><span>Travellers</span><b>${dr.adults} adult${dr.adults>1?"s":""}${dr.children?`, ${dr.children} child${dr.children>1?"ren":""}`:""} · ${dr.rooms} room${dr.rooms>1?"s":""}</b></div>
+   <div class="kv"><span>Payment</span><b>${dr.pay==="wallet"?"👛 Wallet":dr.pay==="points"?"⭐ Points + card":"💳 Card (mock)"}</b></div>
+   <div class="kv"><span>Cancellation</span><b>Free until Jan ${Math.max(1,dr.checkin-3)}</b></div></div>
+  ${pricePanel()}
+  <div class="rowbtns"><button class="btn ghost" data-action="tostep" data-step="2">← Back</button>
+  <button class="btn coral" data-action="confirm" ${S.offline?"disabled":""}>Confirm · ${money(q.total)}</button></div>
+  <p class="sub" style="text-align:center;margin-top:.6rem">Concept build — no real payment is taken.</p>`;}
+function successScr(pl){const tr=S.trips[0],d=tr?dest(tr.dest):DEST[0];return`
+ <div class="success"><div class="tick">🎉</div>
+ <h2 class="scr">Booking confirmed!</h2>
+ <p class="sub">${d.emoji} ${d.name}, ${d.country}<br>${tr?fmtDate(tr.checkin)+" → "+fmtDate(tr.checkout):""}</p>
+ <span class="ref">${tr?tr.ref:"WND-00000"}</span>
+ <p class="sub">Confirmation synced to both phones.<br>+${tr?Math.round(tr.total):0} reward points added ⭐</p>
+ <button class="btn block coral" data-action="go" data-view="trips">View in My Trips</button>
+ <div class="rowbtns"><button class="btn ghost" data-action="go" data-view="itinerary">🗓️ Plan itinerary</button>
+ <button class="btn ghost" data-action="go" data-view="explore">Explore more</button></div></div>`;}
+/* ================= actions ================= */
+function platformOf(el){return el.closest("#phone-ios")?"ios":"android";}
+function copyText(txt,msg){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).catch(()=>{});
+ toast(msg);}
+document.addEventListener("click",e=>{
+ const el=e.target.closest("[data-action]");if(!el)return;
+ const pl=platformOf(el),p=P[pl],a=el.dataset.action,id=el.dataset.id;
+ const other=pl==="android"?"iOS":"Android";
+ if(a==="go"){p.view=el.dataset.view;renderPhone(pl);return;}
+ if(a==="cat"){p.cat=el.dataset.cat;renderPhone(pl);return;}
+ if(a==="detail"){p.detail=id;p.view="detail";renderPhone(pl);return;}
+ if(a==="pin"){p.pin=id;renderPhone(pl);return;}
+ if(a==="pinmap"){p.pin=id;p.view="map";renderPhone(pl);return;}
+ if(a==="wish"){const d=dest(id),i=S.wishlist.indexOf(id);
+   if(i>=0){S.wishlist.splice(i,1);logSync(pl,`Removed ${d.name} from wishlist — gone on ${other} too.`);toast(`Removed ${d.name} from wishlist`);}
+   else{S.wishlist.push(id);logSync(pl,`Saved ${d.name} to wishlist — now on ${other} too ❤️`);toast(`❤️ ${d.name} saved · synced to ${other}`);}
+   renderAll();return;}
+ if(a==="book"){S.draft.dest=id;p.step=1;p.view="booking";
+   logSync(pl,`Started booking ${dest(id).name} — draft shared, finish it on ${other} if you like.`);
+   renderAll();return;}
+ if(a==="tostep"){p.step=+el.dataset.step;renderPhone(pl);return;}
+ if(a==="pickdate"){const day=+el.dataset.day,dr=S.draft;
+   if(dr.pick!=="out"){dr.checkin=day;dr.checkout=day;dr.pick="out";}
+   else{if(day<=dr.checkin){dr.checkout=dr.checkin;dr.checkin=day;}else dr.checkout=day;dr.pick="in";
+     logSync(pl,`Dates set: ${fmtDate(dr.checkin)} → ${fmtDate(dr.checkout)} (${nights()} nights) — synced.`);}
+   renderAll();return;}
+ if(a==="step"){const k=el.dataset.key,lim={adults:[1,6],children:[0,4],rooms:[1,3]}[k];
+   S.draft[k]=Math.min(lim[1],Math.max(lim[0],S.draft[k]+ +el.dataset.d));
+   logSync(pl,`Travellers updated: ${S.draft.adults} adults, ${S.draft.children} children, ${S.draft.rooms} room(s).`);
+   renderAll();return;}
+ if(a==="transfer"){S.draft.transfer=!S.draft.transfer;renderAll();return;}
+ if(a==="promo"){const code=($("#promo-"+pl).value||"").trim().toUpperCase();
+   if(code==="WANDER10"||code==="FLYFREE"){S.draft.promo=code;logSync(pl,`Promo ${code} applied — discount shows on both phones.`);toast(`🎟️ ${code} applied`);renderAll();}
+   else{$("#promo-err-"+pl).style.display="block";toast("Invalid promo code",true);}return;}
+ if(a==="paymethod"){S.draft.pay=el.dataset.m;renderAll();return;}
+ if(a==="pay"){if(S.draft.pay!=="wallet"){
+     const num=($("#cc-num-"+pl).value||"").replace(/\D/g,""),exp=$("#cc-exp-"+pl).value||"",cvc=$("#cc-cvc-"+pl).value||"";
+     const err=$("#cc-err-"+pl);
+     if(num.length<12){err.textContent="Enter a valid card number (try 4242 4242 4242 4242).";err.style.display="block";return;}
+     if(!/^\d{2}\/\d{2}$/.test(exp)){err.textContent="Expiry must be MM/YY.";err.style.display="block";return;}
+     if(cvc.length<3){err.textContent="Enter the 3-digit CVC.";err.style.display="block";return;}}
+   p.step=3;logSync(pl,`Payment method ready (${S.draft.pay}) — review step reached.`);renderAll();return;}
+ if(a==="confirm"){if(S.offline){toast("You're offline — reconnect to confirm.",true);return;}
+   const q=quote(),d=dest(S.draft.dest);
+   const ref="WND-"+Math.random().toString(36).slice(2,7).toUpperCase();
+   S.trips.unshift({ref,dest:d.id,checkin:S.draft.checkin,checkout:S.draft.checkout,adults:S.draft.adults,children:S.draft.children,total:q.total,status:"Confirmed"});
+   S.profile.points+=Math.round(q.total);
+   notify("🎉",`Booking confirmed: ${d.name} (${ref}). See you ${fmtDate(S.draft.checkin)}!`);
+   logSync(pl,`Booked ${d.name} · ${ref} · ${money(q.total)} — trip + notification on both phones 🎉`);
+   p.view="success";p.step=1;
+   const op=P[pl==="android"?"ios":"android"];if(op.view==="booking"){op.view="success";op.step=1;}
+   toast(`🎉 Booked ${d.name} · ${ref}`);renderAll();return;}
+ if(a==="cancel"){const tr=S.trips[+el.dataset.i];if(!tr||tr.status!=="Confirmed")return;
+   const daysBefore=tr.checkin-5; /* mock "today" = Jan 5 */
+   const pct=daysBefore>=14?90:daysBefore>=7?70:daysBefore>=3?40:10;
+   const refund=Math.round(tr.total*pct/100);tr.status="Cancelled";
+   notify("↩️",`${dest(tr.dest).name} cancelled. Refund ${money(refund)} (${pct}%) to original payment method.`);
+   logSync(pl,`Cancelled ${dest(tr.dest).name} (${tr.ref}) — ${pct}% refund ${money(refund)}, synced.`);
+   toast(`↩️ Cancelled · ${money(refund)} refund (${pct}%)`);renderAll();return;}
+ if(a==="additin"){const d=dest(id);
+   S.itinerary.push({day:1,time:"10:00",title:"Explore "+d.name,cost:0});
+   logSync(pl,`Added “Explore ${d.name}” to Day 1 itinerary — synced.`);
+   toast(`🗓️ Added ${d.name} to itinerary`);renderAll();return;}
+ if(a==="addact"){const title=($("#act-title-"+pl).value||"").trim();
+   if(!title){toast("Give the activity a name first.",true);return;}
+   S.itinerary.push({day:+$("#act-day-"+pl).value,time:$("#act-time-"+pl).value||"10:00",title,cost:Math.max(0,+$("#act-cost-"+pl).value||0)});
+   logSync(pl,`Itinerary: added “${title}” — synced to ${other}.`);toast("🗓️ Activity added");renderAll();return;}
+ if(a==="delact"){const gone=S.itinerary.splice(+el.dataset.i,1)[0];
+   if(gone)logSync(pl,`Itinerary: removed “${gone.title}” — synced.`);renderAll();return;}
+ if(a==="clearitin"){S.itinerary=[];logSync(pl,"Itinerary cleared on both phones.");renderAll();return;}
+ if(a==="shareitin"){const txt="🗓️ My Wanderly itinerary\n"+[1,2,3].map(day=>"Day "+day+": "+(S.itinerary.filter(x=>x.day===day).map(x=>x.time+" "+x.title).join(" · ")||"free")).join("\n");
+   copyText(txt,"📋 Itinerary copied — paste it anywhere");return;}
+ if(a==="share"){const d=dest(id);copyText(`Check out ${d.name}, ${d.country} on Wanderly — ${money(d.price)}/night, ★${d.rating}`,"📋 Destination link copied (mock)");return;}
+ if(a==="sharetrip"){const tr=S.trips[+el.dataset.i],d=dest(tr.dest);
+   copyText(`🧳 I'm going to ${d.name}, ${d.country}! ${fmtDate(tr.checkin)} → ${fmtDate(tr.checkout)} · Ref ${tr.ref}`,"📋 Trip summary copied");return;}
+ if(a==="review"){const txt=($("#revtext-"+pl).value||"").trim();
+   if(!txt){toast("Write a few words first.",true);return;}
+   const stars=+$("#revstars-"+pl).value;
+   (S.reviews[id]=S.reviews[id]||[]).unshift([S.profile.name.split(" ")[0]+" "+(S.profile.name.split(" ")[1]||"")[0]+".","★".repeat(stars)+"☆".repeat(5-stars),txt,"Just now"]);
+   logSync(pl,`Posted a ${stars}★ review for ${dest(id).name} — visible on both phones.`);
+   toast("⭐ Review posted");renderAll();return;}
+ if(a==="readall"){S.notifications.forEach(n=>n.read=true);logSync(pl,"Notifications marked read — badges cleared on both phones.");renderAll();return;}
+ if(a==="convert"){const amt=+$("#fx-amt-"+pl).value||0,from=$("#fx-from-"+pl).value,to=$("#fx-to-"+pl).value;
+   const out=amt/RATES[from]*RATES[to];
+   $("#fx-out-"+pl).textContent=`${SYM[from]}${amt.toLocaleString()} = ${SYM[to]}${out.toLocaleString(undefined,{maximumFractionDigits:2})}`;
+   return;}
+ if(a==="setcurrency"){S.currency=el.dataset.cur;logSync(pl,`Display currency → ${S.currency}. Every price re-priced on both phones.`);renderAll();return;}
+ if(a==="lang"){S.lang=S.lang==="en"?"ur":"en";
+   logSync(pl,S.lang==="ur"?"Language switched to اردو — labels updated on both phones.":"Language switched to English on both phones.");
+   toast(S.lang==="ur"?"🌐 اردو labels on":"🌐 English labels on");renderAll();return;}
+ if(a==="dark"){S.dark=!S.dark;logSync(pl,`Dark mode ${S.dark?"on 🌙":"off ☀️"} — applied to both phones.`);renderAll();return;}
+ if(a==="offline"){S.offline=!S.offline;
+   logSync(pl,S.offline?"Offline mode on 📴 — cached content only, booking paused.":"Back online 📶 — everything synced.");
+   if(!S.offline)notify("📶","You're back online. All changes have synced.");
+   renderAll();return;}
+ if(a==="saveprofile"){const name=($("#prof-name-"+pl).value||"").trim(),email=($("#prof-email-"+pl).value||"").trim();
+   if(!name||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){toast("Enter a name and a valid email.",true);return;}
+   S.profile.name=name;S.profile.email=email;
+   logSync(pl,`Profile updated (${name}) — greeting & avatar synced.`);toast("👤 Profile saved · synced");renderAll();return;}
+ if(a==="faq"||a==="sendchat"){const q=a==="faq"?el.dataset.q:($("#chat-in-"+pl).value||"").trim();
+   if(!q)return;if(S.offline){toast("You're offline — chat paused.",true);return;}
+   S.chat.push({from:"me",text:q});renderAll();
+   setTimeout(()=>{const low=q.toLowerCase();
+     const reply=low.includes("refund")?"Refunds: 90% if you cancel 14+ days before check-in, 70% at 7–13 days, 40% at 3–6 days, 10% after that. Cancel anytime from My Trips. ↩️"
+       :low.includes("visa")?"We help with e-visas for Türkiye, Azerbaijan and Thailand — documents checklist is emailed after booking. 🛂"
+       :low.includes("date")||low.includes("change")?"Date changes are free up to 3 days before check-in from My Trips. Want me to note a request on your booking? 📅"
+       :"Thanks! A travel expert will reply here shortly. Meanwhile, WANDER10 gives you 10% off stays. 🎟️";
+     S.chat.push({from:"them",text:reply});logSync(pl,"Support replied — chat synced to both phones.");renderAll();},750);
+   return;}
+});
+document.addEventListener("input",e=>{const el=e.target.closest("[data-input]");if(!el)return;
+ const pl=platformOf(el);
+ if(el.dataset.input==="search"){P[pl].search=el.value;const box=$("#results-"+pl);if(box)box.innerHTML=resultsHtml(pl);}});
+document.addEventListener("change",e=>{const el=e.target.closest("[data-change]");if(!el)return;
+ const pl=platformOf(el),p=P[pl],k=el.dataset.change;
+ if(k==="sort")p.sort=el.value;
+ if(k==="budget")p.maxPrice=+el.value;
+ if(k==="rating")p.minRating=+el.value;
+ if(k==="currency"){S.currency=el.value;logSync(pl,`Display currency → ${S.currency} on both phones.`);renderAll();return;}
+ renderPhone(pl);});
+$("#reset").addEventListener("click",()=>{S=freshState();
+ P.android={view:"explore",detail:null,search:"",cat:"All",sort:"pop",maxPrice:300,minRating:0,pin:"hunza",step:1};
+ P.ios={view:"explore",detail:null,search:"",cat:"All",sort:"pop",maxPrice:300,minRating:0,pin:"hunza",step:1};
+ try{localStorage.removeItem("wanderly-v1");}catch(e){}
+ toast("↺ Demo data reset");renderAll();});
+renderAll();
+</script>
+</body></html>

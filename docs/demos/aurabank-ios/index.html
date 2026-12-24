@@ -1,0 +1,521 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuraBank — iOS Banking App · Concept Build | Taha Solutions</title>
+<meta name="description" content="AuraBank fictional iOS banking app concept build by Taha Solutions. Interactive demo in an iPhone frame.">
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 600px at 15% 0%,#1d4ed8 0,transparent 55%),radial-gradient(900px 600px at 90% 100%,#0891b2 0,transparent 55%),#070b1a;color:#eef2ff;min-height:100vh}
+a{color:#7dd3fc}.wrap{max-width:1180px;margin:auto;padding:28px 20px 50px;display:grid;grid-template-columns:1fr 410px;gap:44px;align-items:start}
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:700;background:#ffffff14;border:1px solid #ffffff2a;padding:10px 16px;border-radius:999px;color:#fff}
+.badge{background:#f59e0b;color:#111827;font-weight:800;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:999px}
+h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.04em;margin:26px 0 16px}h1 span{background:linear-gradient(90deg,#60a5fa,#22d3ee,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{font-size:18px;line-height:1.65;color:#c7d2fe;max-width:620px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:28px 0}.feat div{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:16px;padding:15px}.feat b{display:block;margin-bottom:5px}.feat p{color:#a5b4fc;font-size:13.5px;line-height:1.5}
+.try{background:#0f172acc;border:1px solid #334155;border-radius:18px;padding:18px}.try h3{margin-bottom:10px}.try li{margin:7px 0 7px 18px;color:#cbd5e1;line-height:1.5}
+.small{color:#94a3b8;font-size:13px;margin-top:16px;line-height:1.6}
+/* iPhone */
+.phone{width:390px;max-width:94vw;margin:auto;background:#111;border-radius:56px;padding:11px;box-shadow:0 40px 100px #000c,0 0 0 2px #334155,0 0 80px #2563eb55;position:sticky;top:22px}
+.screenwrap{background:#f2f2f7;color:#111827;border-radius:46px;overflow:hidden;height:800px;max-height:88vh;display:flex;flex-direction:column;position:relative;transition:.3s}
+.screenwrap.dark{background:#000;color:#f8fafc}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:30px;background:#000;border-radius:20px;z-index:30}
+.status{height:52px;padding:16px 28px 0;display:flex;justify-content:space-between;font-weight:700;font-size:14px;z-index:20;flex:none}
+.status .icons{letter-spacing:2px;font-size:12px}
+.viewport{flex:1;overflow-y:auto;scrollbar-width:none;padding:4px 18px 18px}.viewport::-webkit-scrollbar{display:none}
+.scr{display:none;animation:fade .25s}.scr.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(5,1fr);background:#ffffffd9;backdrop-filter:blur(18px);border-top:1px solid #00000014;padding:9px 6px 24px;z-index:20}
+.dark .tabbar{background:#111827e6;border-color:#ffffff1c}
+.tab{border:0;background:none;color:#8e8e93;font:inherit;font-size:10.5px;font-weight:600;cursor:pointer;display:grid;gap:3px;justify-items:center}.tab i{font-style:normal;font-size:21px;line-height:1}.tab.on{color:#2563eb}.dark .tab.on{color:#38bdf8}
+.homebar{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:9px;background:#111827;z-index:40}.dark .homebar{background:#fff}
+/* iOS UI */
+.nav{display:flex;align-items:center;gap:10px;margin:8px 0 16px}.nav h2{font-size:28px;letter-spacing:-.03em;flex:1}.iconbtn{width:38px;height:38px;border-radius:50%;border:0;background:#e5e7eb;font-size:17px;cursor:pointer;position:relative;color:#111827;flex:none}.dark .iconbtn{background:#1f2937;color:#fff}
+.dot{position:absolute;top:6px;right:7px;width:9px;height:9px;background:#ef4444;border-radius:50%;border:2px solid #fff}
+.hello{color:#6b7280;font-size:14px}.dark .hello,.dark .muted{color:#9ca3af}.muted{color:#6b7280;font-size:13px;line-height:1.45}
+.balance{background:linear-gradient(135deg,#1e3a8a,#2563eb 55%,#06b6d4);color:#fff;border-radius:28px;padding:22px;box-shadow:0 18px 36px #2563eb44;position:relative;overflow:hidden}
+.balance:after{content:"";position:absolute;width:220px;height:220px;border:36px solid #ffffff18;border-radius:50%;right:-90px;top:-110px}
+.balance .amt{font-size:40px;font-weight:800;letter-spacing:-.04em;margin:7px 0}.pill{display:inline-block;background:#ffffff26;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.accts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.card,.rowcard{background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 12px #0f172a0d}.dark .card,.dark .rowcard{background:#111827}
+.accts b{font-size:19px;display:block;margin-top:5px}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0;text-align:center}
+.quick button{border:0;background:none;font:inherit;font-size:11.5px;font-weight:650;color:inherit;cursor:pointer;display:grid;gap:7px;justify-items:center}
+.quick i{font-style:normal;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:23px;background:#dbeafe}.quick button:nth-child(2) i{background:#dcfce7}.quick button:nth-child(3) i{background:#fef3c7}.quick button:nth-child(4) i{background:#ede9fe}
+.dark .quick i{background:#1e3a8a}
+h3.sec{font-size:19px;margin:20px 0 11px;display:flex;justify-content:space-between;align-items:center}h3.sec button{border:0;background:none;color:#2563eb;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.txn{display:flex;gap:12px;align-items:center;padding:13px 2px;border-bottom:1px solid #0000000d;cursor:pointer}.dark .txn{border-color:#ffffff14}
+.txn .ic{width:44px;height:44px;border-radius:14px;background:#eef2ff;display:grid;place-items:center;font-size:20px;flex:none}.dark .txn .ic{background:#1f2937}
+.txn b{font-size:14.5px}.txn .grow{flex:1;min-width:0}.pos{color:#059669;font-weight:800}.neg{font-weight:800}
+input,select,textarea{width:100%;padding:14px;border:1.5px solid #d1d5db;border-radius:14px;font:inherit;background:#fff;color:#111827;margin:6px 0 13px}.dark input,.dark select,.dark textarea{background:#111827;color:#fff;border-color:#374151}
+label{font-size:13px;font-weight:700;color:#4b5563}.dark label{color:#cbd5e1}
+.btn{width:100%;border:0;background:#2563eb;color:#fff;padding:16px;border-radius:16px;font:inherit;font-weight:800;font-size:16px;cursor:pointer}.btn:active{transform:scale(.98)}.btn.ghost{background:#e5e7eb;color:#111827}.dark .btn.ghost{background:#1f2937;color:#fff}.btn.green{background:#059669}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}.chip{flex:none;border:0;padding:9px 14px;border-radius:999px;background:#e5e7eb;font:inherit;font-weight:700;font-size:13px;cursor:pointer;color:#374151}.chip.on{background:#111827;color:#fff}.dark .chip{background:#1f2937;color:#e5e7eb}.dark .chip.on{background:#38bdf8;color:#082f49}
+.bar{height:9px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:9px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#22d3ee);border-radius:99px;transition:.5s}.dark .bar{background:#374151}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 8px;text-align:center;margin-top:14px}
+.menu button{border:0;background:none;font:inherit;font-size:11px;font-weight:650;color:inherit;cursor:pointer;display:grid;gap:7px;justify-items:center}.menu i{font-style:normal;width:56px;height:56px;border-radius:18px;background:#fff;box-shadow:0 2px 10px #0001;display:grid;place-items:center;font-size:24px}.dark .menu i{background:#111827}
+.bankcard{border-radius:24px;padding:21px;color:#fff;background:linear-gradient(135deg,#111827,#1d4ed8 60%,#7c3aed);min-height:196px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 20px 35px #1d4ed844;transition:.3s}.bankcard.frozen{filter:grayscale(1);opacity:.65}
+.switch{position:relative;width:52px;height:32px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}.switch span{position:absolute;inset:0;background:#d1d5db;border-radius:99px;transition:.25s}.switch span:after{content:"";position:absolute;width:28px;height:28px;background:#fff;border-radius:50%;top:2px;left:2px;transition:.25s;box-shadow:0 2px 6px #0003}.switch input:checked+span{background:#34c759}.switch input:checked+span:after{left:22px}
+.setrow{display:flex;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid #0000000d}.dark .setrow{border-color:#ffffff14}.setrow .grow{flex:1}
+input[type=range]{padding:0;accent-color:#2563eb}
+.qr{width:212px;height:212px;margin:18px auto;background:#fff;padding:14px;border-radius:22px;display:grid;grid-template-columns:repeat(21,1fr);gap:1px}.qr i{background:#fff}.qr i.b{background:#111827}
+.chat{display:grid;gap:10px;margin:14px 0}.msg{max-width:82%;padding:12px 14px;border-radius:19px;line-height:1.45;font-size:14px;background:#e5e7eb;color:#111827}.msg.me{justify-self:end;background:#2563eb;color:#fff;border-bottom-right-radius:5px}.msg.bot{border-bottom-left-radius:5px}.dark .msg.bot{background:#1f2937;color:#fff}
+.chatbar{display:flex;gap:8px}.chatbar input{margin:0}.chatbar button{width:50px;border:0;border-radius:14px;background:#2563eb;color:#fff;font-size:19px;cursor:pointer}
+.sheet{position:absolute;inset:auto 0 0;background:#fff;color:#111827;border-radius:28px 28px 0 0;padding:14px 22px 38px;z-index:60;transform:translateY(110%);transition:.35s;box-shadow:0 -20px 50px #0005}.sheet.on{transform:none}.dark .sheet{background:#111827;color:#fff}
+.sheet .grab{width:42px;height:5px;background:#d1d5db;border-radius:9px;margin:0 auto 18px}
+.scrim{position:absolute;inset:0;background:#0007;z-index:55;opacity:0;pointer-events:none;transition:.3s}.scrim.on{opacity:1;pointer-events:auto}
+.lock{position:absolute;inset:0;z-index:80;background:linear-gradient(160deg,#0f172a,#1d4ed8 60%,#0891b2);color:#fff;display:none;place-items:center;text-align:center;padding:30px}.lock.on{display:grid}
+.face{width:96px;height:96px;border:3px solid #ffffff88;border-radius:28px;display:grid;place-items:center;font-size:52px;margin:22px auto;animation:pulse 1.4s infinite}@keyframes pulse{50%{transform:scale(1.06);border-color:#fff}}
+.toast{position:absolute;top:64px;left:50%;transform:translate(-50%,-20px);background:#111827;color:#fff;padding:12px 17px;border-radius:999px;font-weight:700;font-size:13.5px;z-index:90;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap;max-width:92%}.toast.on{opacity:1;transform:translate(-50%,0)}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#a855f7);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800}
+.kv{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid #0000000d;font-size:14px}.dark .kv{border-color:#ffffff14}
+@media(max-width:900px){.wrap{grid-template-columns:1fr}.phone{position:static;order:-1}.feat{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header class="top"><a class="back" href="../../past-work.html">← Back to Past Work</a><span class="badge">Concept build · Fictional brand</span></header>
+<main>
+<p class="hello" style="color:#7dd3fc;font-weight:800;letter-spacing:.12em">TAHA SOLUTIONS · MOBILE APP DEVELOPMENT</p>
+<h1>AuraBank<br><span>iOS banking,<br>beautifully simple.</span></h1>
+<p class="lede">A fully interactive concept build of a native-feel iPhone banking app — presented live in an iPhone frame. Every screen works: send a transfer and watch the balance and activity update, freeze a card, pay a bill, set a budget, convert currency, or lock the app and unlock it with the Face ID mock.</p>
+<div class="feat">
+<div><b>📱 Native iOS feel</b><p>Dynamic Island, status bar, tab bar, grouped lists, sheets and SF-style typography.</p></div>
+<div><b>💸 Real state, not pictures</b><p>Transfers, bill pay, top-ups and goal savings move money between accounts instantly.</p></div>
+<div><b>🔐 Security story</b><p>Face ID lock screen, card freeze, spend limits and privacy toggles.</p></div>
+<div><b>🌙 Dark mode</b><p>Flip the whole phone to dark appearance from Settings or the Home shortcut.</p></div>
+</div>
+<div class="try"><h3>Try this in the phone →</h3><ol>
+<li>Tap <b>Transfer</b>, pick Maya, send $250, confirm — balance drops, activity gains a row.</li>
+<li>Open <b>Cards</b> and freeze the debit card, drag the limit slider.</li>
+<li>Go to <b>More → Settings</b>, enable Dark Mode, then tap <b>Lock app</b> and unlock with Face ID.</li>
+<li>Search “coffee” in <b>Activity</b>, then tap the transaction for its detail sheet.</li></ol></div>
+<p class="small">AuraBank is a fictional brand created for this concept build. No real banking, accounts or money are involved. A representative SwiftUI source file is included in the project repository folder alongside this demo.</p>
+</main>
+
+<section class="phone" aria-label="AuraBank iPhone demo"><div class="screenwrap" id="phone">
+<div class="island"></div>
+<div class="status"><span id="clock">9:41</span><span class="icons">▂▄▆ 📶 🔋</span></div>
+<div class="viewport" id="vp">
+
+<!-- HOME -->
+<div class="scr on" id="s-home">
+ <div class="nav"><div style="flex:1"><div class="hello">Good morning</div><h2 style="font-size:24px">Alex Morgan 👋</h2></div>
+ <button class="iconbtn" onclick="go('notifications')" aria-label="Notifications">🔔<span class="dot" id="notifDot"></span></button>
+ <button class="iconbtn" onclick="go('profile')" aria-label="Profile">👤</button></div>
+ <div class="balance"><span class="pill">● Aura Checking ··4821</span>
+  <div class="amt" id="balAmt">$12,480.55</div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><span style="opacity:.85;font-size:13px">Available balance</span>
+  <button onclick="toggleHide()" id="hideBtn" style="background:#ffffff26;border:0;color:#fff;padding:7px 12px;border-radius:999px;font-weight:700;cursor:pointer">🙈 Hide</button></div></div>
+ <div class="accts">
+  <div class="card"><span class="muted">💰 Savings ··9034</span><b id="savAmt">$28,940.00</b><span class="pos" style="font-size:12px">▲ 4.6% APY</span></div>
+  <div class="card"><span class="muted">✈️ Travel Vault</span><b id="vaultAmt">$1,240.00</b><span class="muted" style="font-size:12px">Goal $3,000</span></div>
+ </div>
+ <div class="quick">
+  <button onclick="go('transfer')"><i>↗️</i>Transfer</button>
+  <button onclick="go('billpay')"><i>🧾</i>Pay bill</button>
+  <button onclick="go('qr')"><i>▦</i>QR pay</button>
+  <button onclick="topUp()"><i>➕</i>Top up</button>
+ </div>
+ <div class="card"><div style="display:flex;justify-content:space-between"><b>Spending · <span id="chartLbl">This week</span></b>
+  <span><button class="chip on" id="cw" onclick="chart('week')">Week</button> <button class="chip" id="cm" onclick="chart('month')">Month</button></span></div>
+  <div id="chart" style="margin-top:14px"></div>
+  <p class="muted" id="chartNote"></p></div>
+ <h3 class="sec">Recent activity <button onclick="tab('activity')">See all</button></h3>
+ <div class="card" id="recent"></div>
+ <h3 class="sec">Insights</h3>
+ <div class="card" onclick="go('insights')" style="cursor:pointer">✨ <b>You spent 18% less on dining</b><p class="muted" style="margin-top:5px">Nice work — that's $86 saved vs last week. Tap for all insights.</p></div>
+</div>
+
+<!-- ACTIVITY -->
+<div class="scr" id="s-activity">
+ <div class="nav"><h2>Activity</h2><button class="iconbtn" onclick="go('statements')">🗂️</button></div>
+ <input id="txSearch" placeholder="🔍  Search transactions…" oninput="renderTx()">
+ <div class="chips" id="txChips">
+  <button class="chip on" data-f="all" onclick="txFilter(this)">All</button>
+  <button class="chip" data-f="income" onclick="txFilter(this)">Income</button>
+  <button class="chip" data-f="spending" onclick="txFilter(this)">Spending</button>
+  <button class="chip" data-f="bills" onclick="txFilter(this)">Bills</button>
+  <button class="chip" data-f="transfers" onclick="txFilter(this)">Transfers</button></div>
+ <div class="card" id="txList" style="margin-top:12px"></div>
+</div>
+
+<!-- PAY HUB -->
+<div class="scr" id="s-pay">
+ <div class="nav"><h2>Pay</h2></div>
+ <div class="grid2">
+  <div class="card" onclick="go('transfer')" style="cursor:pointer"><div style="font-size:30px">↗️</div><b>Transfer</b><p class="muted">Send to anyone, instantly</p></div>
+  <div class="card" onclick="go('billpay')" style="cursor:pointer"><div style="font-size:30px">🧾</div><b>Bill pay</b><p class="muted">Utilities &amp; subscriptions</p></div>
+  <div class="card" onclick="go('qr')" style="cursor:pointer"><div style="font-size:30px">▦</div><b>QR pay</b><p class="muted">Scan or show your code</p></div>
+  <div class="card" onclick="go('scheduled')" style="cursor:pointer"><div style="font-size:30px">🗓️</div><b>Scheduled</b><p class="muted">Recurring payments</p></div>
+ </div>
+ <h3 class="sec">People <button onclick="go('beneficiaries')">Manage</button></h3>
+ <div class="card" id="peopleList"></div>
+</div>
+
+<!-- TRANSFER -->
+<div class="scr" id="s-transfer">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Transfer</h2></div>
+ <label>To</label><select id="trTo"></select>
+ <label>Amount (USD)</label><input id="trAmt" type="number" value="250" min="1">
+ <label>Note</label><input id="trNote" placeholder="What's it for?" value="Dinner split">
+ <div class="card"><div class="kv"><span class="muted">From</span><b>Aura Checking ··4821</b></div>
+ <div class="kv"><span class="muted">Fee</span><b class="pos">Free · Instant</b></div>
+ <div class="kv" style="border:0"><span class="muted">Balance after</span><b id="trAfter">—</b></div></div><br>
+ <button class="btn" onclick="confirmTransfer()">Review transfer</button>
+</div>
+
+<!-- BILL PAY -->
+<div class="scr" id="s-billpay">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Bill pay</h2></div>
+ <div id="bills"></div>
+</div>
+
+<!-- QR -->
+<div class="scr" id="s-qr">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>QR pay</h2></div>
+ <div class="card" style="text-align:center"><b>Your Aura code</b><p class="muted">Show this to get paid instantly</p>
+ <div class="qr" id="qrGrid"></div><b>Alex Morgan</b><p class="muted">@alex.aura</p></div><br>
+ <label>Simulate scanning a merchant code — amount</label><input id="qrAmt" type="number" value="18.50">
+ <button class="btn green" onclick="qrPay()">📷 Simulate scan &amp; pay</button>
+</div>
+
+<!-- SCHEDULED -->
+<div class="scr" id="s-scheduled">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Scheduled</h2></div>
+ <div id="schedList"></div>
+ <h3 class="sec">New scheduled payment</h3>
+ <label>Name</label><input id="scName" placeholder="e.g. Gym membership">
+ <label>Amount</label><input id="scAmt" type="number" placeholder="49">
+ <label>Frequency</label><select id="scFreq"><option>Monthly</option><option>Weekly</option><option>Yearly</option></select>
+ <button class="btn" onclick="addSched()">Schedule payment</button>
+</div>
+
+<!-- BENEFICIARIES -->
+<div class="scr" id="s-beneficiaries">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Beneficiaries</h2></div>
+ <div class="card" id="benList"></div>
+ <h3 class="sec">Add beneficiary</h3>
+ <label>Full name</label><input id="benName" placeholder="e.g. Jordan Lee">
+ <label>Account / IBAN</label><input id="benAcct" placeholder="···· 1234">
+ <button class="btn" onclick="addBen()">Add beneficiary</button>
+</div>
+
+<!-- CARDS -->
+<div class="scr" id="s-cards">
+ <div class="nav"><h2>Cards</h2><button class="iconbtn" onclick="toast('New virtual card created ✓')">＋</button></div>
+ <div class="bankcard" id="bankCard"><div style="display:flex;justify-content:space-between"><b style="font-size:20px">Aura</b><span>📶 ))</span></div>
+  <div><div style="letter-spacing:3px;font-size:19px">5312&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4821</div>
+  <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:13px;opacity:.9"><span>ALEX MORGAN</span><span>09/29</span><b id="frozenTag"></b></div></div></div>
+ <div class="card" style="margin-top:16px">
+  <div class="setrow"><span style="font-size:22px">❄️</span><div class="grow"><b>Freeze card</b><p class="muted">Instantly block all payments</p></div>
+   <label class="switch"><input type="checkbox" id="freezeSw" onchange="freeze(this)"><span></span></label></div>
+  <div class="setrow"><span style="font-size:22px">🌍</span><div class="grow"><b>Online payments</b><p class="muted">E-commerce &amp; subscriptions</p></div>
+   <label class="switch"><input type="checkbox" checked onchange="toast('Online payments '+(this.checked?'enabled':'disabled'))"><span></span></label></div>
+  <div class="setrow" style="border:0"><span style="font-size:22px">🏧</span><div class="grow"><b>ATM withdrawals</b></div>
+   <label class="switch"><input type="checkbox" checked onchange="toast('ATM '+(this.checked?'enabled':'disabled'))"><span></span></label></div>
+ </div>
+ <div class="card" style="margin-top:14px"><b>Monthly spending limit</b>
+  <p class="muted" style="margin:6px 0"><span id="limitUsed">$1,860</span> of <b id="limitVal">$3,000</b> used</p>
+  <div class="bar"><i id="limitBar" style="width:62%"></i></div>
+  <input type="range" min="500" max="10000" step="250" value="3000" oninput="setLimit(this.value)">
+  <div style="display:flex;justify-content:space-between" class="muted"><span>$500</span><span>$10,000</span></div></div>
+ <button class="btn ghost" style="margin-top:14px" onclick="toast('Card PIN reminder sent by SMS ✓')">View PIN</button>
+</div>
+
+<!-- MORE -->
+<div class="scr" id="s-more">
+ <div class="nav"><h2>More</h2></div>
+ <div class="card" onclick="go('profile')" style="display:flex;gap:14px;align-items:center;cursor:pointer">
+  <div class="avatar">AM</div><div style="flex:1"><b style="font-size:18px">Alex Morgan</b><p class="muted">Aura Plus member · Since 2022</p></div><span>›</span></div>
+ <div class="menu">
+  <button onclick="go('budgets')"><i>🎯</i>Budgets</button>
+  <button onclick="go('goals')"><i>🏦</i>Goals</button>
+  <button onclick="go('converter')"><i>💱</i>Exchange</button>
+  <button onclick="go('insights')"><i>✨</i>Insights</button>
+  <button onclick="go('notifications')"><i>🔔</i>Alerts</button>
+  <button onclick="go('statements')"><i>🗂️</i>Statements</button>
+  <button onclick="go('support')"><i>💬</i>Support</button>
+  <button onclick="go('settings')"><i>⚙️</i>Settings</button>
+ </div>
+ <div class="card" style="margin-top:22px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff">
+  <b style="font-size:18px">Aura Plus</b><p style="opacity:.9;font-size:14px;margin:6px 0 12px">Airport lounges, travel insurance &amp; 1% cashback.</p>
+  <button class="btn" style="background:#fff;color:#1d4ed8" onclick="toast('Aura Plus trial started ✓')">Try free for 30 days</button></div>
+</div>
+
+<!-- BUDGETS -->
+<div class="scr" id="s-budgets">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Budgets</h2></div>
+ <div id="budgetList"></div>
+ <h3 class="sec">Add budget</h3>
+ <label>Category</label><input id="bgName" placeholder="e.g. Transport">
+ <label>Monthly limit</label><input id="bgAmt" type="number" placeholder="200">
+ <button class="btn" onclick="addBudget()">Create budget</button>
+</div>
+
+<!-- GOALS -->
+<div class="scr" id="s-goals">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Savings goals</h2></div>
+ <div id="goalList"></div>
+</div>
+
+<!-- CONVERTER -->
+<div class="scr" id="s-converter">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Exchange</h2></div>
+ <div class="card">
+  <label>Amount</label><input id="fxAmt" type="number" value="1000" oninput="convert()">
+  <div class="grid2"><div><label>From</label><select id="fxFrom" onchange="convert()"></select></div>
+  <div><label>To</label><select id="fxTo" onchange="convert()"></select></div></div>
+  <button class="btn ghost" onclick="swapFx()">⇅ Swap currencies</button>
+  <div style="text-align:center;margin:20px 0 6px"><div class="muted">You receive</div>
+  <div id="fxOut" style="font-size:36px;font-weight:800;letter-spacing:-.03em">—</div>
+  <p class="muted" id="fxRate"></p></div>
+  <button class="btn" onclick="toast('Exchange order placed ✓')">Exchange now</button></div>
+ <h3 class="sec">Live-style rates <span class="muted">(demo)</span></h3>
+ <div class="card" id="rateList"></div>
+</div>
+
+<!-- INSIGHTS -->
+<div class="scr" id="s-insights">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Insights</h2></div>
+ <div class="card" style="text-align:center"><div class="muted">Financial health score</div>
+  <div style="font-size:56px;font-weight:800;color:#059669">82</div><b>Great shape</b>
+  <div class="bar"><i style="width:82%;background:linear-gradient(90deg,#059669,#34d399)"></i></div></div>
+ <div id="insightList" style="margin-top:14px;display:grid;gap:12px"></div>
+</div>
+
+<!-- NOTIFICATIONS -->
+<div class="scr" id="s-notifications">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Alerts</h2>
+ <button class="iconbtn" onclick="markRead()" title="Mark all read">✓</button></div>
+ <div class="card" id="notifList"></div>
+</div>
+
+<!-- STATEMENTS -->
+<div class="scr" id="s-statements">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Statements</h2></div>
+ <div class="card" id="stmtList"></div>
+ <p class="muted" style="margin-top:12px">Statements download as a text file in this demo; a production build would deliver signed PDFs.</p>
+</div>
+
+<!-- SUPPORT -->
+<div class="scr" id="s-support">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Support</h2></div>
+ <div class="card" style="display:flex;gap:12px;align-items:center"><div class="avatar" style="width:48px;height:48px;font-size:19px">💬</div>
+ <div><b>Aura Assistant</b><p class="muted">🟢 Online · replies instantly</p></div></div>
+ <div class="chat" id="chatBox"><div class="msg bot">Hi Alex 👋 I'm your Aura assistant. Ask me about your balance, cards, transfers or fees.</div></div>
+ <div class="chips"><button class="chip" onclick="ask('What is my balance?')">My balance</button>
+ <button class="chip" onclick="ask('How do I freeze my card?')">Freeze card</button>
+ <button class="chip" onclick="ask('Are transfers free?')">Fees</button></div><br>
+ <div class="chatbar"><input id="chatIn" placeholder="Message…" onkeydown="if(event.key==='Enter')sendChat()">
+ <button onclick="sendChat()">↑</button></div>
+</div>
+
+<!-- PROFILE -->
+<div class="scr" id="s-profile">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Profile</h2></div>
+ <div style="text-align:center;margin:10px 0 18px"><div class="avatar" style="margin:auto;width:84px;height:84px;font-size:30px">AM</div>
+ <h3 style="margin-top:12px;font-size:22px" id="profName">Alex Morgan</h3><p class="muted">alex.morgan@example.com</p></div>
+ <label>Display name</label><input id="nameIn" value="Alex Morgan">
+ <label>Phone</label><input value="+1 555 010 4821">
+ <label>Address</label><input value="14 Harbor Lane, Austin, TX">
+ <button class="btn" onclick="saveProfile()">Save changes</button>
+ <button class="btn ghost" style="margin-top:10px" onclick="lockApp()">🔐 Lock app (Face ID demo)</button>
+</div>
+
+<!-- SETTINGS -->
+<div class="scr" id="s-settings">
+ <div class="nav"><button class="iconbtn" onclick="back()">‹</button><h2>Settings</h2></div>
+ <div class="card">
+  <div class="setrow"><span style="font-size:22px">🙂</span><div class="grow"><b>Face ID</b><p class="muted">Unlock &amp; confirm payments</p></div>
+   <label class="switch"><input type="checkbox" id="faceSw" checked onchange="toast('Face ID '+(this.checked?'enabled':'disabled'))"><span></span></label></div>
+  <div class="setrow"><span style="font-size:22px">🌙</span><div class="grow"><b>Dark mode</b><p class="muted">Dark appearance</p></div>
+   <label class="switch"><input type="checkbox" id="darkSw" onchange="darkMode(this.checked)"><span></span></label></div>
+  <div class="setrow"><span style="font-size:22px">🔔</span><div class="grow"><b>Push notifications</b></div>
+   <label class="switch"><input type="checkbox" checked onchange="toast('Notifications '+(this.checked?'on':'off'))"><span></span></label></div>
+  <div class="setrow"><span style="font-size:22px">📍</span><div class="grow"><b>Location security</b><p class="muted">Flag payments far from you</p></div>
+   <label class="switch"><input type="checkbox" checked onchange="toast('Location security '+(this.checked?'on':'off'))"><span></span></label></div>
+  <div class="setrow" style="border:0"><span style="font-size:22px">👁️</span><div class="grow"><b>Hide balances</b><p class="muted">On app launch</p></div>
+   <label class="switch"><input type="checkbox" onchange="if(this.checked!==hidden)toggleHide()"><span></span></label></div>
+ </div>
+ <h3 class="sec">Preferences</h3>
+ <label>Base currency</label><select onchange="toast('Base currency set to '+this.value)"><option>USD — US Dollar</option><option>EUR — Euro</option><option>GBP — Pound</option><option>PKR — Rupee</option></select>
+ <label>Language</label><select onchange="toast('Language: '+this.value)"><option>English</option><option>Español</option><option>Français</option><option>اردو</option></select>
+ <button class="btn ghost" onclick="lockApp()">🔐 Lock app now</button>
+ <p class="muted" style="text-align:center;margin-top:16px">AuraBank concept build · v1.0 demo</p>
+</div>
+
+</div><!-- /viewport -->
+
+<nav class="tabbar" id="tabbar">
+ <button class="tab on" data-t="home" onclick="tab('home')"><i>⌂</i>Home</button>
+ <button class="tab" data-t="activity" onclick="tab('activity')"><i>≋</i>Activity</button>
+ <button class="tab" data-t="pay" onclick="tab('pay')"><i>↗</i>Pay</button>
+ <button class="tab" data-t="cards" onclick="tab('cards')"><i>▭</i>Cards</button>
+ <button class="tab" data-t="more" onclick="tab('more')"><i>•••</i>More</button>
+</nav>
+<div class="homebar"></div>
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet"><div class="grab"></div><div id="sheetBody"></div></div>
+<div class="lock" id="lock"><div>
+ <div style="font-size:15px;opacity:.85" id="lockDate"></div>
+ <div style="font-size:72px;font-weight:800;letter-spacing:-.04em" id="lockTime">9:41</div>
+ <div class="face" id="faceIcon">🙂</div>
+ <h3 id="lockMsg">Face ID</h3><p style="opacity:.85;margin:8px 0 22px">Glance at your iPhone to unlock AuraBank</p>
+ <button class="btn" style="background:#fff;color:#1d4ed8;max-width:260px;margin:auto" onclick="unlock()">Authenticate with Face ID</button>
+</div></div>
+<div class="toast" id="toast"></div>
+</div></section>
+</div>
+
+<script>
+const $=id=>document.getElementById(id), fmt=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+let bal=12480.55,sav=28940,vault=1240,hidden=false,stack=['home'],txF='all';
+let people=[{n:'Maya Chen',a:'···· 7712',e:'👩'},{n:'Sam Ortiz',a:'···· 3098',e:'🧑'},{n:'Priya Nair',a:'···· 5541',e:'👩🏽'},{n:'Landlord — Harbor Props',a:'···· 9902',e:'🏠'}];
+let tx=[
+ {n:'Salary — Northwind Studio',c:'income',a:4850,d:'Today · 9:00 AM',i:'💼'},
+ {n:'Blue Bottle Coffee',c:'spending',a:-6.75,d:'Today · 8:12 AM',i:'☕'},
+ {n:'Whole Foods Market',c:'spending',a:-84.20,d:'Yesterday',i:'🛒'},
+ {n:'Electric — Austin Energy',c:'bills',a:-96.40,d:'Yesterday',i:'⚡'},
+ {n:'Transfer to Maya Chen',c:'transfers',a:-120,d:'Mon',i:'↗️'},
+ {n:'Netflix',c:'bills',a:-15.49,d:'Mon',i:'🎬'},
+ {n:'Interest payout',c:'income',a:112.36,d:'Sun',i:'📈'},
+ {n:'Uber',c:'spending',a:-23.60,d:'Sun',i:'🚕'},
+ {n:'Rent — Harbor Properties',c:'bills',a:-1650,d:'Dec 1',i:'🏠'},
+ {n:'Apple Store',c:'spending',a:-249,d:'Nov 30',i:'🍎'}];
+let bills=[{n:'Austin Energy — Electric',a:96.40,due:'Due Dec 28',i:'⚡'},{n:'City Water',a:42.18,due:'Due Dec 30',i:'💧'},{n:'Fiber Internet',a:69.99,due:'Due Jan 2',i:'🌐'},{n:'Mobile — Aura Mobile',a:55,due:'Due Jan 5',i:'📱'}];
+let sched=[{n:'Rent — Harbor Properties',a:1650,f:'Monthly · 1st'},{n:'Netflix',a:15.49,f:'Monthly · 15th'},{n:'Savings auto-transfer',a:400,f:'Monthly · Payday'}];
+let budgets=[{n:'🍽️ Dining out',used:312,lim:400},{n:'🛒 Groceries',used:486,lim:650},{n:'🎬 Entertainment',used:148,lim:150},{n:'🛍️ Shopping',used:230,lim:500}];
+let goals=[{n:'✈️ Japan trip',cur:1240,tgt:3000},{n:'🛟 Emergency fund',cur:8200,tgt:10000},{n:'💻 New MacBook',cur:640,tgt:1800}];
+let notifs=[{i:'💸',t:'Salary received',b:'$4,850.00 from Northwind Studio',w:'2h ago',un:1},{i:'⚠️',t:'Budget alert',b:'Entertainment is at 99% of its limit',w:'Yesterday',un:1},{i:'🔐',t:'New sign-in',b:'iPhone 16 Pro · Austin, TX',w:'Yesterday',un:1},{i:'🎁',t:'Cashback earned',b:'You earned $12.40 this month',w:'Mon',un:0}];
+const rates={USD:1,EUR:.92,GBP:.79,PKR:278.5,AED:3.67,JPY:155.2,CAD:1.36,AUD:1.52};
+const sym={USD:'$',EUR:'€',GBP:'£',PKR:'Rs ',AED:'د.إ ',JPY:'¥',CAD:'$',AUD:'$'};
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600)}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$('s-'+id).classList.add('on');$('vp').scrollTop=0}
+function go(id){stack.push(id);show(id)}
+function back(){stack.pop();show(stack[stack.length-1]||'home');syncTabs()}
+function tab(id){stack=[id];show(id);syncTabs()}
+function syncTabs(){const cur=stack[stack.length-1];document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.t===cur))}
+function renderBal(){$('balAmt').textContent=hidden?'$ ••••••':fmt(bal);$('savAmt').textContent=hidden?'$ ••••••':fmt(sav);$('vaultAmt').textContent=hidden?'$ ••••••':fmt(vault);updateAfter()}
+function toggleHide(){hidden=!hidden;$('hideBtn').textContent=hidden?'👀 Show':'🙈 Hide';renderBal()}
+function txRow(t,idx){return `<div class="txn" onclick="txDetail(${idx})"><div class="ic">${t.i}</div><div class="grow"><b>${t.n}</b><div class="muted">${t.d}</div></div><span class="${t.a>0?'pos':'neg'}">${t.a>0?'+':''}${fmt(t.a)}</span></div>`}
+function renderTx(){const q=($('txSearch').value||'').toLowerCase();
+ const list=tx.map((t,i)=>[t,i]).filter(([t])=>(txF==='all'||t.c===txF)&&t.n.toLowerCase().includes(q));
+ $('txList').innerHTML=list.length?list.map(([t,i])=>txRow(t,i)).join(''):'<p class="muted" style="padding:16px 0">No transactions match. Try another search.</p>';
+ $('recent').innerHTML=tx.slice(0,5).map((t,i)=>txRow(t,i)).join('')}
+function txFilter(el){document.querySelectorAll('#txChips .chip').forEach(c=>c.classList.remove('on'));el.classList.add('on');txF=el.dataset.f;renderTx()}
+function openSheet(html){$('sheetBody').innerHTML=html;$('sheet').classList.add('on');$('scrim').classList.add('on')}
+function closeSheet(){$('sheet').classList.remove('on');$('scrim').classList.remove('on')}
+function txDetail(i){const t=tx[i];openSheet(`<div style="text-align:center"><div style="font-size:46px">${t.i}</div>
+ <h3 style="font-size:21px;margin:8px 0">${t.n}</h3><div style="font-size:32px;font-weight:800" class="${t.a>0?'pos':''}">${t.a>0?'+':''}${fmt(t.a)}</div></div>
+ <div style="margin:16px 0"><div class="kv"><span class="muted">Date</span><b>${t.d}</b></div>
+ <div class="kv"><span class="muted">Category</span><b style="text-transform:capitalize">${t.c}</b></div>
+ <div class="kv"><span class="muted">Account</span><b>Aura Checking ··4821</b></div>
+ <div class="kv" style="border:0"><span class="muted">Status</span><b class="pos">Completed ✓</b></div></div>
+ <button class="btn ghost" onclick="closeSheet();toast('Receipt shared ✓')">Share receipt</button>`)}
+function spend(amount,name,icon,cat){if(amount>bal){toast('⚠️ Insufficient balance');return false}
+ bal-=amount;tx.unshift({n:name,c:cat||'spending',a:-amount,d:'Just now',i:icon});renderBal();renderTx();return true}
+function topUp(){bal+=500;tx.unshift({n:'Top-up from linked bank',c:'income',a:500,d:'Just now',i:'➕'});renderBal();renderTx();toast('+$500.00 topped up ✓')}
+function updateAfter(){const a=parseFloat($('trAmt').value)||0;$('trAfter').textContent=fmt(bal-a)}
+$('trAmt').addEventListener('input',updateAfter);
+function confirmTransfer(){const to=$('trTo').value,a=parseFloat($('trAmt').value),note=$('trNote').value;
+ if(!a||a<=0)return toast('Enter a valid amount');if(a>bal)return toast('⚠️ Insufficient balance');
+ openSheet(`<h3 style="font-size:22px;text-align:center">Confirm transfer</h3>
+ <div style="text-align:center;font-size:38px;font-weight:800;margin:14px 0">${fmt(a)}</div>
+ <div class="kv"><span class="muted">To</span><b>${to}</b></div>
+ <div class="kv"><span class="muted">Note</span><b>${note||'—'}</b></div>
+ <div class="kv" style="border:0"><span class="muted">Arrives</span><b class="pos">Instantly · Free</b></div><br>
+ <button class="btn" onclick="doTransfer('${to.replace(/'/g,"\\'")}',${a})">🙂 Confirm with Face ID</button>
+ <button class="btn ghost" style="margin-top:10px" onclick="closeSheet()">Cancel</button>`)}
+function doTransfer(to,a){closeSheet();if(spend(a,'Transfer to '+to,'↗️','transfers')){toast('Sent '+fmt(a)+' to '+to+' ✓');tab('home')}}
+function renderBills(){$('bills').innerHTML=bills.length?bills.map((b,i)=>`<div class="card" style="margin-bottom:12px;display:flex;gap:13px;align-items:center">
+ <div class="ic" style="width:48px;height:48px;border-radius:15px;background:#eef2ff;display:grid;place-items:center;font-size:23px">${b.i}</div>
+ <div style="flex:1"><b>${b.n}</b><p class="muted">${b.due}</p></div><div style="text-align:right"><b>${fmt(b.a)}</b><br>
+ <button class="chip on" style="margin-top:6px" onclick="payBill(${i})">Pay</button></div></div>`).join('')
+ :'<div class="card" style="text-align:center;padding:30px">🎉<br><b>All bills paid</b><p class="muted">Nothing due right now.</p></div>'}
+function payBill(i){const b=bills[i];if(spend(b.a,b.n,b.i,'bills')){bills.splice(i,1);renderBills();toast('Paid '+fmt(b.a)+' · '+b.n.split(' —')[0]+' ✓')}}
+function qrPay(){const a=parseFloat($('qrAmt').value);if(!a||a<=0)return toast('Enter an amount');
+ openSheet(`<div style="text-align:center"><div style="font-size:44px">▦</div><h3 style="margin:8px 0">Café Lumen</h3>
+ <div style="font-size:34px;font-weight:800">${fmt(a)}</div><p class="muted">QR payment · Aura Checking ··4821</p></div><br>
+ <button class="btn green" onclick="closeSheet();if(spend(${a},'Café Lumen (QR)','☕'))toast('QR payment sent ✓')">Pay ${fmt(a)}</button>`)}
+function renderPeople(){const h=people.map(p=>`<div class="txn" onclick="go('transfer');$('trTo').value='${p.n.replace(/'/g,"\\'")}'"><div class="ic">${p.e}</div><div class="grow"><b>${p.n}</b><div class="muted">${p.a}</div></div><span>›</span></div>`).join('');
+ $('peopleList').innerHTML=h;
+ $('benList').innerHTML=people.map((p,i)=>`<div class="txn"><div class="ic">${p.e}</div><div class="grow"><b>${p.n}</b><div class="muted">${p.a}</div></div><button class="chip" onclick="delBen(${i})">Remove</button></div>`).join('');
+ $('trTo').innerHTML=people.map(p=>`<option>${p.n}</option>`).join('')}
+function addBen(){const n=$('benName').value.trim(),a=$('benAcct').value.trim();if(!n)return toast('Enter a name');
+ people.push({n,a:a?'···· '+a.replace(/\D/g,'').slice(-4):'···· 0000',e:'🧑'});$('benName').value=$('benAcct').value='';renderPeople();toast(n+' added ✓')}
+function delBen(i){const n=people[i].n;people.splice(i,1);renderPeople();toast(n+' removed')}
+function renderSched(){$('schedList').innerHTML=sched.length?sched.map((s,i)=>`<div class="card" style="margin-bottom:11px;display:flex;align-items:center;gap:12px">
+ <span style="font-size:24px">🗓️</span><div style="flex:1"><b>${s.n}</b><p class="muted">${s.f}</p></div><b>${fmt(s.a)}</b>
+ <button class="chip" onclick="sched.splice(${i},1);renderSched();toast('Scheduled payment cancelled')">Cancel</button></div>`).join('')
+ :'<p class="muted">No scheduled payments.</p>'}
+function addSched(){const n=$('scName').value.trim(),a=parseFloat($('scAmt').value);if(!n||!a)return toast('Add a name and amount');
+ sched.push({n,a,f:$('scFreq').value});$('scName').value=$('scAmt').value='';renderSched();toast('Scheduled: '+n+' ✓')}
+function freeze(el){$('bankCard').classList.toggle('frozen',el.checked);$('frozenTag').textContent=el.checked?'❄️ FROZEN':'';toast(el.checked?'Card frozen ❄️':'Card unfrozen ✓')}
+function setLimit(v){$('limitVal').textContent='$'+(+v).toLocaleString();$('limitBar').style.width=Math.min(100,1860/v*100)+'%'}
+function chart(mode){$('cw').classList.toggle('on',mode==='week');$('cm').classList.toggle('on',mode==='month');
+ const data=mode==='week'?[['M',64],['T',42],['W',88],['T',55],['F',120],['S',96],['S',38]]
+ :[['W1',420],['W2',510],['W3',388],['W4',612]];
+ const max=Math.max(...data.map(d=>d[1]));
+ $('chart').innerHTML=`<div style="display:flex;align-items:flex-end;gap:9px;height:118px">${data.map(d=>`
+  <div style="flex:1;text-align:center"><div class="muted" style="font-size:10.5px">$${d[1]}</div>
+  <div style="height:${d[1]/max*82}px;background:linear-gradient(180deg,#38bdf8,#2563eb);border-radius:8px 8px 3px 3px;margin:4px 0"></div>
+  <div class="muted" style="font-size:11px;font-weight:700">${d[0]}</div></div>`).join('')}</div>`;
+ $('chartLbl').textContent=mode==='week'?'This week':'This month';
+ $('chartNote').textContent='Total $'+data.reduce((s,d)=>s+d[1],0).toLocaleString()+' · '+(mode==='week'?'12% less than last week 🎉':'on track vs your $2,200 budget')}
+function renderBudgets(){$('budgetList').innerHTML=budgets.map(b=>{const p=Math.min(100,b.used/b.lim*100);return `
+ <div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${b.n}</b><span class="${p>90?'':'muted'}" style="${p>90?'color:#dc2626;font-weight:800':''}">${fmt(b.used)} / ${fmt(b.lim)}</span></div>
+ <div class="bar"><i style="width:${p}%;${p>90?'background:#ef4444':''}"></i></div>
+ <p class="muted">${p>=100?'⚠️ Limit reached':fmt(b.lim-b.used)+' left this month'}</p></div>`}).join('')}
+function addBudget(){const n=$('bgName').value.trim(),a=parseFloat($('bgAmt').value);if(!n||!a)return toast('Add category & limit');
+ budgets.push({n:'🎯 '+n,used:0,lim:a});$('bgName').value=$('bgAmt').value='';renderBudgets();toast('Budget created ✓')}
+function renderGoals(){$('goalList').innerHTML=goals.map((g,i)=>{const p=Math.min(100,g.cur/g.tgt*100);return `
+ <div class="card" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><b>${g.n}</b><b>${Math.round(p)}%</b></div>
+ <div class="bar"><i style="width:${p}%;background:linear-gradient(90deg,#059669,#34d399)"></i></div>
+ <div style="display:flex;justify-content:space-between;align-items:center"><span class="muted">${fmt(g.cur)} of ${fmt(g.tgt)}</span>
+ <button class="chip on" onclick="addGoal(${i})">+ Add $100</button></div></div>`}).join('')}
+function addGoal(i){if(spend(100,'Savings goal — '+goals[i].n.replace(/^\S+\s/,''),'🏦','transfers')){
+ goals[i].cur+=100;if(i===0){vault+=100;renderBal()}renderGoals();toast('$100 added to '+goals[i].n+' ✓')}}
+function convert(){const a=parseFloat($('fxAmt').value)||0,f=$('fxFrom').value,t=$('fxTo').value,r=rates[t]/rates[f];
+ $('fxOut').textContent=sym[t]+(a*r).toLocaleString('en-US',{maximumFractionDigits:2});
+ $('fxRate').textContent=`1 ${f} = ${r.toLocaleString('en-US',{maximumFractionDigits:4})} ${t} · no hidden fees`}
+function swapFx(){const f=$('fxFrom').value;$('fxFrom').value=$('fxTo').value;$('fxTo').value=f;convert()}
+function renderInsights(){const items=[['🍽️','Dining down 18%','You spent $86 less on eating out than last week. Keep it up and you will hit your Dining budget with room to spare.'],
+ ['🔁','3 subscriptions renewed','Netflix, iCloud+ and Spotify total $38.47/mo. Review them in Scheduled payments.'],
+ ['📈','Savings streak: 6 months','Your emergency fund grows every payday. At this pace you reach $10,000 by March.'],
+ ['⚡','Bill forecast','Electricity is trending 9% higher. Expected next bill: about $105.']];
+ $('insightList').innerHTML=items.map(x=>`<div class="card" style="display:flex;gap:13px"><span style="font-size:27px">${x[0]}</span><div><b>${x[1]}</b><p class="muted" style="margin-top:4px">${x[2]}</p></div></div>`).join('')}
+function renderNotifs(){$('notifList').innerHTML=notifs.map(n=>`<div class="txn" style="cursor:default"><div class="ic">${n.i}</div>
+ <div class="grow"><b>${n.t}</b>${n.un?' <span style="color:#2563eb">●</span>':''}<div class="muted">${n.b}</div></div><span class="muted">${n.w}</span></div>`).join('');
+ $('notifDot').style.display=notifs.some(n=>n.un)?'block':'none'}
+function markRead(){notifs.forEach(n=>n.un=0);renderNotifs();toast('All alerts marked read ✓')}
+function renderStmts(){const m=['November 2026','October 2026','September 2026','August 2026'];
+ $('stmtList').innerHTML=m.map((x,i)=>`<div class="txn" style="cursor:default"><div class="ic">📄</div>
+ <div class="grow"><b>${x}</b><div class="muted">Checking ··4821 · PDF</div></div>
+ <button class="chip on" onclick="dlStmt('${x}')">Download</button></div>`).join('')}
+function dlStmt(m){const txt=`AuraBank — Statement (Concept build)\n${m}\nAccount: Aura Checking ..4821\nHolder: Alex Morgan\nClosing balance: ${fmt(bal)}\n\nRecent activity:\n`+tx.map(t=>`${t.d}  ${t.n}  ${fmt(t.a)}`).join('\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+ a.download='AuraBank-statement-'+m.replace(' ','-')+'.txt';a.click();toast('Statement downloaded ✓')}
+function ask(q){$('chatIn').value=q;sendChat()}
+function sendChat(){const inp=$('chatIn'),q=inp.value.trim();if(!q)return;inp.value='';
+ $('chatBox').insertAdjacentHTML('beforeend',`<div class="msg me">${q.replace(/</g,'&lt;')}</div>`);
+ const l=q.toLowerCase();let r="I can help with balances, cards, transfers and fees. For anything else, a human specialist can join this chat in under 2 minutes.";
+ if(l.includes('balance'))r=`Your Aura Checking balance is ${fmt(bal)}, and Savings holds ${fmt(sav)}.`;
+ else if(l.includes('freeze')||l.includes('card'))r='Head to the Cards tab and flip “Freeze card” — payments stop instantly and you can unfreeze anytime.';
+ else if(l.includes('fee')||l.includes('free')||l.includes('transfer'))r='Instant transfers between Aura accounts are free. International transfers use the mid-market rate with no hidden markup.';
+ else if(l.includes('hello')||l.includes('hi'))r='Hello Alex 👋 How can I help today?';
+ setTimeout(()=>{$('chatBox').insertAdjacentHTML('beforeend',`<div class="msg bot">${r}</div>`);
+  $('vp').scrollTop=$('vp').scrollHeight},550);$('vp').scrollTop=$('vp').scrollHeight}
+function saveProfile(){const n=$('nameIn').value.trim();if(n)$('profName').textContent=n;toast('Profile saved ✓')}
+function darkMode(on){$('phone').classList.toggle('dark',on);$('darkSw').checked=on;toast(on?'Dark mode on 🌙':'Light mode on ☀️')}
+function lockApp(){const d=new Date();$('lockTime').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
+ $('lockDate').textContent=d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});
+ $('faceIcon').textContent='🙂';$('lockMsg').textContent='Face ID';$('lock').classList.add('on')}
+function unlock(){$('faceIcon').textContent='✅';$('lockMsg').textContent='Unlocked';
+ setTimeout(()=>{$('lock').classList.remove('on');toast('Welcome back, Alex ✓')},650)}
+/* QR pattern (decorative, deterministic) */
+(function(){let h='';for(let y=0;y<21;y++)for(let x=0;x<21;x++){
+ const corner=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);
+ const ring=corner&&((x%6===0)||(y%6===0)||(x>1&&x<5&&y>1&&y<5)||(x>15&&x<19&&y>1&&y<5)||(x>1&&x<5&&y>15&&y<19));
+ h+=`<i class="${ring||(!corner&&((x*7+y*13+x*y)%5<2))?'b':''}"></i>`}$('qrGrid').innerHTML=h})();
+/* FX selects + rates */
+(function(){const opts=Object.keys(rates).map(c=>`<option>${c}</option>`).join('');
+ $('fxFrom').innerHTML=opts;$('fxTo').innerHTML=opts;$('fxTo').value='EUR';
+ $('rateList').innerHTML=Object.keys(rates).filter(c=>c!=='USD').map(c=>
+ `<div class="kv"><span><b>${c}</b> <span class="muted">per 1 USD</span></span><b>${rates[c].toLocaleString()}</b></div>`).join('')})();
+/* clock */
+(function(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'')})();
+renderBal();renderTx();renderBills();renderPeople();renderSched();renderBudgets();renderGoals();renderInsights();renderNotifs();renderStmts();chart('week');convert();
+</script></body></html>

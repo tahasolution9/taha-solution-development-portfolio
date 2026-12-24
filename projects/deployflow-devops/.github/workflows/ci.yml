@@ -1,0 +1,97 @@
+# DeployFlow — representative CI/CD pipeline (concept build by Taha Solutions)
+# Mirrors the demo: Checkout -> Build -> Test -> Quality gate -> Deploy (canary)
+name: CI/CD
+
+on:
+  push:
+    branches: [main, "release/*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+env:
+  REGISTRY: ghcr.io
+  IMAGE: ghcr.io/example/deployflow-app
+
+jobs:
+  test:
+    name: Lint, test & quality gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test -- --coverage
+      # Quality gate: fail the pipeline if coverage drops below 80%
+      - name: Coverage gate (>= 80%)
+        run: |
+          COV=$(node -p "require('./coverage/coverage-summary.json').total.lines.pct")
+          echo "Line coverage: $COV%"
+          awk "BEGIN { exit !($COV >= 80) }"
+      - name: Dependency vulnerability scan
+        run: npm audit --audit-level=high
+
+  build:
+    name: Build & push Docker image
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      image: ${{ steps.meta.outputs.tags }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ${{ env.REGISTRY }}
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=sha,prefix=sha-
+            type=ref,event=branch
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-staging:
+    name: Deploy to staging
+    needs: build
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - name: Roll out to staging (Kubernetes)
+        run: |
+          echo "kubectl -n staging set image deploy/app app=${{ needs.build.outputs.image }}"
+          echo "kubectl -n staging rollout status deploy/app --timeout=180s"
+      - name: Smoke tests
+        run: echo "curl -fsS https://staging.example.com/health"
+
+  deploy-production:
+    name: Deploy to production (canary)
+    needs: deploy-staging
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    # 'production' environment = manual approval gate in GitHub settings
+    environment: production
+    steps:
+      - name: Canary deploy (10% traffic)
+        run: echo "Shifting 10% of production traffic to the new version"
+      - name: Watch error rate for 10 minutes
+        run: echo "Auto-rollback if 5xx rate > 2% (alert rule in DeployFlow)"
+      - name: Promote canary to 100%
+        run: echo "Canary healthy - promoting to full production traffic"

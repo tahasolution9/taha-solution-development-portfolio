@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltEdge — Embedded Systems Control Demo (Concept Build)</title>
+<meta name="description" content="VoltEdge concept build: interactive ESP32/STM32-style embedded device simulator with GPIO, PWM, ADC, sensors, motor, relays, LCD, serial monitor, OTA and diagnostics.">
+<style>
+:root{--bg:#07110d;--panel:#0d1b15;--panel2:#10241a;--line:#1e3d2c;--ink:#e6f4ec;--muted:#93b3a2;--accent:#2ee6a8;--amber:#ffb020;--cyan:#38d6f5;--red:#ff5d5d;--pcb:#0b5d3b;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#123d28 0,transparent 60%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--accent)}button,input,select{font:inherit}
+.top{position:sticky;top:0;z-index:40;background:rgba(7,17,13,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topin{max-width:1280px;margin:auto;padding:.7rem 1rem;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.back{text-decoration:none;font-weight:700;font-size:.9rem}.brand{font-family:var(--mono);font-weight:900;font-size:1.25rem;letter-spacing:.5px}.brand span{color:var(--accent)}
+.badge{font-family:var(--mono);font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--amber);color:var(--amber);border-radius:999px;padding:.22rem .6rem}
+.top .sp{flex:1}.pill{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:.35rem .7rem;color:var(--muted)}.pill b{color:var(--ink)}
+.wrap{max-width:1280px;margin:auto;padding:1rem}
+.hero{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:end;margin:.6rem 0 1rem}
+.hero h1{margin:0;font-size:clamp(1.6rem,4vw,2.6rem);letter-spacing:-.02em}.hero p{margin:.4rem 0 0;color:var(--muted);max-width:720px;line-height:1.55}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:.7rem;margin-bottom:.9rem}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.75rem .9rem}.kpi small{display:block;color:var(--muted);font-family:var(--mono);font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}.kpi b{font-family:var(--mono);font-size:1.25rem}.kpi em{font-style:normal;color:var(--muted);font-size:.75rem}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:.9rem}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:1rem;min-width:0}
+.card h2{margin:0 0 .2rem;font-size:1rem;font-family:var(--mono);letter-spacing:.02em}.card h2 i{font-style:normal;color:var(--accent)}
+.sub{color:var(--muted);font-size:.82rem;line-height:1.45;margin:.15rem 0 .8rem}
+.s7{grid-column:span 7}.s5{grid-column:span 5}.s6{grid-column:span 6}.s4{grid-column:span 4}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.btn{background:#123626;border:1px solid #256b4a;color:var(--ink);border-radius:9px;padding:.45rem .8rem;cursor:pointer;font-weight:700;font-size:.85rem}
+.btn:hover{border-color:var(--accent)}.btn.primary{background:var(--accent);color:#04241a;border-color:var(--accent)}.btn.warn{background:#3a2a08;border-color:#8a6410;color:#ffd27a}.btn.danger{background:#3a1212;border-color:#8a2a2a;color:#ffb1b1}.btn.on{background:var(--accent);color:#04241a}
+.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}.row+.row{margin-top:.6rem}
+label.lab{display:block;font-size:.78rem;color:var(--muted);font-family:var(--mono);margin:.55rem 0 .25rem}
+input[type=range]{width:100%;accent-color:var(--accent)}
+select,input[type=text],input[type=number]{background:#08130e;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:.5rem .65rem}
+.mono{font-family:var(--mono)}.muted{color:var(--muted)}.small{font-size:.8rem}
+/* PCB */
+.pcb{position:relative;background:linear-gradient(145deg,#0d6b43,#083d27 70%);border:2px solid #14935f;border-radius:18px;padding:1rem;overflow:hidden;box-shadow:inset 0 0 0 6px rgba(0,0,0,.12),0 18px 40px rgba(0,0,0,.35)}
+.pcb:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 26px,rgba(255,255,255,.045) 26px 27px),repeating-linear-gradient(90deg,transparent 0 26px,rgba(255,255,255,.045) 26px 27px);pointer-events:none}
+.pcb>*{position:relative}.silk{font-family:var(--mono);color:#dff7ea;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.chip{margin:.7rem auto;width:min(300px,80%);background:#111;border:2px solid #333;border-radius:12px;padding:1rem;text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.chip b{font-family:var(--mono);font-size:1.15rem}.chip small{display:block;color:#9fb8aa;font-family:var(--mono);margin-top:.25rem}
+.pins{display:grid;grid-template-columns:repeat(4,1fr);gap:.55rem;margin-top:.8rem}
+.pin{background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.22);border-radius:11px;padding:.55rem;text-align:center}
+.pin .led{width:18px;height:18px;border-radius:50%;margin:0 auto .35rem;background:#234434;border:2px solid rgba(255,255,255,.35);transition:.15s}
+.pin.high .led{background:var(--amber);box-shadow:0 0 16px var(--amber)}
+.pin .pn{font-family:var(--mono);font-weight:800;font-size:.8rem}.pin .st{font-family:var(--mono);font-size:.65rem;color:#cfe9da}
+.pin button{margin-top:.4rem;width:100%;background:#e9fff4;border:0;border-radius:7px;padding:.32rem;font-weight:800;cursor:pointer;font-size:.75rem}
+.pin select{width:100%;margin-top:.35rem;padding:.28rem;font-size:.72rem}
+.boardfoot{display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-top:.8rem;font-family:var(--mono);font-size:.72rem;color:#dff7ea}
+.sleeping{filter:grayscale(.7) brightness(.55)}
+/* LCD */
+.lcd{background:#9dbb4f;background:linear-gradient(180deg,#b7cf6d,#93ad49);color:#1d2a08;border:6px solid #1a1a1a;border-radius:12px;padding:.8rem .9rem;font-family:var(--mono);font-weight:700;letter-spacing:.06em;line-height:1.55;white-space:pre;overflow:hidden;box-shadow:inset 0 0 18px rgba(0,0,0,.25);font-size:clamp(.72rem,2.4vw,.95rem)}
+/* serial */
+.serial{background:#040a07;border:1px solid var(--line);border-radius:12px;padding:.8rem;height:240px;overflow:auto;font-family:var(--mono);font-size:.76rem;line-height:1.55;color:#b9f5d6;white-space:pre-wrap;word-break:break-word}
+.serial .warn{color:#ffd27a}.serial .err{color:#ff9a9a}.serial .sys{color:#7dd8f5}
+.bar{height:12px;background:#08130e;border:1px solid var(--line);border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--cyan));width:0;transition:width .3s}
+.bar.amber i{background:linear-gradient(90deg,var(--amber),#ff7a1a)}
+.meter{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.8rem;margin:.35rem 0}
+table{width:100%;border-collapse:collapse;font-size:.84rem}th,td{text-align:left;padding:.45rem .4rem;border-bottom:1px solid var(--line)}th{color:var(--muted);font-family:var(--mono);font-size:.68rem;text-transform:uppercase;letter-spacing:.08em}
+.tag{font-family:var(--mono);font-size:.68rem;border:1px solid var(--line);border-radius:999px;padding:.15rem .5rem}.tag.ok{color:var(--accent);border-color:#256b4a}.tag.bad{color:#ffb1b1;border-color:#8a2a2a}.tag.warn{color:#ffd27a;border-color:#8a6410}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.switch:last-child{border-bottom:0}.switch small{display:block;color:var(--muted)}
+.tgl{width:52px;height:28px;border-radius:999px;border:1px solid var(--line);background:#08130e;position:relative;cursor:pointer;flex:none}
+.tgl:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#5d7a6a;transition:.18s}
+.tgl.on{background:#0e4d33}.tgl.on:after{left:27px;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.fanwrap{display:flex;gap:1rem;align-items:center}.fan{width:104px;height:104px;border-radius:50%;border:3px solid var(--line);background:#08130e;position:relative;flex:none}
+.blades{position:absolute;inset:8px}.blades i{position:absolute;left:50%;top:50%;width:16px;height:40px;margin:-40px 0 0 -8px;background:linear-gradient(var(--cyan),#166b7d);border-radius:50% 50% 8px 8px;transform-origin:50% 100%}
+.hub{position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px;background:var(--amber);border-radius:50%;border:3px solid #08130e}
+canvas.chart{width:100%;height:190px;background:#040a07;border:1px solid var(--line);border-radius:12px}
+canvas.wave{width:100%;height:84px;background:#040a07;border:1px solid var(--line);border-radius:12px}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.gauge{background:#08130e;border:1px solid var(--line);border-radius:12px;padding:.7rem;text-align:center}
+.gauge b{font-family:var(--mono);font-size:1.15rem}.gauge small{display:block;color:var(--muted);font-family:var(--mono);font-size:.65rem;text-transform:uppercase;letter-spacing:.08em}
+#toasts{position:fixed;right:1rem;bottom:1rem;z-index:80;display:flex;flex-direction:column;gap:.5rem;max-width:min(340px,90vw)}
+.toast{background:#0e2a1d;border:1px solid #256b4a;border-left:4px solid var(--accent);border-radius:11px;padding:.65rem .8rem;font-size:.85rem;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.toast.warn{border-left-color:var(--amber)}.toast.err{border-left-color:var(--red)}
+footer{color:var(--muted);font-size:.82rem;padding:1.4rem 1rem 2.2rem;max-width:1280px;margin:auto;line-height:1.6}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}.s7,.s5,.s6,.s4,.s8{grid-column:span 12}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.pins{grid-template-columns:repeat(2,1fr)}.gauges{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="topin">
+<a class="back" href="../../past-work.html">← Past Work</a>
+<div class="brand">VOLT<span>EDGE</span></div><span class="badge">Concept build</span>
+<div class="sp"></div>
+<span class="pill">MCU <b>ESP32-S3 · 240 MHz</b></span>
+<span class="pill">FW <b id="fwPill">v2.4.1</b></span>
+<span class="pill">Uptime <b id="upPill">00:00:00</b></span>
+<span class="pill" id="modePill">● ACTIVE</span>
+</div></header>
+
+<main class="wrap">
+<section class="hero"><div>
+<h1>Embedded systems control console</h1>
+<p>A fictional ESP32/STM32-style device simulator by Taha Solutions. Toggle GPIO, drive PWM, read ADC sensors, spin a motor, switch relays, talk to the serial monitor, scan I²C, inject faults and push an OTA update — everything below is live and interactive. No real hardware is connected.</p>
+</div><div class="row">
+<button class="btn warn" id="resetBtn">⟳ Reset / Reboot</button>
+<button class="btn primary" id="presetBlinkTop">▶ Run blink preset</button>
+</div></section>
+
+<section class="kpis">
+<div class="kpi"><small>Temperature</small><b id="kTemp">--</b> <em id="kTempU">°C</em></div>
+<div class="kpi"><small>Humidity</small><b id="kHum">--</b> <em>%RH</em></div>
+<div class="kpi"><small>Battery</small><b id="kBatt">--</b> <em id="kVolt">V</em></div>
+<div class="kpi"><small>Wi-Fi RSSI</small><b id="kRssi">--</b> <em>dBm</em></div>
+<div class="kpi"><small>Current draw</small><b id="kCurr">--</b> <em>mA</em></div>
+<div class="kpi"><small>Active faults</small><b id="kFault">0</b> <em>diagnostics</em></div>
+</section>
+
+<div class="grid">
+<!-- BOARD -->
+<section class="card s7"><h2><i>01</i> Virtual board — GPIO pins &amp; LEDs</h2>
+<p class="sub">Click a pin to drive it HIGH/LOW. Change a pin's mode (OUTPUT / INPUT / PWM) — PWM pins follow the duty slider in panel 02.</p>
+<div class="pcb" id="pcb">
+<div class="row" style="justify-content:space-between"><span class="silk">VoltEdge DevKit Rev C</span><span class="silk">USB-C · 3V3 · GND</span></div>
+<div class="chip"><b>ESP32-S3</b><small>Xtensa LX7 dual-core · 8 MB flash · 512 KB SRAM</small><small id="chipState">core0: app_main · core1: wifi_task</small></div>
+<div class="pins" id="pins"></div>
+<div class="boardfoot"><span id="boardPwr">PWR ● 3.30 V rail OK</span><span id="boardMsg">GPIO matrix ready</span><span>JTAG: connected</span></div>
+</div>
+<div class="row" style="margin-top:.8rem">
+<button class="btn" data-preset="allOn">All HIGH</button><button class="btn" data-preset="allOff">All LOW</button>
+<button class="btn" data-preset="blink">Blink sequence</button><button class="btn" data-preset="chase">LED chase</button>
+<span class="muted small" id="gpioSummary"></span></div>
+</section>
+
+<!-- LCD + STATUS -->
+<section class="card s5"><h2><i>02</i> LCD display (20×4 HD44780 mock)</h2>
+<p class="sub">Live device readout, exactly as the firmware would render it. Type a custom line 4 message.</p>
+<div class="lcd" id="lcd"></div>
+<label class="lab">Custom LCD line</label>
+<div class="row"><input type="text" id="lcdText" maxlength="20" value="Hello from VoltEdge" style="flex:1"><button class="btn" id="lcdSet">Send to LCD</button></div>
+<label class="lab">Backlight brightness <span class="mono" id="blVal"></span></label>
+<input type="range" id="backlight" min="10" max="100" value="85">
+<div class="switch"><div><b>Display on</b><small>HD44780 enable pin</small></div><button class="tgl on" id="lcdOn" aria-label="toggle LCD"></button></div>
+</section>
+
+<!-- PWM -->
+<section class="card s4"><h2><i>03</i> PWM output &amp; timer config</h2>
+<p class="sub">LEDC channel 0 drives the on-board LED (GPIO2) and any pin set to PWM mode.</p>
+<div class="row" style="align-items:center"><div id="pwmLed" style="width:44px;height:44px;border-radius:50%;background:#234434;border:2px solid var(--line);flex:none"></div>
+<div><div class="mono" style="font-size:1.3rem" id="pwmDutyTxt">50%</div><div class="muted small" id="pwmMeta"></div></div></div>
+<label class="lab">Duty cycle</label><input type="range" id="pwmDuty" min="0" max="255" value="128">
+<label class="lab">Timer frequency <span class="mono" id="pwmFreqTxt"></span></label>
+<input type="range" id="pwmFreq" min="100" max="40000" step="100" value="5000">
+<label class="lab">Resolution</label>
+<select id="pwmRes"><option>8-bit</option><option selected>10-bit</option><option>12-bit</option><option>14-bit</option></select>
+<canvas class="wave" id="wave" width="520" height="120" style="margin-top:.7rem"></canvas>
+<div class="meter"><span>Prescaler</span><b id="prescaler"></b></div>
+<div class="meter"><span>Period</span><b id="period"></b></div>
+</section>
+
+<!-- ADC -->
+<section class="card s4"><h2><i>04</i> ADC sensor channels</h2>
+<p class="sub">Drag the simulated potentiometer / light / soil probes. Raw 12-bit counts and voltage update live.</p>
+<div class="gauges" id="adcGauges"></div>
+<div id="adcSliders"></div>
+</section>
+
+<!-- ENV -->
+<section class="card s4"><h2><i>05</i> Temperature &amp; humidity (BME280)</h2>
+<p class="sub">Ambient conditions drift naturally; move the sliders to change the room. Calibration offsets (panel 14) apply on top.</p>
+<div class="gauges" style="grid-template-columns:1fr 1fr">
+<div class="gauge"><small>Temperature</small><b id="envTemp">--</b></div>
+<div class="gauge"><small>Humidity</small><b id="envHum">--</b></div>
+<div class="gauge"><small>Pressure</small><b id="envPres">--</b></div>
+<div class="gauge"><small>Dew point</small><b id="envDew">--</b></div></div>
+<label class="lab">Ambient temperature target <span class="mono" id="ambTVal"></span></label>
+<input type="range" id="ambT" min="-5" max="50" step="0.5" value="27">
+<label class="lab">Ambient humidity target <span class="mono" id="ambHVal"></span></label>
+<input type="range" id="ambH" min="10" max="95" value="48">
+<div class="switch"><div><b>Heater relay warms sensor</b><small>+0.06 °C/tick while relay 3 is on</small></div><span class="tag" id="heatTag">idle</span></div>
+</section>
+
+<!-- MOTOR -->
+<section class="card s4"><h2><i>06</i> DC motor control (L298N)</h2>
+<p class="sub">Speed via PWM enable pin, direction via IN1/IN2. Watch RPM, current and the fan.</p>
+<div class="fanwrap"><div class="fan"><div class="blades" id="blades"></div><div class="hub"></div></div>
+<div><div class="mono" style="font-size:1.4rem" id="rpmTxt">0 RPM</div><div class="muted small" id="motorMeta">stopped</div></div></div>
+<label class="lab">Motor speed <span class="mono" id="motorVal"></span></label>
+<input type="range" id="motorSpeed" min="0" max="100" value="0">
+<div class="row"><button class="btn on" id="dirFwd">Forward</button><button class="btn" id="dirRev">Reverse</button>
+<button class="btn danger" id="brakeBtn">Brake</button><button class="btn" id="rampBtn">Ramp test</button></div>
+</section>
+
+<!-- RELAYS -->
+<section class="card s4"><h2><i>07</i> Relay switches (4-channel)</h2>
+<p class="sub">Opto-isolated relays switching fictional mains loads. Total load power is calculated live.</p>
+<div id="relays"></div>
+<div class="meter" style="margin-top:.6rem"><span>Total load</span><b id="loadW">0 W</b></div>
+<div class="meter"><span>Estimated cost / day</span><b id="loadCost">Rs 0</b></div>
+</section>
+
+<!-- INTERRUPT + WATCHDOG -->
+<section class="card s4"><h2><i>08</i> Interrupts &amp; watchdog</h2>
+<p class="sub">Press the BOOT button to fire a GPIO0 falling-edge ISR. The watchdog resets the board if not fed in time.</p>
+<div class="row"><button class="btn primary" id="bootBtn" style="padding:.8rem 1.2rem">⏺ BOOT button (GPIO0)</button>
+<div><div class="mono" style="font-size:1.3rem" id="isrCount">0</div><div class="muted small" id="isrMeta">interrupts handled</div></div></div>
+<div class="switch"><div><b>Debounce (50 ms)</b><small>Off = contact bounce adds extra counts</small></div><button class="tgl on" id="debounce"></button></div>
+<div class="switch"><div><b>Watchdog timer</b><small id="wdtMeta">task WDT · 10 s timeout</small></div><button class="tgl" id="wdtOn"></button></div>
+<label class="lab">Watchdog countdown</label><div class="bar amber"><i id="wdtBar" style="width:100%"></i></div>
+<div class="row" style="margin-top:.6rem"><button class="btn" id="wdtKick">Feed watchdog</button>
+<button class="btn" id="wdtAuto">Auto-feed: OFF</button></div>
+</section>
+
+<!-- SERIAL -->
+<section class="card s7"><h2><i>09</i> Serial monitor</h2>
+<p class="sub">UART0 console. Try commands: <span class="mono">help · status · led 2 on · pwm 200 · motor 60 · scan · reset</span></p>
+<div class="serial" id="serial"></div>
+<div class="row" style="margin-top:.6rem">
+<select id="baud"><option>9600</option><option>57600</option><option selected>115200</option><option>921600</option></select>
+<input type="text" id="serialIn" placeholder="Type a command and press Enter…" style="flex:1;min-width:180px">
+<button class="btn primary" id="serialSend">Send</button>
+<button class="btn" id="serialPause">Pause</button><button class="btn" id="serialClear">Clear</button>
+<button class="btn" id="serialDl">Download log</button></div>
+</section>
+
+<!-- CONNECTIVITY -->
+<section class="card s5"><h2><i>10</i> Wi-Fi &amp; BLE status</h2>
+<p class="sub">Scan for fictional networks, connect, and watch RSSI/IP. BLE advertising makes the board discoverable.</p>
+<div class="meter"><span>Wi-Fi</span><b id="wifiState">disconnected</b></div>
+<div class="row"><button class="btn" id="wifiScan">Scan networks</button><button class="btn danger" id="wifiOff">Disconnect</button></div>
+<div id="wifiList" style="margin-top:.5rem"></div>
+<div class="switch"><div><b>BLE advertising</b><small id="bleMeta">VoltEdge-Setup · not advertising</small></div><button class="tgl" id="bleOn"></button></div>
+<div class="row"><button class="btn" id="bleScan">Scan BLE devices</button><span class="muted small" id="bleResult"></span></div>
+</section>
+
+<!-- POWER -->
+<section class="card s4"><h2><i>11</i> Battery &amp; power modes</h2>
+<p class="sub">Li-ion cell simulation. Loads, Wi-Fi and motor drain it; deep sleep sips microamps.</p>
+<div class="meter"><span>Battery</span><b id="battTxt"></b></div>
+<div class="bar"><i id="battBar"></i></div>
+<div class="meter"><span>Cell voltage</span><b id="battV"></b></div>
+<div class="meter"><span>Est. runtime</span><b id="battRun"></b></div>
+<div class="switch"><div><b>USB charging</b><small>TP4056 · 500 mA charge current</small></div><button class="tgl" id="charging"></button></div>
+<label class="lab">Power mode</label>
+<div class="row" id="powerModes">
+<button class="btn on" data-mode="ACTIVE">Active</button>
+<button class="btn" data-mode="LIGHT">Light sleep</button>
+<button class="btn" data-mode="DEEP">Deep sleep</button></div>
+<p class="muted small" id="modeMeta">CPU 240 MHz · radios on · ~160 mA base</p>
+</section>
+
+<!-- OTA -->
+<section class="card s4"><h2><i>12</i> Firmware &amp; OTA update</h2>
+<p class="sub">Dual-partition OTA: download → SHA-256 verify → flash inactive slot → reboot into new firmware.</p>
+<table><tr><th>Item</th><th>Value</th></tr>
+<tr><td>Running firmware</td><td class="mono" id="fwVer">v2.4.1</td></tr>
+<tr><td>Active partition</td><td class="mono" id="fwPart">ota_0</td></tr>
+<tr><td>Build</td><td class="mono" id="fwBuild">2026-12-20 · idf v5.2</td></tr>
+<tr><td>Free heap</td><td class="mono" id="heap">241 KB</td></tr></table>
+<label class="lab">OTA progress <span class="mono" id="otaStage">idle</span></label>
+<div class="bar"><i id="otaBar"></i></div>
+<div class="row" style="margin-top:.7rem"><button class="btn" id="otaCheck">Check for update</button>
+<button class="btn primary" id="otaStart" disabled>Install update</button></div>
+<p class="muted small" id="otaNote">Update server: ota.voltedge.example (fictional)</p>
+</section>
+
+<!-- I2C -->
+<section class="card s4"><h2><i>13</i> I²C bus scan</h2>
+<p class="sub">SDA GPIO21 · SCL GPIO22 · 400 kHz fast mode. Scan walks addresses 0x03–0x77.</p>
+<div class="row"><button class="btn primary" id="i2cScan">Run I²C scan</button><span class="mono small" id="i2cProg"></span></div>
+<table style="margin-top:.6rem"><thead><tr><th>Addr</th><th>Device</th><th>Status</th></tr></thead><tbody id="i2cBody">
+<tr><td colspan="3" class="muted">No scan yet — run one.</td></tr></tbody></table>
+</section>
+
+<!-- CHART -->
+<section class="card s8"><h2><i>14</i> Data logger chart</h2>
+<p class="sub">Ring buffer of the last 60 samples (temperature, humidity, battery). Export the log as CSV.</p>
+<canvas class="chart" id="chart" width="900" height="300"></canvas>
+<div class="row" style="margin-top:.6rem">
+<span class="tag ok">— temperature</span><span class="tag" style="color:var(--cyan)">— humidity</span><span class="tag warn">— battery</span>
+<span class="sp" style="flex:1"></span>
+<button class="btn" id="logPause">Pause logging</button><button class="btn" id="csvBtn">Export CSV</button>
+<span class="muted small" id="logMeta"></span></div>
+</section>
+
+<!-- CALIBRATION -->
+<section class="card s4"><h2><i>15</i> Sensor calibration</h2>
+<p class="sub">Two-point style offsets stored in NVS. Applied instantly to every reading and the LCD.</p>
+<label class="lab">Temperature offset <span class="mono" id="calTVal"></span></label>
+<input type="range" id="calT" min="-5" max="5" step="0.1" value="0">
+<label class="lab">Humidity offset <span class="mono" id="calHVal"></span></label>
+<input type="range" id="calH" min="-15" max="15" step="0.5" value="0">
+<label class="lab">ADC gain <span class="mono" id="calGVal"></span></label>
+<input type="range" id="calG" min="0.8" max="1.2" step="0.01" value="1">
+<div class="row"><button class="btn" id="calReset">Factory calibration</button></div>
+<p class="muted small" id="calMeta">Reference: 25.0 °C / 50 %RH chamber</p>
+</section>
+
+<!-- FAULTS -->
+<section class="card s6"><h2><i>16</i> Fault injection &amp; diagnostics</h2>
+<p class="sub">Break the board on purpose, then run the built-in self-test to see diagnostics catch it.</p>
+<div id="faults"></div>
+<div class="row" style="margin-top:.7rem"><button class="btn primary" id="diagRun">Run diagnostics</button>
+<button class="btn" id="faultClear">Clear all faults</button><span class="muted small" id="diagMeta"></span></div>
+<div id="diagOut" style="margin-top:.6rem"></div>
+</section>
+
+<!-- CONFIG -->
+<section class="card s6"><h2><i>17</i> Configuration, presets &amp; settings</h2>
+<p class="sub">Save the full board state to localStorage, export/import JSON, or load a one-click preset.</p>
+<label class="lab">Presets</label>
+<div class="row">
+<button class="btn" data-preset="blink">Blink demo</button>
+<button class="btn" data-preset="night">Night mode</button>
+<button class="btn" data-preset="station">Sensor station</button>
+<button class="btn" data-preset="motor">Motor ramp</button></div>
+<label class="lab">Saved configuration (localStorage)</label>
+<div class="row"><button class="btn primary" id="cfgSave">Save config</button>
+<button class="btn" id="cfgLoad">Load config</button>
+<button class="btn danger" id="cfgReset">Factory reset</button>
+<button class="btn" id="cfgExport">Export JSON</button>
+<label class="btn" style="cursor:pointer">Import JSON<input type="file" id="cfgImport" accept=".json,application/json" hidden></label></div>
+<p class="muted small" id="cfgMeta">No saved configuration yet.</p>
+<label class="lab">Settings</label>
+<div class="row">
+<select id="unitSel"><option value="C">Celsius °C</option><option value="F">Fahrenheit °F</option></select>
+<select id="rateSel"><option value="1000">Refresh 1 s</option><option value="500" selected>Refresh 0.5 s</option><option value="200">Refresh 0.2 s</option></select>
+<select id="accentSel"><option value="#2ee6a8">Accent: mint</option><option value="#38d6f5">Accent: cyan</option><option value="#ffb020">Accent: amber</option></select>
+</div>
+<div class="switch"><div><b>Serial auto-scroll</b><small>Follow newest log lines</small></div><button class="tgl on" id="autoscroll"></button></div>
+<div class="switch"><div><b>Notifications</b><small>Toast alerts for events &amp; faults</small></div><button class="tgl on" id="notifyOn"></button></div>
+</section>
+</div>
+</main>
+<footer><b>VoltEdge</b> is a fictional concept build created for the Taha Solutions portfolio to demonstrate embedded-systems engineering: GPIO/PWM/ADC control, sensor interfacing (I²C), motor &amp; relay driving, LCD/serial tooling, OTA firmware updates, power management and diagnostics. All device names, networks, readings and update servers are simulated in your browser — no real hardware, accounts or data are involved.<br><a href="../../past-work.html">← Back to Past Work</a></footer>
+<div id="toasts"></div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const S={
+ pins:[2,4,5,12,13,14,15,16].map((n,i)=>({gpio:n,mode:"OUTPUT",high:i%3===0})),
+ pwmDuty:128,pwmFreq:5000,pwmRes:"10-bit",
+ adc:[{name:"Potentiometer",ch:"ADC1_CH0 · GPIO36",val:62},{name:"Light (LDR)",ch:"ADC1_CH3 · GPIO39",val:45},{name:"Soil moisture",ch:"ADC1_CH6 · GPIO34",val:30}],
+ temp:26.4,hum:47,pres:1008.2,ambT:27,ambH:48,calT:0,calH:0,calG:1,
+ motor:0,dir:1,angle:0,
+ relays:[{name:"Relay 1 · Lamp",w:60,on:true},{name:"Relay 2 · Water pump",w:180,on:false},{name:"Relay 3 · Heater",w:900,on:false},{name:"Relay 4 · Exhaust fan",w:75,on:false}],
+ lcdLine:"Hello from VoltEdge",lcdOn:true,backlight:85,
+ isr:0,debounce:true,wdt:false,wdtLeft:10,wdtAuto:false,
+ wifi:null,rssi:-58,ble:false,
+ batt:78,charging:false,mode:"ACTIVE",
+ fw:"2.4.1",part:"ota_0",otaAvail:null,otaBusy:false,
+ faults:{overheat:false,sensor:false,brownout:false,watchdog:false},
+ unit:"C",autoscroll:true,notify:true,serialPaused:false,logPaused:false,
+ uptime:0,history:[],seqTimer:null
+};
+let logLines=[];
+function notify(msg,kind=""){ if(!S.notify)return; const t=document.createElement("div");t.className="toast "+kind;t.textContent=msg;$("toasts").appendChild(t);setTimeout(()=>t.remove(),4200); }
+function slog(msg,cls=""){ const ts=new Date().toTimeString().slice(0,8); const line="["+ts+"] "+msg; logLines.push(line); if(logLines.length>400)logLines.shift();
+ if(S.serialPaused)return; const el=$("serial"); const d=document.createElement("div"); if(cls)d.className=cls; d.textContent=line; el.appendChild(d);
+ while(el.children.length>220)el.removeChild(el.firstChild); if(S.autoscroll)el.scrollTop=el.scrollHeight; }
+function tempDisp(){ const t=S.temp+S.calT; return S.unit==="F"? t*9/5+32 : t; }
+function humDisp(){ return clamp(S.hum+S.calH,0,100); }
+function currentDraw(){ let base=S.mode==="ACTIVE"?160:S.mode==="LIGHT"?18:0.4;
+ let extra=S.pins.filter(p=>p.high&&p.mode==="OUTPUT").length*8 + S.motor*2.2 + (S.wifi?45:0)+(S.ble?12:0)+S.relays.filter(r=>r.on).length*28;
+ return S.mode==="DEEP"?0.4:Math.round(base+extra); }
+
+/* ---- GPIO board ---- */
+function renderPins(){ $("pins").innerHTML=S.pins.map((p,i)=>{
+ const pwm=p.mode==="PWM"; const high=pwm? S.pwmDuty>10 : p.high;
+ return `<div class="pin ${high?"high":""}"><div class="led" ${pwm?`style="background:rgba(255,176,32,${S.pwmDuty/255});box-shadow:0 0 ${S.pwmDuty/12}px rgba(255,176,32,.9)"`:""}></div>
+ <div class="pn">GPIO${p.gpio}</div><div class="st">${p.mode} · ${pwm?Math.round(S.pwmDuty/255*100)+"% duty":p.mode==="INPUT"?(p.high?"reads HIGH":"reads LOW"):(p.high?"HIGH 3.3V":"LOW 0V")}</div>
+ <button data-pin="${i}">${p.mode==="INPUT"?"Simulate input":"Toggle"}</button>
+ <select data-mode="${i}">${["OUTPUT","INPUT","PWM"].map(m=>`<option ${m===p.mode?"selected":""}>${m}</option>`).join("")}</select></div>`;}).join("");
+ document.querySelectorAll("[data-pin]").forEach(b=>b.onclick=()=>{const p=S.pins[+b.dataset.pin];p.high=!p.high;
+   slog(`GPIO${p.gpio} -> ${p.high?"HIGH":"LOW"} (${p.mode})`);renderPins();renderLCD();});
+ document.querySelectorAll("[data-mode]").forEach(s=>s.onchange=()=>{const p=S.pins[+s.dataset.mode];p.mode=s.value;
+   slog(`GPIO${p.gpio} mode = ${p.mode}`,"sys");notify(`GPIO${p.gpio} set to ${p.mode}`);renderPins();});
+ const hi=S.pins.filter(p=>p.high).length; $("gpioSummary").textContent=hi+" of 8 pins HIGH";
+ $("boardPwr").textContent=S.faults.brownout?"PWR ⚠ 2.71 V rail — BROWNOUT":"PWR ● 3.30 V rail OK";
+}
+function stopSeq(){ if(S.seqTimer){clearInterval(S.seqTimer);S.seqTimer=null;} }
+function preset(name){ stopSeq();
+ if(name==="allOn"||name==="allOff"){S.pins.forEach(p=>p.high=name==="allOn");slog("Preset: all GPIO "+(name==="allOn"?"HIGH":"LOW"));}
+ if(name==="blink"){let on=false;S.seqTimer=setInterval(()=>{on=!on;S.pins.forEach(p=>p.high=on);renderPins();},450);
+   setTimeout(stopSeq,5400);slog("Preset: blink sequence (450 ms)");notify("Blink preset running");}
+ if(name==="chase"){let i=0;S.seqTimer=setInterval(()=>{S.pins.forEach((p,j)=>p.high=j===i%8);i++;renderPins();},180);
+   setTimeout(stopSeq,5760);slog("Preset: LED chase");}
+ if(name==="night"){S.pins.forEach((p,i)=>p.high=i===0);S.pwmDuty=18;S.motor=0;S.relays.forEach(r=>r.on=false);
+   S.lcdLine="Night mode · dim";syncControls();slog("Preset: night mode — PWM 7%, loads off");notify("Night mode preset applied");}
+ if(name==="station"){S.pins.forEach((p,i)=>p.high=i<3);S.pwmDuty=90;S.ambT=25;S.ambH=52;S.lcdLine="Sensor station OK";
+   if(!S.wifi)connectWifi("TahaSolutions-Lab",-52);syncControls();slog("Preset: sensor station");notify("Sensor station preset applied");}
+ if(name==="motor"){let v=0;slog("Preset: motor ramp 0→100%");S.seqTimer=setInterval(()=>{v+=5;S.motor=clamp(v,0,100);
+   $("motorSpeed").value=S.motor;if(v>=100)stopSeq();},220);}
+ renderPins();renderLCD();
+}
+document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>preset(b.dataset.preset));
+$("presetBlinkTop").onclick=()=>preset("blink");
+
+/* ---- LCD ---- */
+function renderLCD(){ const pad=s=>(s+" ".repeat(20)).slice(0,20);
+ if(!S.lcdOn){$("lcd").textContent="\n\n\n";return;}
+ const lines=[pad("VoltEdge FW v"+S.fw),
+  pad(S.faults.sensor?"SENSOR ERROR !":`T:${tempDisp().toFixed(1)}${S.unit==="F"?"F":"C"} H:${humDisp().toFixed(0)}% ${Math.round(S.pres)}hPa`),
+  pad(`${S.wifi?"WiFi "+S.rssi+"dBm":"WiFi off"} Bat:${Math.round(S.batt)}%`),
+  pad(S.lcdLine)];
+ $("lcd").textContent=lines.join("\n");
+ $("lcd").style.filter=`brightness(${0.55+S.backlight/160})`;
+}
+$("lcdSet").onclick=()=>{S.lcdLine=$("lcdText").value||" ";slog('LCD line 4 <- "'+S.lcdLine+'"');renderLCD();notify("LCD updated");};
+$("backlight").oninput=e=>{S.backlight=+e.target.value;$("blVal").textContent=S.backlight+"%";renderLCD();};
+$("lcdOn").onclick=e=>{S.lcdOn=!S.lcdOn;e.target.classList.toggle("on",S.lcdOn);renderLCD();slog("LCD "+(S.lcdOn?"on":"off"));};
+
+/* ---- PWM ---- */
+function renderPWM(){ const pct=Math.round(S.pwmDuty/255*100);
+ $("pwmDutyTxt").textContent=pct+"% duty"; $("pwmFreqTxt").textContent=(S.pwmFreq/1000).toFixed(1)+" kHz";
+ $("pwmMeta").textContent=`LEDC ch0 · ${S.pwmFreq} Hz · ${S.pwmRes} · duty reg ${S.pwmDuty}/255`;
+ const bits=parseInt(S.pwmRes); const presc=Math.max(1,Math.round(80000000/(S.pwmFreq*Math.pow(2,bits))));
+ $("prescaler").textContent=presc+" (80 MHz APB)"; $("period").textContent=(1000000/S.pwmFreq).toFixed(1)+" µs";
+ const led=$("pwmLed"); led.style.background=`rgba(255,176,32,${0.12+S.pwmDuty/255*0.88})`;
+ led.style.boxShadow=`0 0 ${S.pwmDuty/6}px rgba(255,176,32,.95)`;
+ const c=$("wave"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+ x.strokeStyle="#2ee6a8";x.lineWidth=3;x.beginPath();const hi=18,lo=96,w=c.width/3,duty=S.pwmDuty/255;
+ for(let k=0;k<3;k++){const x0=k*w;x.moveTo(x0,lo);x.lineTo(x0,hi);x.lineTo(x0+w*duty,hi);x.lineTo(x0+w*duty,lo);x.lineTo(x0+w,lo);}
+ x.stroke();x.strokeStyle="rgba(255,255,255,.15)";x.lineWidth=1;x.beginPath();x.moveTo(0,lo);x.lineTo(c.width,lo);x.stroke();
+}
+$("pwmDuty").oninput=e=>{S.pwmDuty=+e.target.value;renderPWM();renderPins();};
+$("pwmFreq").oninput=e=>{S.pwmFreq=+e.target.value;renderPWM();};
+$("pwmRes").onchange=e=>{S.pwmRes=e.target.value;slog("LEDC resolution = "+S.pwmRes,"sys");renderPWM();};
+
+/* ---- ADC ---- */
+function renderADC(){ $("adcGauges").innerHTML=S.adc.map(a=>{const raw=Math.round(clamp(a.val/100*4095*S.calG,0,4095));
+ return `<div class="gauge"><small>${a.name}</small><b>${(raw/4095*3.3).toFixed(2)} V</b><small>raw ${raw} / 4095</small></div>`;}).join("");
+ if(!$("adcSliders").children.length){
+  $("adcSliders").innerHTML=S.adc.map((a,i)=>`<label class="lab">${a.name} — ${a.ch} · <span id="adcVal${i}">${a.val}%</span></label>
+  <input type="range" min="0" max="100" value="${a.val}" data-adc="${i}">`).join("");
+  document.querySelectorAll("[data-adc]").forEach(r=>r.oninput=()=>{S.adc[+r.dataset.adc].val=+r.value;renderADC();});
+ } else {
+  S.adc.forEach((a,i)=>{const r=document.querySelector(`[data-adc="${i}"]`);
+   if(document.activeElement!==r)r.value=a.val; $("adcVal"+i).textContent=a.val+"%";});
+ }
+}
+
+/* ---- Motor ---- */
+$("blades").innerHTML=[0,72,144,216,288].map(a=>`<i style="transform:rotate(${a}deg)"></i>`).join("");
+$("motorSpeed").oninput=e=>{S.motor=+e.target.value;};
+$("dirFwd").onclick=()=>{S.dir=1;$("dirFwd").classList.add("on");$("dirRev").classList.remove("on");slog("Motor IN1=1 IN2=0 (forward)");};
+$("dirRev").onclick=()=>{S.dir=-1;$("dirRev").classList.add("on");$("dirFwd").classList.remove("on");slog("Motor IN1=0 IN2=1 (reverse)");};
+$("brakeBtn").onclick=()=>{S.motor=0;$("motorSpeed").value=0;slog("Motor brake (IN1=IN2=1)","warn");notify("Motor braked","warn");};
+$("rampBtn").onclick=()=>preset("motor");
+
+/* ---- Relays ---- */
+function renderRelays(){ $("relays").innerHTML=S.relays.map((r,i)=>
+ `<div class="switch"><div><b>${r.name}</b><small>${r.w} W load · GPIO${[18,19,21,22][i]} coil driver</small></div>
+ <button class="tgl ${r.on?"on":""}" data-relay="${i}" aria-label="toggle ${r.name}"></button></div>`).join("");
+ document.querySelectorAll("[data-relay]").forEach(b=>b.onclick=()=>{const r=S.relays[+b.dataset.relay];r.on=!r.on;
+  slog(r.name+" -> "+(r.on?"ON":"OFF"));renderRelays();});
+ const w=S.relays.filter(r=>r.on).reduce((a,r)=>a+r.w,0);
+ $("loadW").textContent=w+" W"; $("loadCost").textContent="Rs "+Math.round(w/1000*24*62);
+ $("heatTag").textContent=S.relays[2].on?"heating sensor":"idle";
+ $("heatTag").className="tag "+(S.relays[2].on?"warn":"");
+}
+
+/* ---- Interrupts / watchdog ---- */
+$("bootBtn").onclick=()=>{ const extra=S.debounce?0:Math.floor(Math.random()*4);
+ S.isr+=1+extra; $("isrCount").textContent=S.isr;
+ $("isrMeta").textContent=`last ISR latency ${(Math.random()*2+0.4).toFixed(1)} µs`+(extra?` · +${extra} bounce`:"");
+ slog(`ISR gpio_isr_handler(GPIO0) count=${S.isr}`+(extra?` (bounce +${extra})`:"")); };
+$("debounce").onclick=e=>{S.debounce=!S.debounce;e.target.classList.toggle("on",S.debounce);slog("Debounce "+(S.debounce?"enabled 50ms":"DISABLED"),S.debounce?"":"warn");};
+$("wdtOn").onclick=e=>{S.wdt=!S.wdt;S.wdtLeft=10;e.target.classList.toggle("on",S.wdt);slog("Task watchdog "+(S.wdt?"armed (10 s)":"disabled"),"sys");};
+$("wdtKick").onclick=()=>{S.wdtLeft=10;slog("esp_task_wdt_reset() — watchdog fed");};
+$("wdtAuto").onclick=e=>{S.wdtAuto=!S.wdtAuto;e.target.textContent="Auto-feed: "+(S.wdtAuto?"ON":"OFF");e.target.classList.toggle("on",S.wdtAuto);};
+
+/* ---- Serial ---- */
+function runCommand(raw){ const cmd=raw.trim(); if(!cmd)return; slog("> "+cmd,"sys");
+ const p=cmd.toLowerCase().split(/\s+/);
+ if(p[0]==="help")slog("cmds: help status led <gpio> on|off pwm <0-255> motor <0-100> scan reset");
+ else if(p[0]==="status")slog(`FW v${S.fw} up=${S.uptime}s T=${tempDisp().toFixed(1)} H=${humDisp().toFixed(0)}% batt=${Math.round(S.batt)}% wifi=${S.wifi||"off"} heap=241KB`);
+ else if(p[0]==="led"){const pin=S.pins.find(x=>x.gpio===+p[1]);if(pin&&(p[2]==="on"||p[2]==="off")){pin.high=p[2]==="on";pin.mode="OUTPUT";renderPins();slog(`GPIO${pin.gpio} ${p[2].toUpperCase()} OK`);}else slog("usage: led <2|4|5|12|13|14|15|16> on|off","err");}
+ else if(p[0]==="pwm"&&!isNaN(+p[1])){S.pwmDuty=clamp(+p[1],0,255);$("pwmDuty").value=S.pwmDuty;renderPWM();renderPins();slog("PWM duty = "+S.pwmDuty);}
+ else if(p[0]==="motor"&&!isNaN(+p[1])){S.motor=clamp(+p[1],0,100);$("motorSpeed").value=S.motor;slog("Motor speed = "+S.motor+"%");}
+ else if(p[0]==="scan"){$("i2cScan").click();}
+ else if(p[0]==="reset"){reboot("serial command");}
+ else slog('unknown command "'+p[0]+'" — type help',"err");
+}
+$("serialSend").onclick=()=>{runCommand($("serialIn").value);$("serialIn").value="";};
+$("serialIn").addEventListener("keydown",e=>{if(e.key==="Enter")$("serialSend").click();});
+$("serialClear").onclick=()=>{$("serial").innerHTML="";logLines=[];slog("Serial log cleared","sys");};
+$("serialPause").onclick=e=>{S.serialPaused=!S.serialPaused;e.target.textContent=S.serialPaused?"Resume":"Pause";e.target.classList.toggle("on",S.serialPaused);};
+$("baud").onchange=e=>slog("UART0 baud -> "+e.target.value,"sys");
+$("serialDl").onclick=()=>download("voltedge-serial.log",logLines.join("\n"),"text/plain");
+function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+
+/* ---- Wi-Fi / BLE ---- */
+const NETS=[["TahaSolutions-Lab",-52,"WPA2"],["HomeFiber-5G",-64,"WPA3"],["Office-IoT",-71,"WPA2"],["CafeGuest",-83,"Open"]];
+function connectWifi(ssid,rssi){S.wifi=ssid;S.rssi=rssi;
+ $("wifiState").textContent=ssid+" · "+rssi+" dBm · 192.168.1.47";
+ slog(`wifi: connected to ${ssid}, IP 192.168.1.47, RSSI ${rssi} dBm`);notify("Wi-Fi connected: "+ssid);renderLCD();}
+$("wifiScan").onclick=()=>{slog("wifi: scanning…");$("wifiList").innerHTML='<p class="muted small">Scanning 2.4 GHz channels…</p>';
+ setTimeout(()=>{$("wifiList").innerHTML=NETS.map(n=>`<div class="switch"><div><b>${n[0]}</b><small>${n[1]} dBm · ${n[2]} · ch ${[1,6,11,3][NETS.indexOf(n)]}</small></div>
+ <button class="btn" data-ssid="${n[0]}" data-rssi="${n[1]}">Connect</button></div>`).join("");
+ document.querySelectorAll("[data-ssid]").forEach(b=>b.onclick=()=>connectWifi(b.dataset.ssid,+b.dataset.rssi));
+ slog("wifi: scan done, "+NETS.length+" APs found");},700);};
+$("wifiOff").onclick=()=>{if(S.wifi)slog("wifi: disconnected from "+S.wifi,"warn");S.wifi=null;$("wifiState").textContent="disconnected";renderLCD();};
+$("bleOn").onclick=e=>{S.ble=!S.ble;e.target.classList.toggle("on",S.ble);
+ $("bleMeta").textContent="VoltEdge-Setup · "+(S.ble?"advertising (100 ms interval)":"not advertising");
+ slog("ble: advertising "+(S.ble?"started":"stopped"),"sys");};
+$("bleScan").onclick=()=>{$("bleResult").textContent="scanning…";
+ setTimeout(()=>{$("bleResult").textContent="3 devices: HR-Monitor (-61), TempTag (-74), MiBand (-88)";
+ slog("ble: scan found 3 devices");},800);};
+
+/* ---- Power ---- */
+$("charging").onclick=e=>{S.charging=!S.charging;e.target.classList.toggle("on",S.charging);
+ slog("USB "+(S.charging?"plugged in — charging 500 mA":"unplugged"),"sys");notify(S.charging?"Charging started":"Charger disconnected");};
+document.querySelectorAll("#powerModes .btn").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("#powerModes .btn").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ S.mode=b.dataset.mode;$("modePill").textContent="● "+S.mode+(S.mode==="ACTIVE"?"":" SLEEP");
+ $("pcb").classList.toggle("sleeping",S.mode==="DEEP");
+ $("modeMeta").textContent=S.mode==="ACTIVE"?"CPU 240 MHz · radios on · ~160 mA base":
+  S.mode==="LIGHT"?"CPU paused · RAM retained · wake on GPIO/timer · ~18 mA":
+  "RTC only · wake on timer/GPIO0 · ~10 µA · sensors paused";
+ slog("power: entering "+S.mode+" mode","sys");notify("Power mode: "+S.mode);});
+
+/* ---- OTA ---- */
+$("otaCheck").onclick=()=>{slog("ota: checking ota.voltedge.example…");$("otaNote").textContent="Checking…";
+ setTimeout(()=>{const next=S.fw==="2.4.1"?"2.5.0":S.fw==="2.5.0"?"2.5.1":null;
+  if(next){S.otaAvail=next;$("otaStart").disabled=false;
+   $("otaNote").textContent=`Update available: v${next} (1.24 MB) — bug fixes, faster Wi-Fi reconnect.`;
+   slog("ota: v"+next+" available");notify("Firmware v"+next+" available");}
+  else{$("otaNote").textContent="Firmware is up to date (v"+S.fw+").";slog("ota: already up to date");}},900);};
+$("otaStart").onclick=()=>{ if(!S.otaAvail||S.otaBusy)return; S.otaBusy=true;$("otaStart").disabled=true;$("otaCheck").disabled=true;
+ const stages=[["Downloading image…",0,62],["Verifying SHA-256…",62,78],["Flashing "+(S.part==="ota_0"?"ota_1":"ota_0")+"…",78,97],["Setting boot partition…",97,100]];
+ let si=0,pct=0; slog("ota: update to v"+S.otaAvail+" started","sys");
+ const iv=setInterval(()=>{ const st=stages[si]; pct+=Math.random()*4+1.5;
+  if(pct>=st[2]){pct=st[2];slog("ota: "+st[0].replace("…","")+" done");si++;}
+  if(si>=stages.length){clearInterval(iv);S.fw=S.otaAvail;S.otaAvail=null;S.part=S.part==="ota_0"?"ota_1":"ota_0";
+   $("fwVer").textContent="v"+S.fw;$("fwPill").textContent="v"+S.fw;$("fwPart").textContent=S.part;
+   $("otaStage").textContent="complete";$("otaNote").textContent="Updated to v"+S.fw+" on "+S.part+".";
+   S.otaBusy=false;$("otaCheck").disabled=false;notify("OTA complete — firmware v"+S.fw);reboot("OTA update");return;}
+  $("otaBar").style.width=pct+"%";$("otaStage").textContent=stages[si][0]+" "+Math.floor(pct)+"%";
+ },160);};
+
+/* ---- I2C ---- */
+$("i2cScan").onclick=()=>{ const found=[[0x3C,"SSD1306 OLED"],[0x50,"AT24C32 EEPROM"],[0x68,"MPU6050 IMU"],[0x76,"BME280 env sensor"]];
+ $("i2cBody").innerHTML="";let addr=0x03;slog("i2c: scanning bus…");
+ const iv=setInterval(()=>{ $("i2cProg").textContent="probing 0x"+addr.toString(16).toUpperCase().padStart(2,"0")+"…";
+  const hit=found.find(f=>f[0]===addr);
+  if(hit){const bad=S.faults.sensor&&hit[0]===0x76;
+   $("i2cBody").insertAdjacentHTML("beforeend",`<tr><td class="mono">0x${addr.toString(16).toUpperCase()}</td><td>${hit[1]}</td>
+   <td><span class="tag ${bad?"bad":"ok"}">${bad?"NACK / fault":"ACK"}</span></td></tr>`);
+   slog(`i2c: 0x${addr.toString(16).toUpperCase()} ${hit[1]} ${bad?"— NO ACK (fault)":"ACK"}`,bad?"err":"");}
+  addr+=3; if(addr>0x77){clearInterval(iv);$("i2cProg").textContent="scan complete · 4 devices";
+   slog("i2c: scan complete, 4 devices");notify("I²C scan: 4 devices found");} },45);};
+
+/* ---- Chart / logger ---- */
+function drawChart(){ const c=$("chart"),x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);
+ x.strokeStyle="rgba(255,255,255,.08)";for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,c.height*i/5);x.lineTo(c.width,c.height*i/5);x.stroke();}
+ const series=[["t","#2ee6a8",-5,55],["h","#38d6f5",0,100],["b","#ffb020",0,100]];
+ series.forEach(([k,col,lo,hi])=>{ if(S.history.length<2)return;x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();
+  S.history.forEach((p,i)=>{const px=i/(59)*c.width,py=c.height-((p[k]-lo)/(hi-lo))*(c.height-24)-12;
+   i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();});
+ $("logMeta").textContent=S.history.length+" samples buffered"+(S.logPaused?" · paused":"");
+}
+$("logPause").onclick=e=>{S.logPaused=!S.logPaused;e.target.textContent=S.logPaused?"Resume logging":"Pause logging";e.target.classList.toggle("on",S.logPaused);};
+$("csvBtn").onclick=()=>{const csv="sample,temp_c,humidity_pct,battery_pct\n"+S.history.map((p,i)=>`${i+1},${p.t.toFixed(2)},${p.h.toFixed(1)},${p.b.toFixed(1)}`).join("\n");
+ download("voltedge-log.csv",csv,"text/csv");slog("logger: exported "+S.history.length+" samples to CSV");notify("CSV log exported");};
+
+/* ---- Calibration ---- */
+function renderCal(){ $("calTVal").textContent=(S.calT>=0?"+":"")+S.calT.toFixed(1)+" °C";
+ $("calHVal").textContent=(S.calH>=0?"+":"")+S.calH.toFixed(1)+" %RH"; $("calGVal").textContent="×"+S.calG.toFixed(2); }
+$("calT").oninput=e=>{S.calT=+e.target.value;renderCal();renderLCD();};
+$("calH").oninput=e=>{S.calH=+e.target.value;renderCal();renderLCD();};
+$("calG").oninput=e=>{S.calG=+e.target.value;renderCal();renderADC();};
+$("calReset").onclick=()=>{S.calT=0;S.calH=0;S.calG=1;$("calT").value=0;$("calH").value=0;$("calG").value=1;
+ renderCal();renderADC();slog("calibration reset to factory");notify("Factory calibration restored");};
+
+/* ---- Faults & diagnostics ---- */
+const FAULTS=[["overheat","Overheating","CPU die temp climbs past 85 °C, throttling"],
+ ["sensor","Sensor disconnect","BME280 stops ACK-ing on I²C"],
+ ["brownout","Brownout","3.3 V rail sags to 2.71 V under load"],
+ ["watchdog","Watchdog starvation","Main loop blocks, WDT not fed"]];
+function renderFaults(){ $("faults").innerHTML=FAULTS.map(f=>
+ `<div class="switch"><div><b>${f[1]}</b><small>${f[2]}</small></div>
+ <button class="tgl ${S.faults[f[0]]?"on":""}" data-fault="${f[0]}" aria-label="inject ${f[1]}"></button></div>`).join("");
+ document.querySelectorAll("[data-fault]").forEach(b=>b.onclick=()=>{const k=b.dataset.fault;S.faults[k]=!S.faults[k];
+  slog("FAULT "+(S.faults[k]?"INJECTED":"cleared")+": "+k,S.faults[k]?"err":"warn");
+  if(S.faults[k])notify("Fault injected: "+k,"err");renderFaults();renderPins();});
+ $("kFault").textContent=Object.values(S.faults).filter(Boolean).length;
+}
+$("faultClear").onclick=()=>{Object.keys(S.faults).forEach(k=>S.faults[k]=false);renderFaults();renderPins();
+ slog("All faults cleared","sys");notify("All faults cleared");};
+$("diagRun").onclick=()=>{ slog("diag: running self-test…","sys");$("diagOut").innerHTML='<p class="muted small">Running checks…</p>';
+ const checks=[
+  ["Flash integrity (CRC32)",true,"ota partitions OK"],
+  ["PSRAM / heap",true,"241 KB free"],
+  ["BME280 sensor (I²C 0x76)",!S.faults.sensor,S.faults.sensor?"no ACK — check wiring":"T/H/P responding"],
+  ["3.3 V rail",!S.faults.brownout,S.faults.brownout?"2.71 V — below 3.0 V threshold":"3.30 V nominal"],
+  ["CPU die temperature",!S.faults.overheat,S.faults.overheat?"91 °C — throttling active":"54 °C nominal"],
+  ["Watchdog feeding",!S.faults.watchdog,S.faults.watchdog?"main loop blocked >10 s":"fed within window"],
+  ["Wi-Fi radio",!!S.wifi,S.wifi?"associated, RSSI "+S.rssi+" dBm":"not associated"],
+  ["Battery health",S.batt>15,Math.round(S.batt)+"% charge"]];
+ setTimeout(()=>{ const fails=checks.filter(c=>!c[1]).length;
+  $("diagOut").innerHTML="<table><tr><th>Check</th><th>Result</th><th>Detail</th></tr>"+
+   checks.map(c=>`<tr><td>${c[0]}</td><td><span class="tag ${c[1]?"ok":"bad"}">${c[1]?"PASS":"FAIL"}</span></td><td class="muted">${c[2]}</td></tr>`).join("")+"</table>";
+  $("diagMeta").textContent=fails?fails+" check(s) failed":"all checks passed";
+  slog("diag: "+(checks.length-fails)+"/"+checks.length+" passed",fails?"err":"");
+  notify(fails?"Diagnostics: "+fails+" failure(s)":"Diagnostics: all passed",fails?"err":""); },650);};
+
+/* ---- Config / settings ---- */
+function snapshot(){return {pins:S.pins,pwmDuty:S.pwmDuty,pwmFreq:S.pwmFreq,pwmRes:S.pwmRes,adc:S.adc.map(a=>a.val),
+ ambT:S.ambT,ambH:S.ambH,calT:S.calT,calH:S.calH,calG:S.calG,motor:S.motor,dir:S.dir,
+ relays:S.relays.map(r=>r.on),lcdLine:S.lcdLine,unit:S.unit,fw:S.fw};}
+function applyCfg(c){ if(!c)return;
+ if(c.pins)S.pins=c.pins; S.pwmDuty=c.pwmDuty??128;S.pwmFreq=c.pwmFreq??5000;S.pwmRes=c.pwmRes||"10-bit";
+ if(c.adc)c.adc.forEach((v,i)=>S.adc[i].val=v);
+ S.ambT=c.ambT??27;S.ambH=c.ambH??48;S.calT=c.calT||0;S.calH=c.calH||0;S.calG=c.calG||1;
+ S.motor=c.motor||0;S.dir=c.dir||1; if(c.relays)c.relays.forEach((v,i)=>S.relays[i].on=v);
+ S.lcdLine=c.lcdLine||"Hello from VoltEdge";S.unit=c.unit||"C";
+ syncControls();renderAll(); }
+function syncControls(){ $("pwmDuty").value=S.pwmDuty;$("pwmFreq").value=S.pwmFreq;$("pwmRes").value=S.pwmRes;
+ $("ambT").value=S.ambT;$("ambH").value=S.ambH;$("calT").value=S.calT;$("calH").value=S.calH;$("calG").value=S.calG;
+ $("motorSpeed").value=S.motor;$("lcdText").value=S.lcdLine;$("unitSel").value=S.unit;
+ $("dirFwd").classList.toggle("on",S.dir===1);$("dirRev").classList.toggle("on",S.dir===-1); }
+$("cfgSave").onclick=()=>{localStorage.setItem("voltedge-config",JSON.stringify(snapshot()));
+ $("cfgMeta").textContent="Saved "+new Date().toLocaleTimeString()+" to localStorage (NVS simulation).";
+ slog("nvs: config saved");notify("Configuration saved");};
+$("cfgLoad").onclick=()=>{const raw=localStorage.getItem("voltedge-config");
+ if(!raw){notify("No saved config found","warn");slog("nvs: no saved config","warn");return;}
+ applyCfg(JSON.parse(raw));slog("nvs: config loaded");notify("Configuration loaded");};
+$("cfgReset").onclick=()=>{localStorage.removeItem("voltedge-config");
+ applyCfg({pins:[2,4,5,12,13,14,15,16].map((n,i)=>({gpio:n,mode:"OUTPUT",high:i%3===0})),
+ pwmDuty:128,pwmFreq:5000,pwmRes:"10-bit",adc:[62,45,30],ambT:27,ambH:48,calT:0,calH:0,calG:1,
+ motor:0,dir:1,relays:[true,false,false,false],lcdLine:"Hello from VoltEdge",unit:"C"});
+ $("cfgMeta").textContent="Factory defaults restored.";slog("nvs: factory reset","warn");notify("Factory reset done","warn");};
+$("cfgExport").onclick=()=>{download("voltedge-config.json",JSON.stringify(snapshot(),null,2),"application/json");slog("config exported as JSON");};
+$("cfgImport").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{applyCfg(JSON.parse(t));
+ slog("config imported from "+f.name);notify("Config imported");}catch(_){notify("Invalid JSON file","err");slog("config import failed: invalid JSON","err");}});};
+$("unitSel").onchange=e=>{S.unit=e.target.value;renderLCD();slog("Units -> °"+S.unit);};
+$("accentSel").onchange=e=>{document.documentElement.style.setProperty("--accent",e.target.value);slog("UI accent changed","sys");};
+$("autoscroll").onclick=e=>{S.autoscroll=!S.autoscroll;e.target.classList.toggle("on",S.autoscroll);};
+$("notifyOn").onclick=e=>{S.notify=!S.notify;e.target.classList.toggle("on",S.notify);if(S.notify)notify("Notifications on");};
+$("ambT").oninput=e=>{S.ambT=+e.target.value;$("ambTVal").textContent=S.ambT+" °C";};
+$("ambH").oninput=e=>{S.ambH=+e.target.value;$("ambHVal").textContent=S.ambH+" %";};
+
+/* ---- Reboot ---- */
+function reboot(why){ slog("rst: reboot requested ("+why+")","warn");S.uptime=0;S.wdtLeft=10;
+ $("chipState").textContent="bootloader → app_main…";
+ ["ESP-ROM: esp32s3-20210327","rst:0x1 (POWERON), boot:0x8 (SPI_FAST_FLASH_BOOT)",
+  "I (312) boot: Loaded app from partition at offset 0x10000",
+  "I (418) voltedge: FW v"+S.fw+" starting, heap 241 KB",
+  "I (502) gpio: 8 pins configured, LEDC ch0 @ "+S.pwmFreq+" Hz",
+  "I (610) bme280: chip id 0x60 OK","I (705) voltedge: ready ✓"]
+ .forEach((l,i)=>setTimeout(()=>slog(l,"sys"),i*130));
+ setTimeout(()=>{$("chipState").textContent="core0: app_main · core1: wifi_task";renderLCD();notify("Board rebooted — FW v"+S.fw);},1000);
+}
+$("resetBtn").onclick=()=>reboot("EN pin / reset button");
+
+/* ---- Main tick ---- */
+let tickMs=500,timer=null;
+function tick(){ if(S.mode!=="DEEP"){
+  S.temp+=(S.ambT-S.temp)*0.06+(Math.random()-0.5)*0.12+(S.relays[2].on?0.06:0)+(S.faults.overheat?0.35:0);
+  S.hum=clamp(S.hum+(S.ambH-S.hum)*0.06+(Math.random()-0.5)*0.7,5,99);
+  S.pres=clamp(S.pres+(Math.random()-0.5)*0.15,985,1035);
+  if(S.wifi)S.rssi=clamp(S.rssi+Math.round((Math.random()-0.5)*4),-92,-38);
+  if(!S.logPaused){S.history.push({t:S.temp+S.calT,h:humDisp(),b:S.batt});if(S.history.length>60)S.history.shift();}
+ }
+ S.uptime+=tickMs/1000;
+ const cur=currentDraw();
+ S.batt=clamp(S.batt+(S.charging?0.22:-cur/9000),0,100);
+ if(S.batt<=0&&!S.charging){S.charging=true;$("charging").classList.add("on");slog("battery empty — USB charging auto-enabled (demo)","warn");notify("Battery empty — charging","warn");}
+ if(S.wdt){ if(S.wdtAuto&&!S.faults.watchdog)S.wdtLeft=10; else S.wdtLeft-=tickMs/1000;
+  if(S.wdtLeft<=0){slog("task_wdt: CPU 0 watchdog timeout — rebooting!","err");notify("Watchdog reset!","err");S.wdtLeft=10;reboot("watchdog timeout");} }
+ $("wdtBar").style.width=clamp(S.wdtLeft/10*100,0,100)+"%";
+ $("wdtMeta").textContent=S.wdt?`task WDT · ${Math.max(0,S.wdtLeft).toFixed(1)} s left`:"task WDT · 10 s timeout";
+ /* KPIs */
+ $("kTemp").textContent=S.faults.sensor?"ERR":tempDisp().toFixed(1);$("kTempU").textContent=S.unit==="F"?"°F":"°C";
+ $("kHum").textContent=S.faults.sensor?"ERR":humDisp().toFixed(0);
+ $("kBatt").textContent=Math.round(S.batt)+"%";$("kVolt").textContent=(3.3+S.batt/100*0.9).toFixed(2)+" V";
+ $("kRssi").textContent=S.wifi?S.rssi:"--";$("kCurr").textContent=cur;
+ const up=Math.floor(S.uptime);$("upPill").textContent=[up/3600,up/60%60,up%60].map(v=>String(Math.floor(v)).padStart(2,"0")).join(":");
+ /* env panel */
+ $("envTemp").textContent=S.faults.sensor?"ERROR":tempDisp().toFixed(1)+" °"+S.unit;
+ $("envHum").textContent=S.faults.sensor?"ERROR":humDisp().toFixed(0)+" %RH";
+ $("envPres").textContent=S.pres.toFixed(1)+" hPa";
+ const dew=S.temp-(100-humDisp())/5;$("envDew").textContent=(S.unit==="F"?dew*9/5+32:dew).toFixed(1)+" °"+S.unit;
+ /* motor */
+ $("motorVal").textContent=S.motor+"%";const rpm=Math.round(S.motor/100*3200);
+ $("rpmTxt").textContent=(S.dir<0&&rpm?"-":"")+rpm+" RPM";
+ $("motorMeta").textContent=S.motor===0?"stopped":`${S.dir>0?"forward":"reverse"} · ${(S.motor/100*1.8).toFixed(2)} A · ${(S.motor/100*12).toFixed(1)} V drive`;
+ /* battery */
+ $("battTxt").textContent=Math.round(S.batt)+"%"+(S.charging?" · charging":"");
+ $("battBar").style.width=S.batt+"%";
+ $("battV").textContent=(3.3+S.batt/100*0.9).toFixed(2)+" V";
+ $("battRun").textContent=S.charging?"— (charging)":cur>0?Math.max(1,Math.round(S.batt/100*2600/cur))+" h @ "+cur+" mA":"—";
+ $("heap").textContent=(238+Math.round(Math.random()*8))+" KB";
+ if(S.wifi)$("wifiState").textContent=S.wifi+" · "+S.rssi+" dBm · 192.168.1.47";
+ renderLCD();drawChart();
+ if(Math.random()<0.16&&S.mode==="ACTIVE")slog(`sense: T=${tempDisp().toFixed(2)} H=${humDisp().toFixed(1)} P=${S.pres.toFixed(1)} batt=${Math.round(S.batt)}%`);
+}
+function startTimer(){clearInterval(timer);timer=setInterval(tick,tickMs);}
+$("rateSel").onchange=e=>{tickMs=+e.target.value;startTimer();slog("UI refresh -> "+tickMs+" ms","sys");};
+/* motor animation (rAF, smooth) */
+(function spin(){ S.angle+=S.dir*S.motor*0.55; $("blades").style.transform=`rotate(${S.angle}deg)`; requestAnimationFrame(spin); })();
+
+function renderAll(){renderPins();renderLCD();renderPWM();renderADC();renderRelays();renderCal();renderFaults();
+ $("ambTVal").textContent=S.ambT+" °C";$("ambHVal").textContent=S.ambH+" %";$("blVal").textContent=S.backlight+"%";
+ if(localStorage.getItem("voltedge-config"))$("cfgMeta").textContent="A saved configuration exists — click Load config to apply it.";}
+renderAll();
+["ESP-ROM: esp32s3-20210327","I (312) boot: VoltEdge FW v2.4.1 (concept build)",
+ "I (418) gpio: 8 pins configured · LEDC PWM 5 kHz","I (502) bme280: chip id 0x60 OK",
+ "I (610) wifi: station mode, not associated","I (705) voltedge: ready ✓ — type 'help'"]
+ .forEach(l=>slog(l,"sys"));
+connectWifi("TahaSolutions-Lab",-52);
+for(let i=0;i<24;i++)S.history.push({t:25.6+Math.sin(i/4)*1.2,h:46+Math.cos(i/5)*4,b:80-i*0.08});
+startTimer();tick();
+notify("VoltEdge board online — FW v2.4.1");
+</script></body></html>

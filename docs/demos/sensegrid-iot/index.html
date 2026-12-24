@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SenseGrid — IoT Smart Factory Dashboard | Concept Build</title>
+<meta name="description" content="SenseGrid concept build: live IoT sensor monitoring, floor map, alerts, predictive maintenance, energy and automation for smart factories.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;background:#071512;color:#e7f5ef}
+[data-theme=light] body{background:#eef6f2;color:#0c2b22}a{color:#2dd4bf}
+.app{display:flex;min-height:100vh}
+aside{width:252px;flex-shrink:0;position:sticky;top:0;height:100vh;padding:22px 16px;background:linear-gradient(180deg,#0a2e26,#061a16);color:#d7f3e8;overflow:auto}
+[data-theme=light] aside{background:linear-gradient(180deg,#0b3d31,#0e5443)}
+.logo{font-size:29px;font-weight:900;letter-spacing:-.02em}.logo span{color:#fbbf24}.tag{font-size:12px;opacity:.78;margin:4px 0 16px;line-height:1.5}
+.badge{display:inline-block;background:#134e3e;color:#99f6d4;border:1px solid #1f7a5f;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em}
+nav{margin-top:20px;display:grid;gap:6px}nav button{text-align:left;background:transparent;border:0;color:inherit;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:650;font-size:14px}
+nav button:hover,nav button.on{background:#14532d;color:#fff;box-shadow:inset 3px 0 #fbbf24}
+.sidefoot{font-size:12.5px;opacity:.8;line-height:1.6;margin-top:22px}
+main{flex:1;min-width:0;max-width:1320px;margin:auto;width:100%;padding:24px 26px 10px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+h1{margin:6px 0 4px;font-size:34px;letter-spacing:-.02em}h2{margin:0 0 14px;font-size:20px}h3{margin:0 0 10px}.sub{opacity:.76;line-height:1.55}
+.btn{background:linear-gradient(135deg,#059669,#0d9488);color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:800;cursor:pointer}
+.btn.amber{background:linear-gradient(135deg,#d97706,#f59e0b);color:#1a1000}
+.btn2{background:#0d2b23;color:#d7f3e8;border:1px solid #1f5c4a;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+[data-theme=light] .btn2{background:#fff;color:#0b3d31;border-color:#bfe3d6}
+.btn:hover,.btn2:hover{filter:brightness(1.12)}button:disabled{opacity:.55;cursor:wait}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(225px,1fr));gap:16px;margin:18px 0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin:16px 0}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:16px 0}
+.card{background:#0b241e;border:1px solid #1c4a3d;border-radius:16px;padding:18px;box-shadow:0 12px 32px rgba(0,0,0,.22)}
+[data-theme=light] .card{background:#fff;border-color:#cfe8dc}
+.kpi{font-size:32px;font-weight:900;margin:4px 0}.lbl{font-size:11.5px;text-transform:uppercase;letter-spacing:.09em;opacity:.7;font-weight:800}
+.up{color:#34d399}.down{color:#fb7185}.amber{color:#fbbf24}.teal{color:#2dd4bf}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px 8px;border-bottom:1px solid #1c4a3d;text-align:left;vertical-align:middle}
+[data-theme=light] th,[data-theme=light] td{border-color:#e2efe8}.scroll{overflow-x:auto}
+.pill{display:inline-block;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+.ok{background:#052e22;color:#6ee7b7}.warn{background:#451a03;color:#fcd34d}.crit{background:#4c0519;color:#fda4af}.off{background:#263238;color:#b0bec5}.info{background:#0c2d4d;color:#7dd3fc}
+.bar{height:10px;background:#173d33;border-radius:99px;overflow:hidden;min-width:90px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#059669,#2dd4bf);transition:width .5s}
+.bar.amber i{background:linear-gradient(90deg,#d97706,#fbbf24)}.bar.red i{background:linear-gradient(90deg,#e11d48,#fb7185)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;margin:10px 0;flex-wrap:wrap}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid #1f5c4a;background:#071d17;color:#e7f5ef;margin:6px 0 12px;font:inherit}
+[data-theme=light] input,[data-theme=light] select,[data-theme=light] textarea{background:#fff;color:#0c2b22;border-color:#bfe3d6}
+label{font-size:13px;font-weight:700}.view{display:none}.view.on{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+canvas{width:100%;height:290px;background:rgba(45,212,191,.04);border:1px solid rgba(45,212,191,.14);border-radius:12px}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:12px}.filters input,.filters select{margin:0}
+.dev{position:relative;overflow:hidden}.dev:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:#10b981}.dev.offline:before{background:#64748b}.dev.warning:before{background:#f59e0b}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.15)}.dot.off{background:#94a3b8;box-shadow:none}.dot.warn{background:#fbbf24;box-shadow:0 0 0 4px rgba(251,191,36,.15)}
+.readings{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.reading{background:rgba(45,212,191,.07);border-radius:10px;padding:9px;text-align:center}.reading b{display:block;font-size:17px}.reading span{font-size:11px;opacity:.72;text-transform:uppercase;letter-spacing:.05em}
+.pulse{animation:pulse 1.6s infinite}@keyframes pulse{50%{opacity:.35}}
+.map{position:relative;height:520px;border-radius:16px;overflow:hidden;border:1px solid #1f5c4a;background:
+ linear-gradient(rgba(45,212,191,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(45,212,191,.07) 1px,transparent 1px),#081f19;background-size:44px 44px}
+[data-theme=light] .map{background:linear-gradient(rgba(5,150,105,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(5,150,105,.09) 1px,transparent 1px),#f2faf6;background-size:44px 44px}
+.zone{position:absolute;border:1.5px dashed rgba(45,212,191,.45);border-radius:14px;padding:10px;font-size:12px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:#5eead4}
+[data-theme=light] .zone{color:#047857}
+.pin{position:absolute;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;border:3px solid #071512;background:#10b981;color:#fff;font-weight:900;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:2}
+.pin.warning{background:#f59e0b;color:#1a1000}.pin.offline{background:#64748b}.pin.sel{outline:3px solid #fbbf24;transform:translate(-50%,-50%) scale(1.18)}
+.alert{border-left:4px solid #f59e0b;background:rgba(245,158,11,.1);padding:13px;border-radius:10px;margin:10px 0}.alert.red{border-color:#f43f5e;background:rgba(244,63,94,.1)}.alert.done{opacity:.55;border-color:#10b981}
+.switch{position:relative;width:48px;height:26px;flex-shrink:0}.switch input{opacity:0;width:0;height:0;margin:0}.slider{position:absolute;inset:0;background:#334155;border-radius:99px;cursor:pointer;transition:.2s}.slider:before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;left:3px;top:3px;transition:.2s}.switch input:checked+.slider{background:#059669}.switch input:checked+.slider:before{transform:translateX(22px)}
+.modal{display:none;position:fixed;inset:0;background:rgba(2,12,9,.72);z-index:50;place-items:center;padding:18px}.modal.on{display:grid}
+.modalbox{background:#0b241e;border:1px solid #1f5c4a;border-radius:18px;padding:24px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+[data-theme=light] .modalbox{background:#fff}
+.steps{display:flex;gap:8px;margin:14px 0}.steps i{flex:1;height:6px;border-radius:99px;background:#1c4a3d}.steps i.on{background:#fbbf24}
+#toast{position:fixed;bottom:22px;right:22px;background:#052e22;color:#a7f3d0;border:1px solid #10b981;padding:14px 18px;border-radius:12px;font-weight:700;z-index:80;display:none;max-width:min(420px,90vw);box-shadow:0 16px 40px rgba(0,0,0,.4)}
+#notifPanel{display:none;position:fixed;top:78px;right:22px;width:min(390px,92vw);z-index:60}.notif{padding:11px 0;border-bottom:1px solid #1c4a3d;font-size:14px}
+footer{opacity:.72;font-size:13px;margin:30px 0 22px;line-height:1.7}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:10px 0}.legend i{width:12px;height:12px;border-radius:3px;display:inline-block;margin-right:6px}
+@media(max-width:900px){.app{flex-direction:column}aside{width:100%;height:auto;position:static}nav{grid-template-columns:repeat(3,1fr)}main{padding:18px 14px}.filters{grid-template-columns:1fr 1fr}.map{height:440px}h1{font-size:28px}}
+@media(max-width:520px){nav{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr}.readings{grid-template-columns:repeat(3,1fr)}}
+</style></head><body><div class="app">
+<aside>
+<div class="logo">Sense<span>Grid</span></div><div class="tag">IoT Smart Factory Dashboard<br>Plant 1 · Lahore Industrial Zone</div>
+<span class="badge">✦ CONCEPT BUILD</span>
+<nav id="nav">
+<button class="on" data-v="overview">◉ Live Overview</button>
+<button data-v="devices">▦ Device Fleet</button>
+<button data-v="map">⌖ Floor Map</button>
+<button data-v="alerts">⚠ Alerts &amp; Rules</button>
+<button data-v="maintenance">⚙ Maintenance</button>
+<button data-v="energy">⚡ Energy &amp; Reports</button>
+<button data-v="admin">🛡 Admin &amp; Settings</button>
+</nav>
+<p class="sidefoot">Fictional brand, demo data only. Built by <b>Taha Solutions</b> to show IoT capability — sensor telemetry, MQTT gateways, predictive maintenance &amp; automation.</p>
+<button class="btn2" onclick="toggleTheme()" style="width:100%">🌗 Dark / Light mode</button>
+<p class="sidefoot"><a href="../../past-work.html">← Back to Past Work</a></p>
+</aside>
+
+<main>
+<div class="top"><div><span class="badge">CONCEPT BUILD • FICTIONAL BRAND</span>
+<h1 id="pageTitle">Live Factory Overview</h1><div class="sub" id="plantLine">Every machine, sensor and gateway — watched in real time.</div></div>
+<div style="display:flex;gap:9px;flex-wrap:wrap">
+<button class="btn2" id="liveBtn" onclick="toggleLive()">⏸ Pause live stream</button>
+<button class="btn2" onclick="toggleNotifs()">🔔 Notifications <span class="pill crit" id="notifCount">3</span></button>
+<button class="btn amber" onclick="openWizard()">＋ Add device</button>
+</div></div>
+
+<!-- OVERVIEW -->
+<section class="view on" id="overview">
+<div class="grid">
+<div class="card"><div class="lbl">Devices online</div><div class="kpi" id="kOnline">—</div><span class="up" id="kOnlineSub"></span></div>
+<div class="card"><div class="lbl">Avg temperature</div><div class="kpi" id="kTemp">—</div><span class="teal">across online sensors</span></div>
+<div class="card"><div class="lbl">Power draw now</div><div class="kpi" id="kPower">—</div><span class="amber" id="kPowerSub"></span></div>
+<div class="card"><div class="lbl">Open alerts</div><div class="kpi" id="kAlerts">—</div><span class="down" id="kAlertsSub"></span></div>
+</div>
+<div class="card"><div class="row"><h2>2–3. Live sensor readings &amp; telemetry chart</h2><span class="pill ok"><span class="dot pulse"></span> MQTT stream · <span id="tickClock">—</span></span></div>
+<div class="legend"><span><i style="background:#f59e0b"></i>Temperature</span><span><i style="background:#2dd4bf"></i>Humidity</span><span><i style="background:#fb7185"></i>Vibration (×10)</span></div>
+<canvas id="liveChart" width="1100" height="290"></canvas>
+<p class="sub">Readings tick every <span id="tickLabel">2</span> seconds in this demo (a real deployment streams via MQTT — see the Python subscriber in the project repo). Temperature, humidity and vibration are averaged across online devices.</p></div>
+<div class="grid2">
+<div class="card"><h2>8. Machine health scores</h2><div id="healthList"></div></div>
+<div class="card"><h2>17. Latest notifications</h2><div id="notifList"></div>
+<button class="btn2" onclick="markAllRead()">Mark all read</button></div>
+</div>
+</section>
+
+<!-- DEVICES -->
+<section class="view" id="devices">
+<div class="card"><h2>1 &amp; 20. Device fleet — search, filter &amp; sort</h2>
+<div class="filters">
+<input id="q" placeholder="🔎 Search name, ID, type or zone…" oninput="renderDevices()">
+<select id="fStatus" onchange="renderDevices()"><option value="">All statuses</option><option value="online">Online</option><option value="warning">Warning</option><option value="offline">Offline</option></select>
+<select id="fZone" onchange="renderDevices()"><option value="">All zones</option><option>Assembly</option><option>CNC Bay</option><option>Packaging</option><option>Utilities</option></select>
+<select id="fSort" onchange="renderDevices()"><option value="name">Sort: Name</option><option value="health">Sort: Health ↑</option><option value="temp">Sort: Temperature ↓</option><option value="power">Sort: Power ↓</option></select>
+</div><p class="sub" id="devCount"></p></div>
+<div class="grid3" id="deviceGrid"></div>
+</section>
+
+<!-- MAP -->
+<section class="view" id="map">
+<div class="grid2" style="grid-template-columns:2fr 1fr">
+<div class="card"><h2>4. Factory floor map</h2>
+<div class="legend"><span><span class="dot"></span> Online</span><span><span class="dot warn"></span> Warning</span><span><span class="dot off"></span> Offline</span><span class="sub">Click a pin for device detail →</span></div>
+<div class="map" id="floorMap">
+<div class="zone" style="left:3%;top:4%;width:45%;height:42%">Assembly</div>
+<div class="zone" style="right:3%;top:4%;width:45%;height:42%">CNC Bay</div>
+<div class="zone" style="left:3%;bottom:4%;width:45%;height:42%">Packaging</div>
+<div class="zone" style="right:3%;bottom:4%;width:45%;height:42%">Utilities</div>
+</div></div>
+<div class="card" id="detailCard"><h2>23. Device detail</h2><div id="detailBody"><p class="sub">Select a pin on the floor map, or “Inspect” on any device card.</p></div></div>
+</div>
+</section>
+
+<!-- ALERTS & RULES -->
+<section class="view" id="alerts">
+<div class="grid2">
+<div class="card"><h2>5–6. Alerts &amp; thresholds</h2><div id="alertList"></div>
+<h3 style="margin-top:20px">Create threshold alert</h3>
+<label>Device / scope</label><select id="thDevice"></select>
+<label>Metric</label><select id="thMetric"><option value="temp">Temperature</option><option value="hum">Humidity</option><option value="vib">Vibration</option><option value="power">Power draw</option></select>
+<label>Trigger when above</label><input id="thValue" type="number" value="80" step="any">
+<button class="btn" onclick="createThreshold()">Create alert rule</button>
+<p class="sub">Live readings are checked against your thresholds on every tick — breaches raise a real alert above.</p></div>
+<div class="card"><h2>10–11. Automation rules builder</h2><div id="ruleList"></div>
+<h3 style="margin-top:20px">New rule</h3>
+<label>When (condition)</label><input id="ruleWhen" placeholder="e.g. CNC-02 vibration > 6 mm/s">
+<label>Then (action)</label><select id="ruleThen"><option>Notify maintenance team</option><option>Slow line to 50% speed</option><option>Start exhaust fans</option><option>Open coolant valve</option><option>Create work order</option></select>
+<button class="btn" onclick="createRule()">Add automation rule</button></div>
+</div>
+</section>
+
+<!-- MAINTENANCE -->
+<section class="view" id="maintenance">
+<div class="grid2">
+<div class="card"><h2>9. Predictive maintenance</h2><p class="sub">Ranked by health score, vibration trend and run-hours. Schedule a job and it moves to “Scheduled”.</p><div id="maintList"></div></div>
+<div class="card"><h2>12. Firmware updates</h2><div id="fwList"></div>
+<p class="sub">OTA rollouts are staged per gateway so a bad build never takes the whole plant down.</p></div>
+</div>
+<div class="card"><h2>13. Gateway status</h2><div class="grid3" id="gwGrid" style="margin:0"></div></div>
+</section>
+
+<!-- ENERGY -->
+<section class="view" id="energy">
+<div class="grid">
+<div class="card"><div class="lbl">Energy today</div><div class="kpi" id="eToday">—</div><span class="up">▼ 6.4%</span> vs yesterday</div>
+<div class="card"><div class="lbl">Est. cost today</div><div class="kpi" id="eCost">—</div><span class="sub">at PKR 42 / kWh</span></div>
+<div class="card"><div class="lbl">Peak demand</div><div class="kpi">412 kW</div><span class="amber">13:40 · CNC Bay</span></div>
+<div class="card"><div class="lbl">CO₂ today</div><div class="kpi" id="eCo2">—</div><span class="up">▼ 118 kg</span> vs yesterday</div>
+</div>
+<div class="card"><h2>7. Energy consumption by zone (kWh, last 12 hours)</h2><canvas id="energyChart" width="1100" height="290"></canvas>
+<div class="legend"><span><i style="background:#10b981"></i>Assembly</span><span><i style="background:#f59e0b"></i>CNC Bay</span><span><i style="background:#2dd4bf"></i>Packaging</span><span><i style="background:#818cf8"></i>Utilities</span></div></div>
+<div class="grid2">
+<div class="card"><h2>14. Data export</h2><p class="sub">Download the current fleet snapshot with live readings as CSV — opens in Excel / Sheets.</p>
+<button class="btn" onclick="exportCSV()">⬇ Export devices CSV</button>
+<button class="btn2" onclick="exportAlertsCSV()">⬇ Export alerts CSV</button></div>
+<div class="card"><h2>15. Reports</h2>
+<label>Report type</label><select id="reportType"><option>Daily plant summary</option><option>Energy &amp; cost report</option><option>Maintenance outlook</option><option>Alert incident report</option></select>
+<button class="btn" onclick="generateReport()">Generate report</button>
+<button class="btn2" onclick="downloadReport()">⬇ Download .txt</button>
+<div id="reportOut" style="margin-top:14px"></div></div>
+</div>
+</section>
+
+<!-- ADMIN -->
+<section class="view" id="admin">
+<div class="grid2">
+<div class="card"><h2>16. Users &amp; roles</h2><div class="scroll"><table><thead><tr><th>User</th><th>Role</th><th>Access</th></tr></thead><tbody id="userBody"></tbody></table></div>
+<h3 style="margin-top:18px">Invite user</h3><label>Name</label><input id="invName" placeholder="e.g. Ahmed Raza">
+<label>Email</label><input id="invEmail" type="email" placeholder="name@factory.com">
+<label>Role</label><select id="invRole"><option>Operator</option><option>Maintenance</option><option>Plant Manager</option><option>Viewer</option></select>
+<button class="btn" onclick="inviteUser()">Send invite</button></div>
+<div class="card"><h2>19. Settings</h2>
+<label>Plant name</label><input id="setPlant" value="Plant 1 · Lahore Industrial Zone">
+<label>Temperature unit</label><select id="setUnit"><option value="C">Celsius (°C)</option><option value="F">Fahrenheit (°F)</option></select>
+<label>Live refresh interval</label><select id="setTick"><option value="1000">1 second</option><option value="2000" selected>2 seconds</option><option value="5000">5 seconds</option></select>
+<label>Default temperature alert (°C)</label><input id="setTempAlert" type="number" value="85">
+<button class="btn" onclick="saveSettings()">Save settings</button>
+<p class="sub">Unit and refresh changes apply to the whole dashboard immediately.</p>
+<h3 style="margin-top:18px">22. Appearance</h3><button class="btn2" onclick="toggleTheme()">🌗 Toggle dark / light mode</button></div>
+</div>
+<div class="card"><h2>21. Audit log</h2><div class="scroll"><table><thead><tr><th>Time</th><th>Actor</th><th>Action</th></tr></thead><tbody id="auditBody"></tbody></table></div></div>
+</section>
+
+<footer><b>SenseGrid</b> is a fictional concept build by Taha Solutions — demo data only, no real factory is connected. It shows what we can build for IoT &amp; embedded projects: MQTT telemetry, live dashboards, alerting, predictive maintenance and automation.<br>
+<a href="../../past-work.html">← Back to Past Work</a> · <a href="../../contact.html">Start your IoT project →</a></footer>
+</main></div>
+
+<!-- Notifications panel -->
+<div class="card" id="notifPanel"><div class="row"><h3 style="margin:0">🔔 Notifications</h3><button class="btn2" onclick="toggleNotifs()">Close</button></div><div id="notifPanelList"></div></div>
+
+<!-- Add device wizard -->
+<div class="modal" id="wizard"><div class="modalbox">
+<div class="row"><h2 style="margin:0">18. Add device wizard</h2><button class="btn2" onclick="closeWizard()">✕</button></div>
+<div class="steps"><i id="ws1" class="on"></i><i id="ws2"></i><i id="ws3"></i></div>
+<div id="wStep1"><label>Device name</label><input id="wName" placeholder="e.g. Press-04 Sensor Node">
+<label>Device type</label><select id="wType"><option>Temperature Sensor</option><option>Vibration Sensor</option><option>PLC Controller</option><option>Smart Meter</option><option>Air Quality Sensor</option></select>
+<label>Zone</label><select id="wZone"><option>Assembly</option><option>CNC Bay</option><option>Packaging</option><option>Utilities</option></select>
+<button class="btn" onclick="wizardStep(2)">Continue →</button></div>
+<div id="wStep2" style="display:none"><label>Gateway</label><select id="wGw"><option>GW-01 · Assembly</option><option>GW-02 · CNC Bay</option><option>GW-03 · Packaging</option></select>
+<label>Protocol</label><select id="wProto"><option>MQTT over Wi-Fi</option><option>Modbus TCP</option><option>LoRaWAN</option><option>Zigbee</option></select>
+<label>MQTT topic</label><input id="wTopic" value="sensegrid/plant1/new-device/telemetry">
+<button class="btn2" onclick="wizardStep(1)">← Back</button> <button class="btn" onclick="wizardStep(3)">Review →</button></div>
+<div id="wStep3" style="display:none"><div id="wReview"></div>
+<button class="btn2" onclick="wizardStep(2)">← Back</button> <button class="btn amber" onclick="finishWizard()">✓ Provision device</button></div>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let unit='C',tickMs=2000,live=true,timer=null,selectedId=null,reportText='';
+let devices=[
+{id:'CNC-01',name:'CNC Mill 01',type:'Vibration Sensor',zone:'CNC Bay',status:'online',temp:62,hum:44,vib:3.1,power:48,health:92,fw:'v2.4.1',gw:'GW-02',x:66,y:24,signal:-58},
+{id:'CNC-02',name:'CNC Mill 02',type:'Vibration Sensor',zone:'CNC Bay',status:'warning',temp:78,hum:47,vib:6.4,power:55,health:68,fw:'v2.4.1',gw:'GW-02',x:82,y:32,signal:-64},
+{id:'ASM-01',name:'Assembly Line A',type:'PLC Controller',zone:'Assembly',status:'online',temp:41,hum:52,vib:1.2,power:36,health:96,fw:'v3.0.0',gw:'GW-01',x:18,y:22,signal:-52},
+{id:'ASM-02',name:'Assembly Line B',type:'PLC Controller',zone:'Assembly',status:'online',temp:43,hum:50,vib:1.4,power:38,health:94,fw:'v3.0.0',gw:'GW-01',x:34,y:34,signal:-55},
+{id:'PRS-01',name:'Hydraulic Press 01',type:'Temperature Sensor',zone:'Assembly',status:'warning',temp:84,hum:39,vib:4.8,power:61,health:74,fw:'v2.3.0',gw:'GW-01',x:14,y:38,signal:-61},
+{id:'ROB-01',name:'Welding Robot 01',type:'PLC Controller',zone:'Assembly',status:'online',temp:57,hum:45,vib:2.2,power:44,health:89,fw:'v3.0.0',gw:'GW-01',x:40,y:16,signal:-57},
+{id:'PKG-01',name:'Packaging Line 01',type:'Smart Meter',zone:'Packaging',status:'online',temp:36,hum:55,vib:0.8,power:22,health:97,fw:'v1.9.2',gw:'GW-03',x:20,y:68,signal:-49},
+{id:'PKG-02',name:'Shrink Tunnel 02',type:'Temperature Sensor',zone:'Packaging',status:'offline',temp:0,hum:0,vib:0,power:0,health:41,fw:'v1.9.2',gw:'GW-03',x:36,y:80,signal:0},
+{id:'AIR-01',name:'Air Quality Node',type:'Air Quality Sensor',zone:'Packaging',status:'online',temp:33,hum:58,vib:0.2,power:3,health:99,fw:'v2.4.1',gw:'GW-03',x:42,y:64,signal:-47},
+{id:'CMP-01',name:'Air Compressor 01',type:'Vibration Sensor',zone:'Utilities',status:'online',temp:71,hum:42,vib:3.9,power:74,health:83,fw:'v2.3.0',gw:'GW-02',x:66,y:72,signal:-60},
+{id:'BLR-01',name:'Boiler Room Sensor',type:'Temperature Sensor',zone:'Utilities',status:'online',temp:88,hum:35,vib:1.1,power:18,health:86,fw:'v2.4.1',gw:'GW-02',x:84,y:64,signal:-63},
+{id:'MTR-01',name:'Main Incomer Meter',type:'Smart Meter',zone:'Utilities',status:'online',temp:38,hum:48,vib:0.1,power:312,health:98,fw:'v1.9.2',gw:'GW-03',x:76,y:86,signal:-45}];
+let alerts=[
+{id:1,sev:'crit',text:'CNC-02 vibration 6.4 mm/s — above 5.0 limit',time:'09:41',state:'open'},
+{id:2,sev:'warn',text:'PRS-01 temperature trending up (+9°C in 1h)',time:'09:17',state:'open'},
+{id:3,sev:'warn',text:'PKG-02 went offline — last seen 08:52',time:'08:52',state:'ack'}];
+let thresholds=[{device:'ALL',metric:'temp',value:90}];
+let rules=[
+{when:'Boiler room temp > 95°C',then:'Start exhaust fans',on:true,runs:14},
+{when:'Any CNC vibration > 6 mm/s',then:'Notify maintenance team',on:true,runs:7},
+{when:'Packaging line idle > 20 min',then:'Slow line to 50% speed',on:false,runs:32},
+{when:'Humidity > 70% in Packaging',then:'Create work order',on:true,runs:3}];
+let gateways=[
+{id:'GW-01',zone:'Assembly',status:'online',devices:4,uptime:'99.98%',cpu:34,proto:'MQTT · Modbus'},
+{id:'GW-02',zone:'CNC Bay + Utilities',status:'online',devices:5,uptime:'99.91%',cpu:57,proto:'MQTT · LoRaWAN'},
+{id:'GW-03',zone:'Packaging',status:'warning',devices:3,uptime:'98.72%',cpu:81,proto:'MQTT · Zigbee'}];
+let firmware=[
+{target:'Sensor nodes (8 devices)',from:'v2.4.1',to:'v2.5.0',pct:0,state:'Ready'},
+{target:'PLC controllers (3 devices)',from:'v3.0.0',to:'v3.1.0',pct:0,state:'Ready'},
+{target:'Gateways GW-01…03',from:'v4.2.0',to:'v4.2.1',pct:100,state:'Complete'}];
+let users=[
+{name:'Tanseer Nasir',email:'owner@tahasolutions.example',role:'Plant Manager'},
+{name:'Ahmed Raza',email:'ahmed@factory.example',role:'Maintenance'},
+{name:'Fatima Khan',email:'fatima@factory.example',role:'Operator'},
+{name:'Bilal Ahmed',email:'bilal@factory.example',role:'Viewer'}];
+let notifs=[
+{text:'⚠ CNC-02 vibration alert raised',time:'09:41',read:false},
+{text:'✅ Gateway firmware v4.2.1 rollout complete',time:'08:30',read:false},
+{text:'📉 Energy use down 6.4% vs yesterday',time:'08:00',read:false},
+{text:'🔧 CMP-01 service due in 6 days',time:'Yesterday',read:true}];
+let audit=[
+{time:'09:41',actor:'System',action:'Alert raised: CNC-02 vibration'},
+{time:'08:30',actor:'Tanseer Nasir',action:'Approved gateway firmware v4.2.1'},
+{time:'08:05',actor:'Ahmed Raza',action:'Acknowledged PKG-02 offline alert'},
+{time:'07:58',actor:'Fatima Khan',action:'Signed in from Assembly terminal'}];
+let scheduled=new Set();
+let hist={temp:[],hum:[],vib:[]};
+for(let i=0;i<40;i++){hist.temp.push(56+Math.sin(i/5)*4+Math.random()*2);hist.hum.push(47+Math.cos(i/6)*4+Math.random()*2);hist.vib.push(24+Math.sin(i/3)*7+Math.random()*4);}
+const titles={overview:'Live Factory Overview',devices:'Device Fleet',map:'Factory Floor Map',alerts:'Alerts & Automation',maintenance:'Predictive Maintenance',energy:'Energy & Reports',admin:'Admin & Settings'};
+document.querySelectorAll('#nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));$(b.dataset.v).classList.add('on');
+ $('pageTitle').textContent=titles[b.dataset.v];
+ if(b.dataset.v==='overview')drawLive(); if(b.dataset.v==='energy')drawEnergy(); window.scrollTo({top:0,behavior:'smooth'});});
+function go(v){document.querySelector(`#nav button[data-v="${v}"]`).click();}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',3400);}
+function log(action,actor='You'){audit.unshift({time:new Date().toTimeString().slice(0,5),actor,action});renderAudit();}
+function notify(text){notifs.unshift({text,time:new Date().toTimeString().slice(0,5),read:false});renderNotifs();}
+function fmtTemp(c){return unit==='C'?c.toFixed(0)+'°C':(c*9/5+32).toFixed(0)+'°F';}
+function statusPill(s){return `<span class="pill ${s==='online'?'ok':s==='warning'?'warn':'off'}">${s}</span>`;}
+function healthBar(h){return `<div class="bar ${h<70?'red':h<85?'amber':''}"><i style="width:${h}%"></i></div>`;}
+
+/* ---------- rendering ---------- */
+function renderKPIs(){
+ const on=devices.filter(d=>d.status!=='offline');
+ $('kOnline').textContent=on.length+' / '+devices.length;
+ $('kOnlineSub').textContent=devices.filter(d=>d.status==='offline').length+' offline · '+devices.filter(d=>d.status==='warning').length+' warning';
+ $('kTemp').textContent=fmtTemp(on.reduce((a,d)=>a+d.temp,0)/on.length);
+ const pw=on.filter(d=>d.id!=='MTR-01').reduce((a,d)=>a+d.power,0);
+ $('kPower').textContent=pw.toFixed(0)+' kW';$('kPowerSub').textContent='≈ PKR '+(pw*42).toLocaleString()+'/hour';
+ const open=alerts.filter(a=>a.state==='open');
+ $('kAlerts').textContent=open.length;$('kAlertsSub').textContent=open.filter(a=>a.sev==='crit').length+' critical';
+ const kwh=2840+pw*0.4;$('eToday').textContent=kwh.toFixed(0)+' kWh';$('eCost').textContent='PKR '+(kwh*42).toLocaleString(undefined,{maximumFractionDigits:0});$('eCo2').textContent=(kwh*0.42).toFixed(0)+' kg';
+ $('tickClock').textContent=new Date().toLocaleTimeString();
+}
+function renderHealth(){
+ $('healthList').innerHTML=[...devices].sort((a,b)=>a.health-b.health).slice(0,6).map(d=>
+ `<div class="row"><span><b>${d.id}</b> <span class="sub">${d.name}</span></span><span style="display:flex;gap:10px;align-items:center">${healthBar(d.health)}<b class="${d.health<70?'down':d.health<85?'amber':'up'}">${d.health}%</b></span></div>`).join('');
+}
+function renderDevices(){
+ const q=$('q').value.toLowerCase(),st=$('fStatus').value,zn=$('fZone').value,sort=$('fSort').value;
+ let list=devices.filter(d=>(!q||(d.id+d.name+d.type+d.zone).toLowerCase().includes(q))&&(!st||d.status===st)&&(!zn||d.zone===zn));
+ if(sort==='health')list.sort((a,b)=>a.health-b.health);else if(sort==='temp')list.sort((a,b)=>b.temp-a.temp);
+ else if(sort==='power')list.sort((a,b)=>b.power-a.power);else list.sort((a,b)=>a.name.localeCompare(b.name));
+ $('devCount').textContent=list.length+' of '+devices.length+' devices shown · readings update live';
+ $('deviceGrid').innerHTML=list.length?list.map(d=>`<div class="card dev ${d.status}">
+  <div class="row" style="margin-top:4px"><b>${d.name}</b>${statusPill(d.status)}</div>
+  <div class="sub" style="font-size:13px">${d.id} · ${d.type}<br>${d.zone} · via ${d.gw} · ${d.fw}</div>
+  <div class="readings">
+   <div class="reading"><b>${d.status==='offline'?'—':fmtTemp(d.temp)}</b><span>Temp</span></div>
+   <div class="reading"><b>${d.status==='offline'?'—':d.hum.toFixed(0)+'%'}</b><span>Humidity</span></div>
+   <div class="reading"><b>${d.status==='offline'?'—':d.vib.toFixed(1)}</b><span>mm/s vib</span></div></div>
+  <div class="row"><span class="sub">Health ${d.health}% · ${d.power.toFixed(0)} kW</span><button class="btn2" onclick="inspect('${d.id}')">Inspect</button></div>
+  ${healthBar(d.health)}</div>`).join(''):'<div class="card">No devices match — clear the search or filters.</div>';
+}
+function renderPins(){
+ document.querySelectorAll('.pin').forEach(p=>p.remove());
+ devices.forEach(d=>{const b=document.createElement('button');b.className='pin '+d.status+(d.id===selectedId?' sel':'');
+  b.style.left=d.x+'%';b.style.top=d.y+'%';b.textContent=d.id.split('-')[0].slice(0,2);b.title=d.id+' · '+d.name;
+  b.onclick=()=>inspect(d.id,true);$('floorMap').appendChild(b);});
+}
+function inspect(id,stay){
+ selectedId=id;const d=devices.find(x=>x.id===id);if(!d)return;renderPins();
+ $('detailBody').innerHTML=`<div class="row"><b style="font-size:18px">${d.name}</b>${statusPill(d.status)}</div>
+ <table>
+ <tr><td class="sub">Device ID</td><td><b>${d.id}</b></td></tr>
+ <tr><td class="sub">Type / Zone</td><td>${d.type} · ${d.zone}</td></tr>
+ <tr><td class="sub">Temperature</td><td>${d.status==='offline'?'—':fmtTemp(d.temp)}</td></tr>
+ <tr><td class="sub">Humidity</td><td>${d.status==='offline'?'—':d.hum.toFixed(0)+' %'}</td></tr>
+ <tr><td class="sub">Vibration</td><td>${d.status==='offline'?'—':d.vib.toFixed(2)+' mm/s'}</td></tr>
+ <tr><td class="sub">Power</td><td>${d.power.toFixed(1)} kW</td></tr>
+ <tr><td class="sub">Health score</td><td><b>${d.health}%</b></td></tr>
+ <tr><td class="sub">Firmware / Gateway</td><td>${d.fw} · ${d.gw}</td></tr>
+ <tr><td class="sub">Signal</td><td>${d.signal?d.signal+' dBm':'no signal'}</td></tr></table>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+ <button class="btn2" onclick="deviceAction('${d.id}','Calibrate')">Calibrate</button>
+ <button class="btn2" onclick="deviceAction('${d.id}','Reboot')">Reboot</button>
+ <button class="btn" onclick="deviceAction('${d.id}','Create work order')">Work order</button></div>`;
+ if(!stay)go('map');
+}
+function deviceAction(id,action){
+ const d=devices.find(x=>x.id===id);
+ if(action==='Reboot'&&d.status==='offline'){d.status='online';d.temp=38;d.hum=50;d.vib=0.6;d.power=14;d.signal=-66;d.health=Math.max(d.health,62);renderAll();inspect(id,true);}
+ toast(action+' sent to '+id+' via MQTT ✓');log(action+' on '+id);notify('🛠 '+action+' — '+id);
+}
+function renderAlerts(){
+ $('alertList').innerHTML=alerts.length?alerts.map(a=>`<div class="alert ${a.sev==='crit'?'red':''} ${a.state!=='open'?'done':''}">
+  <div class="row" style="margin:0"><span><span class="pill ${a.sev==='crit'?'crit':'warn'}">${a.sev==='crit'?'CRITICAL':'WARNING'}</span> <b>${a.text}</b><br><span class="sub">${a.time} · ${a.state==='open'?'Open':a.state==='ack'?'Acknowledged':'Resolved'}</span></span>
+  ${a.state==='open'?`<button class="btn2" onclick="ackAlert(${a.id})">Acknowledge</button>`:a.state==='ack'?`<button class="btn2" onclick="resolveAlert(${a.id})">Resolve</button>`:''}
+  </div></div>`).join(''):'<p class="sub">No alerts. Plant is healthy 🎉</p>';
+ $('thDevice').innerHTML='<option value="ALL">All devices</option>'+devices.map(d=>`<option value="${d.id}">${d.id} · ${d.name}</option>`).join('');
+}
+function ackAlert(id){alerts.find(a=>a.id===id).state='ack';renderAlerts();renderKPIs();log('Acknowledged alert #'+id);toast('Alert acknowledged ✓');}
+function resolveAlert(id){alerts.find(a=>a.id===id).state='resolved';renderAlerts();renderKPIs();log('Resolved alert #'+id);toast('Alert resolved ✓');}
+function createThreshold(){
+ const dev=$('thDevice').value,metric=$('thMetric').value,value=parseFloat($('thValue').value);
+ if(isNaN(value))return toast('Enter a numeric threshold first.');
+ thresholds.push({device:dev,metric,value});
+ log('Created threshold: '+dev+' '+metric+' > '+value);toast('Threshold alert created — watching live readings ✓');
+}
+function renderRules(){
+ $('ruleList').innerHTML=rules.map((r,i)=>`<div class="row" style="border-bottom:1px solid #1c4a3d;padding:10px 0">
+  <span><b>IF</b> ${r.when}<br><b>THEN</b> ${r.then} <span class="sub">· ran ${r.runs}×</span></span>
+  <span style="display:flex;gap:8px;align-items:center"><button class="btn2" onclick="testRule(${i})">Test</button>
+  <label class="switch"><input type="checkbox" ${r.on?'checked':''} onchange="toggleRule(${i},this.checked)"><span class="slider"></span></label></span></div>`).join('');
+}
+function toggleRule(i,on){rules[i].on=on;log((on?'Enabled':'Disabled')+' automation rule: '+rules[i].when);toast('Rule '+(on?'enabled':'paused')+' ✓');}
+function testRule(i){rules[i].runs++;renderRules();toast('▶ Test run: "'+rules[i].then+'" executed (simulated)');log('Test-ran rule: '+rules[i].when);notify('🤖 Automation ran: '+rules[i].then);}
+function createRule(){
+ const w=$('ruleWhen').value.trim();if(!w)return toast('Describe the condition first, e.g. “CNC-02 vibration > 6”.');
+ rules.unshift({when:w,then:$('ruleThen').value,on:true,runs:0});$('ruleWhen').value='';renderRules();
+ log('Created automation rule: '+w);toast('Automation rule added and enabled ✓');
+}
+function renderMaint(){
+ const list=[...devices].filter(d=>d.health<92).sort((a,b)=>a.health-b.health);
+ $('maintList').innerHTML=list.map(d=>{const days=Math.max(1,Math.round((d.health-40)/6));
+  return `<div class="row" style="border-bottom:1px solid #1c4a3d;padding:11px 0"><span><b>${d.id} · ${d.name}</b><br>
+  <span class="sub">Health ${d.health}% · vibration ${d.vib.toFixed(1)} mm/s · predicted service in <b class="${days<7?'down':'amber'}">${days} days</b></span></span>
+  ${scheduled.has(d.id)?'<span class="pill ok">Scheduled ✓</span>':`<button class="btn2" onclick="scheduleMaint('${d.id}')">Schedule</button>`}</div>`;}).join('')
+  ||'<p class="sub">All machines healthy.</p>';
+}
+function scheduleMaint(id){scheduled.add(id);renderMaint();log('Scheduled maintenance for '+id);notify('🔧 Maintenance scheduled — '+id);toast('Maintenance scheduled for '+id+' ✓');}
+function renderFirmware(){
+ $('fwList').innerHTML=firmware.map((f,i)=>`<div style="padding:11px 0;border-bottom:1px solid #1c4a3d">
+  <div class="row" style="margin:0"><span><b>${f.target}</b><br><span class="sub">${f.from} → ${f.to} · ${f.state}</span></span>
+  ${f.pct<100?`<button class="btn2" id="fwBtn${i}" onclick="startFw(${i})">${f.pct?'Updating…':'Start OTA'}</button>`:'<span class="pill ok">Complete ✓</span>'}</div>
+  <div class="bar" style="margin-top:9px"><i style="width:${f.pct}%"></i></div><span class="sub">${f.pct}%</span></div>`).join('');
+}
+function startFw(i){
+ const f=firmware[i];if(f.state==='Updating')return;f.state='Updating';renderFirmware();
+ const iv=setInterval(()=>{f.pct=Math.min(100,f.pct+Math.ceil(Math.random()*14));
+  if(f.pct>=100){clearInterval(iv);f.state='Complete';log('Firmware rollout complete: '+f.target+' '+f.to);notify('✅ Firmware '+f.to+' deployed — '+f.target);toast('OTA update complete: '+f.target+' ✓');}
+  renderFirmware();},450);
+ log('Started OTA firmware: '+f.target+' → '+f.to);
+}
+function renderGateways(){
+ $('gwGrid').innerHTML=gateways.map((g,i)=>`<div class="card" style="box-shadow:none">
+  <div class="row" style="margin-top:0"><b>${g.id}</b>${statusPill(g.status)}</div>
+  <div class="sub">${g.zone}<br>${g.devices} devices · ${g.proto}<br>Uptime ${g.uptime}</div>
+  <div class="row"><span class="sub">CPU ${g.cpu}%</span><button class="btn2" onclick="restartGw(${i})">Restart</button></div>
+  ${healthBar(100-g.cpu)}</div>`).join('');
+}
+function restartGw(i){const g=gateways[i];g.status='warning';renderGateways();toast(g.id+' restarting…');
+ setTimeout(()=>{g.status='online';g.cpu=Math.max(18,g.cpu-22);renderGateways();log('Restarted gateway '+g.id);toast(g.id+' back online ✓');},1600);}
+function renderUsers(){
+ const roles=['Plant Manager','Maintenance','Operator','Viewer'];
+ $('userBody').innerHTML=users.map((u,i)=>`<tr><td><b>${u.name}</b><br><span class="sub">${u.email}</span></td>
+ <td><select style="margin:0;width:auto" onchange="changeRole(${i},this.value)">${roles.map(r=>`<option ${r===u.role?'selected':''}>${r}</option>`).join('')}</select></td>
+ <td>${u.role==='Plant Manager'?'<span class="pill crit">Full admin</span>':u.role==='Viewer'?'<span class="pill off">Read only</span>':'<span class="pill info">Operate</span>'}</td></tr>`).join('');
+}
+function changeRole(i,role){users[i].role=role;renderUsers();log('Changed '+users[i].name+' role to '+role);toast(users[i].name+' is now '+role+' ✓');}
+function inviteUser(){
+ const n=$('invName').value.trim(),e=$('invEmail').value.trim();
+ if(!n||!e.includes('@'))return toast('Enter a name and a valid email to invite.');
+ users.push({name:n,email:e,role:$('invRole').value});$('invName').value='';$('invEmail').value='';renderUsers();
+ log('Invited '+n+' as '+$('invRole').value);toast('Invite sent to '+e+' ✓ (demo)');
+}
+function renderNotifs(){
+ const unread=notifs.filter(n=>!n.read).length;$('notifCount').textContent=unread;$('notifCount').style.display=unread?'':'none';
+ const html=notifs.slice(0,6).map(n=>`<div class="notif" style="${n.read?'opacity:.6':''}">${n.text}<br><span class="sub">${n.time}</span></div>`).join('');
+ $('notifList').innerHTML=html;$('notifPanelList').innerHTML=html;
+}
+function toggleNotifs(){const p=$('notifPanel');p.style.display=p.style.display==='block'?'none':'block';}
+function markAllRead(){notifs.forEach(n=>n.read=true);renderNotifs();toast('All notifications marked read ✓');}
+function renderAudit(){$('auditBody').innerHTML=audit.slice(0,12).map(a=>`<tr><td>${a.time}</td><td>${a.actor}</td><td>${a.action}</td></tr>`).join('');}
+
+/* ---------- charts ---------- */
+function drawLive(){
+ const c=$('liveChart'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+ x.strokeStyle='rgba(148,197,180,.18)';x.lineWidth=1;
+ for(let i=1;i<5;i++){x.beginPath();x.moveTo(0,H*i/5);x.lineTo(W,H*i/5);x.stroke();}
+ const series=[{d:hist.temp,col:'#f59e0b',max:100},{d:hist.hum,col:'#2dd4bf',max:100},{d:hist.vib,col:'#fb7185',max:100}];
+ series.forEach(s=>{x.beginPath();x.strokeStyle=s.col;x.lineWidth=3;x.lineJoin='round';
+  s.d.forEach((v,i)=>{const px=i/(s.d.length-1)*(W-24)+12,py=H-18-(v/s.max)*(H-44);i?x.lineTo(px,py):x.moveTo(px,py);});x.stroke();
+  const last=s.d[s.d.length-1];x.fillStyle=s.col;x.beginPath();x.arc(W-12,H-18-(last/s.max)*(H-44),5,0,7);x.fill();});
+}
+function drawEnergy(){
+ const c=$('energyChart'),x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);
+ const zones=[{n:'Assembly',col:'#10b981',base:150},{n:'CNC Bay',col:'#f59e0b',base:210},{n:'Packaging',col:'#2dd4bf',base:95},{n:'Utilities',col:'#818cf8',base:260}];
+ const hours=12,bw=(W-70)/hours;
+ x.strokeStyle='rgba(148,197,180,.18)';for(let i=1;i<5;i++){x.beginPath();x.moveTo(40,H*i/5);x.lineTo(W,H*i/5);x.stroke();}
+ for(let h=0;h<hours;h++){let y=H-34;const load=.55+.45*Math.sin((h+2)/hours*Math.PI);
+  zones.forEach(z=>{const v=z.base*load*(0.85+((h*7+z.base)%10)/40),bh=v/900*(H-70);
+   x.fillStyle=z.col;x.fillRect(48+h*bw,y-bh,bw-14,bh);y-=bh;});
+  x.fillStyle='#9fc9bb';x.font='12px system-ui';x.fillText((h*2)+':00',48+h*bw,H-12);}
+}
+
+/* ---------- live engine ---------- */
+let breachCooldown={};
+function tick(){
+ devices.forEach(d=>{if(d.status==='offline')return;
+  d.temp=Math.max(24,Math.min(98,d.temp+(Math.random()-.48)*1.6));
+  d.hum=Math.max(25,Math.min(85,d.hum+(Math.random()-.5)*2));
+  d.vib=Math.max(.1,Math.min(9,d.vib+(Math.random()-.5)*.35));
+  d.power=Math.max(2,d.power+(Math.random()-.5)*3);
+  if(d.status!=='offline')d.status=(d.vib>5.5||d.temp>82)?'warning':'online';});
+ const on=devices.filter(d=>d.status!=='offline');
+ hist.temp.push(on.reduce((a,d)=>a+d.temp,0)/on.length);
+ hist.hum.push(on.reduce((a,d)=>a+d.hum,0)/on.length);
+ hist.vib.push(on.reduce((a,d)=>a+d.vib,0)/on.length*10);
+ ['temp','hum','vib'].forEach(k=>{if(hist[k].length>40)hist[k].shift();});
+ thresholds.forEach(t=>{devices.filter(d=>d.status!=='offline'&&(t.device==='ALL'||d.id===t.device)).forEach(d=>{
+  const key=t.device+t.metric+d.id;
+  if(d[t.metric]>t.value&&!breachCooldown[key]){breachCooldown[key]=Date.now()+90000;
+   const label={temp:'temperature '+fmtTemp(d.temp),hum:'humidity '+d.hum.toFixed(0)+'%',vib:'vibration '+d.vib.toFixed(1)+' mm/s',power:'power '+d.power.toFixed(0)+' kW'}[t.metric];
+   alerts.unshift({id:Date.now(),sev:'warn',text:d.id+' '+label+' — above your '+t.value+' threshold',time:new Date().toTimeString().slice(0,5),state:'open'});
+   notify('⚠ Threshold breached — '+d.id+' '+label);renderAlerts();}
+  if(breachCooldown[key]&&Date.now()>breachCooldown[key])delete breachCooldown[key];});});
+ renderKPIs();renderHealth();
+ if($('devices').classList.contains('on'))renderDevices();
+ if($('map').classList.contains('on')){renderPins();if(selectedId)inspect(selectedId,true);}
+ if($('overview').classList.contains('on'))drawLive();
+}
+function startTimer(){clearInterval(timer);if(live)timer=setInterval(tick,tickMs);}
+function toggleLive(){live=!live;$('liveBtn').textContent=live?'⏸ Pause live stream':'▶ Resume live stream';startTimer();toast(live?'Live stream resumed':'Live stream paused');}
+
+/* ---------- wizard / settings / export / report ---------- */
+function openWizard(){$('wizard').classList.add('on');wizardStep(1);}
+function closeWizard(){$('wizard').classList.remove('on');}
+function wizardStep(n){
+ if(n>1&&!$('wName').value.trim())return toast('Give the device a name first.');
+ [1,2,3].forEach(i=>{$('wStep'+i).style.display=i===n?'block':'none';$('ws'+i).className=i<=n?'on':'';});
+ if(n===3)$('wReview').innerHTML=`<div class="alert" style="border-color:#10b981;background:rgba(16,185,129,.1)">
+  <b>${$('wName').value}</b><br><span class="sub">${$('wType').value} · ${$('wZone').value}<br>Gateway ${$('wGw').value} · ${$('wProto').value}<br>Topic: <code>${$('wTopic').value}</code></span></div>
+  <p class="sub">Provisioning creates the device, issues its MQTT credentials and places its pin on the floor map.</p>`;
+}
+function finishWizard(){
+ const zonePos={'Assembly':[26,28],'CNC Bay':[74,24],'Packaging':[28,74],'Utilities':[74,76]}[$('wZone').value];
+ const id='NEW-'+String(devices.length+1).padStart(2,'0');
+ devices.push({id,name:$('wName').value.trim(),type:$('wType').value,zone:$('wZone').value,status:'online',
+  temp:36+Math.random()*8,hum:48,vib:.7,power:6,health:100,fw:'v2.5.0',gw:$('wGw').value.split(' ')[0],
+  x:zonePos[0]+Math.random()*10-5,y:zonePos[1]+Math.random()*10-5,signal:-54});
+ closeWizard();renderAll();log('Provisioned new device '+id+' ('+$('wName').value.trim()+')');notify('➕ New device online — '+id);
+ toast('Device provisioned and streaming ✓ Find it in Device Fleet.');go('devices');
+}
+function saveSettings(){
+ unit=$('setUnit').value;tickMs=parseInt($('setTick').value);$('tickLabel').textContent=tickMs/1000;
+ $('plantLine').textContent=$('setPlant').value+' — every machine, sensor and gateway, watched in real time.';
+ thresholds=thresholds.filter(t=>!(t.device==='ALL'&&t.metric==='temp'));
+ thresholds.push({device:'ALL',metric:'temp',value:parseFloat($('setTempAlert').value)||90});
+ startTimer();renderAll();log('Updated plant settings (unit '+unit+', refresh '+tickMs/1000+'s)');
+ toast('Settings saved and applied ✓');
+}
+function download(name,text,type='text/csv'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();URL.revokeObjectURL(a.href);}
+function exportCSV(){
+ const rows=[['device_id','name','type','zone','status','temperature_c','humidity_pct','vibration_mm_s','power_kw','health_pct','firmware','gateway']];
+ devices.forEach(d=>rows.push([d.id,d.name,d.type,d.zone,d.status,d.temp.toFixed(1),d.hum.toFixed(0),d.vib.toFixed(2),d.power.toFixed(1),d.health,d.fw,d.gw]));
+ download('sensegrid-devices.csv',rows.map(r=>r.join(',')).join('\n'));log('Exported device fleet CSV');toast('Devices CSV downloaded ✓');
+}
+function exportAlertsCSV(){
+ const rows=[['id','severity','alert','time','state']];alerts.forEach(a=>rows.push([a.id,a.sev,'"'+a.text.replace(/"/g,'""')+'"',a.time,a.state]));
+ download('sensegrid-alerts.csv',rows.map(r=>r.join(',')).join('\n'));log('Exported alerts CSV');toast('Alerts CSV downloaded ✓');
+}
+function generateReport(){
+ const type=$('reportType').value,on=devices.filter(d=>d.status!=='offline');
+ const worst=[...devices].sort((a,b)=>a.health-b.health)[0];
+ reportText=`SenseGrid — ${type}\nGenerated ${new Date().toLocaleString()} · ${$('setPlant').value}\n${'-'.repeat(56)}\n`+
+ `Devices: ${on.length}/${devices.length} online · ${devices.filter(d=>d.status==='warning').length} warning · ${devices.filter(d=>d.status==='offline').length} offline\n`+
+ `Avg temperature: ${(on.reduce((a,d)=>a+d.temp,0)/on.length).toFixed(1)}°C · Power now: ${on.filter(d=>d.id!=='MTR-01').reduce((a,d)=>a+d.power,0).toFixed(0)} kW\n`+
+ `Open alerts: ${alerts.filter(a=>a.state==='open').length} · Automation rules active: ${rules.filter(r=>r.on).length}/${rules.length}\n`+
+ `Lowest health: ${worst.id} ${worst.name} at ${worst.health}% — schedule service soon.\n`+
+ `Energy today: ${$('eToday').textContent} · Est. cost ${$('eCost').textContent} · CO2 ${$('eCo2').textContent}\n`+
+ `\nConcept build by Taha Solutions — fictional demo data.`;
+ $('reportOut').innerHTML='<div class="alert" style="border-color:#2dd4bf;background:rgba(45,212,191,.08);white-space:pre-wrap;font-size:13.5px">'+reportText+'</div>';
+ log('Generated report: '+type);toast('Report generated ✓');
+}
+function downloadReport(){if(!reportText)generateReport();download('sensegrid-report.txt',reportText,'text/plain');toast('Report downloaded ✓');}
+function toggleTheme(){const h=document.documentElement;h.dataset.theme=h.dataset.theme==='dark'?'light':'dark';toast('Theme: '+h.dataset.theme+' mode');}
+function renderAll(){renderKPIs();renderHealth();renderDevices();renderPins();renderAlerts();renderRules();renderMaint();renderFirmware();renderGateways();renderUsers();renderNotifs();renderAudit();drawLive();}
+renderAll();startTimer();
+</script></body></html>

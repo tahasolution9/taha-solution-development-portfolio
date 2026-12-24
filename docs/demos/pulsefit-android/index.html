@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PulseFit — Android Fitness App · Concept build by Taha Solutions</title>
+<meta name="description" content="PulseFit is a fictional Android fitness app concept build by Taha Solutions with activity rings, workouts, heart-rate, sleep, challenges and more.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(900px 600px at 15% 0,#123b2a 0,transparent 55%),radial-gradient(800px 600px at 90% 100%,#123a5c 0,transparent 50%),#07120e;color:#eef7f1}
+a{color:#7ee2a8}.wrap{max-width:1180px;margin:auto;padding:26px 20px 50px}
+.top{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.back{text-decoration:none;font-weight:700;background:#ffffff14;border:1px solid #ffffff24;padding:9px 14px;border-radius:999px;color:#dff5e7}
+.badge{background:#f59e0b;color:#231400;font-weight:800;padding:7px 12px;border-radius:999px;font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 420px;gap:44px;align-items:start;margin-top:34px}
+h1{font-size:clamp(42px,6vw,72px);line-height:.95;margin:14px 0}h1 span{color:#34d399}.lead{font-size:19px;line-height:1.65;color:#c8ddd0;max-width:640px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:#7ee2a8;font-weight:800;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:24px 0}.chip{background:#ffffff10;border:1px solid #ffffff1f;padding:8px 12px;border-radius:999px;font-size:14px}
+.panel{background:#ffffff0d;border:1px solid #ffffff1c;border-radius:22px;padding:22px;margin-top:18px}.panel h2{margin:0 0 12px;font-size:20px}.panel li{margin:8px 0;color:#d7e9dd;line-height:1.45}
+.note{color:#9fb8a9;font-size:14px;line-height:1.6}
+/* Phone */
+.phone-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.phone{width:min(392px,94vw);height:min(800px,92vh);min-height:680px;background:#111;border-radius:44px;padding:11px;box-shadow:0 35px 90px #000c,0 0 0 2px #333,inset 0 0 0 2px #000;position:relative}
+.phone:before{content:"";position:absolute;right:-3px;top:170px;width:3px;height:92px;background:#444;border-radius:3px}
+.screen{--bg:#f4f7f5;--card:#fff;--text:#12211a;--muted:#65776d;--line:#e2ebe5;--green:#00a86b;--lime:#84cc16;--blue:#0284c7;--orange:#f97316;--purple:#7c3aed;--soft:#e7f6ee;height:100%;background:var(--bg);color:var(--text);border-radius:35px;overflow:hidden;position:relative;display:flex;flex-direction:column;transition:.25s}
+.screen.dark{--bg:#0c1512;--card:#16211c;--text:#edf7f0;--muted:#9db3a6;--line:#26362e;--soft:#173528}
+.status{height:34px;padding:8px 18px 0;display:flex;justify-content:space-between;font-size:13px;font-weight:700;position:relative;flex:none}
+.camera{width:13px;height:13px;background:#111;border-radius:50%;position:absolute;left:50%;top:9px;transform:translateX(-50%);box-shadow:inset 0 0 3px #355}
+.status-icons{letter-spacing:2px;font-size:11px}
+.appbar{padding:8px 18px 10px;display:flex;justify-content:space-between;align-items:center;flex:none}
+.logo{display:flex;gap:10px;align-items:center}.logo-mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#00c853,#0284c7);display:grid;place-items:center;color:white;font-weight:900;font-size:20px}
+.logo b{font-size:20px}.logo small{display:block;color:var(--muted)}
+.iconbtn{border:0;background:var(--card);color:var(--text);width:40px;height:40px;border-radius:50%;box-shadow:0 3px 12px #0001;cursor:pointer;position:relative;font-size:18px}
+.dot{position:absolute;top:5px;right:6px;background:#ef4444;color:white;font-size:10px;min-width:17px;height:17px;border-radius:99px;display:grid;place-items:center}
+.viewport{flex:1;overflow-y:auto;padding:4px 16px 96px;scrollbar-width:none}.viewport::-webkit-scrollbar{display:none}
+.tab{display:none;animation:fade .25s}.tab.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(5px)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:17px;margin:13px 0;box-shadow:0 6px 22px #10251a0d}
+.card h3{margin:0 0 6px;font-size:17px}.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.btn{border:0;background:var(--green);color:white;font-weight:800;padding:11px 15px;border-radius:14px;cursor:pointer}.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--soft);color:var(--green)}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}.btn.orange{background:var(--orange)}.btn.small{padding:8px 11px;font-size:13px;border-radius:11px}
+.rings{display:flex;gap:16px;align-items:center}.ringbox{position:relative;width:150px;height:150px;flex:none}.ringbox svg{transform:rotate(-90deg)}
+.ring-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring-center b{font-size:24px}.ring-center span{font-size:11px;color:var(--muted)}
+.legend{flex:1}.legend div{margin:11px 0;font-size:13px}.sw{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}.stat b{font-size:20px;display:block;margin-top:4px}.stat span{color:var(--muted);font-size:12px}
+.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#00c853,#84cc16);border-radius:99px;transition:.4s}
+.glasses{display:flex;gap:6px;margin:12px 0}.glass{flex:1;height:38px;border:2px solid #7dd3fc;border-radius:5px 5px 12px 12px;position:relative;overflow:hidden}.glass.full:after{content:"";position:absolute;inset:35% 0 0;background:#38bdf8}
+.search{width:100%;padding:13px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);font-size:15px;outline:none}
+.filters{display:flex;gap:8px;overflow:auto;padding:12px 0;scrollbar-width:none}.filter{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 13px;border-radius:999px;font-weight:700;cursor:pointer}.filter.active{background:var(--green);color:white;border-color:var(--green)}
+.workout{display:flex;gap:13px;align-items:center;cursor:pointer}.thumb{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;font-size:27px;flex:none;color:white}
+.fav{margin-left:auto;border:0;background:transparent;font-size:22px;cursor:pointer;color:#aab8b0}.fav.on{color:#ef4444}
+.pill{display:inline-block;background:var(--soft);color:var(--green);font-weight:800;font-size:11px;padding:4px 8px;border-radius:99px}
+canvas{width:100%;height:145px;display:block}
+.sleepbar{display:flex;height:18px;border-radius:99px;overflow:hidden;margin:13px 0}.sleepbar i{display:block}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:12px}.cal-head{color:var(--muted);font-weight:800}.day{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--soft)}.day.done{background:var(--green);color:white;font-weight:800}.day.today{outline:2px solid var(--orange);font-weight:900}.day.empty{background:transparent}
+.badgegrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}.ach{padding:12px 4px;border-radius:16px;background:var(--soft)}.ach .ic{font-size:27px}.ach.locked{opacity:.38;filter:grayscale(1)}.ach small{display:block;font-size:10px;margin-top:5px;line-height:1.25}
+.leader{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.leader:last-child{border:0}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:white;font-weight:900;flex:none}.leader.me{background:var(--soft);border-radius:14px;padding:11px}
+.switch{width:50px;height:29px;border-radius:99px;background:#cbd5d1;border:0;position:relative;cursor:pointer;flex:none}.switch:after{content:"";position:absolute;width:23px;height:23px;background:white;border-radius:50%;top:3px;left:3px;transition:.2s;box-shadow:0 2px 6px #0003}.switch.on{background:var(--green)}.switch.on:after{left:24px}
+.setting{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--line)}.setting:last-child{border:0}
+input[type=number],input[type=text],input[type=time],select{padding:11px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);width:100%}
+label{font-size:12px;color:var(--muted);font-weight:700;display:block;margin:10px 0 5px}
+.bottomnav{position:absolute;left:0;right:0;bottom:0;height:76px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 14px;z-index:5}
+.navbtn{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:700;cursor:pointer;border-radius:16px}.navbtn span{display:block;font-size:21px;line-height:1.15}.navbtn.active{color:var(--green);background:var(--soft)}
+.fab{position:absolute;right:18px;bottom:92px;width:56px;height:56px;border-radius:18px;border:0;background:var(--green);color:white;font-size:28px;box-shadow:0 10px 25px #00a86b66;cursor:pointer;z-index:4}
+.overlay{position:absolute;inset:0;background:var(--bg);z-index:10;transform:translateY(105%);transition:.32s;display:flex;flex-direction:column}.overlay.open{transform:none}
+.overlay-head{padding:48px 18px 12px;display:flex;gap:12px;align-items:center}.overlay-body{overflow:auto;padding:4px 16px 30px}
+.timer{font-size:58px;font-weight:900;text-align:center;letter-spacing:-2px;margin:18px 0;font-variant-numeric:tabular-nums}
+.exercise{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.notif{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}.notif.unread b:after{content:" ●";color:var(--green)}
+.toast{position:absolute;left:50%;bottom:96px;transform:translate(-50%,20px);background:#10251a;color:white;padding:12px 16px;border-radius:14px;font-weight:700;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:86%;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.breath{width:150px;height:150px;margin:18px auto;border-radius:50%;background:radial-gradient(circle,#7dd3fc,#0284c7);display:grid;place-items:center;color:white;font-weight:900;transition:transform 4s ease-in-out}.breath.in{transform:scale(1.22)}.breath.out{transform:scale(.88)}
+.week{display:flex;align-items:end;gap:9px;height:150px;margin-top:16px}.week div{flex:1;text-align:center;font-size:11px;color:var(--muted)}.week i{display:block;background:linear-gradient(#34d399,#0284c7);border-radius:9px 9px 3px 3px;margin-bottom:7px;min-height:8px}
+.syncchip{font-size:12px;font-weight:800;color:var(--green)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.phone-wrap{order:-1}.panel{display:none}}
+</style></head>
+<body><div class="wrap">
+<header class="top"><a class="back" href="../../past-work.html">← Back to Past Work</a><span class="badge">Concept build · fictional brand</span></header>
+<main class="hero">
+<section>
+<div class="eyebrow">Android App · Kotlin · Material Design</div>
+<h1>Pulse<span>Fit</span><br>fitness that moves with you.</h1>
+<p class="lead">A complete Android fitness-app concept shown inside a phone frame. Tap the bottom navigation, start a walk or workout, log water and weight, join a challenge, change goals and switch dark mode — every control in the demo works with live in-memory state.</p>
+<div class="chips"><span class="chip">⌚ Activity rings</span><span class="chip">❤️ Heart-rate chart</span><span class="chip">🏋️ Workout timer</span><span class="chip">😴 Sleep</span><span class="chip">🏆 Challenges</span><span class="chip">🌙 Dark mode</span><span class="chip">🔔 Reminders</span><span class="chip">📊 Weekly report</span></div>
+<div class="panel"><h2>Try these flows</h2><ul>
+<li><b>Home:</b> start the walk simulation and watch steps, distance, calories and rings move together.</li>
+<li><b>Workouts:</b> search, filter, favourite, open a workout and run its timer to completion.</li>
+<li><b>Health:</b> measure heart rate, log sleep and weight, calculate BMI and try guided breathing.</li>
+<li><b>Challenges:</b> check in for today, join the weekly challenge and unlock achievements.</li>
+<li><b>Profile:</b> edit your name and goals, set reminders, sync, change units or turn on dark mode.</li></ul></div>
+<p class="note">PulseFit, its users, workouts and health data are invented for this Taha Solutions concept build. This browser demo represents the Android product experience; the project folder contains a representative Kotlin / Jetpack Compose implementation outline. It is not medical advice.</p>
+</section>
+
+<section class="phone-wrap" aria-label="PulseFit Android app demo">
+<div class="phone"><div class="screen" id="phoneScreen">
+<div class="status"><span id="clock">9:41</span><span class="camera"></span><span class="status-icons">5G ▂▄▆ 🔋</span></div>
+<div class="appbar"><div class="logo"><div class="logo-mark">P</div><div><b>PulseFit</b><small id="syncMini">Synced just now</small></div></div>
+<button class="iconbtn" onclick="openOverlay('notifOverlay')" aria-label="Notifications">🔔<span class="dot" id="notifDot">3</span></button></div>
+
+<div class="viewport">
+<!-- HOME -->
+<section class="tab active" id="tab-home">
+<div class="row"><div><div class="muted" id="todayLabel">Today</div><h2 style="margin:3px 0" id="greeting">Good morning, Alex 👋</h2></div><span class="pill">🔥 <span id="streakMini">12</span> day streak</span></div>
+<div class="card"><div class="row"><h3>Daily activity</h3><span class="syncchip" id="ringPct">72% of goal</span></div>
+<div class="rings"><div class="ringbox"><svg width="150" height="150" viewBox="0 0 150 150">
+<circle cx="75" cy="75" r="64" fill="none" stroke="#e2ebe5" stroke-width="13"/><circle id="ringSteps" cx="75" cy="75" r="64" fill="none" stroke="#00c853" stroke-width="13" stroke-linecap="round"/>
+<circle cx="75" cy="75" r="47" fill="none" stroke="#e2ebe5" stroke-width="13"/><circle id="ringCal" cx="75" cy="75" r="47" fill="none" stroke="#f97316" stroke-width="13" stroke-linecap="round"/>
+<circle cx="75" cy="75" r="30" fill="none" stroke="#e2ebe5" stroke-width="13"/><circle id="ringActive" cx="75" cy="75" r="30" fill="none" stroke="#0284c7" stroke-width="13" stroke-linecap="round"/></svg>
+<div class="ring-center"><b id="ringStepsText">7,248</b><span>steps</span></div></div>
+<div class="legend"><div><span class="sw" style="background:#00c853"></span>Steps<br><b id="legSteps">7,248 / 10,000</b></div><div><span class="sw" style="background:#f97316"></span>Calories<br><b id="legCal">412 / 600 kcal</b></div><div><span class="sw" style="background:#0284c7"></span>Active minutes<br><b id="legActive">38 / 60 min</b></div></div></div></div>
+
+<div class="grid3">
+<div class="stat"><span>👣 Distance</span><b id="statDistance">5.4 km</b></div>
+<div class="stat"><span>❤️ Heart rate</span><b><span id="statHr">72</span> bpm</b></div>
+<div class="stat"><span>😴 Sleep</span><b id="statSleep">7h 24m</b></div>
+</div>
+
+<div class="card"><div class="row"><div><h3>Walk simulation</h3><p class="muted">Simulates phone step sensor, pace and distance.</p></div><span class="pill" id="walkState">Paused</span></div>
+<div class="row" style="margin-top:12px"><b><span id="walkSteps">0</span> session steps</b><span class="muted" id="pace">Pace —</span></div>
+<div class="grid2" style="margin-top:13px"><button class="btn" id="walkBtn" onclick="toggleWalk()">▶ Start walk</button><button class="btn secondary" onclick="finishWalk()">Finish & save</button></div></div>
+
+<div class="card"><div class="row"><h3>💧 Water intake</h3><b><span id="waterText">5</span> / 8 glasses</b></div><div class="glasses" id="glasses"></div>
+<div class="row"><button class="btn secondary" onclick="changeWater(-1)">− Remove</button><span class="muted" id="waterMl">1,250 ml</span><button class="btn" onclick="changeWater(1)">+ Add glass</button></div></div>
+
+<div class="card"><div class="row"><h3>🍽️ Calories & meals</h3><b><span id="mealCal">1,460</span> kcal</b></div><p class="muted" id="mealList">Breakfast 420 · Lunch 610 · Snack 180 · Dinner 250</p>
+<div class="grid3"><button class="btn secondary small" onclick="addMeal('Protein shake',160)">+ Shake 160</button><button class="btn secondary small" onclick="addMeal('Fruit bowl',120)">+ Fruit 120</button><button class="btn secondary small" onclick="addMeal('Healthy meal',450)">+ Meal 450</button></div></div>
+
+<div class="card"><div class="row"><h3>🎯 Today's goals</h3><button class="btn secondary small" onclick="goTab('profile')">Edit goals</button></div><div id="goalBars"></div></div>
+
+<div class="grid2"><button class="btn orange" onclick="openReport()">📊 Weekly report</button><button class="btn secondary" onclick="checkIn()">✓ Check in today</button></div>
+</section>
+
+<!-- WORKOUTS -->
+<section class="tab" id="tab-workouts">
+<h2 style="margin:6px 0">Workouts</h2><p class="muted">Search workouts and exercises, save favourites and start a guided timer.</p>
+<input class="search" id="searchInput" placeholder="🔎 Search squats, yoga, HIIT…" oninput="renderWorkouts();renderExercises()">
+<div class="filters" id="filters"></div>
+<div class="row"><b id="workoutCount"></b><button class="btn secondary small" id="favFilterBtn" onclick="toggleFavFilter()">♡ Favourites only</button></div>
+<div id="workoutList"></div>
+<div class="card"><h3>Exercise library</h3><p class="muted">Tap ♥ to favourite an exercise. Search above filters this list too.</p><div id="exerciseList"></div></div>
+</section>
+
+<!-- HEALTH -->
+<section class="tab" id="tab-health">
+<h2 style="margin:6px 0">Health</h2><p class="muted">Heart, sleep, weight and recovery in one place.</p>
+<div class="card"><div class="row"><h3>❤️ Heart rate</h3><span class="pill" id="hrZone">Resting zone</span></div>
+<div class="row"><div><b style="font-size:38px" id="hrBig">72</b> <span class="muted">bpm</span></div><div class="muted" style="text-align:right">Min 58 · Max 142<br>Average 76 bpm</div></div>
+<canvas id="hrChart" width="640" height="290"></canvas>
+<button class="btn" style="width:100%" id="hrBtn" onclick="toggleHr()">▶ Measure live heart rate</button></div>
+
+<div class="card"><div class="row"><h3>😴 Sleep</h3><b id="sleepTotal">7h 24m</b></div>
+<div class="sleepbar"><i style="width:18%;background:#312e81"></i><i style="width:48%;background:#6366f1"></i><i style="width:22%;background:#38bdf8"></i><i style="width:12%;background:#f59e0b"></i></div>
+<div class="grid3" style="text-align:center"><div><b>1h 20m</b><div class="muted">Deep</div></div><div><b>3h 34m</b><div class="muted">Light</div></div><div><b>1h 38m</b><div class="muted">REM</div></div></div>
+<label>Log last night (hours)</label><div class="row"><input type="number" id="sleepInput" value="7.4" step="0.1" min="0" max="16"><button class="btn" onclick="logSleep()">Save sleep</button></div>
+<p class="muted" id="sleepScore">Sleep score 86 · Good recovery. Keep a consistent wake time.</p></div>
+
+<div class="card"><div class="row"><h3>⚖️ Weight log</h3><b id="weightNow">72.4 kg</b></div><canvas id="weightChart" width="640" height="290"></canvas>
+<label>Add today's weight (<span class="unitWeight">kg</span>)</label><div class="row"><input type="number" id="weightInput" value="72.1" step="0.1"><button class="btn" onclick="addWeight()">Log weight</button></div>
+<p class="muted" id="weightChange">−1.8 kg in the last 6 entries. Steady, sustainable progress.</p></div>
+
+<div class="card"><h3>🧮 BMI calculator</h3><div class="grid2"><div><label>Height (cm)</label><input type="number" id="bmiH" value="175"></div><div><label>Weight (kg)</label><input type="number" id="bmiW" value="72.4" step="0.1"></div></div>
+<button class="btn secondary" style="width:100%;margin-top:13px" onclick="calcBmi()">Calculate BMI</button><p id="bmiResult" style="font-weight:800">BMI 23.6 · Healthy range</p></div>
+
+<div class="card"><h3>🧘 Guided breathing</h3><p class="muted">4 seconds in · 4 hold · 4 out. Follow the circle.</p><div class="breath" id="breathCircle">Ready</div>
+<button class="btn" style="width:100%" id="breathBtn" onclick="toggleBreathing()">Start breathing</button></div>
+</section>
+
+<!-- CHALLENGES -->
+<section class="tab" id="tab-challenges">
+<h2 style="margin:6px 0">Challenges</h2><p class="muted">Streaks, badges and friendly competition keep the habit alive.</p>
+<div class="card"><div class="row"><h3>🔥 Activity streak</h3><span class="pill"><span id="streakText">12</span> days</span></div><div class="calendar" id="calendar"></div>
+<button class="btn" style="width:100%;margin-top:14px" id="checkinBtn" onclick="checkIn()">Check in for today</button></div>
+
+<div class="card"><div class="row"><div><h3>🏆 100K Steps Week</h3><p class="muted">Ends Sunday · 248 people joined</p></div><span class="pill" id="challengeState">Not joined</span></div>
+<div class="bar"><i id="challengeBar" style="width:64%"></i></div><div class="row"><span class="muted" id="challengeProgress">64,280 / 100,000 steps</span><b>64%</b></div>
+<button class="btn orange" style="width:100%;margin-top:12px" id="joinBtn" onclick="joinChallenge()">Join challenge</button></div>
+
+<div class="card"><h3>Leaderboard</h3><div id="leaderboard"></div></div>
+<div class="card"><div class="row"><h3>Achievements</h3><span class="muted" id="achCount"></span></div><div class="badgegrid" id="achievements"></div></div>
+</section>
+
+<!-- PROFILE -->
+<section class="tab" id="tab-profile">
+<div class="card" style="text-align:center"><div class="avatar" id="profileAvatar" style="width:76px;height:76px;font-size:28px;margin:auto;background:linear-gradient(135deg,#00c853,#0284c7)">A</div>
+<h2 id="profileName" style="margin:10px 0 2px">Alex Khan</h2><p class="muted">Level 8 · Fitness Explorer · Lahore</p>
+<div class="bar"><i id="xpBar" style="width:68%"></i></div><p class="muted"><span id="xpText">2,720</span> / 4,000 XP to Level 9</p>
+<label style="text-align:left">Display name</label><div class="row"><input type="text" id="nameInput" value="Alex Khan"><button class="btn" onclick="saveProfile()">Save</button></div></div>
+
+<div class="card"><h3>🎯 Daily goals</h3>
+<label>Step goal</label><input type="number" id="goalSteps" value="10000" step="500">
+<label>Calorie burn goal (kcal)</label><input type="number" id="goalCal" value="600" step="50">
+<label>Active minutes goal</label><input type="number" id="goalActive" value="60" step="5">
+<label>Water goal (glasses)</label><input type="number" id="goalWater" value="8" min="1" max="16">
+<button class="btn" style="width:100%;margin-top:14px" onclick="saveGoals()">Save goals</button></div>
+
+<div class="card"><h3>🔔 Reminders</h3><div id="reminders"></div>
+<label>New reminder</label><input type="text" id="reminderText" placeholder="Evening stretch">
+<label>Time</label><div class="row"><input type="time" id="reminderTime" value="19:30"><button class="btn" onclick="addReminder()">Add</button></div></div>
+
+<div class="card"><h3>⚙️ Settings</h3><div id="settings"></div></div>
+
+<div class="card"><div class="row"><div><h3>☁️ Sync status</h3><p class="muted" id="syncText">Last synced just now · PulseFit Cloud</p></div><span style="font-size:28px" id="syncIcon">✓</span></div>
+<button class="btn secondary" style="width:100%" id="syncBtn" onclick="syncNow()">Sync now</button>
+<button class="btn" style="width:100%;margin-top:10px" onclick="openReport()">📊 View weekly report</button>
+<p class="muted" style="text-align:center;margin-top:14px">PulseFit v2.4.0 · Concept build<br>Health data stays on this demo screen.</p></div>
+</section>
+</div>
+
+<button class="fab" onclick="quickAction()" aria-label="Quick add">+</button>
+<nav class="bottomnav">
+<button class="navbtn active" data-tab="home" onclick="goTab('home')"><span>⌂</span>Home</button>
+<button class="navbtn" data-tab="workouts" onclick="goTab('workouts')"><span>🏋️</span>Workouts</button>
+<button class="navbtn" data-tab="health" onclick="goTab('health')"><span>❤️</span>Health</button>
+<button class="navbtn" data-tab="challenges" onclick="goTab('challenges')"><span>🏆</span>Challenges</button>
+<button class="navbtn" data-tab="profile" onclick="goTab('profile')"><span>👤</span>Profile</button>
+</nav>
+
+<!-- Workout detail -->
+<div class="overlay" id="workoutOverlay"><div class="overlay-head"><button class="iconbtn" onclick="closeOverlay('workoutOverlay')">←</button><div><b id="detailTitle">Workout</b><div class="muted" id="detailMeta"></div></div></div>
+<div class="overlay-body"><div class="card" style="text-align:center"><div style="font-size:52px" id="detailIcon">🏃</div><p class="muted" id="detailDesc"></p>
+<div class="grid3"><div><b id="detailMins">25</b><div class="muted">minutes</div></div><div><b id="detailKcal">220</b><div class="muted">kcal</div></div><div><b id="detailLevel">Medium</b><div class="muted">level</div></div></div></div>
+<div class="card"><h3>Exercises</h3><div id="detailExercises"></div></div>
+<div class="card"><h3 style="text-align:center">Workout timer</h3><div class="timer" id="timerText">00:00</div><p class="muted" style="text-align:center" id="timerState">Ready when you are</p>
+<div class="grid3"><button class="btn" id="timerBtn" onclick="toggleTimer()">▶ Start</button><button class="btn secondary" onclick="resetTimer()">Reset</button><button class="btn orange" onclick="completeWorkout()">Complete</button></div></div></div></div>
+
+<!-- Notifications -->
+<div class="overlay" id="notifOverlay"><div class="overlay-head"><button class="iconbtn" onclick="closeOverlay('notifOverlay')">←</button><div><b>Notifications</b><div class="muted">Reminders, badges and challenge updates</div></div></div>
+<div class="overlay-body"><div class="grid2"><button class="btn secondary" onclick="markAllRead()">Mark all read</button><button class="btn ghost" onclick="clearNotifs()">Clear all</button></div><div class="card" id="notifList"></div></div></div>
+
+<!-- Weekly report -->
+<div class="overlay" id="reportOverlay"><div class="overlay-head"><button class="iconbtn" onclick="closeOverlay('reportOverlay')">←</button><div><b>Weekly report</b><div class="muted">Your last 7 days at a glance</div></div></div>
+<div class="overlay-body"><div class="card"><h3>Steps this week</h3><div class="week" id="weekChart"></div></div>
+<div class="grid2"><div class="stat"><span>Total steps</span><b id="repSteps">64,280</b></div><div class="stat"><span>Workouts</span><b id="repWorkouts">5</b></div><div class="stat"><span>Avg sleep</span><b>7h 18m</b></div><div class="stat"><span>Calories burned</span><b id="repCal">2,940</b></div></div>
+<div class="card"><h3>Coach insight 💡</h3><p class="muted" id="reportInsight">Your most active day was Saturday. Two more active days will beat last week — a 20-minute walk after dinner closes the gap.</p>
+<button class="btn" style="width:100%" onclick="copyReport()">Copy report summary</button></div></div></div>
+
+<div class="toast" id="toast"></div>
+</div></div><p class="note">Live Android concept — use the phone above ↑</p></section>
+</main></div>
+
+<script>
+const $=id=>document.getElementById(id), fmt=n=>Math.round(n).toLocaleString();
+const S={steps:7248,cal:412,active:38,water:5,mealCal:1460,hr:72,sleep:7.4,weight:72.4,streak:12,checkedIn:false,joined:false,xp:2720,workoutsDone:5,imperial:false,dark:false,
+goals:{steps:10000,cal:600,active:60,water:8},walk:{on:false,steps:0,timer:null},timer:{sec:0,on:false,int:null},hrOn:false,hrInt:null,breathOn:false,breathInt:null,
+weights:[74.2,73.8,73.5,73.1,72.8,72.4],hrData:[64,66,68,72,78,84,92,104,118,126,132,124,110,96,84,76,72,70,72,74]};
+const workouts=[
+{id:1,name:'Morning Run',cat:'Cardio',icon:'🏃',color:'#f97316',mins:25,kcal:280,level:'Medium',desc:'Steady outdoor run with warm-up and cool-down built in.',ex:[['Warm-up walk','5 min'],['Easy run','15 min'],['Intervals','4 × 1 min'],['Cool-down','5 min']]},
+{id:2,name:'Full Body Strength',cat:'Strength',icon:'🏋️',color:'#7c3aed',mins:40,kcal:320,level:'Hard',desc:'Compound lifts for legs, push, pull and core.',ex:[['Squats','4 × 10'],['Push-ups','4 × 12'],['Rows','3 × 12'],['Plank','3 × 45s']]},
+{id:3,name:'Sunrise Yoga',cat:'Yoga',icon:'🧘',color:'#0284c7',mins:20,kcal:110,level:'Easy',desc:'Gentle mobility and breathing to start the day.',ex:[['Cat-cow','2 min'],['Sun salutation','6 rounds'],['Warrior flow','8 min'],['Savasana','4 min']]},
+{id:4,name:'HIIT Blast',cat:'HIIT',icon:'🔥',color:'#dc2626',mins:18,kcal:260,level:'Hard',desc:'Short, intense intervals. Maximum burn, minimum time.',ex:[['Burpees','40s on / 20s off'],['Mountain climbers','4 rounds'],['Jump squats','4 rounds'],['High knees','4 rounds']]},
+{id:5,name:'Core Crusher',cat:'Strength',icon:'💪',color:'#0891b2',mins:15,kcal:140,level:'Medium',desc:'Abs, obliques and lower-back stability.',ex:[['Crunches','3 × 20'],['Russian twists','3 × 16'],['Leg raises','3 × 12'],['Side plank','2 × 40s']]},
+{id:6,name:'Cycle Endurance',cat:'Cardio',icon:'🚴',color:'#00a86b',mins:45,kcal:420,level:'Medium',desc:'Long steady ride to build aerobic base.',ex:[['Warm-up spin','8 min'],['Tempo ride','25 min'],['Hill climbs','3 × 3 min'],['Cool-down','5 min']]},
+{id:7,name:'Evening Stretch',cat:'Yoga',icon:'🌙',color:'#4f46e5',mins:12,kcal:60,level:'Easy',desc:'Release the day and prepare for deep sleep.',ex:[['Neck release','2 min'],['Hip openers','4 min'],['Forward fold','3 min'],['Breathing','3 min']]},
+{id:8,name:'Power Circuit',cat:'HIIT',icon:'⚡',color:'#d97706',mins:30,kcal:350,level:'Hard',desc:'Strength and cardio stations back to back.',ex:[['Kettlebell swings','4 × 15'],['Box step-ups','4 × 12'],['Battle ropes','4 × 30s'],['Farmer carry','4 × 40m']]}];
+const exercises=[['Squats','Legs'],['Push-ups','Chest'],['Deadlift','Back'],['Plank','Core'],['Lunges','Legs'],['Burpees','Full body'],['Shoulder press','Shoulders'],['Bicep curls','Arms'],['Glute bridge','Glutes'],['Jump rope','Cardio']];
+let favWorkouts=new Set([1,3]),favExercises=new Set(['Squats','Plank']),activeFilter='All',favOnly=false,currentWorkout=workouts[0];
+let leaders=[['Sara M.',81240,'#db2777'],['Ali R.',76980,'#0284c7'],['You',64280,'#00a86b'],['Maya K.',61850,'#7c3aed'],['Omar S.',57420,'#d97706'],['Zain A.',52110,'#0891b2']];
+let notifs=[['🔥','Streak at risk','Check in today to keep your 12-day streak alive.','2h ago',true],['🏆','Challenge update','Sara just passed 80,000 steps in 100K Steps Week.','4h ago',true],['💧','Hydration reminder','You are 3 glasses away from today’s water goal.','6h ago',true],['🎖️','Badge unlocked','Early Bird — 5 workouts before 8 AM.','Yesterday',false],['📊','Weekly report ready','Your activity is up 14% versus last week.','Yesterday',false]];
+let reminders=[['💧 Drink water','Every 2 hours',true],['🏋️ Workout time','6:00 PM',true],['🌙 Wind down for sleep','10:30 PM',false],['⚖️ Log weight','8:00 AM',true]];
+let settings=[['🌙 Dark mode','Easier on the eyes at night','dark',false],['🔔 Notifications','Reminders and challenge alerts','notif',true],['📏 Imperial units','Miles and pounds instead of km/kg','units',false],['📳 Vibration','Haptic feedback on goals','vibrate',true],['⌚ Wearable sync','Pulse Watch connected','watch',true]];
+const achDefs=[['👣','10K Steps',()=>S.steps>=10000],['🔥','12-Day Streak',()=>S.streak>=12],['💧','Hydrated',()=>S.water>=S.goals.water],['🏋️','5 Workouts',()=>S.workoutsDone>=5],['❤️','HR Zone Pro',()=>Math.max(...S.hrData)>=130],['😴','Sleep Star',()=>S.sleep>=8],['🏆','Challenger',()=>S.joined],['⚖️','Weight Logger',()=>S.weights.length>=7]];
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove('show'),2600)}
+function goTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$('tab-'+name).classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelector('.viewport').scrollTop=0;if(name==='health'){drawHr();drawWeight()}}
+function openOverlay(id){$(id).classList.add('open')}function closeOverlay(id){$(id).classList.remove('open')}
+function ring(id,val,goal,r){const c=2*Math.PI*r;$(''+id).style.strokeDasharray=c;$(id).style.strokeDashoffset=c*(1-Math.min(1,val/goal))}
+function renderHome(){
+ ring('ringSteps',S.steps,S.goals.steps,64);ring('ringCal',S.cal,S.goals.cal,47);ring('ringActive',S.active,S.goals.active,30);
+ $('ringStepsText').textContent=fmt(S.steps);$('legSteps').textContent=fmt(S.steps)+' / '+fmt(S.goals.steps);$('legCal').textContent=fmt(S.cal)+' / '+S.goals.cal+' kcal';$('legActive').textContent=S.active+' / '+S.goals.active+' min';
+ $('ringPct').textContent=Math.round(S.steps/S.goals.steps*100)+'% of goal';
+ const km=S.steps*0.00075;$('statDistance').textContent=S.imperial?(km*0.621).toFixed(1)+' mi':km.toFixed(1)+' km';
+ $('statHr').textContent=S.hr;$('hrBig').textContent=S.hr;$('statSleep').textContent=Math.floor(S.sleep)+'h '+Math.round((S.sleep%1)*60)+'m';
+ $('waterText').textContent=S.water;$('waterMl').textContent=fmt(S.water*250)+' ml';
+ $('glasses').innerHTML=Array.from({length:S.goals.water},(_,i)=>'<div class="glass '+(i<S.water?'full':'')+'"></div>').join('');
+ $('mealCal').textContent=fmt(S.mealCal);$('streakMini').textContent=S.streak;$('streakText').textContent=S.streak;
+ const g=[['👣 Steps',S.steps,S.goals.steps],['🔥 Calories burned',S.cal,S.goals.cal],['⏱️ Active minutes',S.active,S.goals.active],['💧 Water',S.water,S.goals.water]];
+ $('goalBars').innerHTML=g.map(x=>'<div class="row"><span>'+x[0]+'</span><b>'+fmt(x[1])+' / '+fmt(x[2])+'</b></div><div class="bar"><i style="width:'+Math.min(100,x[1]/x[2]*100)+'%"></i></div>').join('');
+ renderAchievements();renderLeaders();
+}
+function toggleWalk(){S.walk.on=!S.walk.on;$('walkBtn').textContent=S.walk.on?'⏸ Pause walk':'▶ Start walk';$('walkState').textContent=S.walk.on?'Recording':'Paused';$('pace').textContent=S.walk.on?"Pace 9'40\" /km":'Pace —';
+ if(S.walk.on){S.walk.timer=setInterval(()=>{const add=3+Math.floor(Math.random()*4);S.walk.steps+=add;S.steps+=add;S.cal+=0.14;if(S.walk.steps%180<add)S.active++;$('walkSteps').textContent=fmt(S.walk.steps);renderHome()},700);toast('Walk recording started 👣')}
+ else clearInterval(S.walk.timer)}
+function finishWalk(){if(S.walk.on)toggleWalk();if(!S.walk.steps){toast('Start a walk first');return}const s=S.walk.steps;S.walk.steps=0;$('walkSteps').textContent='0';addXp(40);toast('Walk saved: '+fmt(s)+' steps · +40 XP 🎉');checkStepGoal()}
+function checkStepGoal(){if(S.steps>=S.goals.steps)toast('🎖️ Achievement unlocked: 10K Steps!')}
+function changeWater(d){S.water=Math.max(0,Math.min(S.goals.water,S.water+d));renderHome();if(S.water>=S.goals.water)toast('💧 Water goal complete!')}
+function addMeal(name,kcal){S.mealCal+=kcal;$('mealList').textContent+=' · '+name+' '+kcal;renderHome();toast(name+' logged · '+kcal+' kcal')}
+function addXp(n){S.xp+=n;$('xpText').textContent=fmt(S.xp);$('xpBar').style.width=Math.min(100,S.xp/4000*100)+'%'}
+/* Workouts */
+function renderFilters(){$('filters').innerHTML=['All','Cardio','Strength','Yoga','HIIT'].map(c=>'<button class="filter '+(c===activeFilter?'active':'')+'" onclick="setFilter(\''+c+'\')">'+c+'</button>').join('')}
+function setFilter(c){activeFilter=c;renderFilters();renderWorkouts()}
+function toggleFavFilter(){favOnly=!favOnly;$('favFilterBtn').textContent=favOnly?'♥ Favourites only':'♡ Favourites only';renderWorkouts()}
+function renderWorkouts(){const q=$('searchInput').value.toLowerCase();const list=workouts.filter(w=>(activeFilter==='All'||w.cat===activeFilter)&&(!favOnly||favWorkouts.has(w.id))&&(w.name+' '+w.cat+' '+w.ex.map(e=>e[0]).join(' ')).toLowerCase().includes(q));
+ $('workoutCount').textContent=list.length+' workout'+(list.length===1?'':'s');
+ $('workoutList').innerHTML=list.length?list.map(w=>'<div class="card workout" onclick="openWorkout('+w.id+')"><div class="thumb" style="background:'+w.color+'">'+w.icon+'</div><div><b>'+w.name+'</b><div class="muted">'+w.cat+' · '+w.mins+' min · '+w.kcal+' kcal · '+w.level+'</div></div><button class="fav '+(favWorkouts.has(w.id)?'on':'')+'" onclick="event.stopPropagation();toggleFavWorkout('+w.id+')" aria-label="Favourite">'+(favWorkouts.has(w.id)?'♥':'♡')+'</button></div>').join(''):'<div class="card muted">No workouts match. Try another search or filter.</div>'}
+function toggleFavWorkout(id){favWorkouts.has(id)?favWorkouts.delete(id):favWorkouts.add(id);renderWorkouts();toast(favWorkouts.has(id)?'Added to favourites ♥':'Removed from favourites')}
+function renderExercises(){const q=$('searchInput').value.toLowerCase();const list=exercises.filter(e=>(e[0]+' '+e[1]).toLowerCase().includes(q));
+ $('exerciseList').innerHTML=list.length?list.map(e=>'<div class="exercise"><span><b>'+e[0]+'</b> <span class="muted">· '+e[1]+'</span></span><button class="fav '+(favExercises.has(e[0])?'on':'')+'" onclick="toggleFavExercise(\''+e[0]+'\')">'+(favExercises.has(e[0])?'♥':'♡')+'</button></div>').join(''):'<p class="muted">No exercises match your search.</p>'}
+function toggleFavExercise(n){favExercises.has(n)?favExercises.delete(n):favExercises.add(n);renderExercises()}
+function openWorkout(id){currentWorkout=workouts.find(w=>w.id===id);const w=currentWorkout;$('detailTitle').textContent=w.name;$('detailMeta').textContent=w.cat+' · '+w.level;$('detailIcon').textContent=w.icon;$('detailDesc').textContent=w.desc;$('detailMins').textContent=w.mins;$('detailKcal').textContent=w.kcal;$('detailLevel').textContent=w.level;
+ $('detailExercises').innerHTML=w.ex.map(e=>'<div class="exercise"><span>'+e[0]+'</span><b>'+e[1]+'</b></div>').join('');resetTimer();openOverlay('workoutOverlay')}
+function fmtTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function toggleTimer(){S.timer.on=!S.timer.on;$('timerBtn').textContent=S.timer.on?'⏸ Pause':'▶ Start';$('timerState').textContent=S.timer.on?'Keep going — you’ve got this 💪':'Paused';
+ if(S.timer.on)S.timer.int=setInterval(()=>{S.timer.sec++;$('timerText').textContent=fmtTime(S.timer.sec)},1000);else clearInterval(S.timer.int)}
+function resetTimer(){clearInterval(S.timer.int);S.timer={sec:0,on:false,int:null};$('timerText').textContent='00:00';$('timerBtn').textContent='▶ Start';$('timerState').textContent='Ready when you are'}
+function completeWorkout(){const mins=S.timer.sec>20?Math.max(1,Math.round(S.timer.sec/60)):currentWorkout.mins;const kcal=S.timer.sec>20?Math.round(currentWorkout.kcal*Math.min(1,S.timer.sec/(currentWorkout.mins*60))):currentWorkout.kcal;
+ S.cal+=kcal;S.active+=Math.min(mins,currentWorkout.mins);S.workoutsDone++;resetTimer();closeOverlay('workoutOverlay');addXp(120);renderHome();goTab('home');toast('🎉 '+currentWorkout.name+' complete · +'+kcal+' kcal · +120 XP')}
+/* Health charts */
+function lineChart(id,data,color,min,max,suffix){const c=$(id),x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.strokeStyle='#94a89b44';x.lineWidth=1;for(let i=1;i<4;i++){x.beginPath();x.moveTo(35,c.height*i/4);x.lineTo(c.width-15,c.height*i/4);x.stroke()}
+ const px=i=>40+i*(c.width-65)/(data.length-1),py=v=>c.height-35-(v-min)/(max-min)*(c.height-65);
+ x.beginPath();data.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.strokeStyle=color;x.lineWidth=5;x.lineJoin='round';x.stroke();
+ x.lineTo(px(data.length-1),c.height-30);x.lineTo(px(0),c.height-30);x.closePath();x.fillStyle=color+'2b';x.fill();
+ data.forEach((v,i)=>{x.beginPath();x.arc(px(i),py(v),5,0,7);x.fillStyle=color;x.fill()});
+ x.fillStyle='#7b8d82';x.font='22px system-ui';x.fillText(max+suffix,2,28);x.fillText(min+suffix,2,c.height-8)}
+function drawHr(){lineChart('hrChart',S.hrData,'#ef4444',50,145,'')}
+function drawWeight(){const d=S.weights;lineChart('weightChart',d,'#0284c7',Math.floor(Math.min(...d)-1),Math.ceil(Math.max(...d)+1),'')}
+function toggleHr(){S.hrOn=!S.hrOn;$('hrBtn').textContent=S.hrOn?'⏹ Stop measurement':'▶ Measure live heart rate';
+ if(S.hrOn){toast('Measuring heart rate… ❤️');S.hrInt=setInterval(()=>{S.hr=Math.max(62,Math.min(148,S.hr+Math.floor(Math.random()*11)-4));S.hrData.push(S.hr);S.hrData.shift();$('hrZone').textContent=S.hr<90?'Resting zone':S.hr<120?'Fat-burn zone':'Cardio zone';renderHome();drawHr()},900)}
+ else{clearInterval(S.hrInt);toast('Heart rate saved: '+S.hr+' bpm')}}
+function logSleep(){const v=parseFloat($('sleepInput').value);if(!(v>0&&v<=16)){toast('Enter sleep between 0 and 16 hours');return}S.sleep=v;$('sleepTotal').textContent=Math.floor(v)+'h '+Math.round((v%1)*60)+'m';
+ const score=Math.min(98,Math.round(v/8*92));$('sleepScore').textContent='Sleep score '+score+' · '+(v>=8?'Excellent recovery — Sleep Star badge unlocked!':v>=7?'Good recovery. Keep a consistent wake time.':'A little short. Aim for 7–9 hours tonight.');renderHome();toast('Sleep logged 😴')}
+function addWeight(){let v=parseFloat($('weightInput').value);if(!(v>20&&v<400)){toast('Enter a valid weight');return}if(S.imperial)v=v/2.205;S.weight=v;S.weights.push(+v.toFixed(1));if(S.weights.length>8)S.weights.shift();
+ $('weightNow').textContent=S.imperial?(v*2.205).toFixed(1)+' lb':v.toFixed(1)+' kg';$('bmiW').value=v.toFixed(1);
+ $('weightChange').textContent=(S.weights[S.weights.length-1]-S.weights[0]).toFixed(1)+' kg across the last '+S.weights.length+' entries.';drawWeight();renderAchievements();toast('Weight logged ⚖️')}
+function calcBmi(){const h=parseFloat($('bmiH').value)/100,w=parseFloat($('bmiW').value);if(!(h>0&&w>0)){toast('Enter height and weight');return}const bmi=w/(h*h);const cat=bmi<18.5?'Underweight':bmi<25?'Healthy range':bmi<30?'Overweight':'Obese range';$('bmiResult').textContent='BMI '+bmi.toFixed(1)+' · '+cat}
+function toggleBreathing(){S.breathOn=!S.breathOn;const c=$('breathCircle');$('breathBtn').textContent=S.breathOn?'Stop breathing':'Start breathing';
+ if(!S.breathOn){clearInterval(S.breathInt);c.className='breath';c.textContent='Ready';return}
+ let phase=0;const step=()=>{const p=['Breathe in','Hold','Breathe out'][phase%3];c.textContent=p;c.className='breath '+(phase%3===0?'in':phase%3===2?'out':'');phase++};step();S.breathInt=setInterval(step,4000)}
+/* Challenges */
+function renderCalendar(){const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+ let h=['S','M','T','W','T','F','S'].map(d=>'<div class="cal-head">'+d+'</div>').join('')+Array.from({length:first},()=>'<div class="day empty"></div>').join('');
+ for(let d=1;d<=days;d++){const done=d<now.getDate()&&d%6!==0||(d===now.getDate()&&S.checkedIn);h+='<div class="day '+(done?'done':'')+(d===now.getDate()?' today':'')+'">'+d+'</div>'}
+ $('calendar').innerHTML=h}
+function checkIn(){if(S.checkedIn){toast('Already checked in today ✓');return}S.checkedIn=true;S.streak++;addXp(25);$('checkinBtn').textContent='✓ Checked in — see you tomorrow';renderCalendar();renderHome();toast('🔥 '+S.streak+'-day streak! +25 XP')}
+function joinChallenge(){if(S.joined){leaders[2][1]+=1200;S.steps+=1200;toast('Bonus activity added — leaderboard updated!')}else{S.joined=true;$('joinBtn').textContent='Log bonus activity (+1,200 steps)';$('challengeState').textContent='Joined ✓';toast('🏆 Joined 100K Steps Week!')}
+ leaders.sort((a,b)=>b[1]-a[1]);const you=leaders.find(l=>l[0]==='You')[1];$('challengeProgress').textContent=fmt(you)+' / 100,000 steps';$('challengeBar').style.width=Math.min(100,you/1000)+'%';renderHome()}
+function renderLeaders(){const medals=['🥇','🥈','🥉','4','5','6'];$('leaderboard').innerHTML=leaders.map((l,i)=>'<div class="leader '+(l[0]==='You'?'me':'')+'"><b style="width:28px">'+medals[i]+'</b><div class="avatar" style="background:'+l[2]+'">'+l[0][0]+'</div><div style="flex:1"><b>'+l[0]+'</b><div class="muted">'+fmt(l[1])+' steps</div></div>'+(l[0]==='You'?'<span class="pill">You</span>':'')+'</div>').join('')}
+function renderAchievements(){const got=achDefs.filter(a=>a[2]()).length;$('achCount').textContent=got+' / '+achDefs.length+' unlocked';
+ $('achievements').innerHTML=achDefs.map(a=>'<div class="ach '+(a[2]()?'':'locked')+'"><div class="ic">'+a[0]+'</div><small>'+a[1]+'</small></div>').join('')}
+/* Profile */
+function saveProfile(){const n=$('nameInput').value.trim();if(!n){toast('Name cannot be empty');return}$('profileName').textContent=n;$('profileAvatar').textContent=n[0].toUpperCase();$('greeting').textContent='Good morning, '+n.split(' ')[0]+' 👋';toast('Profile saved ✓')}
+function saveGoals(){S.goals={steps:+$('goalSteps').value||10000,cal:+$('goalCal').value||600,active:+$('goalActive').value||60,water:Math.max(1,+$('goalWater').value||8)};S.water=Math.min(S.water,S.goals.water);renderHome();toast('🎯 Goals updated')}
+function renderReminders(){$('reminders').innerHTML=reminders.map((r,i)=>'<div class="setting"><div><b>'+r[0]+'</b><div class="muted">'+r[1]+'</div></div><button class="switch '+(r[2]?'on':'')+'" onclick="toggleReminder('+i+')" aria-label="Toggle reminder"></button></div>').join('')}
+function toggleReminder(i){reminders[i][2]=!reminders[i][2];renderReminders();toast(reminders[i][0]+(reminders[i][2]?' on':' off'))}
+function addReminder(){const t=$('reminderText').value.trim();if(!t){toast('Type a reminder first');return}reminders.push(['⏰ '+t,$('reminderTime').value,true]);$('reminderText').value='';renderReminders();toast('Reminder added 🔔')}
+function renderSettings(){$('settings').innerHTML=settings.map((s,i)=>'<div class="setting"><div><b>'+s[0]+'</b><div class="muted">'+s[1]+'</div></div><button class="switch '+(s[3]?'on':'')+'" onclick="toggleSetting('+i+')" aria-label="Toggle setting"></button></div>').join('')}
+function toggleSetting(i){const s=settings[i];s[3]=!s[3];renderSettings();
+ if(s[2]==='dark'){S.dark=s[3];$('phoneScreen').classList.toggle('dark',S.dark);drawHr();drawWeight()}
+ if(s[2]==='units'){S.imperial=s[3];document.querySelectorAll('.unitWeight').forEach(e=>e.textContent=S.imperial?'lb':'kg');$('weightNow').textContent=S.imperial?(S.weight*2.205).toFixed(1)+' lb':S.weight.toFixed(1)+' kg';renderHome()}
+ toast(s[0]+(s[3]?' on':' off'))}
+function syncNow(){$('syncBtn').textContent='Syncing…';$('syncIcon').textContent='↻';$('syncText').textContent='Syncing steps, workouts and health data…';
+ setTimeout(()=>{const t=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});$('syncBtn').textContent='Sync now';$('syncIcon').textContent='✓';$('syncText').textContent='Last synced '+t+' · PulseFit Cloud';$('syncMini').textContent='Synced '+t;toast('☁️ All data synced')},1100)}
+/* Notifications & report */
+function renderNotifs(){const unread=notifs.filter(n=>n[4]).length;$('notifDot').textContent=unread;$('notifDot').style.display=unread?'grid':'none';
+ $('notifList').innerHTML=notifs.length?notifs.map((n,i)=>'<div class="notif '+(n[4]?'unread':'')+'" onclick="readNotif('+i+')"><span style="font-size:24px">'+n[0]+'</span><div><b>'+n[1]+'</b><div class="muted">'+n[2]+'</div><div class="muted">'+n[3]+'</div></div></div>').join(''):'<p class="muted">All clear — no notifications.</p>'}
+function readNotif(i){notifs[i][4]=false;renderNotifs()}
+function markAllRead(){notifs.forEach(n=>n[4]=false);renderNotifs();toast('All notifications read ✓')}
+function clearNotifs(){notifs=[];renderNotifs();toast('Notifications cleared')}
+function openReport(){const days=[['Mon',8200],['Tue',9100],['Wed',7400],['Thu',10200],['Fri',9800],['Sat',12400],['Sun',S.steps]];const max=Math.max(...days.map(d=>d[1]));
+ $('weekChart').innerHTML=days.map(d=>'<div><i style="height:'+Math.round(d[1]/max*112)+'px"></i>'+d[0]+'<br>'+fmt(d[1])+'</div>').join('');
+ $('repSteps').textContent=fmt(days.reduce((a,d)=>a+d[1],0));$('repWorkouts').textContent=S.workoutsDone;$('repCal').textContent=fmt(2528+S.cal);openOverlay('reportOverlay')}
+function copyReport(){const text='PulseFit weekly report: '+$('repSteps').textContent+' steps, '+S.workoutsDone+' workouts, '+S.streak+'-day streak.';
+ if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast('Report summary copied 📋'),()=>toast(text));else toast(text)}
+function quickAction(){changeWater(1);toast('Quick add: +1 glass of water 💧')}
+/* Init */
+function tickClock(){const d=new Date();$('clock').textContent=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).replace(/\s?[AP]M/i,'');
+ $('todayLabel').textContent=d.toLocaleDateString([],{weekday:'long',day:'numeric',month:'long'});
+ const h=d.getHours();$('greeting').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+', '+$('profileName').textContent.split(' ')[0]+' 👋'}
+tickClock();setInterval(tickClock,30000);
+renderFilters();renderWorkouts();renderExercises();renderCalendar();renderReminders();renderSettings();renderNotifs();renderHome();drawHr();drawWeight();
+</script></body></html>

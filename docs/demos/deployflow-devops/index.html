@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeployFlow — DevOps CI/CD &amp; Monitoring · Concept Build</title>
+<meta name="description" content="DeployFlow concept build: fictional interactive DevOps CI/CD and monitoring platform demo with pipelines, environments, containers, Kubernetes, metrics, incidents and more. Demo data only.">
+<style>
+:root{--bg:#060b16;--bg2:#0a1222;--panel:#0d1628;--panel2:#111e36;--panel3:#162741;--ink:#e8f0ff;--muted:#93a7c4;--dim:#647b9c;--line:#1e3357;--cyan:#22d3ee;--blue:#3b82f6;--violet:#8b5cf6;--green:#22c55e;--amber:#f59e0b;--red:#ef4444;--pink:#ec4899;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:14px}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -10%,rgba(59,130,246,.22),transparent 60%),radial-gradient(700px 420px at -10% 110%,rgba(34,211,238,.13),transparent 60%),var(--bg);color:var(--ink)}
+a{color:var(--cyan)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,#081226,#0a1834 70%,#07263d);border-right:1px solid var(--line);padding:1rem .85rem;display:flex;flex-direction:column;gap:.22rem;position:sticky;top:0;height:100vh;overflow:auto;z-index:30}
+.logo{display:flex;gap:.65rem;align-items:center;padding:.2rem .3rem .95rem;border-bottom:1px solid var(--line);margin-bottom:.7rem}
+.mark{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-weight:900;color:#fff;font-size:1.05rem;box-shadow:0 8px 24px rgba(34,211,238,.35);font-family:var(--mono)}
+.logo b{color:#fff;font-size:1.2rem;display:block;line-height:1.05}.logo small{color:var(--muted)}
+.badge{display:inline-block;background:rgba(34,211,238,.13);border:1px solid rgba(34,211,238,.5);color:#a5f3fc;border-radius:999px;padding:.13rem .55rem;font-size:.68rem;font-weight:850;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.navlabel{font-size:.66rem;letter-spacing:.13em;text-transform:uppercase;color:var(--dim);font-weight:850;margin:.75rem .6rem .25rem}
+.navbtn{display:flex;gap:.55rem;align-items:center;width:100%;text-align:left;background:none;border:0;color:#b9cbe6;padding:.5rem .65rem;border-radius:10px;font-weight:650;font-size:.92rem}
+.navbtn:hover{background:rgba(255,255,255,.06);color:#fff}.navbtn.on{background:linear-gradient(90deg,var(--blue),#0891b2);color:#fff;box-shadow:0 6px 18px rgba(59,130,246,.35)}
+.navbtn .n{margin-left:auto;background:rgba(255,255,255,.15);border-radius:999px;padding:.02rem .45rem;font-size:.7rem}.navbtn .dot{width:8px;height:8px;border-radius:50%;background:var(--green);margin-left:auto}
+.side .foot{margin-top:auto;font-size:.76rem;color:var(--dim);border-top:1px solid var(--line);padding-top:.8rem;line-height:1.55}
+.main{padding:1.05rem 1.25rem 2.2rem;min-width:0;max-width:1440px;width:100%;margin:0 auto}
+.top{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.top h1{margin:0;font-size:1.55rem;letter-spacing:-.02em}.top p{margin:.18rem 0 0;color:var(--muted);font-size:.92rem}
+.tools{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.btn{background:linear-gradient(90deg,var(--blue),#0891b2);color:#fff;border:0;border-radius:10px;padding:.55rem .95rem;font-weight:800;box-shadow:0 6px 18px rgba(59,130,246,.3)}
+.btn:hover{filter:brightness(1.12)}.btn.ghost{background:var(--panel2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.sm{padding:.34rem .65rem;font-size:.83rem;border-radius:8px}.btn.danger{background:linear-gradient(90deg,#dc2626,#e11d48)}.btn.green{background:linear-gradient(90deg,#059669,#16a34a)}.btn.amber{background:linear-gradient(90deg,#d97706,#f59e0b)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.inp,select.inp,textarea.inp{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:.52rem .7rem;min-width:0}
+.inp:focus{outline:2px solid rgba(34,211,238,.5);border-color:var(--cyan)}
+.view{display:none}.view.on{display:block;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.grid{display:grid;gap:.9rem}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:1rem;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.card h2,.card h3{margin:.1rem 0 .55rem}.card h2{font-size:1.08rem}.card h3{font-size:.98rem}.sub{color:var(--muted);font-size:.87rem}
+.kpi .lab{color:var(--muted);font-size:.78rem;font-weight:750;text-transform:uppercase;letter-spacing:.06em}.kpi .val{font-size:1.85rem;font-weight:900;margin:.25rem 0 .1rem;font-family:var(--mono)}
+.up{color:var(--green);font-weight:800}.down{color:var(--red);font-weight:800}.warn{color:var(--amber);font-weight:800}
+.pill{display:inline-flex;align-items:center;gap:.3rem;border-radius:999px;padding:.14rem .55rem;font-size:.73rem;font-weight:850;border:1px solid var(--line);background:var(--panel3);white-space:nowrap}
+.pill.ok{color:#86efac;border-color:rgba(34,197,94,.5);background:rgba(34,197,94,.12)}.pill.bad{color:#fca5a5;border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12)}
+.pill.warnp{color:#fcd34d;border-color:rgba(245,158,11,.5);background:rgba(245,158,11,.12)}.pill.info{color:#a5f3fc;border-color:rgba(34,211,238,.5);background:rgba(34,211,238,.1)}
+.pill.vio{color:#c4b5fd;border-color:rgba(139,92,246,.55);background:rgba(139,92,246,.13)}
+table{width:100%;border-collapse:collapse;font-size:.9rem}th{text-align:left;color:var(--dim);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;padding:.55rem .5rem;border-bottom:1px solid var(--line)}
+td{padding:.62rem .5rem;border-bottom:1px solid rgba(30,51,87,.65);vertical-align:middle}tr:last-child td{border-bottom:0}tr:hover td{background:rgba(59,130,246,.05)}
+.mono{font-family:var(--mono);font-size:.85em}.muted{color:var(--muted)}
+.bar{height:8px;background:#0a1830;border:1px solid var(--line);border-radius:99px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .5s}
+.bar i.g{background:linear-gradient(90deg,#059669,var(--green))}.bar i.a{background:linear-gradient(90deg,#d97706,var(--amber))}.bar i.r{background:linear-gradient(90deg,#dc2626,var(--red))}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.spacer{flex:1}
+.switch{position:relative;width:44px;height:24px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.switch span{position:absolute;inset:0;background:#24385c;border-radius:99px;transition:.2s}.switch span:before{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#cbd5e1;top:3px;left:3px;transition:.2s}
+.switch input:checked+span{background:linear-gradient(90deg,#059669,var(--green))}.switch input:checked+span:before{transform:translateX(20px);background:#fff}
+.stages{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:.8rem 0}
+.stage{flex:1;min-width:118px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.75rem;text-align:center;position:relative}
+.stage .ic{width:38px;height:38px;margin:0 auto .4rem;border-radius:50%;display:grid;place-items:center;background:var(--panel3);border:2px solid var(--line);font-weight:900}
+.stage.run{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.15)}.stage.run .ic{border-color:var(--cyan);color:var(--cyan);animation:pulse 1s infinite}
+.stage.done{border-color:rgba(34,197,94,.6)}.stage.done .ic{background:rgba(34,197,94,.16);border-color:var(--green);color:#86efac}
+.stage.fail{border-color:rgba(239,68,68,.6)}.stage.fail .ic{background:rgba(239,68,68,.15);border-color:var(--red);color:#fca5a5}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.arrow{align-self:center;color:var(--dim);padding:0 .3rem;font-weight:900}
+.term{background:#030712;border:1px solid #1e3a5f;border-radius:12px;padding:.85rem 1rem;font-family:var(--mono);font-size:.82rem;line-height:1.65;height:300px;overflow:auto;color:#a7f3d0;white-space:pre-wrap;word-break:break-word}
+.term .t{color:#64748b}.term .b{color:#7dd3fc}.term .w{color:#fcd34d}.term .e{color:#fca5a5}.term .ok{color:#4ade80}
+.env{border-top:4px solid var(--blue)}.env.stg{border-top-color:var(--amber)}.env.prd{border-top-color:var(--green)}
+canvas.chart{width:100%;height:170px;display:block}
+.legend{display:flex;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:.35rem}
+.form{display:grid;gap:.65rem}.form label{font-size:.82rem;color:var(--muted);font-weight:700;display:grid;gap:.3rem}
+.modal{position:fixed;inset:0;background:rgba(2,6,17,.72);display:none;place-items:center;z-index:60;padding:1rem}.modal.on{display:grid}
+.modal .box{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:1.2rem;width:min(520px,100%);max-height:90vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+#toast{position:fixed;bottom:1.1rem;right:1.1rem;z-index:80;display:grid;gap:.5rem}
+.toast{background:#0b2a1e;border:1px solid rgba(34,197,94,.6);color:#d1fae5;border-radius:12px;padding:.75rem 1rem;font-weight:700;box-shadow:0 14px 36px rgba(0,0,0,.45);animation:fade .25s;max-width:360px}
+.toast.info{background:#0b2340;border-color:rgba(34,211,238,.6);color:#e0f2fe}.toast.bad{background:#3b0f16;border-color:rgba(239,68,68,.6);color:#fee2e2}
+.avatar{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#fff;flex:none;font-size:.82rem}
+.chips{display:flex;gap:.45rem;flex-wrap:wrap}.chip{background:var(--panel3);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.32rem .75rem;font-weight:750;font-size:.83rem}.chip.on{background:linear-gradient(90deg,var(--blue),#0891b2);color:#fff;border-color:transparent}
+.searchres{display:grid;gap:.5rem;margin-top:.8rem}.searchres button{text-align:left;background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:11px;padding:.7rem .85rem}.searchres button:hover{border-color:var(--cyan)}
+.timeline{display:grid;gap:0}.tl{display:grid;grid-template-columns:22px 1fr;gap:.6rem;padding:.55rem 0;border-bottom:1px solid rgba(30,51,87,.6)}.tl:last-child{border:0}
+.tl .pt{width:12px;height:12px;border-radius:50%;background:var(--cyan);margin-top:.3rem;box-shadow:0 0 0 4px rgba(34,211,238,.15)}
+input[type=range]{accent-color:var(--cyan);width:130px}
+.hamb{display:none}
+@media(max-width:1080px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:fixed;left:0;top:0;width:262px;transform:translateX(-105%);transition:.25s}.side.open{transform:none;box-shadow:0 0 60px rgba(0,0,0,.6)}
+.hamb{display:inline-block}.g2,.g3,.g4{grid-template-columns:1fr}.main{padding:.9rem}.tblwrap{overflow-x:auto}table{min-width:620px}.stage{min-width:96px}.arrow{display:none}}
+</style></head><body>
+<div class="app">
+<aside class="side" id="side">
+  <div class="logo"><div class="mark">&gt;_</div><div><b>DeployFlow</b><small>CI/CD · Monitoring</small><br><span class="badge">Concept build</span></div></div>
+  <div class="navlabel">Operate</div>
+  <button class="navbtn on" data-v="overview">▦ Overview</button>
+  <button class="navbtn" data-v="pipelines">⇶ Pipelines <span class="n" id="navPipe">6</span></button>
+  <button class="navbtn" data-v="environments">⬢ Environments</button>
+  <button class="navbtn" data-v="containers">▤ Containers</button>
+  <button class="navbtn" data-v="kubernetes">☸ Kubernetes <span class="dot"></span></button>
+  <button class="navbtn" data-v="metrics">∿ Metrics · Live</button>
+  <div class="navlabel">Reliability</div>
+  <button class="navbtn" data-v="incidents">⚠ Incidents <span class="n" id="navInc">2</span></button>
+  <button class="navbtn" data-v="alerts">🔔 Alert rules</button>
+  <button class="navbtn" data-v="releases">🏷 Releases</button>
+  <button class="navbtn" data-v="flags">⚑ Feature flags</button>
+  <button class="navbtn" data-v="oncall">☎ On-call</button>
+  <div class="navlabel">Build &amp; Ship</div>
+  <button class="navbtn" data-v="artifacts">📦 Artifact registry</button>
+  <button class="navbtn" data-v="tests">✓ Test reports</button>
+  <button class="navbtn" data-v="quality">◆ Quality gates</button>
+  <button class="navbtn" data-v="secrets">🔐 Secrets</button>
+  <div class="navlabel">Workspace</div>
+  <button class="navbtn" data-v="search">⌕ Global search</button>
+  <button class="navbtn" data-v="notifications">✉ Notifications <span class="n" id="navNotif">3</span></button>
+  <button class="navbtn" data-v="audit">☰ Audit log</button>
+  <button class="navbtn" data-v="settings">⚙ Settings</button>
+  <div class="foot">Fictional brand &amp; demo data only — no real servers, secrets or deployments.<br><br><a href="../../past-work.html">← Back to Past Work</a><br><span class="muted">Built by Taha Solutions</span></div>
+</aside>
+<main class="main">
+  <div class="top">
+    <div class="row"><button class="btn ghost hamb" id="hamb">☰</button><div><h1 id="pageTitle">Overview</h1><p id="pageSub">Ship safely. Watch everything. Roll back in one click.</p></div></div>
+    <div class="tools">
+      <span class="pill ok" id="sysPill">● All systems operational</span>
+      <select class="inp" id="envSwitch" aria-label="Environment"><option>production</option><option>staging</option><option>development</option></select>
+      <button class="btn ghost" data-go="search">⌕ Search</button>
+      <button class="btn" id="quickRun">▶ Run pipeline</button>
+    </div>
+  </div>
+<div id="views"></div>
+<footer class="sub" style="margin-top:1.4rem;text-align:center">DeployFlow is a fictional <b>Concept build</b> by Taha Solutions — interactive demo with mock data. <a href="../../past-work.html">← Back to Past Work</a></footer>
+</main></div>
+<div class="modal" id="modal"><div class="box" id="modalBox"></div></div>
+<div id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let runSeq=1042, incSeq=218, relSeq=48;
+const S={
+ pipelines:[
+  {id:"web-storefront",repo:"acme/storefront",branch:"main",commit:"a91f3c2",msg:"feat: faster checkout",status:"success",dur:"4m 12s",by:"Ayesha K.",when:"12 min ago",env:"production"},
+  {id:"api-gateway",repo:"acme/api-gateway",branch:"main",commit:"7bd04e1",msg:"fix: rate-limit headers",status:"running",dur:"2m 03s",by:"Bilal R.",when:"now",env:"staging"},
+  {id:"payments-svc",repo:"acme/payments",branch:"release/2.4",commit:"c55aa90",msg:"chore: bump stripe sdk",status:"success",dur:"6m 48s",by:"Chen W.",when:"1 hr ago",env:"production"},
+  {id:"mobile-api",repo:"acme/mobile-api",branch:"feat/push-v2",commit:"19e77d4",msg:"feat: push notifications v2",status:"failed",dur:"3m 31s",by:"Dana S.",when:"2 hrs ago",env:"development"},
+  {id:"search-indexer",repo:"acme/search",branch:"main",commit:"e02b118",msg:"perf: shard rebalance",status:"queued",dur:"—",by:"Omar F.",when:"queued",env:"staging"},
+  {id:"ml-recommender",repo:"acme/recommender",branch:"main",commit:"44c9f0a",msg:"model: ranker v18",status:"success",dur:"11m 05s",by:"Priya N.",when:"5 hrs ago",env:"production"}],
+ envs:[
+  {name:"development",cls:"",ver:"v2.5.0-dev.118",commit:"19e77d4",health:98,deployed:"22 min ago",by:"Dana S.",url:"dev.deployflow.demo"},
+  {name:"staging",cls:"stg",ver:"v2.4.1-rc.3",commit:"7bd04e1",health:96,deployed:"1 hr ago",by:"Bilal R.",url:"staging.deployflow.demo"},
+  {name:"production",cls:"prd",ver:"v2.4.0",commit:"a91f3c2",health:99.95,deployed:"Yesterday 18:42",by:"Ayesha K.",url:"app.deployflow.demo"}],
+ containers:[
+  {name:"storefront-web",image:"registry.demo/storefront:v2.4.0",status:"running",cpu:34,mem:512,replicas:3,restarts:0,up:"6d 4h"},
+  {name:"api-gateway",image:"registry.demo/gateway:v1.9.2",status:"running",cpu:58,mem:768,replicas:4,restarts:1,up:"6d 4h"},
+  {name:"payments-worker",image:"registry.demo/payments:v2.4.0",status:"running",cpu:22,mem:384,replicas:2,restarts:0,up:"2d 11h"},
+  {name:"search-indexer",image:"registry.demo/search:v0.8.7",status:"degraded",cpu:87,mem:1536,replicas:2,restarts:3,up:"5h 12m"},
+  {name:"redis-cache",image:"redis:7.2-alpine",status:"running",cpu:12,mem:256,replicas:1,restarts:0,up:"21d 2h"},
+  {name:"postgres-primary",image:"postgres:16-alpine",status:"running",cpu:41,mem:2048,replicas:1,restarts:0,up:"21d 2h"}],
+ pods:[
+  {name:"storefront-7d9f8c-x2k4p",ns:"production",status:"Running",ready:"1/1",restarts:0,node:"node-eu-1",cpu:28},
+  {name:"storefront-7d9f8c-m9q1z",ns:"production",status:"Running",ready:"1/1",restarts:0,node:"node-eu-2",cpu:31},
+  {name:"gateway-5b6d7f-p8w3n",ns:"production",status:"Running",ready:"2/2",restarts:1,node:"node-eu-1",cpu:54},
+  {name:"payments-84c2a1-t5r6y",ns:"production",status:"Running",ready:"1/1",restarts:0,node:"node-eu-3",cpu:19},
+  {name:"search-6f7e8d-q1a9s",ns:"production",status:"CrashLoopBackOff",ready:"0/1",restarts:7,node:"node-eu-2",cpu:92},
+  {name:"storefront-stg-3a4b5c-z7x8c",ns:"staging",status:"Running",ready:"1/1",restarts:0,node:"node-eu-3",cpu:17},
+  {name:"api-dev-9e8d7c-v6b5n",ns:"development",status:"Pending",ready:"0/1",restarts:0,node:"—",cpu:0},
+  {name:"recommender-2c3d4e-h4j5k",ns:"production",status:"Running",ready:"1/1",restarts:2,node:"node-gpu-1",cpu:63}],
+ incidents:[
+  {id:"INC-217",title:"Search indexer high CPU / pod restarts",sev:"SEV-2",status:"investigating",owner:"Omar F.",opened:"38 min ago",svc:"search-indexer"},
+  {id:"INC-216",title:"Elevated checkout latency p95 > 900ms",sev:"SEV-3",status:"monitoring",owner:"Ayesha K.",opened:"2 hrs ago",svc:"storefront-web"},
+  {id:"INC-215",title:"Staging deploy queue stuck",sev:"SEV-4",status:"resolved",owner:"Bilal R.",opened:"Yesterday",svc:"api-gateway"}],
+ alerts:[
+  {name:"High error rate (>2% for 5m)",target:"production / all services",channel:"#ops-alerts + Pager",on:true,fired:"3d ago"},
+  {name:"p95 latency > 800ms",target:"storefront-web",channel:"#ops-alerts",on:true,fired:"2 hrs ago"},
+  {name:"Pod CrashLoopBackOff",target:"kubernetes / production",channel:"Pager (on-call)",on:true,fired:"38 min ago"},
+  {name:"CPU > 85% for 10m",target:"search-indexer",channel:"#ops-alerts",on:false,fired:"never"},
+  {name:"Disk usage > 80%",target:"postgres-primary",channel:"Email",on:true,fired:"never"},
+  {name:"Failed pipeline on main",target:"all repos",channel:"#eng-ci",on:true,fired:"2 hrs ago"}],
+ releases:[
+  {ver:"v2.4.0",env:"production",when:"Yesterday 18:42",by:"Ayesha K.",notes:"Faster checkout, new search ranking, 14 bug fixes",status:"live"},
+  {ver:"v2.3.2",env:"production",when:"Dec 18",by:"Bilal R.",notes:"Hotfix: payment webhook retries",status:"superseded"},
+  {ver:"v2.3.1",env:"production",when:"Dec 15",by:"Chen W.",notes:"Security patch: dependency updates",status:"superseded"},
+  {ver:"v2.4.1-rc.3",env:"staging",when:"1 hr ago",by:"Bilal R.",notes:"Rate-limit headers, canary 10%",status:"testing"}],
+ flags:[
+  {key:"new-checkout-flow",desc:"One-page checkout for all users",on:true,roll:100,env:"production"},
+  {key:"ai-recommendations",desc:"ML ranker v18 on home page",on:true,roll:25,env:"production"},
+  {key:"dark-mode-v2",desc:"Refreshed dark theme tokens",on:true,roll:60,env:"production"},
+  {key:"push-notifications-v2",desc:"Rich push with actions",on:false,roll:0,env:"staging"},
+  {key:"maintenance-banner",desc:"Show scheduled maintenance notice",on:false,roll:0,env:"production"}],
+ secrets:[
+  {name:"DATABASE_URL",env:"production",updated:"12d ago",by:"Ayesha K.",val:"postgres://demo:••••••@db.demo:5432/app"},
+  {name:"STRIPE_SECRET_KEY",env:"production",updated:"30d ago",by:"Chen W.",val:"sk_live_demo_••••••••••••4f2a"},
+  {name:"JWT_SIGNING_KEY",env:"production",updated:"6d ago",by:"Bilal R.",val:"demo-jwt-key-••••••••••••9c1e"},
+  {name:"SMTP_PASSWORD",env:"staging",updated:"45d ago",by:"Dana S.",val:"demo-smtp-••••••••"},
+  {name:"S3_ACCESS_KEY",env:"production",updated:"20d ago",by:"Omar F.",val:"AKIA-DEMO-••••••••7B3D"}],
+ artifacts:[
+  {name:"storefront",tag:"v2.4.0",type:"Docker image",size:"184 MB",digest:"sha256:9f2c…a41b",pushed:"Yesterday"},
+  {name:"api-gateway",tag:"v1.9.2",type:"Docker image",size:"96 MB",digest:"sha256:31de…77c0",pushed:"2d ago"},
+  {name:"payments",tag:"v2.4.0",type:"Docker image",size:"142 MB",digest:"sha256:b8a1…02fe",pushed:"Yesterday"},
+  {name:"mobile-api",tag:"build-1041",type:"Android AAB",size:"38 MB",digest:"sha256:55f0…d19a",pushed:"2 hrs ago"},
+  {name:"recommender-model",tag:"ranker-v18",type:"ML model",size:"612 MB",digest:"sha256:ce77…90ab",pushed:"5 hrs ago"}],
+ tests:[
+  {suite:"Unit tests",total:1284,passed:1281,failed:3,dur:"1m 42s",cov:87},
+  {suite:"Integration (API)",total:342,passed:342,failed:0,dur:"3m 08s",cov:79},
+  {suite:"End-to-end (Playwright)",total:96,passed:94,failed:2,dur:"5m 21s",cov:null},
+  {suite:"Contract tests",total:58,passed:58,failed:0,dur:"44s",cov:null},
+  {suite:"Load smoke (k6)",total:12,passed:12,failed:0,dur:"2m 00s",cov:null}],
+ quality:{coverage:84.6,duplication:2.1,smells:37,vulns:0,hotspots:2,gate:"Passed",rating:"A"},
+ oncall:[
+  {name:"Ayesha Khan",role:"Primary · Platform",shift:"Mon–Sun 09:00–21:00 PKT",color:"#2563eb",status:"on-duty"},
+  {name:"Bilal Raza",role:"Secondary · Backend",shift:"Mon–Sun 09:00–21:00 PKT",color:"#0891b2",status:"backup"},
+  {name:"Chen Wei",role:"Primary · Nights",shift:"21:00–09:00 PKT",color:"#7c3aed",status:"off"},
+  {name:"Dana Smith",role:"Escalation · Eng Lead",shift:"24/7 escalation",color:"#db2777",status:"escalation"}],
+ notifs:[
+  {icon:"⚠",text:"INC-217 opened: search-indexer pod CrashLoopBackOff",when:"38 min ago",read:false},
+  {icon:"✓",text:"Pipeline web-storefront #1041 succeeded → production",when:"12 min ago",read:false},
+  {icon:"🏷",text:"Release v2.4.1-rc.3 deployed to staging (canary 10%)",when:"1 hr ago",read:false},
+  {icon:"✓",text:"Nightly backup verified (postgres-primary, 4.2 GB)",when:"6 hrs ago",read:true}],
+ audit:[
+  {when:"Today 18:52",who:"Ayesha K.",action:"Promoted v2.4.0 staging → production"},
+  {when:"Today 17:30",who:"Bilal R.",action:"Toggled flag ai-recommendations to 25%"},
+  {when:"Today 16:04",who:"Chen W.",action:"Rotated secret JWT_SIGNING_KEY"},
+  {when:"Today 14:11",who:"Omar F.",action:"Scaled search-indexer 1 → 2 replicas"},
+  {when:"Yesterday 18:42",who:"system",action:"Release v2.4.0 marked live"}],
+ settings:{approvals:true,freeze:false,autoRollback:true,slack:true,email:false,retention:"90 days",canary:10},
+ metrics:{lat:[320,340,310,360,420,390,350,330,380,410,370,340,355,325,345],err:[0.4,0.5,0.3,0.6,0.9,0.7,0.5,0.4,0.8,1.1,0.6,0.5,0.4,0.45,0.5],req:[820,860,910,880,940,1020,980,900,960,1040,990,920,950,900,930]}
+};
+const TITLES={overview:["Overview","Ship safely. Watch everything. Roll back in one click."],pipelines:["Pipelines","CI/CD runs across every repo — run, retry and inspect logs."],environments:["Environments","Dev → staging → production promotion with health checks."],containers:["Containers","Running services: restart, scale and resource usage."],kubernetes:["Kubernetes","Pods, namespaces, nodes and restart counts."],metrics:["Metrics · Live","Uptime, latency, errors and throughput — updating live."],incidents:["Incidents","Create, triage and resolve production incidents."],alerts:["Alert rules","Thresholds that page the right human, not everyone."],releases:["Releases","Version history, notes and one-click rollback."],flags:["Feature flags","Ship dark, roll out gradually, kill instantly."],oncall:["On-call roster","Who gets paged, and who backs them up."],artifacts:["Artifact registry","Images, bundles and models — immutable and signed."],tests:["Test reports","Suites, pass rates and flaky-test re-runs."],quality:["Quality gates","Coverage, security and maintainability checks."],secrets:["Secrets manager","Masked demo secrets — rotate without downtime."],search:["Global search","Find pipelines, containers, incidents, flags and more."],notifications:["Notifications","Deployments, incidents and system events."],audit:["Audit log","Every action, who did it, and when."],settings:["Settings","Approvals, deploy freeze, canary and notifications."]};
+function toast(msg,kind=""){const t=document.createElement("div");t.className="toast "+kind;t.textContent=msg;$("#toast").appendChild(t);setTimeout(()=>t.remove(),3800)}
+function audit(action){S.audit.unshift({when:"Just now",who:"You (demo)",action});if(cur==="audit")render()}
+function notify(icon,text){S.notifs.unshift({icon,text,when:"just now",read:false});syncBadges()}
+function syncBadges(){$("#navInc").textContent=S.incidents.filter(i=>i.status!=="resolved").length;$("#navNotif").textContent=S.notifs.filter(n=>!n.read).length;$("#navPipe").textContent=S.pipelines.length}
+const pill=s=>({success:'<span class="pill ok">✓ success</span>',running:'<span class="pill info">◌ running</span>',failed:'<span class="pill bad">✕ failed</span>',queued:'<span class="pill warnp">… queued</span>',live:'<span class="pill ok">● live</span>',superseded:'<span class="pill">superseded</span>',testing:'<span class="pill warnp">testing</span>',resolved:'<span class="pill ok">✓ resolved</span>',investigating:'<span class="pill bad">investigating</span>',monitoring:'<span class="pill warnp">monitoring</span>'}[s]||`<span class="pill">${esc(s)}</span>`);
+const sevPill=s=>`<span class="pill ${s==="SEV-1"||s==="SEV-2"?"bad":s==="SEV-3"?"warnp":"info"}">${s}</span>`;
+let cur="overview",pipeFilter="all",logTimer=null,logPaused=false,runState=null,chartTimer=null;
+const V={};
+V.overview=()=>{const ok=S.pipelines.filter(p=>p.status==="success").length;return `
+<div class="grid g4">
+ <div class="card kpi"><div class="lab">Uptime · 30 days</div><div class="val">99.95%</div><span class="up">▲ 0.03%</span> <span class="muted">vs last month</span></div>
+ <div class="card kpi"><div class="lab">Deploys this week</div><div class="val" id="kDeploys">47</div><span class="up">▲ 18%</span> <span class="muted">lead time 38 min</span></div>
+ <div class="card kpi"><div class="lab">Pipeline success</div><div class="val">${Math.round(ok/S.pipelines.length*100)}%</div><span class="muted">${ok}/${S.pipelines.length} recent runs green</span></div>
+ <div class="card kpi"><div class="lab">Open incidents</div><div class="val">${S.incidents.filter(i=>i.status!=="resolved").length}</div><span class="warn">1 SEV-2</span> <span class="muted">MTTR 42 min</span></div>
+</div>
+<div class="grid g2" style="margin-top:.9rem">
+ <div class="card"><div class="row"><h2>Service health</h2><span class="spacer"></span><button class="btn sm ghost" data-go="metrics">Live metrics →</button></div>
+  ${S.containers.map(c=>`<div class="row" style="padding:.45rem 0;border-bottom:1px solid rgba(30,51,87,.55)"><span style="color:${c.status==="running"?"var(--green)":"var(--amber)"}">●</span><b class="mono">${c.name}</b><span class="spacer"></span><span class="muted mono">CPU ${c.cpu}%</span><div class="bar" style="width:110px"><i class="${c.cpu>80?"r":c.cpu>55?"a":"g"}" style="width:${c.cpu}%"></i></div><span class="pill ${c.status==="running"?"ok":"warnp"}">${c.status}</span></div>`).join("")}
+ </div>
+ <div class="card"><div class="row"><h2>Latest pipeline runs</h2><span class="spacer"></span><button class="btn sm" data-go="pipelines">All pipelines</button></div>
+  ${S.pipelines.slice(0,5).map(p=>`<div class="row" style="padding:.5rem 0;border-bottom:1px solid rgba(30,51,87,.55)"><div><b class="mono">${p.id}</b><div class="sub mono">${p.branch} · ${p.commit} · ${esc(p.msg)}</div></div><span class="spacer"></span>${pill(p.status)}<span class="muted">${p.when}</span></div>`).join("")}
+  <div class="row" style="margin-top:.8rem"><span class="pill info">prod ${S.envs[2].ver}</span><span class="pill warnp">staging ${S.envs[1].ver}</span><span class="pill vio">dev ${S.envs[0].ver}</span><span class="spacer"></span><button class="btn sm ghost" data-go="environments">Promote / rollback →</button></div>
+ </div>
+</div>
+<div class="grid g3" style="margin-top:.9rem">
+ <div class="card"><h3>⚠ Needs attention</h3><p class="sub">search-indexer pod is in CrashLoopBackOff (7 restarts). Alert rule “CPU &gt; 85%” is currently off.</p><div class="row"><button class="btn sm amber" data-go="incidents">Open INC-217</button><button class="btn sm ghost" data-go="alerts">Review alerts</button></div></div>
+ <div class="card"><h3>⚑ Gradual rollout</h3><p class="sub"><span class="mono">ai-recommendations</span> is at <b id="ovFlag">${S.flags[1].roll}%</b> of production users. Error budget healthy.</p><button class="btn sm ghost" data-go="flags">Manage flags →</button></div>
+ <div class="card"><h3>☎ On-call now</h3><div class="row"><span class="avatar" style="background:${S.oncall[0].color}">AK</span><div><b>${S.oncall[0].name}</b><div class="sub">${S.oncall[0].role} · ${S.oncall[0].shift}</div></div></div><button class="btn sm ghost" style="margin-top:.7rem" data-go="oncall">Full roster →</button></div>
+</div>`};
+V.pipelines=()=>`
+<div class="card"><div class="row"><h2>All pipelines</h2><span class="badge">${S.pipelines.length} services</span><span class="spacer"></span>
+ <div class="chips">${["all","success","running","failed","queued"].map(f=>`<button class="chip ${pipeFilter===f?"on":""}" data-pf="${f}">${f}</button>`).join("")}</div>
+ <button class="btn sm" id="newPipe">+ New pipeline</button></div>
+ <div class="tblwrap"><table><thead><tr><th>Pipeline</th><th>Branch / commit</th><th>Status</th><th>Duration</th><th>Target</th><th>By</th><th></th></tr></thead><tbody>
+ ${S.pipelines.filter(p=>pipeFilter==="all"||p.status===pipeFilter).map(p=>`<tr><td><b class="mono">${p.id}</b><div class="sub mono">${p.repo}</div></td><td class="mono">${p.branch}<div class="sub">${p.commit} · ${esc(p.msg)}</div></td><td>${pill(p.status)}<div class="sub">${p.when}</div></td><td class="mono">${p.dur}</td><td><span class="pill ${p.env==="production"?"ok":p.env==="staging"?"warnp":"vio"}">${p.env}</span></td><td>${p.by}</td>
+ <td><div class="row"><button class="btn sm" data-run="${p.id}">▶ Run</button><button class="btn sm ghost" data-logs="${p.id}">Logs</button>${p.status==="failed"?`<button class="btn sm amber" data-run="${p.id}">Retry</button>`:""}</div></td></tr>`).join("")||'<tr><td colspan="7" class="muted">No pipelines match this filter.</td></tr>'}
+ </tbody></table></div></div>
+<div class="card" style="margin-top:.9rem" id="runCard"><div class="row"><h2>Pipeline run</h2><span class="pill info" id="runLabel">idle — pick a pipeline and press ▶ Run</span><span class="spacer"></span>
+ <button class="btn sm ghost" id="logPause">⏸ Pause logs</button><button class="btn sm ghost" id="logClear">Clear</button><button class="btn sm ghost" id="logCopy">Copy logs</button></div>
+ <div class="stages" id="stages">${["Checkout","Build","Test","Quality gate","Deploy"].map((s,i)=>`${i?'<span class="arrow">→</span>':""}<div class="stage" data-stage="${i}"><div class="ic">${["⬇","🔨","✓","◆","🚀"][i]}</div><b>${s}</b><div class="sub stage-sub">waiting</div></div>`).join("")}</div>
+ <div class="term" id="term"><span class="t">[deployflow]</span> <span class="b">runner ready</span> — 4 vCPU · 8 GB · eu-west (demo)\n<span class="t">[deployflow]</span> waiting for a run… press <b>▶ Run</b> on any pipeline above.</div>
+</div>`;
+V.environments=()=>`
+<div class="grid g3">${S.envs.map((e,i)=>`<div class="card env ${e.cls}"><div class="row"><h2 style="text-transform:capitalize">${e.name}</h2><span class="spacer"></span><span class="pill ${e.health>99?"ok":e.health>97?"info":"warnp"}">health ${e.health}%</span></div>
+ <div class="val mono" style="font-size:1.5rem;font-weight:900">${e.ver}</div><p class="sub mono">${e.url}<br>commit ${e.commit} · deployed ${e.deployed} by ${e.by}</p>
+ <div class="bar"><i class="g" style="width:${e.health}%"></i></div>
+ <div class="row" style="margin-top:.85rem">
+  ${i<2?`<button class="btn sm" data-promote="${i}">Promote → ${S.envs[i+1].name}</button>`:`<button class="btn sm danger" id="rollbackBtn">↩ Rollback to v2.3.2</button>`}
+  <button class="btn sm ghost" data-envlogs="${e.name}">Logs</button><button class="btn sm ghost" data-smoke="${e.name}">Smoke test</button>
+ </div></div>`).join("")}</div>
+<div class="card" style="margin-top:.9rem"><h2>Promotion path</h2><p class="sub">Every promotion runs smoke tests + health checks, keeps the previous version warm for instant rollback, and writes an audit entry. Production requires approval when enabled in Settings ${S.settings.approvals?'<span class="pill ok">approval ON</span>':'<span class="pill warnp">approval OFF</span>'} ${S.settings.freeze?'<span class="pill bad">⛔ deploy freeze active</span>':""}</p>
+<div class="stages"><div class="stage done"><div class="ic">✓</div><b>development</b><div class="sub">${S.envs[0].ver}</div></div><span class="arrow">→</span><div class="stage done"><div class="ic">✓</div><b>staging</b><div class="sub">${S.envs[1].ver}</div></div><span class="arrow">→</span><div class="stage ${S.settings.freeze?"fail":"run"}"><div class="ic">🚀</div><b>production</b><div class="sub">${S.envs[2].ver} · canary ${S.settings.canary}%</div></div></div></div>`;
+V.containers=()=>`<div class="card"><div class="row"><h2>Containers</h2><span class="badge">${S.containers.reduce((a,c)=>a+c.replicas,0)} replicas</span><span class="spacer"></span><button class="btn sm ghost" id="pruneBtn">Prune unused images</button></div>
+<div class="tblwrap"><table><thead><tr><th>Service</th><th>Status</th><th>CPU</th><th>Memory</th><th>Replicas</th><th>Restarts</th><th>Uptime</th><th></th></tr></thead><tbody>
+${S.containers.map((c,i)=>`<tr><td><b class="mono">${c.name}</b><div class="sub mono">${c.image}</div></td><td><span class="pill ${c.status==="running"?"ok":"warnp"}">● ${c.status}</span></td>
+<td><span class="mono">${c.cpu}%</span><div class="bar"><i class="${c.cpu>80?"r":c.cpu>55?"a":"g"}" style="width:${c.cpu}%"></i></div></td><td class="mono">${c.mem} MB</td>
+<td><div class="row"><button class="btn sm ghost" data-scale="${i}|-1">−</button><b class="mono">${c.replicas}</b><button class="btn sm ghost" data-scale="${i}|1">+</button></div></td>
+<td class="mono">${c.restarts}</td><td class="mono">${c.up}</td>
+<td><div class="row"><button class="btn sm ghost" data-restart="${i}">↻ Restart</button><button class="btn sm ghost" data-clogs="${c.name}">Logs</button></div></td></tr>`).join("")}
+</tbody></table></div><p class="sub">Scaling and restarts are simulated instantly in this demo and recorded in the audit log.</p></div>`;
+V.kubernetes=()=>`<div class="grid g4">
+ <div class="card kpi"><div class="lab">Cluster</div><div class="val" style="font-size:1.3rem">prod-eu-1</div><span class="muted">Kubernetes v1.30 (demo)</span></div>
+ <div class="card kpi"><div class="lab">Nodes</div><div class="val">4</div><span class="up">all Ready</span></div>
+ <div class="card kpi"><div class="lab">Pods running</div><div class="val">${S.pods.filter(p=>p.status==="Running").length}/${S.pods.length}</div><span class="warn">${S.pods.filter(p=>p.status!=="Running").length} need attention</span></div>
+ <div class="card kpi"><div class="lab">Namespaces</div><div class="val">3</div><span class="muted">prod · staging · dev</span></div></div>
+<div class="card" style="margin-top:.9rem"><div class="row"><h2>Pods</h2><span class="spacer"></span><div class="chips" id="nsChips">${["all","production","staging","development"].map((n,i)=>`<button class="chip ${i===0?"on":""}" data-ns="${n}">${n}</button>`).join("")}</div></div>
+<div class="tblwrap"><table><thead><tr><th>Pod</th><th>Namespace</th><th>Status</th><th>Ready</th><th>Restarts</th><th>Node</th><th>CPU</th><th></th></tr></thead><tbody id="podBody"></tbody></table></div></div>`;
+function podRows(ns){$("#podBody").innerHTML=S.pods.filter(p=>ns==="all"||p.ns===ns).map(p=>{const i=S.pods.indexOf(p);return `<tr><td class="mono"><b>${p.name}</b></td><td><span class="pill ${p.ns==="production"?"ok":p.ns==="staging"?"warnp":"vio"}">${p.ns}</span></td>
+<td><span class="pill ${p.status==="Running"?"ok":p.status==="Pending"?"warnp":"bad"}">${p.status}</span></td><td class="mono">${p.ready}</td><td class="mono">${p.restarts}</td><td class="mono">${p.node}</td>
+<td><span class="mono">${p.cpu}%</span><div class="bar"><i class="${p.cpu>80?"r":p.cpu>55?"a":"g"}" style="width:${p.cpu}%"></i></div></td>
+<td><div class="row"><button class="btn sm ghost" data-podrestart="${i}">↻ Restart</button><button class="btn sm ghost" data-describe="${i}">Describe</button></div></td></tr>`}).join("")||'<tr><td colspan="8" class="muted">No pods in this namespace.</td></tr>'}
+V.metrics=()=>`<div class="grid g4">
+ <div class="card kpi"><div class="lab">Uptime</div><div class="val">99.95%</div><span class="muted">30-day SLO 99.9% ✓</span></div>
+ <div class="card kpi"><div class="lab">p95 latency</div><div class="val" id="mLat">—</div><span class="muted">target &lt; 800ms</span></div>
+ <div class="card kpi"><div class="lab">Error rate</div><div class="val" id="mErr">—</div><span class="muted">5xx / all requests</span></div>
+ <div class="card kpi"><div class="lab">Throughput</div><div class="val" id="mReq">—</div><span class="muted">requests / min</span></div></div>
+<div class="grid g2" style="margin-top:.9rem">
+ <div class="card"><div class="row"><h2>Latency p95 (ms)</h2><span class="spacer"></span><span class="pill info">● live</span></div><canvas class="chart" id="chLat" width="640" height="170"></canvas><div class="legend"><span><i style="background:#22d3ee"></i>p95 latency</span><span><i style="background:#f59e0b"></i>800ms alert line</span></div></div>
+ <div class="card"><div class="row"><h2>Error rate (%)</h2><span class="spacer"></span><span class="pill info">● live</span></div><canvas class="chart" id="chErr" width="640" height="170"></canvas><div class="legend"><span><i style="background:#ef4444"></i>5xx rate</span><span><i style="background:#22c55e"></i>healthy &lt; 1%</span></div></div>
+ <div class="card"><div class="row"><h2>Throughput (req/min)</h2><span class="spacer"></span><span class="pill info">● live</span></div><canvas class="chart" id="chReq" width="640" height="170"></canvas><div class="legend"><span><i style="background:#8b5cf6"></i>requests</span></div></div>
+ <div class="card"><h2>Resource usage by service</h2>${S.containers.slice(0,5).map(c=>`<div style="padding:.4rem 0"><div class="row"><b class="mono">${c.name}</b><span class="spacer"></span><span class="muted mono">CPU ${c.cpu}% · ${c.mem} MB</span></div><div class="bar"><i class="${c.cpu>80?"r":c.cpu>55?"a":""}" style="width:${c.cpu}%"></i></div></div>`).join("")}
+ <p class="sub">Charts tick every 2 seconds with simulated traffic. Pause with the button below.</p><button class="btn sm ghost" id="chartPause">⏸ Pause live charts</button></div>
+</div>`;
+function drawChart(id,data,color,max,alertAt){const cv=document.getElementById(id);if(!cv)return;const x=cv.getContext("2d"),W=cv.width,H=cv.height;x.clearRect(0,0,W,H);
+ x.strokeStyle="rgba(100,123,156,.25)";x.lineWidth=1;for(let i=1;i<4;i++){x.beginPath();x.moveTo(0,H*i/4);x.lineTo(W,H*i/4);x.stroke()}
+ if(alertAt){const y=H-(alertAt/max)*H;x.strokeStyle="#f59e0b";x.setLineDash([6,5]);x.beginPath();x.moveTo(0,y);x.lineTo(W,y);x.stroke();x.setLineDash([])}
+ const px=i=>i/(data.length-1)*(W-16)+8,py=v=>H-10-(v/max)*(H-24);
+ x.beginPath();data.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.strokeStyle=color;x.lineWidth=2.6;x.lineJoin="round";x.stroke();
+ x.lineTo(px(data.length-1),H);x.lineTo(px(0),H);x.closePath();x.fillStyle=color+"2e";x.fill();
+ const lv=data[data.length-1];x.beginPath();x.arc(px(data.length-1),py(lv),4.5,0,7);x.fillStyle=color;x.fill();x.strokeStyle="#fff";x.lineWidth=1.6;x.stroke()}
+function tickMetrics(){const m=S.metrics;const j=(a,amt,min,max)=>{a.push(Math.max(min,Math.min(max,a[a.length-1]+(Math.random()-.5)*amt)));a.shift()};
+ j(m.lat,90,240,760);j(m.err,.35,.15,1.8);j(m.req,130,680,1250);
+ if(cur!=="metrics")return;drawChart("chLat",m.lat,"#22d3ee",900,800);drawChart("chErr",m.err,"#ef4444",2.5);drawChart("chReq",m.req,"#8b5cf6",1400);
+ $("#mLat").textContent=Math.round(m.lat.at(-1))+"ms";$("#mErr").textContent=m.err.at(-1).toFixed(2)+"%";$("#mReq").textContent=Math.round(m.req.at(-1))}
+V.incidents=()=>`<div class="grid g2">
+ <div class="card"><div class="row"><h2>Incidents</h2><span class="spacer"></span><span class="pill bad">${S.incidents.filter(i=>i.status!=="resolved").length} open</span></div>
+ ${S.incidents.map((x,i)=>`<div style="padding:.75rem 0;border-bottom:1px solid rgba(30,51,87,.6)"><div class="row"><b class="mono">${x.id}</b>${sevPill(x.sev)}${pill(x.status)}<span class="spacer"></span><span class="muted">${x.opened}</span></div>
+ <b>${esc(x.title)}</b><div class="sub">Service <span class="mono">${x.svc}</span> · owner ${x.owner}</div>
+ ${x.status!=="resolved"?`<div class="row" style="margin-top:.5rem"><button class="btn sm green" data-resolve="${i}">✓ Resolve</button><button class="btn sm ghost" data-ack="${i}">Acknowledge</button><button class="btn sm ghost" data-escalate="${i}">Escalate to lead</button></div>`:`<div class="sub" style="margin-top:.35rem">Post-mortem drafted · action items tracked</div>`}
+ </div>`).join("")}</div>
+ <div class="card"><h2>Declare incident</h2><p class="sub">Pages the on-call primary and posts to #ops-alerts (simulated).</p>
+ <form class="form" id="incForm"><label>Title<input class="inp" name="title" required placeholder="e.g. Checkout returning 500s"></label>
+ <label>Severity<select class="inp" name="sev"><option>SEV-1</option><option selected>SEV-2</option><option>SEV-3</option><option>SEV-4</option></select></label>
+ <label>Service<select class="inp" name="svc">${S.containers.map(c=>`<option>${c.name}</option>`).join("")}</select></label>
+ <label>What do you know so far?<textarea class="inp" name="notes" rows="3" placeholder="Symptoms, when it started, recent deploys…"></textarea></label>
+ <button class="btn danger">⚠ Declare &amp; page on-call</button></form></div></div>`;
+V.alerts=()=>`<div class="card"><div class="row"><h2>Alert rules</h2><span class="badge">${S.alerts.filter(a=>a.on).length}/${S.alerts.length} enabled</span><span class="spacer"></span><button class="btn sm" id="newAlert">+ New rule</button></div>
+<div class="tblwrap"><table><thead><tr><th>Rule</th><th>Target</th><th>Notify</th><th>Last fired</th><th>Enabled</th></tr></thead><tbody>
+${S.alerts.map((a,i)=>`<tr><td><b>${a.name}</b></td><td class="mono">${a.target}</td><td>${a.channel}</td><td class="muted">${a.fired}</td>
+<td><label class="switch"><input type="checkbox" data-alert="${i}" ${a.on?"checked":""}><span></span></label></td></tr>`).join("")}
+</tbody></table></div><p class="sub">Tip: the “CPU &gt; 85%” rule for search-indexer is off — that is why INC-217 was spotted late. Turn it on.</p></div>`;
+V.releases=()=>`<div class="card"><div class="row"><h2>Release history</h2><span class="spacer"></span><button class="btn sm" id="cutRelease">🏷 Cut new release</button></div>
+<div class="timeline">${S.releases.map((r,i)=>`<div class="tl"><span class="pt"></span><div><div class="row"><b class="mono" style="font-size:1.05rem">${r.ver}</b><span class="pill ${r.env==="production"?"ok":"warnp"}">${r.env}</span>${pill(r.status)}<span class="spacer"></span><span class="muted">${r.when} · ${r.by}</span></div>
+<p class="sub" style="margin:.25rem 0">${esc(r.notes)}</p>
+${r.status!=="live"?`<button class="btn sm ghost" data-relrollback="${i}">↩ Roll production back to ${r.ver}</button>`:`<span class="sub">Currently serving 100% of production traffic.</span>`}
+</div></div>`).join("")}</div></div>`;
+V.flags=()=>`<div class="card"><div class="row"><h2>Feature flags</h2><span class="badge">${S.flags.filter(f=>f.on).length} on</span><span class="spacer"></span><button class="btn sm" id="newFlag">+ New flag</button></div>
+<div class="tblwrap"><table><thead><tr><th>Flag</th><th>Environment</th><th>Rollout</th><th></th><th>On</th></tr></thead><tbody>
+${S.flags.map((f,i)=>`<tr><td><b class="mono">${f.key}</b><div class="sub">${f.desc}</div></td><td><span class="pill ${f.env==="production"?"ok":"warnp"}">${f.env}</span></td>
+<td><div class="row"><input type="range" min="0" max="100" step="5" value="${f.roll}" data-roll="${i}" ${f.on?"":"disabled"}><b class="mono" id="rollVal${i}">${f.roll}%</b></div></td>
+<td>${f.on&&f.roll<100?'<span class="pill info">gradual</span>':f.on?'<span class="pill ok">full</span>':'<span class="pill">off</span>'}</td>
+<td><label class="switch"><input type="checkbox" data-flag="${i}" ${f.on?"checked":""}><span></span></label></td></tr>`).join("")}
+</tbody></table></div><p class="sub">Changes propagate to all services in under 5 seconds (simulated) and are audit-logged. Kill switch = toggle off.</p></div>`;
+V.oncall=()=>`<div class="grid g2"><div class="card"><h2>Roster — this week</h2>
+${S.oncall.map((o,i)=>`<div class="row" style="padding:.7rem 0;border-bottom:1px solid rgba(30,51,87,.6)"><span class="avatar" style="background:${o.color}">${o.name.split(" ").map(w=>w[0]).join("")}</span>
+<div><b>${o.name}</b><div class="sub">${o.role}<br>${o.shift}</div></div><span class="spacer"></span>
+<span class="pill ${o.status==="on-duty"?"ok":o.status==="backup"?"info":o.status==="escalation"?"vio":""}">${o.status}</span>
+${o.status!=="on-duty"?`<button class="btn sm ghost" data-swap="${i}">Swap to primary</button>`:`<button class="btn sm ghost" data-page="${i}">Test page</button>`}</div>`).join("")}
+</div><div class="card"><h2>Escalation policy</h2><div class="timeline">
+<div class="tl"><span class="pt"></span><div><b>0 min</b><div class="sub">Page primary (Ayesha Khan) — push + SMS + call</div></div></div>
+<div class="tl"><span class="pt"></span><div><b>+5 min, no ack</b><div class="sub">Page secondary (Bilal Raza)</div></div></div>
+<div class="tl"><span class="pt"></span><div><b>+15 min, no ack</b><div class="sub">Escalate to Eng Lead (Dana Smith) + #ops-alerts</div></div></div>
+<div class="tl"><span class="pt"></span><div><b>SEV-1</b><div class="sub">Everyone above paged immediately, incident channel auto-created</div></div></div></div>
+<p class="sub">Ack SLA this month: <b class="up">3m 12s median</b> · 0 missed pages.</p></div></div>`;
+V.artifacts=()=>`<div class="card"><div class="row"><h2>Artifact registry</h2><span class="badge">immutable · signed</span><span class="spacer"></span><input class="inp" id="artSearch" placeholder="Filter artifacts…"></div>
+<div class="tblwrap"><table><thead><tr><th>Artifact</th><th>Type</th><th>Size</th><th>Digest</th><th>Pushed</th><th></th></tr></thead><tbody id="artBody"></tbody></table></div>
+<p class="sub">Storage 8.4 GB of 50 GB · retention: keep last 20 tags per image, untagged purged after 7 days.</p></div>`;
+function artRows(q=""){$("#artBody").innerHTML=S.artifacts.filter(a=>(a.name+a.tag+a.type).toLowerCase().includes(q.toLowerCase())).map(a=>`<tr><td><b class="mono">${a.name}</b> <span class="pill info">${a.tag}</span></td><td>${a.type}</td><td class="mono">${a.size}</td><td class="mono muted">${a.digest}</td><td class="muted">${a.pushed}</td>
+<td><div class="row"><button class="btn sm ghost" data-copydigest="${a.name}:${a.tag} @ ${a.digest}">Copy pull ref</button><button class="btn sm ghost" data-scan="${a.name}:${a.tag}">Scan</button></div></td></tr>`).join("")||'<tr><td colspan="6" class="muted">No artifacts match.</td></tr>'}
+V.tests=()=>{const tot=S.tests.reduce((a,t)=>a+t.total,0),pass=S.tests.reduce((a,t)=>a+t.passed,0);return `
+<div class="grid g4"><div class="card kpi"><div class="lab">Tests run</div><div class="val">${tot.toLocaleString()}</div><span class="muted">last pipeline #1041</span></div>
+<div class="card kpi"><div class="lab">Pass rate</div><div class="val">${(pass/tot*100).toFixed(1)}%</div><span class="warn">${tot-pass} failing</span></div>
+<div class="card kpi"><div class="lab">Coverage</div><div class="val">${S.quality.coverage}%</div><span class="up">▲ 1.2%</span> <span class="muted">gate ≥ 80%</span></div>
+<div class="card kpi"><div class="lab">Flaky (7d)</div><div class="val">4</div><span class="muted">quarantine suggested</span></div></div>
+<div class="card" style="margin-top:.9rem"><div class="row"><h2>Suites</h2><span class="spacer"></span><button class="btn sm" id="rerunFailed">↻ Re-run failed only</button></div>
+<div class="tblwrap"><table><thead><tr><th>Suite</th><th>Result</th><th>Passed</th><th>Duration</th><th>Coverage</th></tr></thead><tbody>
+${S.tests.map(t=>`<tr><td><b>${t.suite}</b></td><td><div class="bar" style="width:160px"><i class="${t.failed?"a":"g"}" style="width:${t.passed/t.total*100}%"></i></div></td>
+<td class="mono">${t.passed}/${t.total} ${t.failed?`<span class="down">(${t.failed} failed)</span>`:'<span class="up">all green</span>'}</td><td class="mono">${t.dur}</td><td class="mono">${t.cov?t.cov+"%":"—"}</td></tr>`).join("")}
+</tbody></table></div><p class="sub">Failing: <span class="mono">checkout.spec “applies coupon twice”</span> · <span class="mono">search.spec “facet counts”</span> · 3 unit tests in <span class="mono">pricing.test</span>. Re-running simulates a fix landing.</p></div>`};
+V.quality=()=>{const q=S.quality;return `<div class="grid g3">
+ <div class="card" style="text-align:center"><div class="lab muted" style="font-weight:800;letter-spacing:.06em">QUALITY GATE</div><div style="font-size:3.2rem;font-weight:900;color:var(--green)">${q.rating}</div><span class="pill ok">✓ ${q.gate}</span><p class="sub">main branch · commit a91f3c2<br>New code: 0 bugs, 0 vulnerabilities</p><button class="btn sm" id="rescan">↻ Re-run analysis</button></div>
+ <div class="card"><h2>Measures</h2>
+  ${[["Coverage",q.coverage+"%",q.coverage,"g"],["Duplicated lines",q.duplication+"%",q.duplication*10,"g"],["Code smells",q.smells,Math.min(100,q.smells),"a"],["Vulnerabilities",q.vulns,2,"g"],["Security hotspots to review",q.hotspots,12,"a"]].map(m=>`<div style="padding:.45rem 0"><div class="row"><span>${m[0]}</span><span class="spacer"></span><b class="mono">${m[1]}</b></div><div class="bar"><i class="${m[3]}" style="width:${m[2]}%"></i></div></div>`).join("")}</div>
+ <div class="card"><h2>Gate conditions</h2>${[["Coverage on new code ≥ 80%",true],["No new blocker/critical issues",true],["Duplication ≤ 3%",true],["Security rating A",true],["All hotspots reviewed",false]].map(c=>`<div class="row" style="padding:.5rem 0;border-bottom:1px solid rgba(30,51,87,.55)"><span>${c[1]?'<span class="up">✓</span>':'<span class="warn">!</span>'}</span><span>${c[0]}</span><span class="spacer"></span><span class="pill ${c[1]?"ok":"warnp"}">${c[1]?"pass":"review"}</span></div>`).join("")}
+ <p class="sub">Gate failure blocks the Deploy stage of every pipeline automatically.</p></div></div>`};
+V.secrets=()=>`<div class="card"><div class="row"><h2>Secrets manager</h2><span class="pill warnp">demo values only</span><span class="spacer"></span><button class="btn sm" id="newSecret">+ Add secret</button></div>
+<div class="tblwrap"><table><thead><tr><th>Name</th><th>Environment</th><th>Value</th><th>Updated</th><th></th></tr></thead><tbody>
+${S.secrets.map((s,i)=>`<tr><td><b class="mono">${s.name}</b></td><td><span class="pill ${s.env==="production"?"ok":"warnp"}">${s.env}</span></td>
+<td class="mono muted" id="secVal${i}">••••••••••••••••</td><td class="muted">${s.updated} by ${s.by}</td>
+<td><div class="row"><button class="btn sm ghost" data-reveal="${i}">👁 Reveal</button><button class="btn sm ghost" data-rotate="${i}">↻ Rotate</button></div></td></tr>`).join("")}
+</tbody></table></div><p class="sub">In production these would live in a vault (e.g. AWS Secrets Manager / HashiCorp Vault), be injected at runtime, never committed to git, and every reveal/rotation audit-logged — as simulated here.</p></div>`;
+V.search=()=>`<div class="card"><h2>Search everything</h2><p class="sub">Pipelines, containers, pods, incidents, flags, secrets, artifacts, releases…</p>
+<input class="inp" id="gSearch" placeholder="Try: search, checkout, v2.4, crash, stripe…" style="width:100%;font-size:1.05rem;padding:.8rem 1rem" autocomplete="off">
+<div class="chips" style="margin-top:.7rem">${["search","checkout","v2.4","production","failed"].map(q=>`<button class="chip" data-sq="${q}">${q}</button>`).join("")}</div>
+<div class="searchres" id="searchRes"><p class="muted">Start typing to search across the workspace.</p></div></div>`;
+function searchIndex(){const ix=[];
+ S.pipelines.forEach(p=>ix.push({t:"Pipeline",label:p.id+" — "+p.msg,sub:p.repo+" · "+p.branch+" · "+p.status,go:"pipelines"}));
+ S.containers.forEach(c=>ix.push({t:"Container",label:c.name,sub:c.image+" · "+c.status,go:"containers"}));
+ S.pods.forEach(p=>ix.push({t:"Pod",label:p.name,sub:p.ns+" · "+p.status,go:"kubernetes"}));
+ S.incidents.forEach(x=>ix.push({t:"Incident",label:x.id+" — "+x.title,sub:x.sev+" · "+x.status,go:"incidents"}));
+ S.flags.forEach(f=>ix.push({t:"Flag",label:f.key,sub:f.desc+" · "+f.roll+"%",go:"flags"}));
+ S.secrets.forEach(s=>ix.push({t:"Secret",label:s.name,sub:s.env+" · updated "+s.updated,go:"secrets"}));
+ S.artifacts.forEach(a=>ix.push({t:"Artifact",label:a.name+":"+a.tag,sub:a.type+" · "+a.size,go:"artifacts"}));
+ S.releases.forEach(r=>ix.push({t:"Release",label:r.ver,sub:r.env+" · "+r.notes,go:"releases"}));
+ S.alerts.forEach(a=>ix.push({t:"Alert",label:a.name,sub:a.target+" · "+(a.on?"on":"off"),go:"alerts"}));
+ return ix}
+V.notifications=()=>`<div class="card"><div class="row"><h2>Notifications</h2><span class="badge">${S.notifs.filter(n=>!n.read).length} unread</span><span class="spacer"></span><button class="btn sm ghost" id="markAll">Mark all read</button></div>
+${S.notifs.map((n,i)=>`<div class="row" style="padding:.7rem 0;border-bottom:1px solid rgba(30,51,87,.6);${n.read?"opacity:.55":""}"><span style="font-size:1.15rem">${n.icon}</span><div><div>${esc(n.text)}</div><div class="sub">${n.when}</div></div><span class="spacer"></span>${n.read?'<span class="pill">read</span>':`<button class="btn sm ghost" data-read="${i}">Mark read</button>`}</div>`).join("")||'<p class="muted">All caught up.</p>'}</div>`;
+V.audit=()=>`<div class="card"><div class="row"><h2>Audit log</h2><span class="badge">${S.audit.length} entries</span><span class="spacer"></span><button class="btn sm ghost" id="exportAudit">⬇ Export CSV</button></div>
+<div class="tblwrap"><table><thead><tr><th>When</th><th>Who</th><th>Action</th></tr></thead><tbody>
+${S.audit.map(a=>`<tr><td class="muted" style="white-space:nowrap">${a.when}</td><td><b>${a.who}</b></td><td>${esc(a.action)}</td></tr>`).join("")}
+</tbody></table></div><p class="sub">Actions you take in this demo (runs, promotions, toggles, rollbacks…) appear here instantly.</p></div>`;
+V.settings=()=>{const s=S.settings;const tog=(key,label,desc)=>`<div class="row" style="padding:.7rem 0;border-bottom:1px solid rgba(30,51,87,.6)"><div><b>${label}</b><div class="sub">${desc}</div></div><span class="spacer"></span><label class="switch"><input type="checkbox" data-setting="${key}" ${s[key]?"checked":""}><span></span></label></div>`;return `
+<div class="grid g2"><div class="card"><h2>Deployment safety</h2>
+${tog("approvals","Require approval for production","A second engineer must approve prod deploys")}
+${tog("freeze","Deploy freeze","Block all production promotions (e.g. during an incident)")}
+${tog("autoRollback","Auto-rollback on error spike","Roll back if 5xx rate &gt; 2% within 10 min of deploy")}
+<div style="padding:.8rem 0"><div class="row"><b>Canary rollout</b><span class="spacer"></span><b class="mono" id="canaryVal">${s.canary}%</b></div>
+<input type="range" min="0" max="50" step="5" value="${s.canary}" id="canaryRange" style="width:100%"><div class="sub">Share of production traffic that gets a new release first.</div></div></div>
+<div class="card"><h2>Notifications &amp; retention</h2>
+${tog("slack","Slack #ops-alerts","Deploys, incidents and alert firings")}
+${tog("email","Email digest","Daily summary at 09:00 PKT")}
+<div class="form" style="margin-top:.8rem"><label>Log &amp; audit retention<select class="inp" id="retention">${["30 days","90 days","1 year"].map(o=>`<option ${s.retention===o?"selected":""}>${o}</option>`).join("")}</select></label>
+<label>Workspace name<input class="inp" id="wsName" value="acme-platform (demo)"></label>
+<button class="btn" id="saveSettings">Save settings</button></div></div></div>`};
+function render(){$("#views").innerHTML=V[cur]();$("#pageTitle").textContent=TITLES[cur][0];$("#pageSub").textContent=TITLES[cur][1];
+ $$(".navbtn").forEach(b=>b.classList.toggle("on",b.dataset.v===cur));
+ if(cur==="kubernetes")podRows("all"); if(cur==="artifacts")artRows();
+ if(cur==="metrics"){tickMetrics();clearInterval(chartTimer);chartTimer=setInterval(tickMetrics,2000)}else clearInterval(chartTimer);
+ bindView()}
+function go(v){cur=v;render();$("#side").classList.remove("open");window.scrollTo({top:0,behavior:"smooth"})}
+function modal(html){$("#modalBox").innerHTML=html;$("#modal").classList.add("on")}
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+const LOG_LINES=p=>[`<span class="t">[00:01]</span> <span class="b">▸ checkout</span> ${p.repo}@${p.branch} (${p.commit})`,`<span class="t">[00:04]</span> restoring cache… <span class="ok">hit (node_modules, 212 MB)</span>`,
+`<span class="t">[00:09]</span> <span class="b">▸ build</span> docker build -t registry.demo/${p.id}:build-${runSeq} .`,`<span class="t">[00:38]</span> image built · 184 MB · layers 14 (11 cached)`,
+`<span class="t">[00:41]</span> <span class="b">▸ test</span> unit 1,284 · integration 342 · e2e 96`,`<span class="t">[01:57]</span> <span class="ok">✓ 1,787 passed</span> · coverage 84.6%`,
+`<span class="t">[02:03]</span> <span class="b">▸ quality gate</span> coverage ≥80% ✓ · vulns 0 ✓ · duplication 2.1% ✓`,`<span class="t">[02:10]</span> <span class="ok">✓ gate passed (rating A)</span> · image signed (cosign)`,
+`<span class="t">[02:14]</span> <span class="b">▸ deploy</span> → ${p.env} · canary ${S.settings.canary}% · health checks…`,`<span class="t">[02:41]</span> canary healthy (p95 348ms, errors 0.4%) → shifting 100%`,
+`<span class="t">[03:02]</span> <span class="ok">✓ deployed</span> · smoke tests 12/12 · previous version kept for rollback`];
+function runPipeline(id){const p=S.pipelines.find(x=>x.id===id)||S.pipelines[0];
+ if(S.settings.freeze&&p.env==="production"){toast("⛔ Deploy freeze is active — production runs are blocked. Turn it off in Settings.","bad");return}
+ if(cur!=="pipelines"){go("pipelines")}
+ runSeq++;p.status="running";p.when="now";render();
+ $("#runLabel").textContent=`#${runSeq} · ${p.id} → ${p.env} · running…`;
+ const term=$("#term");term.innerHTML="";logPaused=false;$("#logPause").textContent="⏸ Pause logs";
+ const lines=LOG_LINES(p);let li=0;const stageOf=[0,1,1,2,2,2,3,3,4,4,4];
+ clearInterval(logTimer);
+ logTimer=setInterval(()=>{if(logPaused)return;
+  if(li>=lines.length){clearInterval(logTimer);p.status="success";p.dur="3m 02s";p.when="just now";
+   $$(".stage").forEach(s=>{s.className="stage done";s.querySelector(".stage-sub").textContent="done ✓";s.querySelector(".ic").textContent="✓"});
+   $("#runLabel").textContent=`#${runSeq} · ${p.id} → ${p.env} · ✓ success in 3m 02s`;
+   toast(`✓ Pipeline ${p.id} #${runSeq} deployed to ${p.env}`);audit(`Ran pipeline ${p.id} #${runSeq} → ${p.env} (success)`);notify("✓",`Pipeline ${p.id} #${runSeq} succeeded → ${p.env}`);
+   const env=S.envs.find(e=>e.name===p.env);if(env){env.deployed="just now";env.commit=p.commit}
+   return}
+  term.innerHTML+=lines[li]+"\n";term.scrollTop=term.scrollHeight;
+  const st=stageOf[li];$$(".stage").forEach((s,i)=>{if(i<st){s.className="stage done";s.querySelector(".stage-sub").textContent="done ✓"}else if(i===st){s.className="stage run";s.querySelector(".stage-sub").textContent="running…"}});
+  li++},620);
+ document.getElementById("runCard").scrollIntoView({behavior:"smooth",block:"center"})}
+function bindView(){
+ $$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+ $$("[data-pf]").forEach(b=>b.onclick=()=>{pipeFilter=b.dataset.pf;render()});
+ $$("[data-run]").forEach(b=>b.onclick=()=>runPipeline(b.dataset.run));
+ $$("[data-logs]").forEach(b=>b.onclick=()=>{const p=S.pipelines.find(x=>x.id===b.dataset.logs);$("#runLabel").textContent="logs · "+p.id+" (last run)";
+   $("#term").innerHTML=LOG_LINES(p).join("\n")+"\n"+(p.status==="failed"?'<span class="e">✕ e2e: checkout.spec “applies coupon twice” — expected 1, got 2</span>\n<span class="e">✕ pipeline failed at Test stage · deploy skipped</span>':'<span class="ok">✓ pipeline finished successfully</span>');
+   document.getElementById("runCard").scrollIntoView({behavior:"smooth"})});
+ const lp=$("#logPause");if(lp)lp.onclick=()=>{logPaused=!logPaused;lp.textContent=logPaused?"▶ Resume logs":"⏸ Pause logs";toast(logPaused?"Log stream paused":"Log stream resumed","info")};
+ const lc=$("#logClear");if(lc)lc.onclick=()=>{$("#term").innerHTML='<span class="t">[deployflow]</span> logs cleared.'};
+ const lcp=$("#logCopy");if(lcp)lcp.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($("#term").innerText);toast("Logs copied to clipboard")};
+ const np=$("#newPipe");if(np)np.onclick=()=>modal(`<h2 style="margin-top:0">New pipeline</h2><form class="form" id="npForm"><label>Service name<input class="inp" name="name" required placeholder="e.g. billing-api"></label><label>Repository<input class="inp" name="repo" required placeholder="acme/billing"></label><label>Target environment<select class="inp" name="env"><option>development</option><option>staging</option><option>production</option></select></label><div class="row"><button class="btn">Create pipeline</button><button type="button" class="btn ghost" onclick="document.querySelector('#modal').classList.remove('on')">Cancel</button></div></form>`);
+ const nf=document.getElementById("npForm"); /* bound via delegation below */
+ $$("[data-promote]").forEach(b=>b.onclick=()=>{const i=+b.dataset.promote,from=S.envs[i],to=S.envs[i+1];
+   if(S.settings.freeze&&to.name==="production"){toast("⛔ Deploy freeze is active — promotion blocked.","bad");return}
+   const doIt=()=>{to.ver=from.ver.replace(/-dev\.\d+|-rc\.\d+/,"")+(to.name==="staging"?"-rc.1":"");to.commit=from.commit;to.deployed="just now";to.by="You (demo)";
+     toast(`🚀 Promoted ${to.ver} → ${to.name}`);audit(`Promoted ${to.ver} ${from.name} → ${to.name}`);notify("🚀",`${to.ver} promoted to ${to.name}`);closeModal();render()};
+   if(to.name==="production"&&S.settings.approvals){modal(`<h2 style="margin-top:0">Approve production deploy?</h2><p class="sub">Promote <b class="mono">${from.ver}</b> from staging to <b>production</b>? Canary ${S.settings.canary}% first, auto-rollback ${S.settings.autoRollback?"on":"off"}, previous version kept warm.</p><div class="row"><button class="btn green" id="approveBtn">✓ Approve &amp; deploy</button><button class="btn ghost" id="cancelBtn">Cancel</button></div>`);
+     $("#approveBtn").onclick=doIt;$("#cancelBtn").onclick=closeModal}else doIt()});
+ const rb=$("#rollbackBtn");if(rb)rb.onclick=()=>rollback("v2.3.2");
+ $$("[data-relrollback]").forEach(b=>b.onclick=()=>rollback(S.releases[+b.dataset.relrollback].ver));
+ $$("[data-envlogs]").forEach(b=>b.onclick=()=>modal(`<h2 style="margin-top:0">${b.dataset.envlogs} logs</h2><div class="term" style="height:220px"><span class="t">18:52:11</span> <span class="b">INFO</span> GET /health 200 · 4ms\n<span class="t">18:52:09</span> <span class="b">INFO</span> POST /checkout 201 · 212ms\n<span class="t">18:51:57</span> <span class="w">WARN</span> search-indexer slow query 840ms\n<span class="t">18:51:40</span> <span class="b">INFO</span> cache hit ratio 94.2%</div><button class="btn ghost" style="margin-top:.8rem" onclick="document.querySelector('#modal').classList.remove('on')">Close</button>`));
+ $$("[data-smoke]").forEach(b=>b.onclick=()=>{toast(`Running smoke tests on ${b.dataset.smoke}…`,"info");setTimeout(()=>toast(`✓ Smoke tests passed on ${b.dataset.smoke} (12/12, p95 341ms)`),1100);audit(`Ran smoke tests on ${b.dataset.smoke}`)});
+ $$("[data-scale]").forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.scale.split("|").map(Number),c=S.containers[i];c.replicas=Math.max(1,Math.min(10,c.replicas+d));c.cpu=Math.max(8,Math.round(c.cpu*(d>0?.82:1.18)));toast(`${c.name} scaled to ${c.replicas} replica(s)`);audit(`Scaled ${c.name} to ${c.replicas} replicas`);render()});
+ $$("[data-restart]").forEach(b=>b.onclick=()=>{const c=S.containers[+b.dataset.restart];c.restarts++;c.up="0m";c.status="running";if(c.name==="search-indexer")c.cpu=46;toast(`↻ ${c.name} restarted — healthy`);audit(`Restarted container ${c.name}`);render()});
+ $$("[data-clogs]").forEach(b=>b.onclick=()=>modal(`<h2 style="margin-top:0" class="mono">${b.dataset.clogs}</h2><div class="term" style="height:200px"><span class="t">18:52:01</span> <span class="ok">ready</span> listening on :8080\n<span class="t">18:52:03</span> <span class="b">INFO</span> connected to postgres-primary (pool 20)\n<span class="t">18:52:05</span> <span class="b">INFO</span> redis cache warm · 94% hit ratio</div><button class="btn ghost" style="margin-top:.8rem" onclick="document.querySelector('#modal').classList.remove('on')">Close</button>`));
+ const prune=$("#pruneBtn");if(prune)prune.onclick=()=>{toast("Pruned 23 unused images · reclaimed 4.1 GB");audit("Pruned unused container images")};
+ $$("[data-ns]").forEach(b=>b.onclick=()=>{$$("[data-ns]").forEach(x=>x.classList.toggle("on",x===b));podRows(b.dataset.ns);bindPods()});
+ bindPods();
+ const cp=$("#chartPause");if(cp)cp.onclick=()=>{if(chartTimer){clearInterval(chartTimer);chartTimer=null;cp.textContent="▶ Resume live charts"}else{chartTimer=setInterval(tickMetrics,2000);cp.textContent="⏸ Pause live charts"}};
+ const incF=$("#incForm");if(incF)incF.onsubmit=e=>{e.preventDefault();const f=new FormData(incF);incSeq++;
+   S.incidents.unshift({id:"INC-"+incSeq,title:f.get("title"),sev:f.get("sev"),status:"investigating",owner:"Ayesha K. (paged)",opened:"just now",svc:f.get("svc")});
+   toast(`⚠ INC-${incSeq} declared — on-call paged`,"bad");audit(`Declared INC-${incSeq}: ${f.get("title")}`);notify("⚠",`INC-${incSeq} declared: ${f.get("title")}`);syncBadges();render()};
+ $$("[data-resolve]").forEach(b=>b.onclick=()=>{const x=S.incidents[+b.dataset.resolve];x.status="resolved";toast(`✓ ${x.id} resolved — post-mortem drafted`);audit(`Resolved ${x.id}`);notify("✓",`${x.id} resolved`);syncBadges();render()});
+ $$("[data-ack]").forEach(b=>b.onclick=()=>{const x=S.incidents[+b.dataset.ack];toast(`${x.id} acknowledged by Ayesha K.`,"info");audit(`Acknowledged ${x.id}`)});
+ $$("[data-escalate]").forEach(b=>b.onclick=()=>{const x=S.incidents[+b.dataset.escalate];x.owner="Dana Smith (Eng Lead)";toast(`${x.id} escalated to Dana Smith`,"info");audit(`Escalated ${x.id} to Eng Lead`);render()});
+ $$("[data-alert]").forEach(t=>t.onchange=()=>{const a=S.alerts[+t.dataset.alert];a.on=t.checked;toast(`${a.on?"🔔 Enabled":"🔕 Disabled"}: ${a.name}`,a.on?"":"info");audit(`${a.on?"Enabled":"Disabled"} alert rule “${a.name}”`);render()});
+ const na=$("#newAlert");if(na)na.onclick=()=>modal(`<h2 style="margin-top:0">New alert rule</h2><form class="form" id="naForm"><label>Condition<input class="inp" name="name" required placeholder="e.g. Memory > 90% for 5m"></label><label>Target<select class="inp" name="target">${S.containers.map(c=>`<option>${c.name}</option>`).join("")}</select></label><label>Notify<select class="inp" name="channel"><option>#ops-alerts</option><option>Pager (on-call)</option><option>Email</option></select></label><div class="row"><button class="btn">Create rule</button><button type="button" class="btn ghost" onclick="document.querySelector('#modal').classList.remove('on')">Cancel</button></div></form>`);
+ const cut=$("#cutRelease");if(cut)cut.onclick=()=>{relSeq++;const ver="v2.4."+(relSeq-46);S.releases.unshift({ver,env:"staging",when:"just now",by:"You (demo)",notes:"Release candidate cut from main — awaiting staging verification",status:"testing"});S.envs[1].ver=ver+"-rc.1";toast(`🏷 Release ${ver} cut → staging`);audit(`Cut release ${ver}`);notify("🏷",`Release ${ver} cut to staging`);render()};
+ $$("[data-flag]").forEach(t=>t.onchange=()=>{const f=S.flags[+t.dataset.flag];f.on=t.checked;if(f.on&&f.roll===0)f.roll=10;if(!f.on)f.roll=0;toast(`⚑ ${f.key} ${f.on?"ON at "+f.roll+"%":"OFF (kill switch)"}`,f.on?"":"info");audit(`Toggled flag ${f.key} ${f.on?"on ("+f.roll+"%)":"off"}`);render()});
+ $$("[data-roll]").forEach(r=>r.oninput=()=>{const f=S.flags[+r.dataset.roll];f.roll=+r.value;$("#rollVal"+r.dataset.roll).textContent=f.roll+"%"});
+ $$("[data-roll]").forEach(r=>r.onchange=()=>{const f=S.flags[+r.dataset.roll];toast(`⚑ ${f.key} rollout → ${f.roll}%`);audit(`Set flag ${f.key} rollout to ${f.roll}%`)});
+ const nflag=$("#newFlag");if(nflag)nflag.onclick=()=>modal(`<h2 style="margin-top:0">New feature flag</h2><form class="form" id="nfForm"><label>Key (kebab-case)<input class="inp" name="key" required pattern="[a-z0-9-]+" placeholder="e.g. express-checkout"></label><label>Description<input class="inp" name="desc" required placeholder="What does it control?"></label><div class="row"><button class="btn">Create flag (off)</button><button type="button" class="btn ghost" onclick="document.querySelector('#modal').classList.remove('on')">Cancel</button></div></form>`);
+ $$("[data-swap]").forEach(b=>b.onclick=()=>{const o=S.oncall[+b.dataset.swap];S.oncall.forEach(x=>{if(x.status==="on-duty")x.status="backup"});o.status="on-duty";toast(`☎ ${o.name} is now primary on-call`);audit(`Swapped primary on-call to ${o.name}`);render()});
+ $$("[data-page]").forEach(b=>b.onclick=()=>toast(`📟 Test page sent to ${S.oncall[+b.dataset.page].name} — acked in 41s ✓`,"info"));
+ const as=$("#artSearch");if(as)as.oninput=()=>{artRows(as.value);bindArtifacts()};bindArtifacts();
+ const rf=$("#rerunFailed");if(rf)rf.onclick=()=>{toast("Re-running 5 failed tests…","info");setTimeout(()=>{S.tests.forEach(t=>{t.passed=t.total;t.failed=0});toast("✓ All suites green — flaky tests quarantined");audit("Re-ran failed tests (all passed)");if(cur==="tests")render()},1300)};
+ const rs=$("#rescan");if(rs)rs.onclick=()=>{toast("Running static analysis…","info");setTimeout(()=>{S.quality.smells=Math.max(0,S.quality.smells-4);S.quality.coverage=+(S.quality.coverage+0.3).toFixed(1);toast(`◆ Analysis done — gate ${S.quality.gate}, coverage ${S.quality.coverage}%`);audit("Re-ran quality analysis");if(cur==="quality")render()},1200)};
+ $$("[data-reveal]").forEach(b=>b.onclick=()=>{const i=+b.dataset.reveal,el=$("#secVal"+i),s=S.secrets[i];
+   if(el.textContent.includes("•")){el.textContent=s.val;b.textContent="🙈 Hide";audit(`Revealed secret ${s.name} (demo)`)}else{el.textContent="••••••••••••••••";b.textContent="👁 Reveal"}});
+ $$("[data-rotate]").forEach(b=>b.onclick=()=>{const s=S.secrets[+b.dataset.rotate];s.updated="just now";s.by="You (demo)";toast(`🔐 ${s.name} rotated — services reloaded, zero downtime`);audit(`Rotated secret ${s.name}`);render()});
+ const nsec=$("#newSecret");if(nsec)nsec.onclick=()=>modal(`<h2 style="margin-top:0">Add secret</h2><form class="form" id="nsForm"><label>Name<input class="inp" name="name" required placeholder="e.g. SENDGRID_API_KEY"></label><label>Environment<select class="inp" name="env"><option>production</option><option>staging</option><option>development</option></select></label><label>Value (demo only)<input class="inp" name="val" required placeholder="paste demo value"></label><div class="row"><button class="btn">Store encrypted</button><button type="button" class="btn ghost" onclick="document.querySelector('#modal').classList.remove('on')">Cancel</button></div></form>`);
+ const gs=$("#gSearch");if(gs){gs.oninput=()=>doSearch(gs.value);gs.focus()}
+ $$("[data-sq]").forEach(b=>b.onclick=()=>{$("#gSearch").value=b.dataset.sq;doSearch(b.dataset.sq)});
+ $$("[data-read]").forEach(b=>b.onclick=()=>{S.notifs[+b.dataset.read].read=true;syncBadges();render()});
+ const ma=$("#markAll");if(ma)ma.onclick=()=>{S.notifs.forEach(n=>n.read=true);syncBadges();toast("All notifications marked read");render()};
+ const ea=$("#exportAudit");if(ea)ea.onclick=()=>{const csv="when,who,action\n"+S.audit.map(a=>[a.when,a.who,'"'+a.action.replace(/"/g,'""')+'"'].join(",")).join("\n");
+   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="deployflow-audit-log.csv";a.click();toast("⬇ Audit log exported as CSV")};
+ $$("[data-setting]").forEach(t=>t.onchange=()=>{S.settings[t.dataset.setting]=t.checked;toast(`Setting updated: ${t.dataset.setting} ${t.checked?"ON":"OFF"}`,t.checked?"":"info");audit(`Changed setting ${t.dataset.setting} to ${t.checked?"on":"off"}`);updateSysPill()});
+ const cr=$("#canaryRange");if(cr)cr.oninput=()=>{$("#canaryVal").textContent=cr.value+"%";S.settings.canary=+cr.value};
+ const sv=$("#saveSettings");if(sv)sv.onclick=()=>{S.settings.retention=$("#retention").value;toast("✓ Settings saved");audit("Saved workspace settings");updateSysPill()};
+}
+function bindPods(){$$("[data-podrestart]").forEach(b=>b.onclick=()=>{const p=S.pods[+b.dataset.podrestart];p.restarts++;p.status="Running";p.ready=p.name.includes("gateway")?"2/2":"1/1";p.cpu=Math.min(p.cpu,42);if(p.node==="—")p.node="node-eu-2";
+  toast(`↻ Pod ${p.name} restarted — Running`);audit(`Restarted pod ${p.name}`);const on=$("[data-ns].on");podRows(on?on.dataset.ns:"all");bindPods()});
+ $$("[data-describe]").forEach(b=>b.onclick=()=>{const p=S.pods[+b.dataset.describe];modal(`<h2 style="margin-top:0" class="mono" >${p.name}</h2><div class="term" style="height:230px">Name:       ${p.name}\nNamespace:  ${p.ns}\nNode:       ${p.node}\nStatus:     ${p.status}\nReady:      ${p.ready} · Restarts: ${p.restarts}\nImage:      registry.demo/app:v2.4.0\nLimits:     cpu 500m · memory 512Mi\nEvents:     ${p.status==="CrashLoopBackOff"?'<span class="e">BackOff restarting failed container (OOMKilled)</span>':'<span class="ok">Started container app · readiness probe passed</span>'}</div><button class="btn ghost" style="margin-top:.8rem" onclick="document.querySelector('#modal').classList.remove('on')">Close</button>`)})}
+function bindArtifacts(){$$("[data-copydigest]").forEach(b=>b.onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copydigest);toast("Pull reference copied: "+b.dataset.copydigest)});
+ $$("[data-scan]").forEach(b=>b.onclick=()=>{toast("Scanning "+b.dataset.scan+" for CVEs…","info");setTimeout(()=>toast("🛡 "+b.dataset.scan+": 0 critical, 0 high, 2 low — safe to deploy"),1100)})}
+function rollback(ver){if(S.settings.freeze){toast("⛔ Deploy freeze is active — rollback needs freeze lifted first.","bad");return}
+ S.envs[2].ver=ver;S.envs[2].deployed="just now (rollback)";S.envs[2].by="You (demo)";
+ S.releases.forEach(r=>r.status=r.ver===ver?"live":r.status==="live"?"superseded":r.status);
+ toast(`↩ Production rolled back to ${ver} — traffic shifted in 38s`);audit(`Rolled production back to ${ver}`);notify("↩",`Production rolled back to ${ver}`);render()}
+function doSearch(q){const box=$("#searchRes");q=q.trim().toLowerCase();if(!q){box.innerHTML='<p class="muted">Start typing to search across the workspace.</p>';return}
+ const hits=searchIndex().filter(x=>(x.t+" "+x.label+" "+x.sub).toLowerCase().includes(q)).slice(0,14);
+ box.innerHTML=hits.length?hits.map(h=>`<button data-go="${h.go}"><span class="pill info">${h.t}</span> <b>${esc(h.label)}</b><div class="sub">${esc(h.sub)}</div></button>`).join(""):'<p class="muted">No results for “'+esc(q)+'”.</p>';
+ $$("#searchRes [data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function updateSysPill(){const el=$("#sysPill");if(S.settings.freeze){el.className="pill bad";el.textContent="⛔ Deploy freeze active"}else{el.className="pill ok";el.textContent="● All systems operational"}}
+document.addEventListener("submit",e=>{const id=e.target.id;if(!["npForm","naForm","nfForm","nsForm"].includes(id))return;e.preventDefault();const f=new FormData(e.target);
+ if(id==="npForm"){S.pipelines.unshift({id:f.get("name"),repo:f.get("repo"),branch:"main",commit:"0000000",msg:"initial pipeline",status:"queued",dur:"—",by:"You (demo)",when:"queued",env:f.get("env")});toast("Pipeline created: "+f.get("name"));audit("Created pipeline "+f.get("name"))}
+ if(id==="naForm"){S.alerts.unshift({name:f.get("name"),target:f.get("target"),channel:f.get("channel"),on:true,fired:"never"});toast("🔔 Alert rule created");audit("Created alert rule “"+f.get("name")+"”")}
+ if(id==="nfForm"){S.flags.unshift({key:f.get("key"),desc:f.get("desc"),on:false,roll:0,env:"production"});toast("⚑ Flag created (off): "+f.get("key"));audit("Created flag "+f.get("key"))}
+ if(id==="nsForm"){S.secrets.unshift({name:f.get("name").toUpperCase(),env:f.get("env"),updated:"just now",by:"You (demo)",val:f.get("val")});toast("🔐 Secret stored (encrypted, demo)");audit("Added secret "+f.get("name").toUpperCase())}
+ closeModal();syncBadges();render()});
+$$(".navbtn").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("#hamb").onclick=()=>$("#side").classList.toggle("open");
+$("#quickRun").onclick=()=>runPipeline("web-storefront");
+$("#envSwitch").onchange=e=>{toast("Context switched to "+e.target.value,"info");audit("Switched environment context to "+e.target.value)};
+syncBadges();render();
+</script>
+</body></html>

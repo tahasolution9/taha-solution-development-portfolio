@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NimbusOps — Cloud Management Dashboard · Concept build</title>
+<meta name="description" content="NimbusOps is a fictional cloud management dashboard concept build by Taha Solutions: servers, live metrics, storage, databases, deployments, costs, alerts, logs, DNS, SSL, firewall, team and API keys.">
+<style>
+*{box-sizing:border-box;margin:0} :root{--bg:#060a13;--panel:#0b1220;--panel2:#0e1729;--line:#1b2942;--txt:#e7eefc;--mut:#8fa3c4;--cy:#22d3ee;--vi:#818cf8;--gr:#34d399;--am:#fbbf24;--rd:#fb7185;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{background:radial-gradient(900px 500px at 85% -10%,#12305e55,transparent),radial-gradient(700px 400px at -10% 110%,#3b2a6b44,transparent),var(--bg);color:var(--txt);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--cy);text-decoration:none} button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#13203a;color:var(--txt);border-radius:9px;padding:7px 13px;font-size:13px;font-weight:600;transition:.15s}
+button:hover{border-color:var(--cy);transform:translateY(-1px)} button.pri{background:linear-gradient(135deg,#0891b2,#6366f1);border:0;color:#fff}
+button.danger:hover{border-color:var(--rd);color:var(--rd)} button.sm{padding:4px 9px;font-size:12px;border-radius:7px}
+input,select,textarea{background:#08101f;border:1px solid var(--line);border-radius:9px;padding:8px 11px;font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--cy)} label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100vh}
+/* sidebar */
+aside{background:#080f1dcc;border-right:1px solid var(--line);padding:18px 14px;position:sticky;top:0;height:100vh;overflow:auto}
+.logo{display:flex;gap:11px;align-items:center;padding:2px 6px 16px;border-bottom:1px solid var(--line)}
+.logo .mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#22d3ee,#6366f1);display:grid;place-items:center;font-size:21px;color:#fff;box-shadow:0 6px 20px #2563eb55}
+.logo b{font-size:19px;letter-spacing:-.02em}.logo small{display:block;color:var(--mut);font-size:11px}
+nav{margin-top:14px;display:grid;gap:2px} nav p{font-size:10.5px;letter-spacing:.14em;color:#5c7096;text-transform:uppercase;margin:13px 8px 5px;font-weight:700}
+nav button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--mut);padding:8px 10px;border-radius:9px;font-weight:550}
+nav button:hover{background:#101c33;color:var(--txt);transform:none} nav button.on{background:linear-gradient(90deg,#0e2a44,#1b2450);color:#fff;box-shadow:inset 2px 0 var(--cy)}
+nav .n{background:#1e2c4a;color:var(--cy);border-radius:20px;font-size:11px;padding:0 7px;font-family:var(--mono)}
+.sidefoot{margin-top:18px;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:13px;font-size:12.5px;color:var(--mut)}
+.sidefoot b{color:var(--txt)} .bar{height:7px;background:#16233d;border-radius:9px;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--vi));border-radius:9px;transition:width .5s}
+/* main */
+main{padding:0 26px 60px;min-width:0}
+.top{position:sticky;top:0;z-index:30;background:#060a13e8;backdrop-filter:blur(10px);display:flex;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.back{font-size:13px;font-weight:600;white-space:nowrap}.pill{border:1px solid #155e75;background:#083344;color:#67e8f9;border-radius:20px;padding:3px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.search{flex:1;min-width:200px;position:relative}.search input{width:100%;padding-left:36px}.search span{position:absolute;left:12px;top:8px;color:var(--mut)}
+#sres{position:absolute;top:46px;left:0;right:0;background:var(--panel2);border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 22px 50px #000a;display:none;z-index:50}
+#sres button{display:flex;justify-content:space-between;width:100%;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 14px;text-align:left}
+#sres button:hover{background:#14233f;transform:none}#sres small{color:var(--mut)}
+.bell{position:relative;font-size:17px;padding:7px 12px}.bell i{position:absolute;top:-6px;right:-6px;background:var(--rd);color:#fff;font-size:10.5px;font-style:normal;border-radius:20px;padding:1px 6px;font-family:var(--mono)}
+#npanel{position:absolute;right:26px;top:70px;width:min(380px,92vw);background:var(--panel2);border:1px solid var(--line);border-radius:15px;box-shadow:0 24px 55px #000b;z-index:60;display:none;overflow:hidden}
+#npanel header{display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border-bottom:1px solid var(--line)}
+.note{padding:12px 16px;border-bottom:1px solid #14213a;font-size:13.5px}.note small{color:var(--mut);display:block}.note.unread{background:#0d2138}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gr);margin-right:6px}
+h1{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.03em;margin:24px 0 4px}.sub{color:var(--mut);max-width:760px}
+.view{display:none;animation:fade .25s}.view.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}}
+.grid{display:grid;gap:15px;margin-top:18px}.kpis{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 12px 30px #0005}
+.card h3{font-size:15.5px;margin-bottom:4px}.card .hint{color:var(--mut);font-size:13px}
+.kpi .lab{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.09em;font-weight:700}.kpi .val{font-size:31px;font-weight:800;letter-spacing:-.03em;font-family:var(--mono);margin:4px 0 2px}
+.up{color:var(--gr);font-size:12.5px;font-weight:700}.down{color:var(--rd);font-size:12.5px;font-weight:700}.mut{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:10px}th{text-align:left;color:#7288ad;font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid #121f36;vertical-align:middle}tr:hover td{background:#0d1830}.mono{font-family:var(--mono);font-size:12.5px}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:700;border:1px solid}
+.b-gr{color:var(--gr);border-color:#065f46;background:#052e22}.b-rd{color:var(--rd);border-color:#881337;background:#2b0a16}.b-am{color:var(--am);border-color:#92400e;background:#2b1d05}.b-cy{color:var(--cy);border-color:#155e75;background:#083344}.b-vi{color:#a5b4fc;border-color:#3730a3;background:#171243}.b-gy{color:var(--mut);border-color:var(--line);background:#101a2e}
+.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.spread{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+form.grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:end}
+canvas{width:100%;height:190px;display:block}canvas.small{height:120px}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+input[type=range]{width:100%;accent-color:var(--cy);padding:0;border:0;background:none}
+.logbox{background:#04080f;border:1px solid var(--line);border-radius:13px;padding:14px;font-family:var(--mono);font-size:12.5px;height:340px;overflow:auto;line-height:1.75}
+.lv-INFO{color:#7dd3fc}.lv-WARN{color:var(--am)}.lv-ERROR{color:var(--rd)}.lv-OK{color:var(--gr)}
+.term{background:#04080f;border:1px solid var(--line);border-radius:13px;padding:14px;font-family:var(--mono);font-size:13px}
+.termout{height:150px;overflow:auto;white-space:pre-wrap;color:#a7f3d0}.term input{width:100%;background:none;border:0;border-top:1px solid var(--line);border-radius:0;font-family:var(--mono);padding:10px 2px 2px}
+.switch{position:relative;width:44px;height:24px;flex:none}.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.switch i{position:absolute;inset:0;background:#1c2b47;border-radius:20px;transition:.2s}.switch i:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#94a3b8;top:3px;left:3px;transition:.2s}
+.switch input:checked+i{background:#0e7490}.switch input:checked+i:after{left:23px;background:#fff}
+.setrow{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #13203a;align-items:center}
+.costbar{display:grid;grid-template-columns:130px 1fr 74px;gap:11px;align-items:center;margin:11px 0;font-size:13.5px}
+.prog{height:9px;background:#16233d;border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--gr));transition:width .4s}
+#toast{position:fixed;bottom:22px;right:22px;z-index:99;display:grid;gap:9px}.toast{background:#0c1d33;border:1px solid #155e75;border-left:4px solid var(--cy);padding:12px 16px;border-radius:12px;box-shadow:0 16px 40px #000a;font-size:13.5px;max-width:360px;animation:fade .25s}
+.empty{color:var(--mut);text-align:center;padding:26px;font-size:14px}.scrollx{overflow-x:auto}
+footer{color:#5c7096;font-size:12.5px;margin-top:34px;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:920px){.app{grid-template-columns:1fr}aside{position:static;height:auto}nav{display:flex;overflow-x:auto;padding-bottom:6px}nav p{display:none}nav button{white-space:nowrap;width:auto}main{padding:0 15px 50px}.sidefoot{display:none}}
+</style></head><body>
+<div class="app">
+<aside>
+ <div class="logo"><div class="mark">☁</div><div><b>NimbusOps</b><small>Cloud control plane</small></div></div>
+ <nav id="nav"></nav>
+ <div class="sidefoot"><b>Monthly budget</b><div class="bar"><i id="budgetBar" style="width:62%"></i></div><span id="budgetTxt">$1,864 of $3,000 used</span><br><span class="dot"></span>All regions operational</div>
+</aside>
+<main>
+ <div class="top">
+  <a class="back" href="../../past-work.html">← Past work</a><span class="pill">Concept build</span>
+  <div class="search"><span>⌕</span><input id="gsearch" placeholder="Search servers, buckets, domains, keys…  ( / )" autocomplete="off"><div id="sres"></div></div>
+  <select id="region" title="Region selector"><option value="all">🌐 All regions</option><option value="us-east">🇺🇸 US East (N. Virginia)</option><option value="eu-west">🇮🇪 EU West (Ireland)</option><option value="ap-south">🇮🇳 AP South (Mumbai)</option><option value="ap-southeast">🇸🇬 AP Southeast (Singapore)</option></select>
+  <button class="bell" id="bell" title="Notifications">🔔<i id="ncount">3</i></button>
+  <span class="badge b-gr"><span class="dot"></span>Live</span>
+ </div>
+ <div id="npanel"></div>
+ <div id="views"></div>
+ <footer>NimbusOps is a fictional brand. This is an honest <b>Concept build</b> by Taha Solutions — every control works in your browser with demo data; nothing connects to a real cloud account. Representative Terraform for this stack is in <span class="mono">projects/nimbusops-cloud/main.tf</span>.</footer>
+</main></div>
+<div id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const money=n=>"$"+n.toLocaleString(undefined,{maximumFractionDigits:0});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REG={"us-east":"US East","eu-west":"EU West","ap-south":"AP South","ap-southeast":"AP SE"};
+let S={
+ region:"all", view:"overview",
+ servers:[
+  {id:"srv-01",name:"web-prod-01",type:"c6i.xlarge · 4 vCPU",region:"us-east",ip:"54.210.14.8",status:"running",cpu:46,ram:61,up:"99.98%"},
+  {id:"srv-02",name:"web-prod-02",type:"c6i.xlarge · 4 vCPU",region:"us-east",ip:"54.210.14.9",status:"running",cpu:52,ram:58,up:"99.97%"},
+  {id:"srv-03",name:"api-gateway-01",type:"m6i.2xlarge · 8 vCPU",region:"eu-west",ip:"52.18.77.21",status:"running",cpu:38,ram:70,up:"99.99%"},
+  {id:"srv-04",name:"worker-queue-01",type:"c6i.2xlarge · 8 vCPU",region:"eu-west",ip:"52.18.77.44",status:"running",cpu:74,ram:66,up:"99.95%"},
+  {id:"srv-05",name:"staging-01",type:"t3.large · 2 vCPU",region:"ap-south",ip:"13.233.90.5",status:"stopped",cpu:0,ram:0,up:"—"},
+  {id:"srv-06",name:"ml-inference-01",type:"g5.xlarge · GPU",region:"ap-southeast",ip:"18.142.6.90",status:"running",cpu:63,ram:82,up:"99.92%"},
+  {id:"srv-07",name:"cache-redis-01",type:"r6i.large · 16 GB",region:"us-east",ip:"54.210.15.2",status:"running",cpu:29,ram:77,up:"99.99%"},
+  {id:"srv-08",name:"backup-node-01",type:"t3.medium · 2 vCPU",region:"ap-south",ip:"13.233.91.17",status:"running",cpu:17,ram:34,up:"99.90%"}],
+ buckets:[
+  {name:"nimbus-app-assets",region:"us-east",size:184,objects:"1.24M",cls:"Standard",pub:false},
+  {name:"nimbus-user-uploads",region:"eu-west",size:642,objects:"8.91M",cls:"Standard",pub:false},
+  {name:"nimbus-backups-cold",region:"ap-south",size:2310,objects:"412K",cls:"Glacier",pub:false},
+  {name:"nimbus-static-site",region:"us-east",size:3.2,objects:"18.4K",cls:"Standard",pub:true},
+  {name:"nimbus-ml-datasets",region:"ap-southeast",size:918,objects:"96K",cls:"Infrequent",pub:false}],
+ dbs:[
+  {name:"orders-postgres",engine:"PostgreSQL 16",size:"db.r6g.xlarge",region:"us-east",status:"available",storage:68,conn:142},
+  {name:"catalog-mysql",engine:"MySQL 8.0",size:"db.m6g.large",region:"eu-west",status:"available",storage:44,conn:87},
+  {name:"sessions-redis",engine:"Redis 7.2",size:"cache.r7g.large",region:"us-east",status:"available",storage:31,conn:1204},
+  {name:"analytics-clickhouse",engine:"ClickHouse 24",size:"db.r6g.2xlarge",region:"ap-southeast",status:"maintenance",storage:79,conn:23}],
+ lb:{algo:"Least connections",targets:[{name:"web-prod-01",health:"healthy",req:4120,weight:50},{name:"web-prod-02",health:"healthy",req:3985,weight:50},{name:"web-prod-03 (draining)",health:"draining",req:214,weight:0}]},
+ scale:{min:2,max:12,desired:4,target:65},
+ deploys:[
+  {app:"storefront-web",ver:"v2.14.0",env:"production",by:"Ayesha K.",when:"12 min ago",status:"success"},
+  {app:"orders-api",ver:"v1.9.3",env:"production",by:"CI pipeline",when:"1 h ago",status:"success"},
+  {app:"ml-recommender",ver:"v0.8.1",env:"staging",by:"Bilal R.",when:"3 h ago",status:"success"},
+  {app:"checkout-service",ver:"v3.2.0",env:"production",by:"CI pipeline",when:"Yesterday",status:"rolled back"}],
+ alerts:[
+  {id:1,sev:"critical",msg:"worker-queue-01 CPU above 90% for 10 min",src:"EU West",when:"4 min ago",state:"firing"},
+  {id:2,sev:"warning",msg:"orders-postgres storage at 68% — forecast full in 41 days",src:"US East",when:"26 min ago",state:"firing"},
+  {id:3,sev:"warning",msg:"SSL certificate for api.nimbusops.io expires in 18 days",src:"Global",when:"2 h ago",state:"acknowledged"},
+  {id:4,sev:"info",msg:"Nightly backup completed for 4 databases",src:"AP South",when:"6 h ago",state:"resolved"}],
+ backups:[
+  {name:"orders-postgres · automated",when:"Today 03:00",size:"48.2 GB",status:"completed"},
+  {name:"catalog-mysql · automated",when:"Today 03:00",size:"21.7 GB",status:"completed"},
+  {name:"web-prod-01 · snapshot",when:"Yesterday 22:14",size:"92 GB",status:"completed"},
+  {name:"analytics-clickhouse · automated",when:"Yesterday 03:00",size:"310 GB",status:"completed"}],
+ backupSched:{freq:"Daily",time:"03:00",retain:14},
+ dns:[
+  {type:"A",name:"@",value:"54.210.14.8",ttl:300},{type:"A",name:"www",value:"54.210.14.8",ttl:300},
+  {type:"CNAME",name:"api",value:"lb.nimbusops.net",ttl:60},{type:"MX",name:"@",value:"mail.nimbusops.io",ttl:3600},
+  {type:"TXT",name:"@",value:"v=spf1 include:_spf.nimbusops.io ~all",ttl:3600}],
+ ssl:[
+  {domain:"nimbusops.io",issuer:"Let's Encrypt",days:64,auto:true},{domain:"api.nimbusops.io",issuer:"Let's Encrypt",days:18,auto:true},
+  {domain:"app.nimbusops.io",issuer:"DigiCert",days:212,auto:false}],
+ team:[
+  {name:"Tanseer Nasir",email:"owner@nimbusops.io",role:"Owner",last:"Now"},
+  {name:"Ayesha Khan",email:"ayesha@nimbusops.io",role:"Admin",last:"12 min ago"},
+  {name:"Bilal Rahman",email:"bilal@nimbusops.io",role:"Developer",last:"1 h ago"},
+  {name:"Chen Wei",email:"chen@nimbusops.io",role:"Developer",last:"Yesterday"},
+  {name:"Sara Malik",email:"sara@nimbusops.io",role:"Viewer",last:"3 days ago"}],
+ keys:[
+  {name:"ci-deploy",prefix:"nb_live_9fK2…",scope:"Deploy",created:"12 Jan 2026",last:"2 min ago"},
+  {name:"terraform-prod",prefix:"nb_live_7QxA…",scope:"Admin",created:"28 Dec 2025",last:"1 h ago"},
+  {name:"metrics-readonly",prefix:"nb_live_3mZd…",scope:"Read-only",created:"4 Dec 2025",last:"Yesterday"}],
+ fw:[
+  {name:"HTTPS from internet",port:443,src:"0.0.0.0/0",action:"Allow",on:true},
+  {name:"HTTP redirect",port:80,src:"0.0.0.0/0",action:"Allow",on:true},
+  {name:"SSH — office only",port:22,src:"203.0.113.10/32",action:"Allow",on:true},
+  {name:"Postgres — VPC only",port:5432,src:"10.0.0.0/16",action:"Allow",on:true},
+  {name:"Block telnet",port:23,src:"0.0.0.0/0",action:"Deny",on:true},
+  {name:"Debug port (temp)",port:9229,src:"203.0.113.10/32",action:"Allow",on:false}],
+ notes:[
+  {t:"Critical alert: worker-queue-01 CPU > 90%",w:"4 min ago",unread:true},
+  {t:"Deployment storefront-web v2.14.0 succeeded",w:"12 min ago",unread:true},
+  {t:"New sign-in from Lahore, Pakistan (you)",w:"1 h ago",unread:true},
+  {t:"Invoice for December is ready — $1,864.20",w:"Yesterday",unread:false}],
+ audit:[
+  {when:"09:41",who:"Ayesha Khan",what:"Deployed storefront-web v2.14.0 to production"},
+  {when:"09:12",who:"CI pipeline",what:"Rotated API key ci-deploy"},
+  {when:"08:57",who:"Bilal Rahman",what:"Changed firewall rule “SSH — office only”"},
+  {when:"08:30",who:"System",what:"Auto-scaling added 1 instance (CPU target 65%)"}],
+ settings:{mfa:true,alertEmail:true,alertSlack:false,autoUpdate:true,weeklyReport:true,workspace:"NimbusOps Production"},
+ logs:[], cpuHist:[], ramHist:[], netHist:[]
+};
+const LOGSEED=[["INFO","api-gateway","GET /v1/orders 200 · 38ms"],["INFO","storefront","cache hit ratio 94.2%"],["WARN","worker-queue","job retry 2/3 · invoice-pdf"],["OK","backup-agent","snapshot snap-0a41 completed"],["INFO","auth","token issued for ci-deploy"],["ERROR","checkout","payment gateway timeout · retrying"],["INFO","lb","health check passed web-prod-01"],["WARN","postgres","slow query 1.84s · orders join"],["OK","deploy","storefront-web v2.14.0 live"],["INFO","cdn","edge purge complete · 1,204 objects"]];
+function stamp(){const d=new Date();return d.toTimeString().slice(0,8)}
+function pushLog(lv,src,msg){S.logs.unshift({t:stamp(),lv,src,msg});if(S.logs.length>120)S.logs.pop()}
+LOGSEED.forEach(l=>pushLog(...l));
+function toast(m){const t=document.createElement("div");t.className="toast";t.innerHTML=m;$("#toast").append(t);setTimeout(()=>t.remove(),4200)}
+function audit(what){S.audit.unshift({when:stamp().slice(0,5),who:"You (Owner)",what});if(S.view==="audit")renderAudit()}
+function notify(t){S.notes.unshift({t,w:"Just now",unread:true});paintBell()}
+function badge(st){const m={running:"b-gr",available:"b-gr",healthy:"b-gr",success:"b-gr",completed:"b-gr",resolved:"b-gr",Allow:"b-gr",stopped:"b-rd",critical:"b-rd",firing:"b-rd",Deny:"b-rd",maintenance:"b-am",warning:"b-am",draining:"b-am",acknowledged:"b-am","rolled back":"b-vi",info:"b-cy",deploying:"b-cy",restoring:"b-cy",Owner:"b-vi",Admin:"b-cy",Developer:"b-gr",Viewer:"b-gy"};return `<span class="badge ${m[st]||"b-gy"}">${esc(st)}</span>`}
+const inRegion=r=>S.region==="all"||S.region===r;
+/* ---------- navigation ---------- */
+const NAV=[["Compute",[["overview","▦ Overview"],["servers","▤ Servers"],["scaling","⇅ Scaling & Deploys"]]],
+["Data",[["storage","🪣 Storage buckets"],["databases","🗄 Databases"],["backups","⛨ Backups"]]],
+["Network",[["lb","⚖ Load balancer"],["domains","🌐 Domains, DNS & SSL"],["firewall","🧱 Firewall"]]],
+["Operate",[["costs","$ Costs & forecast"],["alerts","⚠ Alerts"],["logs","≣ Logs"]]],
+["Admin",[["team","👥 Team & API keys"],["audit","☰ Audit log"],["settings","⚙ Settings"]]]];
+function paintNav(){$("#nav").innerHTML=NAV.map(([g,items])=>`<p>${g}</p>`+items.map(([id,label])=>{
+ const n=id==="alerts"?S.alerts.filter(a=>a.state==="firing").length:id==="servers"?S.servers.filter(s=>s.status==="running").length:"";
+ return `<button class="${S.view===id?"on":""}" onclick="go('${id}')">${label}${n!==""?`<span class="n">${n}</span>`:""}</button>`}).join("")).join("")}
+function go(v){S.view=v;$$(".view").forEach(e=>e.classList.toggle("on",e.id==="v-"+v));paintNav();window.scrollTo({top:0,behavior:"smooth"});RENDER[v]&&RENDER[v]()}
+function head(t,s){return `<h1>${t}</h1><p class="sub">${s}</p>`}
+const VIEWS=["overview","servers","scaling","storage","databases","backups","lb","domains","firewall","costs","alerts","logs","team","audit","settings"];
+$("#views").innerHTML=VIEWS.map(v=>`<section class="view" id="v-${v}"></section>`).join("");
+/* ---------- charts ---------- */
+function seedHist(){for(let i=0;i<42;i++){S.cpuHist.push(38+Math.sin(i/5)*13+Math.random()*9);S.ramHist.push(58+Math.cos(i/7)*8+Math.random()*5);S.netHist.push(420+Math.sin(i/4)*160+Math.random()*90)}}
+seedHist();
+function lineChart(cv,series,max,unit){if(!cv)return;const dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;const x=cv.getContext("2d");x.scale(dpr,dpr);
+ x.strokeStyle="#16233d";x.fillStyle="#5c7096";x.font="10px "+getComputedStyle(document.body).fontFamily;
+ for(let i=0;i<=4;i++){const y=8+(h-26)*i/4;x.beginPath();x.moveTo(34,y);x.lineTo(w-6,y);x.stroke();x.fillText(Math.round(max*(1-i/4))+unit,2,y+3)}
+ series.forEach(([data,color])=>{x.beginPath();data.forEach((v,i)=>{const px=34+(w-44)*i/(data.length-1),py=8+(h-26)*(1-Math.min(v,max)/max);i?x.lineTo(px,py):x.moveTo(px,py)});
+  x.strokeStyle=color;x.lineWidth=2.2;x.stroke();x.lineTo(w-10,h-18);x.lineTo(34,h-18);x.closePath();x.fillStyle=color+"22";x.fill();
+  const lv=data[data.length-1],ly=8+(h-26)*(1-Math.min(lv,max)/max);x.beginPath();x.arc(w-10,ly,3.6,0,7);x.fillStyle=color;x.fill()})}
+/* ---------- overview ---------- */
+function renderOverview(){const run=S.servers.filter(s=>s.status==="running"&&inRegion(s.region));
+ const avgCpu=run.length?Math.round(run.reduce((a,s)=>a+s.cpu,0)/run.length):0, avgRam=run.length?Math.round(run.reduce((a,s)=>a+s.ram,0)/run.length):0;
+ $("#v-overview").innerHTML=head("Cloud overview","Everything running across "+(S.region==="all"?"4 regions":REG[S.region])+" — live metrics tick every 2 seconds. Start, stop or restart anything; every action lands in the audit log.")+`
+ <div class="grid kpis">
+  <div class="card kpi"><div class="lab">Running servers</div><div class="val" id="kRun">${run.length}<span class="mut" style="font-size:16px"> / ${S.servers.filter(s=>inRegion(s.region)).length}</span></div><span class="up">▲ 99.97% uptime · 30 days</span></div>
+  <div class="card kpi"><div class="lab">Avg CPU</div><div class="val" id="kCpu">${avgCpu}%</div><span class="mut">across running fleet</span></div>
+  <div class="card kpi"><div class="lab">Avg memory</div><div class="val" id="kRam">${avgRam}%</div><span class="mut">no OOM events this week</span></div>
+  <div class="card kpi"><div class="lab">Requests / min</div><div class="val" id="kReq">8,319</div><span class="up">▲ 12.4% vs yesterday</span></div>
+  <div class="card kpi"><div class="lab">Month to date</div><div class="val">$1,864</div><span class="mut">forecast $2,431 · budget $3,000</span></div>
+  <div class="card kpi"><div class="lab">Firing alerts</div><div class="val" style="color:var(--rd)">${S.alerts.filter(a=>a.state==="firing").length}</div><a href="#" onclick="go('alerts');return false">Review alerts →</a></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><div class="spread"><h3>CPU &amp; memory — live</h3><span class="badge b-gr"><span class="dot"></span>streaming</span></div>
+   <div class="legend"><span><i style="background:var(--cy)"></i>CPU <b id="lgCpu" class="mono"></b></span><span><i style="background:var(--vi)"></i>Memory <b id="lgRam" class="mono"></b></span></div>
+   <canvas id="chMain"></canvas></div>
+  <div class="card"><div class="spread"><h3>Network throughput</h3><span class="mut mono" id="lgNet"></span></div>
+   <p class="hint">Inbound + outbound across the load balancer, Mb/s.</p><canvas id="chNet"></canvas></div>
+ </div>
+ <div class="grid g2">
+  <div class="card"><div class="spread"><h3>Fleet snapshot</h3><button class="sm" onclick="go('servers')">All servers →</button></div><div class="scrollx"><table>
+   <tr><th>Server</th><th>Region</th><th>Status</th><th>CPU</th><th></th></tr>
+   ${S.servers.filter(s=>inRegion(s.region)).slice(0,5).map(s=>`<tr><td class="mono">${s.name}</td><td>${REG[s.region]}</td><td>${badge(s.status)}</td><td class="mono">${s.status==="running"?Math.round(s.cpu)+"%":"—"}</td>
+   <td>${s.status==="running"?`<button class="sm" onclick="srvAct('${s.id}','restart')">Restart</button>`:`<button class="sm pri" onclick="srvAct('${s.id}','start')">Start</button>`}</td></tr>`).join("")}</table></div></div>
+  <div class="card"><h3>Ops console</h3><p class="hint">Try <span class="mono">help</span>, <span class="mono">status</span>, <span class="mono">servers</span>, <span class="mono">cost</span>, <span class="mono">alerts</span>.</p>
+   <div class="term" style="margin-top:10px"><div class="termout" id="termOut">nimbusops shell v2.4 — connected to ${esc(S.settings.workspace)}\nType “help” to begin.</div>
+   <input id="termIn" placeholder="$ command…" autocomplete="off"></div></div>
+ </div>`;
+ drawCharts();
+ $("#termIn").addEventListener("keydown",e=>{if(e.key!=="Enter")return;const c=e.target.value.trim().toLowerCase();e.target.value="";term(c)});
+}
+function drawCharts(){lineChart($("#chMain"),[[S.cpuHist,"#22d3ee"],[S.ramHist,"#818cf8"]],100,"%");lineChart($("#chNet"),[[S.netHist,"#34d399"]],900,"");
+ const set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+ set("#lgCpu",Math.round(S.cpuHist.at(-1))+"%");set("#lgRam",Math.round(S.ramHist.at(-1))+"%");set("#lgNet",Math.round(S.netHist.at(-1))+" Mb/s");
+ set("#kCpu",Math.round(S.cpuHist.at(-1))+"%");set("#kRam",Math.round(S.ramHist.at(-1))+"%");set("#kReq",(7600+Math.round(S.netHist.at(-1))).toLocaleString())}
+function term(c){const o=$("#termOut");let r="";
+ if(c==="help")r="commands: status · servers · cost · alerts · deploy <app> · clear";
+ else if(c==="status")r=`${S.servers.filter(s=>s.status==="running").length}/${S.servers.length} servers running · ${S.alerts.filter(a=>a.state==="firing").length} firing alerts · all regions operational`;
+ else if(c==="servers")r=S.servers.map(s=>`${s.status==="running"?"●":"○"} ${s.name.padEnd(18)} ${REG[s.region].padEnd(9)} ${s.status}`).join("\n");
+ else if(c==="cost")r="month to date $1,864.20 · forecast $2,431 · budget $3,000 (62% used)";
+ else if(c==="alerts")r=S.alerts.filter(a=>a.state!=="resolved").map(a=>`[${a.sev}] ${a.msg}`).join("\n")||"no active alerts";
+ else if(c.startsWith("deploy "))r=`queued deployment of ${c.slice(7)||"app"} → production (see Scaling & Deploys)`;
+ else if(c==="clear"){o.textContent="";return}
+ else if(c)r=`unknown command: ${c} — try “help”`;
+ if(c){o.textContent+=`\n$ ${c}\n${r}`;o.scrollTop=o.scrollHeight;if(c.startsWith("deploy "))audit("Deployed via ops console: "+c.slice(7))}}
+/* ---------- servers ---------- */
+function srvAct(id,act){const s=S.servers.find(x=>x.id===id);if(!s)return;
+ if(act==="start"){s.status="running";s.cpu=18+Math.random()*20;s.ram=30+Math.random()*25}
+ if(act==="stop"){s.status="stopped";s.cpu=0;s.ram=0}
+ if(act==="restart"){s.status="running";s.cpu=12;s.ram=28}
+ toast(`${act==="start"?"▶ Started":act==="stop"?"■ Stopped":"↻ Restarted"} <b class="mono">${s.name}</b> in ${REG[s.region]}`);
+ pushLog(act==="stop"?"WARN":"OK","compute",`${s.name} ${act}ed by owner`);audit(`${act[0].toUpperCase()+act.slice(1)}ed server ${s.name}`);RENDER[S.view]();paintNav()}
+function renderServers(){const list=S.servers.filter(s=>inRegion(s.region));
+ $("#v-servers").innerHTML=head("Servers","Launch, start, stop and restart instances. The region selector in the top bar filters this list.")+`
+ <div class="card" style="margin-top:18px"><h3>Launch instance</h3>
+ <form class="grid" onsubmit="return addServer(event)">
+  <div><label>Name</label><input id="nsName" required placeholder="web-prod-03" pattern="[a-z0-9\\-]{3,32}"></div>
+  <div><label>Size</label><select id="nsType"><option>t3.large · 2 vCPU</option><option selected>c6i.xlarge · 4 vCPU</option><option>m6i.2xlarge · 8 vCPU</option><option>g5.xlarge · GPU</option></select></div>
+  <div><label>Region</label><select id="nsRegion">${Object.entries(REG).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+  <button class="pri">Launch server</button></form></div>
+ <div class="card" style="margin-top:15px"><div class="spread"><h3>${list.length} instances</h3><span class="mut">${list.filter(s=>s.status==="running").length} running</span></div>
+ <div class="scrollx"><table><tr><th>Name</th><th>Size</th><th>Region</th><th>Public IP</th><th>Status</th><th>CPU / RAM</th><th>Uptime</th><th>Actions</th></tr>
+ ${list.map(s=>`<tr><td class="mono"><b>${s.name}</b><br><span class="mut">${s.id}</span></td><td>${s.type}</td><td>${REG[s.region]}</td><td class="mono">${s.ip}</td><td>${badge(s.status)}</td>
+ <td class="mono">${s.status==="running"?Math.round(s.cpu)+"% / "+Math.round(s.ram)+"%":"—"}</td><td class="mono">${s.up}</td>
+ <td><div class="row">${s.status==="running"
+   ?`<button class="sm" onclick="srvAct('${s.id}','restart')">Restart</button><button class="sm danger" onclick="srvAct('${s.id}','stop')">Stop</button>`
+   :`<button class="sm pri" onclick="srvAct('${s.id}','start')">Start</button>`}
+   <button class="sm danger" onclick="delServer('${s.id}')">Terminate</button></div></td></tr>`).join("")||`<tr><td colspan="8" class="empty">No servers in this region yet — launch one above.</td></tr>`}
+ </table></div></div>`}
+function addServer(e){e.preventDefault();const name=$("#nsName").value.trim();
+ if(S.servers.some(s=>s.name===name)){toast("⚠ A server with that name already exists.");return false}
+ S.servers.unshift({id:"srv-"+Math.random().toString(16).slice(2,6),name,type:$("#nsType").value,region:$("#nsRegion").value,
+  ip:`54.${210+Math.floor(Math.random()*40)}.${Math.floor(Math.random()*250)}.${Math.floor(Math.random()*250)}`,status:"running",cpu:14,ram:26,up:"100%"});
+ toast(`🚀 <b class="mono">${esc(name)}</b> launched and passing health checks.`);audit("Launched server "+name);notify("Server "+name+" is running");renderServers();paintNav();return false}
+function delServer(id){const s=S.servers.find(x=>x.id===id);if(!confirm("Terminate "+s.name+"? Its disks will be deleted (demo)."))return;
+ S.servers=S.servers.filter(x=>x.id!==id);toast("Terminated <b class='mono'>"+s.name+"</b>.");audit("Terminated server "+s.name);renderServers();paintNav()}
+/* ---------- scaling & deployments ---------- */
+function renderScaling(){const sc=S.scale;
+ $("#v-scaling").innerHTML=head("Auto-scaling & deployments","Drag the desired-capacity slider, set a CPU target, simulate a traffic spike — then ship a release and roll it back.")+`
+ <div class="grid g2">
+ <div class="card"><h3>Auto-scaling group · web-tier</h3><p class="hint">Instances are added or removed to hold average CPU near the target.</p>
+  <div class="spread" style="margin-top:14px"><label>Desired capacity</label><b class="mono" id="scDes">${sc.desired} instances</b></div>
+  <input type="range" min="1" max="20" value="${sc.desired}" oninput="scaleSet('desired',this.value)">
+  <div class="grid" style="grid-template-columns:1fr 1fr 1fr;margin-top:8px">
+   <div><label>Min</label><input type="number" min="1" max="20" value="${sc.min}" style="width:100%" onchange="scaleSet('min',this.value)"></div>
+   <div><label>Max</label><input type="number" min="1" max="40" value="${sc.max}" style="width:100%" onchange="scaleSet('max',this.value)"></div>
+   <div><label>CPU target %</label><input type="number" min="30" max="90" value="${sc.target}" style="width:100%" onchange="scaleSet('target',this.value)"></div></div>
+  <div class="row" id="scDots" style="margin:16px 0">${scaleDots()}</div>
+  <p class="mut" id="scCost"></p>
+  <div class="row" style="margin-top:12px"><button class="pri" onclick="spike()">Simulate traffic spike</button><button onclick="spike(true)">Simulate quiet night</button></div></div>
+ <div class="card"><h3>Deploy a release</h3><p class="hint">Zero-downtime rolling deploy behind the load balancer.</p>
+  <form class="grid" style="grid-template-columns:1fr 1fr" onsubmit="return deploy(event)">
+   <div><label>Application</label><select id="dpApp"><option>storefront-web</option><option>orders-api</option><option>checkout-service</option><option>ml-recommender</option></select></div>
+   <div><label>Version</label><input id="dpVer" required placeholder="v2.15.0" value="v2.15.0"></div>
+   <div><label>Environment</label><select id="dpEnv"><option>production</option><option>staging</option></select></div>
+   <div><button class="pri" style="width:100%">Deploy now</button></div></form>
+  <div id="dpProg" style="margin-top:14px"></div></div></div>
+ <div class="card" style="margin-top:15px"><h3>Deployment history</h3><div class="scrollx"><table>
+  <tr><th>Application</th><th>Version</th><th>Environment</th><th>By</th><th>When</th><th>Status</th><th></th></tr>
+  ${S.deploys.map((d,i)=>`<tr><td class="mono"><b>${d.app}</b></td><td class="mono">${d.ver}</td><td>${d.env}</td><td>${d.by}</td><td>${d.when}</td><td>${badge(d.status)}</td>
+  <td>${d.status==="success"?`<button class="sm" onclick="rollback(${i})">Roll back</button>`:""}</td></tr>`).join("")}</table></div></div>`;
+ scaleCost()}
+function scaleDots(){return Array.from({length:S.scale.desired},(_,i)=>`<span title="instance ${i+1}" style="width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#0b2a3f;border:1px solid #155e75;font-size:15px">▤</span>`).join("")}
+function scaleCost(){const e=$("#scCost");if(e)e.innerHTML=`Estimated compute: <b class="mono">${money(S.scale.desired*86)}/month</b> at ${S.scale.desired} × c6i.xlarge · scales ${S.scale.min}–${S.scale.max} to hold ${S.scale.target}% CPU.`}
+function scaleSet(k,v){S.scale[k]=+v;if(k==="desired"){$("#scDes").textContent=v+" instances";$("#scDots").innerHTML=scaleDots()}scaleCost()}
+function spike(quiet){const from=S.scale.desired;
+ S.scale.desired=quiet?Math.max(S.scale.min,Math.ceil(from/2)):Math.min(S.scale.max,from+3);
+ toast(quiet?`🌙 Load fell — scaled in ${from} → <b>${S.scale.desired}</b> instances.`:`📈 Spike detected — scaled out ${from} → <b>${S.scale.desired}</b> instances in 48s.`);
+ audit(`Auto-scaling ${quiet?"scaled in":"scaled out"} ${from} → ${S.scale.desired} instances`);pushLog("OK","autoscaler",`capacity ${from} → ${S.scale.desired}`);renderScaling()}
+function deploy(e){e.preventDefault();const app=$("#dpApp").value,ver=$("#dpVer").value.trim(),env=$("#dpEnv").value;
+ const box=$("#dpProg");let p=0;box.innerHTML=`<p class="mut">Deploying <b class="mono">${esc(app)} ${esc(ver)}</b> to ${env}…</p><div class="prog"><i id="dpBar" style="width:0%"></i></div>`;
+ const iv=setInterval(()=>{p+=Math.random()*22;const b=$("#dpBar");if(!b){clearInterval(iv);return}b.style.width=Math.min(p,100)+"%";
+  if(p>=100){clearInterval(iv);S.deploys.unshift({app,ver,env,by:"You",when:"Just now",status:"success"});
+   toast(`✅ <b class="mono">${esc(app)} ${esc(ver)}</b> is live on ${env}.`);audit(`Deployed ${app} ${ver} to ${env}`);notify(`Deployment ${app} ${ver} succeeded`);pushLog("OK","deploy",`${app} ${ver} live on ${env}`);renderScaling()}},320);return false}
+function rollback(i){const d=S.deploys[i];d.status="rolled back";S.deploys.unshift({app:d.app,ver:d.ver+" (rollback)",env:d.env,by:"You",when:"Just now",status:"success"});
+ toast(`↩ Rolled back <b class="mono">${d.app}</b> — previous version restored.`);audit("Rolled back "+d.app+" "+d.ver);renderScaling()}
+/* ---------- storage ---------- */
+function renderStorage(){const list=S.buckets.filter(b=>inRegion(b.region)),tot=list.reduce((a,b)=>a+b.size,0);
+ $("#v-storage").innerHTML=head("Storage buckets","Object storage across regions — create a bucket, toggle public access, watch usage.")+`
+ <div class="grid kpis"><div class="card kpi"><div class="lab">Buckets</div><div class="val">${list.length}</div><span class="mut">in selected region scope</span></div>
+ <div class="card kpi"><div class="lab">Stored</div><div class="val">${tot>=1024?(tot/1024).toFixed(2)+" TB":Math.round(tot)+" GB"}</div><span class="mut">11 nines durability</span></div>
+ <div class="card kpi"><div class="lab">Egress this month</div><div class="val">2.41 TB</div><span class="up">▼ 6% after CDN caching</span></div></div>
+ <div class="card" style="margin-top:15px"><h3>Create bucket</h3>
+ <form class="grid" onsubmit="return addBucket(event)"><div><label>Bucket name</label><input id="nbName" required placeholder="nimbus-new-bucket" pattern="[a-z0-9\\-]{3,40}"></div>
+ <div><label>Region</label><select id="nbRegion">${Object.entries(REG).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select></div>
+ <div><label>Storage class</label><select id="nbCls"><option>Standard</option><option>Infrequent</option><option>Glacier</option></select></div>
+ <button class="pri">Create bucket</button></form></div>
+ <div class="grid g3">${list.map(b=>`<div class="card"><div class="spread"><h3 class="mono" style="font-size:14px">🪣 ${b.name}</h3>${b.pub?badge("warning"):badge("available")}</div>
+  <p class="hint">${REG[b.region]} · ${b.cls} · ${b.objects} objects</p>
+  <div class="bar" style="margin-top:12px"><i style="width:${Math.min(96,8+b.size/26)}%"></i></div>
+  <p class="mut"><b class="mono" style="color:var(--txt)">${b.size>=1024?(b.size/1024).toFixed(2)+" TB":b.size+" GB"}</b> · ≈ ${money(b.size*0.023)}/mo · ${b.pub?"public-read":"private"}</p>
+  <div class="row" style="margin-top:11px"><button class="sm" onclick="togglePub('${b.name}')">${b.pub?"Make private":"Make public"}</button>
+  <button class="sm danger" onclick="delBucket('${b.name}')">Delete</button></div></div>`).join("")||`<div class="card empty">No buckets in this region.</div>`}</div>`}
+function addBucket(e){e.preventDefault();const n=$("#nbName").value.trim();
+ if(S.buckets.some(b=>b.name===n)){toast("⚠ Bucket names are globally unique — that one is taken.");return false}
+ S.buckets.unshift({name:n,region:$("#nbRegion").value,size:0,objects:"0",cls:$("#nbCls").value,pub:false});
+ toast("🪣 Bucket <b class='mono'>"+esc(n)+"</b> created (private, encrypted).");audit("Created bucket "+n);renderStorage();return false}
+function togglePub(n){const b=S.buckets.find(x=>x.name===n);b.pub=!b.pub;
+ toast(b.pub?"⚠ <b class='mono'>"+n+"</b> is now public-read.":"🔒 <b class='mono'>"+n+"</b> is private again.");audit((b.pub?"Made public ":"Made private ")+n);renderStorage()}
+function delBucket(n){if(!confirm("Delete bucket "+n+" and all its objects? (demo)"))return;
+ S.buckets=S.buckets.filter(b=>b.name!==n);toast("Deleted bucket <b class='mono'>"+n+"</b>.");audit("Deleted bucket "+n);renderStorage()}
+/* ---------- databases ---------- */
+function renderDatabases(){const list=S.dbs.filter(d=>inRegion(d.region));
+ $("#v-databases").innerHTML=head("Databases","Managed clusters with automated backups, read replicas and one-click snapshots.")+`
+ <div class="grid g2">${list.map(d=>`<div class="card"><div class="spread"><h3 class="mono" style="font-size:15px">🗄 ${d.name}</h3>${badge(d.status)}</div>
+  <p class="hint">${d.engine} · ${d.size} · ${REG[d.region]}</p>
+  <div class="spread" style="margin-top:13px"><span class="mut">Storage</span><b class="mono">${d.storage}%</b></div>
+  <div class="bar"><i style="width:${d.storage}%;${d.storage>70?"background:linear-gradient(90deg,var(--am),var(--rd))":""}"></i></div>
+  <p class="mut">Active connections <b class="mono" style="color:var(--txt)">${d.conn.toLocaleString()}</b> · Multi-AZ failover on · PITR 7 days</p>
+  <div class="row" style="margin-top:12px"><button class="sm pri" onclick="dbSnap('${d.name}')">Take snapshot</button>
+  <button class="sm" onclick="copyTxt('${d.name}.cluster.nimbusops.net:5432')">Copy endpoint</button>
+  <button class="sm" onclick="dbRestart('${d.name}')">Restart</button></div></div>`).join("")||`<div class="card empty">No databases in this region.</div>`}</div>`}
+function dbSnap(n){S.backups.unshift({name:n+" · manual snapshot",when:"Just now",size:(18+Math.random()*40).toFixed(1)+" GB",status:"completed"});
+ toast("📸 Snapshot of <b class='mono'>"+n+"</b> saved — see Backups.");audit("Snapshot taken: "+n);pushLog("OK","backup-agent","manual snapshot "+n)}
+function dbRestart(n){const d=S.dbs.find(x=>x.name===n);d.status="maintenance";renderDatabases();
+ setTimeout(()=>{d.status="available";toast("↻ <b class='mono'>"+n+"</b> restarted and accepting connections.");if(S.view==="databases")renderDatabases()},1600);
+ toast("Restarting <b class='mono'>"+n+"</b>… failover replica promoted.");audit("Restarted database "+n)}
+function copyTxt(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Copied <span class='mono'>"+esc(t)+"</span>")).catch(()=>toast("<span class='mono'>"+esc(t)+"</span>"))}
+/* ---------- backups ---------- */
+function renderBackups(){const b=S.backupSched;
+ $("#v-backups").innerHTML=head("Backups & restore","Automated snapshots with retention — change the schedule, create one now, or run a restore drill.")+`
+ <div class="grid g2"><div class="card"><h3>Backup schedule</h3>
+  <form class="grid" style="grid-template-columns:1fr 1fr 1fr" onsubmit="return saveSched(event)">
+   <div><label>Frequency</label><select id="bkFreq">${["Hourly","Daily","Weekly"].map(f=>`<option ${f===b.freq?"selected":""}>${f}</option>`).join("")}</select></div>
+   <div><label>Time (UTC)</label><input id="bkTime" type="time" value="${b.time}"></div>
+   <div><label>Keep (days)</label><input id="bkRetain" type="number" min="1" max="365" value="${b.retain}"></div>
+   <button class="pri">Save schedule</button></form>
+  <p class="mut" style="margin-top:11px">Next run: <b style="color:var(--txt)">${b.freq==="Hourly"?"in 23 minutes":"tomorrow "+b.time+" UTC"}</b> · copies replicated to a second region.</p>
+  <button style="margin-top:8px" onclick="backupNow()">Back up everything now</button><div id="bkProg" style="margin-top:12px"></div></div>
+ <div class="card"><h3>Recovery posture</h3><div class="grid" style="grid-template-columns:1fr 1fr;margin-top:6px">
+  <div><div class="lab mut">RPO</div><b class="mono" style="font-size:22px">5 min</b></div>
+  <div><div class="lab mut">RTO (last drill)</div><b class="mono" style="font-size:22px">11 min</b></div>
+  <div><div class="lab mut">Restore drills</div><b class="mono" style="font-size:22px">12 / 12 ✓</b></div>
+  <div><div class="lab mut">Encrypted</div><b class="mono" style="font-size:22px">AES-256</b></div></div></div></div>
+ <div class="card" style="margin-top:15px"><h3>Recent backups</h3><div class="scrollx"><table>
+  <tr><th>Backup</th><th>Taken</th><th>Size</th><th>Status</th><th></th></tr>
+  ${S.backups.map((x,i)=>`<tr><td class="mono">${esc(x.name)}</td><td>${x.when}</td><td class="mono">${x.size}</td><td>${badge(x.status)}</td>
+  <td><button class="sm" onclick="restore(${i})">Restore…</button></td></tr>`).join("")}</table></div><div id="rsProg" style="margin-top:12px"></div></div>`}
+function saveSched(e){e.preventDefault();S.backupSched={freq:$("#bkFreq").value,time:$("#bkTime").value,retain:+$("#bkRetain").value};
+ toast("⛨ Schedule saved — "+S.backupSched.freq.toLowerCase()+" at "+S.backupSched.time+" UTC, keep "+S.backupSched.retain+" days.");
+ audit("Changed backup schedule");renderBackups();return false}
+function progressInto(id,label,done){const box=$(id);if(!box)return;let p=0;
+ box.innerHTML=`<p class="mut">${label}</p><div class="prog"><i style="width:0%"></i></div>`;
+ const iv=setInterval(()=>{p+=Math.random()*26;const b=box.querySelector("i");if(!b){clearInterval(iv);return}b.style.width=Math.min(p,100)+"%";
+  if(p>=100){clearInterval(iv);box.innerHTML="";done()}},300)}
+function backupNow(){progressInto("#bkProg","Snapshotting 4 databases + 7 servers…",()=>{
+ S.backups.unshift({name:"full-stack · manual",when:"Just now",size:"512 GB",status:"completed"});
+ toast("⛨ Full backup completed and verified.");audit("Ran manual full backup");notify("Manual full backup completed");renderBackups()})}
+function restore(i){const x=S.backups[i];if(!confirm("Restore “"+x.name+"” to a new staging instance? Production is untouched (demo)."))return;
+ progressInto("#rsProg","Restoring "+esc(x.name)+" → staging-restore-01…",()=>{
+  toast("✅ Restore finished — staging-restore-01 passed integrity checks.");audit("Restored backup: "+x.name);pushLog("OK","restore",x.name+" → staging")})}
+/* ---------- load balancer ---------- */
+function renderLb(){const t=S.lb.targets,total=t.reduce((a,x)=>a+x.req,0);
+ $("#v-lb").innerHTML=head("Load balancer","Application load balancer in front of the web tier — switch the routing algorithm or drain a target.")+`
+ <div class="grid kpis"><div class="card kpi"><div class="lab">Requests / min</div><div class="val">${total.toLocaleString()}</div><span class="up">▲ 12.4% vs yesterday</span></div>
+ <div class="card kpi"><div class="lab">p95 latency</div><div class="val">84<span class="mut" style="font-size:16px"> ms</span></div><span class="mut">target &lt; 150 ms</span></div>
+ <div class="card kpi"><div class="lab">5xx error rate</div><div class="val">0.03%</div><span class="up">within SLO</span></div>
+ <div class="card kpi"><div class="lab">TLS</div><div class="val" style="font-size:22px;padding-top:7px">1.3 · HSTS</div><span class="mut">cert auto-renews</span></div></div>
+ <div class="card" style="margin-top:15px"><div class="spread"><h3>Target group · web-tier</h3>
+ <label style="margin:0">Algorithm <select onchange="lbAlgo(this.value)">${["Round robin","Least connections","Weighted","IP hash"].map(a=>`<option ${a===S.lb.algo?"selected":""}>${a}</option>`).join("")}</select></label></div>
+ <div class="scrollx"><table><tr><th>Target</th><th>Health</th><th>Req / min</th><th>Share</th><th>Weight</th><th></th></tr>
+ ${t.map((x,i)=>`<tr><td class="mono"><b>${x.name}</b></td><td>${badge(x.health)}</td><td class="mono">${x.req.toLocaleString()}</td>
+ <td style="min-width:130px"><div class="bar"><i style="width:${total?x.req/total*100:0}%"></i></div></td><td class="mono">${x.weight}%</td>
+ <td>${x.health==="healthy"?`<button class="sm" onclick="lbDrain(${i})">Drain</button>`:`<button class="sm pri" onclick="lbDrain(${i})">Return to service</button>`}</td></tr>`).join("")}
+ </table></div><p class="mut" style="margin-top:10px">Health checks every 10s on <span class="mono">/healthz</span> · sticky sessions off · HTTP/2 + WebSocket pass-through on.</p></div>`}
+function lbAlgo(a){S.lb.algo=a;toast("⚖ Routing algorithm set to <b>"+a+"</b>.");audit("Load balancer algorithm → "+a)}
+function lbDrain(i){const x=S.lb.targets[i];
+ if(x.health==="healthy"){x.health="draining";x.weight=0;x.req=Math.round(x.req*0.05);toast("Draining <b class='mono'>"+x.name+"</b> — existing connections finish, no new ones.")}
+ else{x.health="healthy";x.weight=50;x.req=3900;toast("<b class='mono'>"+x.name+"</b> is back in rotation.")}
+ audit("Load balancer target "+x.name+" → "+x.health);renderLb()}
+/* ---------- domains, DNS, SSL ---------- */
+function renderDomains(){
+ $("#v-domains").innerHTML=head("Domains, DNS & SSL","Manage DNS records for nimbusops.io and keep certificates renewed before they bite.")+`
+ <div class="grid g2"><div class="card"><h3>Add DNS record</h3>
+  <form class="grid" style="grid-template-columns:110px 1fr" onsubmit="return addDns(event)">
+   <div><label>Type</label><select id="dnsType"><option>A</option><option>AAAA</option><option>CNAME</option><option>MX</option><option>TXT</option></select></div>
+   <div><label>Name</label><input id="dnsName" required placeholder="blog"></div>
+   <div><label>Value</label><input id="dnsVal" required placeholder="54.210.14.8"></div>
+   <div><label>TTL (sec)</label><input id="dnsTtl" type="number" value="300" min="60" max="86400"></div>
+   <button class="pri">Add record</button></form>
+  <p class="mut" style="margin-top:10px">Changes propagate globally in ~60 seconds (anycast DNS, 4 regions).</p></div>
+ <div class="card"><h3>SSL certificates</h3>
+  ${S.ssl.map((c,i)=>`<div class="setrow"><div><b class="mono">${c.domain}</b><br><span class="mut">${c.issuer} · auto-renew ${c.auto?"on":"off"}</span></div>
+   <div class="row">${badge(c.days<30?"warning":"available")}<span class="mono">${c.days} days left</span>
+   <button class="sm" onclick="renewSsl(${i})">Renew now</button></div></div>`).join("")}
+  <p class="mut" style="margin-top:10px">TLS 1.3 enforced · OCSP stapling on · A+ rating on the public scan.</p></div></div>
+ <div class="card" style="margin-top:15px"><h3>DNS records · nimbusops.io</h3><div class="scrollx"><table>
+  <tr><th>Type</th><th>Name</th><th>Value</th><th>TTL</th><th></th></tr>
+  ${S.dns.map((r,i)=>`<tr><td>${badge(r.type)}</td><td class="mono">${esc(r.name)}</td><td class="mono" style="word-break:break-all">${esc(r.value)}</td><td class="mono">${r.ttl}</td>
+  <td><button class="sm danger" onclick="delDns(${i})">Delete</button></td></tr>`).join("")}</table></div></div>`}
+function addDns(e){e.preventDefault();const r={type:$("#dnsType").value,name:$("#dnsName").value.trim(),value:$("#dnsVal").value.trim(),ttl:+$("#dnsTtl").value};
+ S.dns.push(r);toast(`🌐 ${r.type} record <b class="mono">${esc(r.name)}.nimbusops.io</b> added.`);audit(`Added DNS ${r.type} ${r.name}`);renderDomains();return false}
+function delDns(i){const r=S.dns[i];S.dns.splice(i,1);toast("Deleted "+r.type+" record <b class='mono'>"+esc(r.name)+"</b>.");audit("Deleted DNS "+r.type+" "+r.name);renderDomains()}
+function renewSsl(i){const c=S.ssl[i];c.days=90;toast("🔐 Certificate for <b class='mono'>"+c.domain+"</b> renewed — valid 90 more days.");audit("Renewed SSL for "+c.domain);notify("SSL renewed: "+c.domain);renderDomains()}
+/* ---------- firewall ---------- */
+function renderFirewall(){
+ $("#v-firewall").innerHTML=head("Firewall rules","Security-group rules for the production VPC. Toggle a rule off without deleting it.")+`
+ <div class="card" style="margin-top:18px"><h3>Add rule</h3>
+ <form class="grid" onsubmit="return addFw(event)"><div><label>Name</label><input id="fwName" required placeholder="Grafana — office"></div>
+ <div><label>Port</label><input id="fwPort" type="number" min="1" max="65535" required placeholder="3000"></div>
+ <div><label>Source CIDR</label><input id="fwSrc" required value="203.0.113.10/32"></div>
+ <div><label>Action</label><select id="fwAct"><option>Allow</option><option>Deny</option></select></div>
+ <button class="pri">Add rule</button></form></div>
+ <div class="card" style="margin-top:15px"><div class="spread"><h3>${S.fw.filter(r=>r.on).length} active rules</h3><span class="mut">default inbound: deny all</span></div>
+ <div class="scrollx"><table><tr><th>Rule</th><th>Port</th><th>Source</th><th>Action</th><th>Enabled</th><th></th></tr>
+ ${S.fw.map((r,i)=>`<tr style="${r.on?"":"opacity:.45"}"><td><b>${esc(r.name)}</b></td><td class="mono">${r.port}/tcp</td><td class="mono">${esc(r.src)}</td><td>${badge(r.action)}</td>
+ <td><span class="switch"><input type="checkbox" ${r.on?"checked":""} onchange="toggleFw(${i})"><i></i></span></td>
+ <td><button class="sm danger" onclick="delFw(${i})">Delete</button></td></tr>`).join("")}</table></div></div>`}
+function addFw(e){e.preventDefault();const r={name:$("#fwName").value.trim(),port:+$("#fwPort").value,src:$("#fwSrc").value.trim(),action:$("#fwAct").value,on:true};
+ S.fw.push(r);toast("🧱 Rule <b>"+esc(r.name)+"</b> active on port "+r.port+".");audit("Added firewall rule "+r.name);renderFirewall();return false}
+function toggleFw(i){S.fw[i].on=!S.fw[i].on;toast((S.fw[i].on?"Enabled":"Disabled")+" rule <b>"+esc(S.fw[i].name)+"</b>.");audit((S.fw[i].on?"Enabled":"Disabled")+" firewall rule "+S.fw[i].name);renderFirewall()}
+function delFw(i){const r=S.fw[i];S.fw.splice(i,1);toast("Deleted rule <b>"+esc(r.name)+"</b>.");audit("Deleted firewall rule "+r.name);renderFirewall()}
+/* ---------- costs ---------- */
+const COSTS=[["Compute (servers)",842],["Databases",486],["Storage & backups",238],["Network & CDN",174],["Load balancer",96],["Monitoring & logs",28]];
+function renderCosts(){const tot=COSTS.reduce((a,c)=>a+c[1],0),max=Math.max(...COSTS.map(c=>c[1]));
+ $("#v-costs").innerHTML=head("Costs & forecast","Where the money goes this month — and a calculator to price the next stage of growth.")+`
+ <div class="grid g2"><div class="card"><div class="spread"><h3>Breakdown · month to date</h3><b class="mono" style="font-size:20px">${money(tot)}</b></div>
+  ${COSTS.map(([n,v])=>`<div class="costbar"><span>${n}</span><div class="bar" style="margin:0"><i style="width:${v/max*100}%"></i></div><b class="mono" style="text-align:right">${money(v)}</b></div>`).join("")}
+  <div class="spread" style="margin-top:14px"><span class="mut">Budget $3,000 · forecast ${money(Math.round(tot*1.3))}</span><span class="badge b-gr">on track</span></div>
+  <div class="bar"><i style="width:${tot/3000*100}%"></i></div>
+  <p class="mut">💡 Rightsizing tip: worker-queue-01 averages 74% CPU but staging-01 has been stopped 19 days — deleting its disk saves $14/mo.</p></div>
+ <div class="card"><h3>Forecast calculator</h3><p class="hint">Drag the sliders to price a bigger footprint.</p>
+  <div class="spread" style="margin-top:13px"><label>App servers</label><b class="mono" id="fcSrvN">6</b></div>
+  <input type="range" id="fcSrv" min="1" max="40" value="6" oninput="forecast()">
+  <div class="spread"><label>Storage (GB)</label><b class="mono" id="fcStoN">2,500</b></div>
+  <input type="range" id="fcSto" min="100" max="20000" step="100" value="2500" oninput="forecast()">
+  <div class="spread"><label>Bandwidth (TB / mo)</label><b class="mono" id="fcBwN">3</b></div>
+  <input type="range" id="fcBw" min="1" max="50" value="3" oninput="forecast()">
+  <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:6px"><div><label>Database tier</label>
+   <select id="fcDb" style="width:100%" onchange="forecast()"><option value="120">Starter · $120</option><option value="486" selected>Production · $486</option><option value="1150">Enterprise HA · $1,150</option></select></div>
+  <div><label>Support plan</label><select id="fcSup" style="width:100%" onchange="forecast()"><option value="0">Basic · free</option><option value="149" selected>Business · $149</option><option value="499">24/7 premium · $499</option></select></div></div>
+  <div class="spread" style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px"><span>Estimated monthly</span>
+  <b class="mono" id="fcTotal" style="font-size:27px;color:var(--cy)"></b></div><p class="mut" id="fcYear"></p></div></div>`;
+ forecast()}
+function forecast(){const s=+$("#fcSrv").value,st=+$("#fcSto").value,bw=+$("#fcBw").value;
+ $("#fcSrvN").textContent=s;$("#fcStoN").textContent=st.toLocaleString();$("#fcBwN").textContent=bw;
+ const total=s*86+st*0.023+bw*58+ +$("#fcDb").value+ +$("#fcSup").value;
+ $("#fcTotal").textContent=money(Math.round(total))+"/mo";
+ $("#fcYear").textContent=`≈ ${money(Math.round(total*12))} per year · servers ${money(s*86)} · storage ${money(Math.round(st*0.023))} · bandwidth ${money(bw*58)} · database + support ${money(+$("#fcDb").value+ +$("#fcSup").value)}`}
+/* ---------- alerts ---------- */
+let alertFilter="all";
+function renderAlerts(){const list=S.alerts.filter(a=>alertFilter==="all"||a.state===alertFilter);
+ $("#v-alerts").innerHTML=head("Alerts","Acknowledge what you are handling, resolve what is fixed — the sidebar badge counts firing alerts.")+`
+ <div class="row" style="margin-top:18px">${["all","firing","acknowledged","resolved"].map(f=>`<button class="${alertFilter===f?"pri":""}" onclick="alertFilter='${f}';renderAlerts()">${f[0].toUpperCase()+f.slice(1)}</button>`).join("")}
+ <button onclick="testAlert()">Send test alert</button></div>
+ <div class="grid">${list.map(a=>`<div class="card" style="border-left:4px solid ${a.sev==="critical"?"var(--rd)":a.sev==="warning"?"var(--am)":"var(--cy)"}">
+  <div class="spread"><div>${badge(a.sev)} ${badge(a.state)} <b style="margin-left:6px">${esc(a.msg)}</b>
+  <div class="mut">${a.src} · ${a.when}</div></div>
+  <div class="row">${a.state==="firing"?`<button class="sm" onclick="alertAct(${a.id},'acknowledged')">Acknowledge</button>`:""}
+  ${a.state!=="resolved"?`<button class="sm pri" onclick="alertAct(${a.id},'resolved')">Resolve</button>`:""}</div></div></div>`).join("")||`<div class="card empty">No ${alertFilter} alerts. Quiet is good.</div>`}</div>`}
+function alertAct(id,state){const a=S.alerts.find(x=>x.id===id);a.state=state;
+ toast(state==="resolved"?"✅ Alert resolved.":"👁 Alert acknowledged — on-call notified.");audit(state+" alert: "+a.msg);renderAlerts();paintNav()}
+function testAlert(){S.alerts.unshift({id:Date.now(),sev:"info",msg:"Test alert from the console — routing works",src:"Global",when:"Just now",state:"firing"});
+ toast("⚠ Test alert fired and routed to email + Slack.");notify("Test alert fired");renderAlerts();paintNav()}
+/* ---------- logs ---------- */
+let logLv="ALL",logQ="",logLive=true;
+function renderLogs(){
+ $("#v-logs").innerHTML=head("Log viewer","Centralised logs from every service — filter by level or text, pause the live tail, export what you see.")+`
+ <div class="card" style="margin-top:18px"><div class="row">
+  ${["ALL","INFO","WARN","ERROR","OK"].map(l=>`<button class="sm ${logLv===l?"pri":""}" onclick="logLv='${l}';renderLogs()">${l}</button>`).join("")}
+  <input id="logQ" placeholder="Filter text… e.g. postgres" value="${esc(logQ)}" style="flex:1;min-width:170px" oninput="logQ=this.value;paintLogs()">
+  <button class="sm" onclick="logLive=!logLive;renderLogs()">${logLive?"⏸ Pause tail":"▶ Resume tail"}</button>
+  <button class="sm" onclick="exportLogs()">Export .txt</button></div>
+  <div class="logbox" id="logBox" style="margin-top:14px"></div>
+  <p class="mut" style="margin-top:9px" id="logCount"></p></div>`;
+ paintLogs()}
+function filteredLogs(){return S.logs.filter(l=>(logLv==="ALL"||l.lv===logLv)&&(!logQ||(l.src+" "+l.msg).toLowerCase().includes(logQ.toLowerCase())))}
+function paintLogs(){const box=$("#logBox");if(!box)return;const list=filteredLogs();
+ box.innerHTML=list.map(l=>`<div><span class="mut">${l.t}</span> <span class="lv-${l.lv}">${l.lv.padEnd(5)}</span> <span style="color:#a5b4fc">${esc(l.src)}</span> ${esc(l.msg)}</div>`).join("")||`<span class="mut">No log lines match.</span>`;
+ $("#logCount").textContent=list.length+" lines shown · retention 30 days · "+(logLive?"live tail on":"tail paused")}
+function exportLogs(){const txt=filteredLogs().map(l=>`${l.t} ${l.lv} ${l.src} ${l.msg}`).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="nimbusops-logs.txt";a.click();
+ toast("⬇ Exported "+filteredLogs().length+" log lines.");audit("Exported logs")}
+/* ---------- team & API keys ---------- */
+function renderTeam(){
+ $("#v-team").innerHTML=head("Team, roles & API keys","Invite people with the right role, and issue scoped keys for CI and Terraform.")+`
+ <div class="grid g2"><div class="card"><h3>Invite member</h3>
+  <form class="grid" style="grid-template-columns:1fr 150px" onsubmit="return invite(event)">
+   <div><label>Email</label><input id="invEmail" type="email" required placeholder="teammate@company.com"></div>
+   <div><label>Role</label><select id="invRole"><option>Admin</option><option selected>Developer</option><option>Viewer</option></select></div>
+   <button class="pri">Send invite</button></form>
+  <p class="mut" style="margin-top:10px">Roles: <b>Owner</b> billing + everything · <b>Admin</b> infrastructure · <b>Developer</b> deploy + logs · <b>Viewer</b> read-only.</p></div>
+ <div class="card"><h3>Generate API key</h3>
+  <form class="grid" style="grid-template-columns:1fr 150px" onsubmit="return genKey(event)">
+   <div><label>Key name</label><input id="keyName" required placeholder="github-actions"></div>
+   <div><label>Scope</label><select id="keyScope"><option>Deploy</option><option>Read-only</option><option>Admin</option></select></div>
+   <button class="pri">Generate key</button></form><div id="newKey" style="margin-top:12px"></div></div></div>
+ <div class="card" style="margin-top:15px"><h3>Members (${S.team.length})</h3><div class="scrollx"><table>
+  <tr><th>Member</th><th>Role</th><th>Last active</th><th></th></tr>
+  ${S.team.map((m,i)=>`<tr><td><b>${esc(m.name)}</b><br><span class="mut mono">${esc(m.email)}</span></td>
+  <td>${m.role==="Owner"?badge("Owner"):`<select onchange="setRole(${i},this.value)">${["Admin","Developer","Viewer"].map(r=>`<option ${r===m.role?"selected":""}>${r}</option>`).join("")}</select>`}</td>
+  <td>${m.last}</td><td>${m.role!=="Owner"?`<button class="sm danger" onclick="removeMember(${i})">Remove</button>`:""}</td></tr>`).join("")}</table></div></div>
+ <div class="card" style="margin-top:15px"><h3>API keys (${S.keys.length})</h3><div class="scrollx"><table>
+  <tr><th>Name</th><th>Key</th><th>Scope</th><th>Created</th><th>Last used</th><th></th></tr>
+  ${S.keys.map((k,i)=>`<tr><td class="mono"><b>${esc(k.name)}</b></td><td class="mono">${k.prefix}</td><td>${badge(k.scope)}</td><td>${k.created}</td><td>${k.last}</td>
+  <td><button class="sm danger" onclick="revokeKey(${i})">Revoke</button></td></tr>`).join("")||`<tr><td colspan="6" class="empty">No keys — generate one above.</td></tr>`}</table></div></div>`}
+function invite(e){e.preventDefault();const email=$("#invEmail").value.trim(),role=$("#invRole").value;
+ S.team.push({name:email.split("@")[0].replace(/[._-]/g," ").replace(/\b\w/g,c=>c.toUpperCase()),email,role,last:"Invited"});
+ toast("✉ Invite sent to <b>"+esc(email)+"</b> as "+role+".");audit("Invited "+email+" as "+role);renderTeam();return false}
+function setRole(i,r){S.team[i].role=r;toast("<b>"+esc(S.team[i].name)+"</b> is now "+r+".");audit("Changed role of "+S.team[i].email+" → "+r);renderTeam()}
+function removeMember(i){const m=S.team[i];if(!confirm("Remove "+m.name+" from the workspace?"))return;
+ S.team.splice(i,1);toast("Removed <b>"+esc(m.name)+"</b>.");audit("Removed member "+m.email);renderTeam()}
+function genKey(e){e.preventDefault();const name=$("#keyName").value.trim(),scope=$("#keyScope").value;
+ const secret="nb_live_"+Array.from({length:28},()=>"ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789"[Math.floor(Math.random()*54)]).join("");
+ S.keys.unshift({name,prefix:secret.slice(0,12)+"…",scope,created:"Just now",last:"Never"});
+ toast("🔑 API key <b class='mono'>"+esc(name)+"</b> generated.");audit("Generated API key "+name+" ("+scope+")");renderTeam();
+ $("#newKey").innerHTML=`<div class="term"><span class="mut">Copy it now — it will not be shown again:</span><br><span style="color:#fde68a;word-break:break-all">${secret}</span>
+ <div class="row" style="margin-top:9px"><button class="sm pri" onclick="copyTxt('${secret}')">Copy key</button></div></div>`;return false}
+function revokeKey(i){const k=S.keys[i];if(!confirm("Revoke key "+k.name+"? Anything using it stops working immediately."))return;
+ S.keys.splice(i,1);toast("Revoked key <b class='mono'>"+esc(k.name)+"</b>.");audit("Revoked API key "+k.name);renderTeam()}
+/* ---------- audit ---------- */
+function renderAudit(){
+ $("#v-audit").innerHTML=head("Audit log","Every action in this console — including the ones you take right now — is recorded here.")+`
+ <div class="card" style="margin-top:18px"><div class="spread"><h3>${S.audit.length} events</h3><button class="sm" onclick="exportAudit()">Export CSV</button></div>
+ <div class="scrollx"><table><tr><th>Time</th><th>Actor</th><th>Action</th></tr>
+ ${S.audit.map(a=>`<tr><td class="mono">${a.when}</td><td>${esc(a.who)}</td><td>${esc(a.what)}</td></tr>`).join("")}</table></div></div>`}
+function exportAudit(){const csv="time,actor,action\n"+S.audit.map(a=>[a.when,a.who,'"'+a.what.replace(/"/g,'""')+'"'].join(",")).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="nimbusops-audit.csv";a.click();toast("⬇ Audit log exported as CSV.")}
+/* ---------- settings ---------- */
+function renderSettings(){const st=S.settings;
+ const row=(k,t,d)=>`<div class="setrow"><div><b>${t}</b><br><span class="mut">${d}</span></div>
+  <span class="switch"><input type="checkbox" ${st[k]?"checked":""} onchange="setSetting('${k}',this.checked)"><i></i></span></div>`;
+ $("#v-settings").innerHTML=head("Workspace settings","Security, alert routing and housekeeping for this workspace.")+`
+ <div class="grid g2"><div class="card"><h3>General</h3>
+  <div style="margin:12px 0"><label>Workspace name</label><div class="row"><input id="wsName" value="${esc(st.workspace)}" style="flex:1"><button class="pri" onclick="saveWs()">Save</button></div></div>
+  ${row("autoUpdate","Automatic patching","Apply OS security patches in the Sunday 02:00 UTC window.")}
+  ${row("weeklyReport","Weekly cost report","Email a spend + rightsizing summary every Monday.")}</div>
+ <div class="card"><h3>Security & alerts</h3>
+  ${row("mfa","Require MFA for all members","TOTP or hardware key at every sign-in.")}
+  ${row("alertEmail","Email alerts","Critical and warning alerts to the on-call rota.")}
+  ${row("alertSlack","Slack alerts","Post alerts to #ops-alerts.")}
+  <div class="setrow"><div><b>Session timeout</b><br><span class="mut">Sign idle sessions out automatically.</span></div>
+  <select onchange="toast('Session timeout set to '+this.value+'.');audit('Session timeout → '+this.value)"><option>1 hour</option><option selected>8 hours</option><option>24 hours</option></select></div></div></div>
+ <div class="card" style="margin-top:15px;border-color:#4c1d2f"><h3 style="color:var(--rd)">Danger zone</h3>
+  <p class="hint">Deleting the workspace terminates every server, bucket and database. This demo keeps you safe — the button only explains itself.</p>
+  <button class="danger" style="margin-top:11px" onclick="toast('🛡 Demo safeguard: workspace deletion is disabled in this concept build.')">Delete workspace…</button></div>`}
+function setSetting(k,v){S.settings[k]=v;toast("Setting "+(v?"enabled":"disabled")+".");audit("Setting "+k+" → "+(v?"on":"off"))}
+function saveWs(){S.settings.workspace=$("#wsName").value.trim()||S.settings.workspace;toast("Workspace renamed to <b>"+esc(S.settings.workspace)+"</b>.");audit("Renamed workspace")}
+/* ---------- search & notifications ---------- */
+function searchIndex(){return [
+ ...S.servers.map(s=>({t:s.name,k:"Server · "+REG[s.region]+" · "+s.status,v:"servers"})),
+ ...S.buckets.map(b=>({t:b.name,k:"Bucket · "+REG[b.region],v:"storage"})),
+ ...S.dbs.map(d=>({t:d.name,k:"Database · "+d.engine,v:"databases"})),
+ ...S.ssl.map(c=>({t:c.domain,k:"SSL · "+c.days+" days left",v:"domains"})),
+ ...S.keys.map(k=>({t:k.name,k:"API key · "+k.scope,v:"team"})),
+ ...S.team.map(m=>({t:m.name,k:"Member · "+m.role,v:"team"})),
+ ...S.deploys.map(d=>({t:d.app+" "+d.ver,k:"Deployment · "+d.env,v:"scaling"}))]}
+const gs=$("#gsearch"),sr=$("#sres");
+gs.addEventListener("input",()=>{const q=gs.value.trim().toLowerCase();
+ if(!q){sr.style.display="none";return}
+ const hits=searchIndex().filter(x=>(x.t+" "+x.k).toLowerCase().includes(q)).slice(0,8);
+ sr.innerHTML=hits.map(h=>`<button onclick="go('${h.v}');sr.style.display='none';gs.value=''"><span class="mono">${esc(h.t)}</span><small>${esc(h.k)}</small></button>`).join("")||`<button>No matches for “${esc(q)}”</button>`;
+ sr.style.display="block"});
+document.addEventListener("click",e=>{if(!e.target.closest(".search"))sr.style.display="none";
+ if(!e.target.closest("#bell")&&!e.target.closest("#npanel"))$("#npanel").style.display="none"});
+document.addEventListener("keydown",e=>{if(e.key==="/"&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();gs.focus()}});
+function paintBell(){const n=S.notes.filter(x=>x.unread).length;$("#ncount").textContent=n;$("#ncount").style.display=n?"":"none"}
+function paintNotes(){$("#npanel").innerHTML=`<header><b>Notifications</b><button class="sm" onclick="markRead()">Mark all read</button></header>`+
+ S.notes.map(n=>`<div class="note ${n.unread?"unread":""}">${esc(n.t)}<small>${n.w}</small></div>`).join("")}
+function markRead(){S.notes.forEach(n=>n.unread=false);paintBell();paintNotes()}
+$("#bell").addEventListener("click",()=>{const p=$("#npanel");paintNotes();p.style.display=p.style.display==="block"?"none":"block"});
+$("#region").addEventListener("change",e=>{S.region=e.target.value;
+ toast("🌐 Region scope: <b>"+(S.region==="all"?"All regions":REG[S.region])+"</b>");RENDER[S.view]&&RENDER[S.view]()});
+/* ---------- live tick ---------- */
+setInterval(()=>{const run=S.servers.filter(s=>s.status==="running");
+ run.forEach(s=>{s.cpu=Math.max(4,Math.min(97,s.cpu+(Math.random()-0.5)*9));s.ram=Math.max(8,Math.min(96,s.ram+(Math.random()-0.5)*4))});
+ const ac=run.length?run.reduce((a,s)=>a+s.cpu,0)/run.length:0,ar=run.length?run.reduce((a,s)=>a+s.ram,0)/run.length:0;
+ S.cpuHist.push(ac);S.cpuHist.shift();S.ramHist.push(ar);S.ramHist.shift();
+ S.netHist.push(Math.max(120,S.netHist.at(-1)+(Math.random()-0.48)*90));S.netHist.shift();
+ if(S.view==="overview")drawCharts();
+ if(logLive&&Math.random()<0.75){const l=LOGSEED[Math.floor(Math.random()*LOGSEED.length)];pushLog(...l);if(S.view==="logs")paintLogs()}
+},2000);
+addEventListener("resize",()=>{if(S.view==="overview")drawCharts()});
+/* ---------- init ---------- */
+const RENDER={overview:renderOverview,servers:renderServers,scaling:renderScaling,storage:renderStorage,databases:renderDatabases,backups:renderBackups,lb:renderLb,domains:renderDomains,firewall:renderFirewall,costs:renderCosts,alerts:renderAlerts,logs:renderLogs,team:renderTeam,audit:renderAudit,settings:renderSettings};
+paintNav();paintBell();go("overview");
+</script>
+</body></html>
