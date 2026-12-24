@@ -1025,3 +1025,17 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
 .mega-item strong{display:block;font-size:.95rem;white-space:normal}
 .mega-item span{display:block;color:#A7B2C3;font-size:.82rem;line-height:1.45;margin-top:.15rem;white-space:normal}
 @media(max-width:860px){.nav-services{display:block;width:100%}.nav-services>a{display:block;padding:.68rem .75rem}.mega-menu{position:static;pointer-events:auto;transform:none;width:auto;grid-template-columns:1fr;opacity:1;visibility:visible;padding:.4rem .2rem .8rem 1rem;background:transparent;border:0;box-shadow:none;gap:.6rem;color:var(--ink)}.mega-intro{display:none}.mega-col h4{margin:.5rem 0 .2rem}.mega-item{color:var(--ink);padding:.45rem .6rem}.mega-item span{display:none}.mega-item:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)}}
+
+/* Mega menu responsive fix 2026-12-24: center on header, never clip */
+.topbar{position:relative}
+.nav-services{position:static}
+.mega-menu{left:50%;width:min(1060px,calc(100vw - 24px));transform:translate(-50%,8px)}
+@media(hover:hover){.nav-services:hover .mega-menu{transform:translate(-50%,0)}}
+.nav-services.open .mega-menu,.nav-services:focus-within .mega-menu{transform:translate(-50%,0)}
+@media(max-width:1200px){.mega-menu{gap:1.1rem;padding:1.5rem}.mega-intro h3{font-size:1.35rem}.mega-item strong{font-size:.88rem}.mega-item span{font-size:.78rem}}
+@media(max-width:1000px) and (min-width:861px){.mega-menu{grid-template-columns:1fr 1fr}.mega-intro{grid-column:1/-1}.mega-intro p{display:none}}
+/* More dropdown same dark navy as mega menu */
+.nav-dropdown{background:#0B1220;color:#F8FAFC;border:1px solid #22334D;box-shadow:0 30px 70px rgba(11,18,32,.45);z-index:300}
+.nav-dropdown a{color:#F8FAFC}
+.nav-dropdown a:hover{background:#16263F;color:#20C5D8}
+@media(max-width:860px){.mega-menu{left:auto;width:auto;transform:none}.nav-dropdown{background:transparent;color:inherit;border:0;box-shadow:none}.nav-dropdown a{color:inherit}}
