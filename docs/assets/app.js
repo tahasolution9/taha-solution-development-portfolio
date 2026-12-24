@@ -837,5 +837,8 @@ var orb=document.getElementById("service-orbit");if(orb)orb.addEventListener("mo
  var wrap=document.createElement("span");wrap.className="nav-services";
  link.parentNode.insertBefore(wrap,link);wrap.appendChild(link);
  var menu=document.createElement("div");menu.className="mega-menu";menu.setAttribute("role","menu");menu.innerHTML=html;wrap.appendChild(menu);
- link.setAttribute("aria-haspopup","true");
+ link.setAttribute("aria-haspopup","true");link.setAttribute("aria-expanded","false");
+ link.addEventListener("click",function(e){if(window.innerWidth>860&&!wrap.classList.contains("open")){e.preventDefault();wrap.classList.add("open");link.setAttribute("aria-expanded","true");}});
+ document.addEventListener("click",function(e){if(!wrap.contains(e.target)){wrap.classList.remove("open");link.setAttribute("aria-expanded","false");}});
+ document.addEventListener("keydown",function(e){if(e.key==="Escape"){wrap.classList.remove("open");link.setAttribute("aria-expanded","false");}});
 })();
