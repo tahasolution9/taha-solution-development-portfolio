@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LexVault — Secure Cloud Document Vault for Law Firms | Concept Build</title>
+<meta name="description" content="LexVault concept build: secure cloud document vault for law firms with matters, versioning, sharing, audit logs, backups and encryption.">
+<style>
+:root{--burg:#4a0e2e;--plum:#6d1b45;--plum2:#8a2a5a;--gold:#c9a24b;--gold2:#e8c97a;--ivory:#fbf6ec;--paper:#fffdf8;--ink:#2b1220;--mut:#7a6270;--line:#eadfd2;--ok:#1f7a4d;--warn:#b7791f;--bad:#b3261e;--dark:#2a0a1c;--radius:16px;--shadow:0 18px 45px rgba(74,14,46,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Georgia,'Times New Roman',serif;color:var(--ink);background:var(--ivory)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+a{color:var(--plum)}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 500px at 85% -10%,#a03a6e 0,transparent 55%),radial-gradient(700px 420px at 0 110%,#7a4a12 0,transparent 50%),linear-gradient(135deg,#2a0a1c,#4a0e2e 55%,#6d1b45);color:#fff8ec;padding:28px clamp(18px,5vw,64px) 44px}
+.hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(232,201,122,.07) 118px 120px);pointer-events:none}
+.nav{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-size:26px;letter-spacing:.5px}.brand b{color:var(--gold2)}
+.mark{width:46px;height:46px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25);font-size:22px;color:var(--gold2)}
+.pill{display:inline-block;border:1px solid rgba(232,201,122,.6);color:var(--gold2);padding:6px 12px;border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;margin-top:36px}
+h1{font-size:clamp(38px,6vw,68px);line-height:1.02;margin:14px 0}h1 em{color:var(--gold2);font-style:italic}
+.lede{font-size:18px;line-height:1.65;color:#f3e2d3;max-width:620px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{border:0;border-radius:999px;padding:12px 20px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#3a2403;font-weight:bold;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn:hover{filter:brightness(1.06)}.btn.ghost{background:transparent;color:#fff8ec;border:1px solid rgba(255,248,236,.55);box-shadow:none}
+.btn.plum{background:linear-gradient(135deg,var(--plum),var(--plum2));color:#fff}.btn.small{padding:8px 14px;font-size:14px}.btn.danger{background:#f7e3e0;color:var(--bad)}
+.vault-art{background:linear-gradient(160deg,rgba(255,253,248,.12),rgba(255,253,248,.04));border:1px solid rgba(232,201,122,.45);border-radius:24px;padding:22px;backdrop-filter:blur(4px)}
+.vault-art svg{width:100%;height:auto;display:block}
+.hero-stats{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px;color:#f3e2d3;font-size:14px}.hero-stats b{color:var(--gold2);font-size:20px;display:block}
+/* Layout */
+.shell{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+.side{background:linear-gradient(180deg,var(--dark),var(--burg));color:#f7e8d8;padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto}
+.side h3{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:12px;margin:22px 8px 8px}
+.side button{display:flex;justify-content:space-between;width:100%;text-align:left;background:transparent;border:0;color:#f7e8d8;padding:11px 12px;border-radius:12px;margin:2px 0}
+.side button:hover,.side button.active{background:rgba(232,201,122,.16);color:#fff}
+.badge{background:var(--gold);color:#3a2403;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:bold}
+.main{padding:26px clamp(16px,3.5vw,42px) 60px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.topbar h2{margin:0;font-size:32px}.sub{color:var(--mut);margin-top:4px}
+.searchbox{display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:8px 14px;box-shadow:0 6px 18px rgba(74,14,46,.06)}
+.searchbox input{border:0;outline:0;background:transparent;min-width:180px}
+.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--plum2));color:#fff;display:grid;place-items:center;font-weight:bold}
+section.panel{display:none}section.panel.active{display:block;animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 10px 28px rgba(74,14,46,.07)}
+.card h3{margin:0 0 6px;font-size:20px}.card p{color:var(--mut);line-height:1.55}
+.stat .num{font-size:38px;color:var(--burg);font-weight:bold}.stat .lbl{color:var(--mut);text-transform:uppercase;letter-spacing:.1em;font-size:12px}
+.delta{color:var(--ok);font-size:14px}
+.bar{height:14px;background:#f0e2d2;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--plum),var(--gold));border-radius:999px;transition:width .8s ease}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin-top:10px}.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.toolbar input,.toolbar select,form input,form select,form textarea,.field input,.field select{padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+form{display:grid;gap:12px}label{font-size:14px;color:var(--mut);display:grid;gap:6px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.08em;padding:10px 8px;border-bottom:2px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:middle}tr:hover td{background:#fdf6ea}
+.tag{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:bold;background:#f3e3ee;color:var(--plum)}
+.tag.gold{background:#f7ead0;color:#7a5510}.tag.green{background:#e0f0e6;color:var(--ok)}.tag.red{background:#f9e2e0;color:var(--bad)}.tag.grey{background:#eee7dd;color:#6b5a4a}
+.matter{border-left:5px solid var(--gold)}
+.progress{height:10px;background:#f0e2d2;border-radius:999px;overflow:hidden;margin-top:8px}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--plum2),var(--gold));transition:width .3s}
+.toggle{position:relative;width:52px;height:28px;appearance:none;background:#d9c8b8;border-radius:999px;cursor:pointer;transition:.25s;flex:none}
+.toggle:checked{background:var(--plum)}.toggle:before{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.25s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.toggle:checked:before{left:27px}
+.rowflex{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.feed{list-style:none;margin:0;padding:0}.feed li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}.feed time{color:var(--mut);font-size:13px;white-space:nowrap}
+.ico{width:36px;height:36px;border-radius:12px;background:#f7ead0;display:grid;place-items:center;flex:none}
+.modal{position:fixed;inset:0;background:rgba(42,10,28,.62);display:none;place-items:center;padding:18px;z-index:50}
+.modal.open{display:grid}.modal-box{background:var(--paper);max-width:680px;width:100%;border-radius:22px;padding:26px;max-height:88vh;overflow:auto;box-shadow:var(--shadow)}
+.doc-preview{background:linear-gradient(180deg,#fff,#fbf3e4);border:1px solid var(--line);border-radius:14px;padding:22px;line-height:1.7}
+.doc-preview h4{margin-top:0;color:var(--burg)}
+#toasts{position:fixed;right:18px;bottom:18px;z-index:80;display:grid;gap:10px}
+.toast{background:var(--dark);color:#fff8ec;border-left:5px solid var(--gold);padding:14px 18px;border-radius:14px;box-shadow:var(--shadow);max-width:340px;animation:fade .3s}
+.toast button{background:none;border:0;color:var(--gold2);font-weight:bold;margin-left:10px}
+.matrix td,.matrix th{text-align:center}.matrix td:first-child,.matrix th:first-child{text-align:left}
+.kpi-ring{display:flex;align-items:center;gap:18px}
+footer{background:var(--dark);color:#e9d6c4;padding:34px clamp(18px,5vw,64px);display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.notice{background:#fdf0d8;border:1px solid #ecd9a8;border-radius:14px;padding:14px 18px;color:#6b4d08}
+@media(max-width:980px){.g4{grid-template-columns:repeat(2,1fr)}.g3,.g2,.hero-grid{grid-template-columns:1fr}.shell{grid-template-columns:1fr}.side{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px}.side h3{width:100%}.side button{width:auto}}
+@media(max-width:560px){.g4{grid-template-columns:1fr}table{font-size:13px}.searchbox input{min-width:110px}}
+</style></head>
+<body>
+<header class="hero">
+ <div class="nav"><div class="brand"><span class="mark">⚖</span>Lex<b>Vault</b></div><span class="pill">Concept build — fictional brand, demo data</span></div>
+ <div class="hero-grid">
+  <div><span class="pill">Cloud setup &amp; deployment for law firms</span>
+   <h1>Every matter. Every document. <em>Sealed in the cloud.</em></h1>
+   <p class="lede">LexVault is a secure cloud document vault built for law firms — encrypted storage, matter workspaces, version history, controlled sharing, full audit trails and automated backups, deployed on managed cloud infrastructure.</p>
+   <div class="cta"><button class="btn" onclick="go('documents')">Open the vault demo ↓</button><button class="btn ghost" onclick="go('security')">See security controls</button></div>
+   <div class="hero-stats"><span><b>99.99%</b>uptime target</span><span><b>AES-256</b>encryption at rest</span><span><b>SOC 2</b>ready controls</span><span><b>15 min</b>backup intervals</span></div>
+  </div>
+  <div class="vault-art" aria-hidden="true">
+   <svg viewBox="0 0 420 300" role="img" aria-label="Vault and columns illustration">
+    <defs><linearGradient id="gld" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8c97a"/><stop offset="1" stop-color="#c9a24b"/></linearGradient>
+    <linearGradient id="plm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2a5a"/><stop offset="1" stop-color="#4a0e2e"/></linearGradient></defs>
+    <rect x="118" y="38" width="184" height="224" rx="22" fill="url(#plm)" stroke="url(#gld)" stroke-width="3"/>
+    <circle cx="210" cy="150" r="66" fill="none" stroke="url(#gld)" stroke-width="5"/>
+    <circle cx="210" cy="150" r="44" fill="none" stroke="#e8c97a" stroke-width="2" stroke-dasharray="6 7"/>
+    <g stroke="url(#gld)" stroke-width="6" stroke-linecap="round"><line x1="210" y1="96" x2="210" y2="204"/><line x1="156" y1="150" x2="264" y2="150"/><line x1="172" y1="112" x2="248" y2="188"/><line x1="248" y1="112" x2="172" y2="188"/></g>
+    <circle cx="210" cy="150" r="17" fill="url(#gld)"/>
+    <g fill="rgba(232,201,122,.85)"><rect x="42" y="86" width="14" height="150" rx="6"/><rect x="70" y="86" width="14" height="150" rx="6"/><rect x="336" y="86" width="14" height="150" rx="6"/><rect x="364" y="86" width="14" height="150" rx="6"/></g>
+    <path d="M28 82 L210 22 L392 82 Z" fill="none" stroke="url(#gld)" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="28" y="240" width="364" height="10" rx="5" fill="url(#gld)"/>
+    <path d="M210 118 l20 8 v16 c0 14 -9 24 -20 30 c-11 -6 -20 -16 -20 -30 v-16 z" fill="#fbf6ec" opacity=".92"/>
+   </svg>
+   <p style="text-align:center;color:#f3e2d3;margin:10px 0 0">Matter vaults · KMS encryption · Immutable audit log</p>
+  </div>
+ </div>
+</header>
+
+<div class="shell">
+ <aside class="side" aria-label="Demo navigation">
+  <div class="brand" style="font-size:20px"><span class="mark" style="width:38px;height:38px">⚖</span>Lex<b>Vault</b></div>
+  <h3>Workspace</h3>
+  <button data-nav="overview" class="active" onclick="go('overview')">🏛 Overview</button>
+  <button data-nav="matters" onclick="go('matters')">📁 Matters <span class="badge" id="matterBadge">6</span></button>
+  <button data-nav="documents" onclick="go('documents')">📄 Document library</button>
+  <button data-nav="sharing" onclick="go('sharing')">🔗 Sharing &amp; access</button>
+  <h3>Administration</h3>
+  <button data-nav="users" onclick="go('users')">👥 Users &amp; roles</button>
+  <button data-nav="security" onclick="go('security')">🛡 Security &amp; backup</button>
+  <button data-nav="audit" onclick="go('audit')">🧾 Audit log <span class="badge" id="auditBadge">0</span></button>
+  <button data-nav="billing" onclick="go('billing')">💳 Billing &amp; plan</button>
+  <button data-nav="settings" onclick="go('settings')">⚙ Settings</button>
+  <h3>Demo</h3>
+  <button onclick="resetDemo()">↺ Reset demo data</button>
+ </aside>
+
+ <main class="main">
+  <div class="topbar">
+   <div><h2 id="pageTitle">Overview</h2><div class="sub">Hartley &amp; Vane LLP · Concept build — fictional brand, demo data</div></div>
+   <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+    <label class="searchbox">🔎<input id="globalSearch" placeholder="Search matters & documents…" oninput="globalSearchFn(this.value)"></label>
+    <button class="btn small plum" onclick="go('alerts')" id="bellBtn">🔔 Alerts <span class="badge" id="alertBadge">3</span></button>
+    <span class="avatar" title="Amara Hartley, Managing Partner">AH</span>
+   </div>
+  </div>
+  <div id="globalResults"></div>
+
+  <!-- OVERVIEW -->
+  <section class="panel active" id="panel-overview">
+   <div class="grid g4">
+    <div class="card stat"><div class="lbl">Storage used</div><div class="num"><span data-count="1842">0</span> GB</div><span class="delta">▲ 6.2% this month</span></div>
+    <div class="card stat"><div class="lbl">Active matters</div><div class="num" data-count="128">0</div><span class="delta">▲ 9 opened this week</span></div>
+    <div class="card stat"><div class="lbl">Firm users</div><div class="num" data-count="47">0</div><span class="delta">12 partners · 35 staff</span></div>
+    <div class="card stat"><div class="lbl">Uptime (90 days)</div><div class="num"><span data-count="99.99" data-dec="2">0</span>%</div><span class="delta">All regions healthy</span></div>
+   </div>
+   <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Storage by practice area</h3><p>1,842 GB of 2,500 GB plan quota used.</p>
+     <div class="bar"><i id="storageBar" style="width:0%"></i></div>
+     <div class="legend"><span><i class="dot" style="background:#6d1b45"></i>Litigation 812 GB</span><span><i class="dot" style="background:#c9a24b"></i>Corporate 486 GB</span><span><i class="dot" style="background:#a03a6e"></i>Real estate 344 GB</span><span><i class="dot" style="background:#7a5510"></i>Private client 200 GB</span></div>
+     <svg viewBox="0 0 520 150" style="width:100%;margin-top:16px" aria-label="Storage growth chart">
+      <polyline points="10,128 80,112 150,104 220,86 290,78 360,58 430,44 505,26" fill="none" stroke="#6d1b45" stroke-width="4" stroke-linecap="round"/>
+      <polygon points="10,128 80,112 150,104 220,86 290,78 360,58 430,44 505,26 505,145 10,145" fill="rgba(201,162,75,.25)"/>
+      <g fill="#c9a24b"><circle cx="220" cy="86" r="5"/><circle cx="360" cy="58" r="5"/><circle cx="505" cy="26" r="6"/></g>
+      <text x="12" y="18" fill="#7a6270" font-size="13">Storage growth — last 8 months (GB)</text></svg>
+    </div>
+    <div class="card"><h3>Vault health</h3>
+     <div class="rowflex"><span>🔐 Encryption (AES-256 + KMS)</span><span class="tag green">Active</span></div>
+     <div class="rowflex"><span>💾 Last backup</span><b id="lastBackup">12 minutes ago</b></div>
+     <div class="rowflex"><span>🌍 Primary region</span><b id="regionEcho">eu-west-2 · London</b></div>
+     <div class="rowflex"><span>🧾 Audit events today</span><b id="auditToday">214</b></div>
+     <div class="rowflex" style="border:0"><span>⚠ Expiring share links (7 days)</span><b>5</b></div>
+     <button class="btn small plum" onclick="go('security')">Open security &amp; backup →</button>
+    </div>
+   </div>
+   <div class="card" style="margin-top:18px"><h3>Recent activity</h3><ul class="feed" id="recentFeed"></ul></div>
+  </section>
+
+  <!-- MATTERS -->
+  <section class="panel" id="panel-matters">
+   <div class="toolbar">
+    <input id="matterSearch" placeholder="Search matters, clients, refs…" oninput="renderMatters()">
+    <select id="matterFilter" onchange="renderMatters()"><option value="">All statuses</option><option>Open</option><option>In court</option><option>Discovery</option><option>Closing</option><option>Closed</option></select>
+    <span class="tag gold" id="matterCount"></span>
+   </div>
+   <div class="grid g2"><div class="grid" id="matterList" style="align-content:start"></div>
+    <div class="card"><h3>Open a new matter</h3><p>Creates an encrypted matter workspace with its own access list and retention clock.</p>
+     <form id="matterForm">
+      <label>Matter title<input required name="title" placeholder="e.g. Ashford v. Northgate Rail"></label>
+      <label>Client<input required name="client" placeholder="Client name"></label>
+      <label>Practice area<select name="area"><option>Litigation</option><option>Corporate</option><option>Real estate</option><option>Private client</option><option>Employment</option></select></label>
+      <label>Lead partner<select name="lead"><option>Amara Hartley</option><option>Julian Vane</option><option>Priya Shah</option><option>Marcus Doyle</option></select></label>
+      <button class="btn plum">Create matter workspace</button>
+     </form></div>
+   </div>
+  </section>
+
+  <!-- DOCUMENTS -->
+  <section class="panel" id="panel-documents">
+   <div class="card">
+    <h3>Document library</h3><p>Search, filter, sort, preview, version and share firm documents. Uploads are simulated in-browser.</p>
+    <div class="toolbar">
+     <input id="docSearch" placeholder="Search documents…" oninput="renderDocs()">
+     <select id="docType" onchange="renderDocs()"><option value="">All types</option><option>PDF</option><option>DOCX</option><option>XLSX</option><option>PPTX</option><option>MSG</option></select>
+     <select id="docSort" onchange="renderDocs()"><option value="recent">Sort: most recent</option><option value="name">Sort: name A–Z</option><option value="size">Sort: largest first</option><option value="versions">Sort: most versions</option></select>
+     <span class="tag gold" id="docCount"></span>
+    </div>
+    <div style="overflow:auto"><table><thead><tr><th>Document</th><th>Matter</th><th>Type</th><th>Size</th><th>Version</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="docRows"></tbody></table></div>
+   </div>
+   <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>Upload document (simulation)</h3>
+     <form id="uploadForm">
+      <label>File name<input required name="name" placeholder="e.g. Settlement_Agreement_Final.pdf"></label>
+      <label>Matter<select name="matter" id="uploadMatter"></select></label>
+      <label>Type<select name="type"><option>PDF</option><option>DOCX</option><option>XLSX</option><option>PPTX</option><option>MSG</option></select></label>
+      <button class="btn plum">⬆ Upload to vault</button>
+      <div id="uploadBox" style="display:none"><div class="progress"><i id="uploadBar"></i></div><small id="uploadLabel"></small></div>
+     </form></div>
+    <div class="card"><h3>Version history</h3><p id="versionHint">Choose “Versions” on any document to inspect its history here.</p><ul class="feed" id="versionList"></ul></div>
+   </div>
+  </section>
+
+  <!-- SHARING -->
+  <section class="panel" id="panel-sharing">
+   <div class="grid g2">
+    <div class="card"><h3>Generate a secure share link</h3><p>Links are signed, expiring and permission-scoped. Every open is written to the audit log.</p>
+     <form id="shareForm">
+      <label>Document<select name="doc" id="shareDoc"></select></label>
+      <label>Permission<select name="perm"><option>View only</option><option>View + download</option><option>Comment</option><option>Edit</option></select></label>
+      <label>Expires after<select name="expiry"><option>24 hours</option><option>7 days</option><option>30 days</option><option>90 days</option></select></label>
+      <label>Recipient email<input type="email" name="email" placeholder="counsel@chambers.example"></label>
+      <label class="rowflex" style="border:0;padding:0">Require recipient sign-in<input type="checkbox" class="toggle" name="signin" checked></label>
+      <button class="btn plum">🔗 Generate share link</button>
+     </form>
+     <div id="shareOut" style="margin-top:14px"></div>
+    </div>
+    <div class="card"><h3>Active share links</h3><ul class="feed" id="shareList"></ul></div>
+   </div>
+   <div class="card" style="margin-top:18px"><h3>Access-control matrix</h3><p>Toggle what each role may do. Changes apply firm-wide and are audit-logged.</p>
+    <div style="overflow:auto"><table class="matrix" id="matrix"></table></div>
+   </div>
+  </section>
+
+  <!-- USERS -->
+  <section class="panel" id="panel-users">
+   <div class="grid g2">
+    <div class="card"><h3>Firm users</h3><div style="overflow:auto"><table><thead><tr><th>User</th><th>Role</th><th>Status</th><th></th></tr></thead><tbody id="userRows"></tbody></table></div></div>
+    <div class="card"><h3>Invite a user</h3><p>Invites enforce SSO + MFA before first vault access.</p>
+     <form id="inviteForm">
+      <label>Full name<input required name="name" placeholder="e.g. Sofia Bennett"></label>
+      <label>Work email<input required type="email" name="email" placeholder="sofia@hartleyvane.example"></label>
+      <label>Role<select name="role"><option>Partner</option><option>Associate</option><option>Paralegal</option><option>External counsel</option><option>Read-only auditor</option></select></label>
+      <button class="btn plum">✉ Send invitation</button>
+     </form>
+     <div class="notice" style="margin-top:14px">MFA enrolment is mandatory. External counsel accounts auto-expire after 90 days.</div>
+    </div>
+   </div>
+  </section>
+
+  <!-- SECURITY -->
+  <section class="panel" id="panel-security">
+   <div class="grid g3">
+    <div class="card"><h3>🔐 Encryption status</h3>
+     <div class="rowflex"><span>At rest</span><span class="tag green">AES-256 · KMS</span></div>
+     <div class="rowflex"><span>In transit</span><span class="tag green">TLS 1.3</span></div>
+     <div class="rowflex"><span>Key rotation</span><b>Every 90 days</b></div>
+     <div class="rowflex" style="border:0"><span>Customer-managed keys</span><input type="checkbox" class="toggle" checked onchange="audit('Customer-managed keys '+(this.checked?'enabled':'disabled'));toast('Key setting saved')"></div>
+    </div>
+    <div class="card"><h3>🌍 Region &amp; latency</h3>
+     <label>Primary region<select id="regionSel" onchange="setRegion()">
+      <option value="eu-west-2 · London|18 ms">eu-west-2 · London</option>
+      <option value="eu-central-1 · Frankfurt|34 ms">eu-central-1 · Frankfurt</option>
+      <option value="us-east-1 · N. Virginia|82 ms">us-east-1 · N. Virginia</option>
+      <option value="ap-southeast-2 · Sydney|168 ms">ap-southeast-2 · Sydney</option>
+      <option value="me-central-1 · UAE|96 ms">me-central-1 · UAE</option></select></label>
+     <p>Measured latency from the firm office: <b id="latency">18 ms</b></p>
+     <p>Data residency lock: <span class="tag gold">UK / EU only</span></p>
+    </div>
+    <div class="card"><h3>🗄 Retention policy</h3>
+     <label>Closed-matter retention<select id="retention" onchange="audit('Retention policy set to '+this.value);toast('Retention policy updated: '+this.value)">
+      <option>6 years then review</option><option>10 years then review</option><option>15 years then archive</option><option>Keep indefinitely (legal hold)</option></select></label>
+     <div class="rowflex"><span>Legal hold override</span><input type="checkbox" class="toggle" onchange="audit('Legal hold '+(this.checked?'applied':'released'));toast('Legal hold '+(this.checked?'applied':'released'))"></div>
+     <div class="rowflex" style="border:0"><span>Auto-archive cold matters</span><input type="checkbox" class="toggle" checked onchange="toast('Auto-archive '+(this.checked?'on':'off'))"></div>
+    </div>
+   </div>
+   <div class="grid g2" style="margin-top:18px">
+    <div class="card"><h3>💾 Backup schedule</h3>
+     <label>Schedule<select id="backupSchedule" onchange="audit('Backup schedule: '+this.value);toast('Backup schedule saved')"><option>Every 15 minutes</option><option>Hourly</option><option>Every 6 hours</option><option>Daily at 02:00</option></select></label>
+     <p>Point-in-time restore window: <b>35 days</b> · Cross-region copy: <span class="tag green">On</span></p>
+     <button class="btn plum" id="backupBtn" onclick="runBackup()">▶ Run backup now</button>
+     <div id="backupBox" style="display:none"><div class="progress"><i id="backupBar"></i></div><small id="backupLabel"></small></div>
+    </div>
+    <div class="card"><h3>Restore points</h3><ul class="feed" id="restoreList"></ul></div>
+   </div>
+  </section>
+
+  <!-- AUDIT -->
+  <section class="panel" id="panel-audit">
+   <div class="card"><h3>Audit log</h3><p>Immutable, append-only record. Actions you take in this demo appear here in real time.</p>
+    <div class="toolbar"><input id="auditSearch" placeholder="Filter audit events…" oninput="renderAudit()"><button class="btn small plum" onclick="exportAudit()">⬇ Export CSV (demo)</button></div>
+    <ul class="feed" id="auditList"></ul></div>
+  </section>
+
+  <!-- ALERTS -->
+  <section class="panel" id="panel-alerts">
+   <div class="card"><h3>Alerts &amp; notifications</h3><ul class="feed" id="alertList"></ul>
+    <button class="btn small plum" onclick="markAlertsRead()">Mark all as read</button></div>
+  </section>
+
+  <!-- BILLING -->
+  <section class="panel" id="panel-billing">
+   <div class="grid g2">
+    <div class="card"><h3>Current plan — Chambers</h3>
+     <div class="rowflex"><span>Storage</span><b>1,842 / 2,500 GB</b></div><div class="bar"><i style="width:74%"></i></div>
+     <div class="rowflex"><span>Users</span><b>47 / 60 seats</b></div><div class="bar"><i style="width:78%"></i></div>
+     <div class="rowflex"><span>Share links this month</span><b>312 / 1,000</b></div><div class="bar"><i style="width:31%"></i></div>
+     <p>Monthly total: <b style="font-size:24px;color:var(--burg)">$689</b> · Renews 1 Jan 2027</p>
+    </div>
+    <div class="card"><h3>Upgrade calculator</h3>
+     <label>Seats needed: <b id="seatVal">60</b><input type="range" id="seats" min="10" max="250" value="60" step="5" oninput="calcPlan()"></label>
+     <label>Storage (TB): <b id="tbVal">2.5</b><input type="range" id="tbs" min="1" max="20" value="2.5" step="0.5" oninput="calcPlan()"></label>
+     <label>Plan tier<select id="tier" onchange="calcPlan()"><option value="9">Vault — $9 / seat</option><option value="14" selected>Chambers — $14 / seat</option><option value="22">Firmwide — $22 / seat</option></select></label>
+     <p>Estimated monthly cost: <b id="planCost" style="font-size:28px;color:var(--burg)">$890</b></p>
+     <button class="btn plum" onclick="audit('Upgrade quote requested: '+document.getElementById('planCost').textContent+'/mo');toast('Quote saved — our team would follow up (demo)')">Request this plan</button>
+    </div>
+   </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="panel" id="panel-settings">
+   <div class="grid g2">
+    <div class="card"><h3>Firm settings</h3><div id="settingsList"></div></div>
+    <div class="card"><h3>Session &amp; persistence</h3>
+     <p>Demo state (matters, documents, users, audit events, settings) is saved in your browser via <b>localStorage</b> and restored on reload.</p>
+     <button class="btn plum" onclick="saveState();toast('Demo state saved to localStorage')">💾 Save now</button>
+     <button class="btn danger" onclick="resetDemo()">Reset all demo data</button>
+     <p class="notice" style="margin-top:16px">Concept build — fictional brand, demo data. No real client information is stored or transmitted.</p>
+    </div>
+   </div>
+  </section>
+ </main>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="modal-box">
+ <div style="display:flex;justify-content:space-between;align-items:start;gap:12px"><h3 id="modalTitle" style="margin:0"></h3><button class="btn small danger" onclick="closeModal()">✕ Close</button></div>
+ <div id="modalBody" style="margin-top:16px"></div>
+</div></div>
+<div id="toasts" aria-live="polite"></div>
+
+<footer><span><b style="color:var(--gold2)">LexVault</b> — secure cloud document vault for law firms.</span><span>Concept build — fictional brand, demo data · Built by Taha Solutions</span></footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const seed=()=>({
+ matters:[
+  {ref:"HV-2026-041",title:"Ashford v. Northgate Rail",client:"Ashford Estates",area:"Litigation",lead:"Amara Hartley",status:"In court",docs:342,size:"212 GB"},
+  {ref:"HV-2026-038",title:"Project Meridian Acquisition",client:"Meridian Capital",area:"Corporate",lead:"Julian Vane",status:"Discovery",docs:518,size:"386 GB"},
+  {ref:"HV-2026-035",title:"Kingsway Tower Conveyance",client:"Kingsway Developments",area:"Real estate",lead:"Priya Shah",status:"Closing",docs:164,size:"98 GB"},
+  {ref:"HV-2026-029",title:"Estate of Eleanor Whitcombe",client:"Whitcombe Family",area:"Private client",lead:"Amara Hartley",status:"Open",docs:87,size:"41 GB"},
+  {ref:"HV-2026-022",title:"Harbourline Employment Tribunal",client:"Harbourline Logistics",area:"Employment",lead:"Marcus Doyle",status:"Discovery",docs:203,size:"127 GB"},
+  {ref:"HV-2025-118",title:"Sterling Insurance Arbitration",client:"Sterling Mutual",area:"Litigation",lead:"Julian Vane",status:"Closed",docs:611,size:"455 GB"}],
+ docs:[
+  {name:"Particulars_of_Claim_v7.pdf",matter:"HV-2026-041",type:"PDF",size:4.8,ver:7,updated:"Today 09:41",versions:[["v7","Amara Hartley","Today 09:41","Final pleading amendments"],["v6","Tom Reyes","Yesterday","Counsel comments incorporated"],["v5","Amara Hartley","12 Dec","Added quantum schedule"]]},
+  {name:"Meridian_SPA_Draft.docx",matter:"HV-2026-038",type:"DOCX",size:2.1,ver:12,updated:"Today 08:15",versions:[["v12","Julian Vane","Today 08:15","Warranty cap revised"],["v11","Sofia Bennett","Yesterday","Disclosure letter cross-refs"]]},
+  {name:"Disclosure_Bundle_Index.xlsx",matter:"HV-2026-038",type:"XLSX",size:1.4,ver:4,updated:"Yesterday",versions:[["v4","Priya Shah","Yesterday","1,240 documents indexed"],["v3","Tom Reyes","10 Dec","Privilege flags added"]]},
+  {name:"Kingsway_Title_Register.pdf",matter:"HV-2026-035",type:"PDF",size:0.9,ver:2,updated:"Yesterday",versions:[["v2","Priya Shah","Yesterday","Official copy refreshed"],["v1","Priya Shah","28 Nov","First registration extract"]]},
+  {name:"Whitcombe_Will_Executed.pdf",matter:"HV-2026-029",type:"PDF",size:1.2,ver:1,updated:"20 Dec",versions:[["v1","Amara Hartley","20 Dec","Executed original scanned"]]},
+  {name:"Tribunal_Bundle_Presentation.pptx",matter:"HV-2026-022",type:"PPTX",size:18.6,ver:3,updated:"19 Dec",versions:[["v3","Marcus Doyle","19 Dec","Chronology slides final"],["v2","Marcus Doyle","17 Dec","Witness order changed"]]},
+  {name:"Counsel_Advice_Email.msg",matter:"HV-2026-041",type:"MSG",size:0.3,ver:1,updated:"18 Dec",versions:[["v1","Chambers","18 Dec","Advice on limitation"]]},
+  {name:"Sterling_Award_Final.pdf",matter:"HV-2025-118",type:"PDF",size:6.7,ver:2,updated:"02 Dec",versions:[["v2","Julian Vane","02 Dec","Sealed award"],["v1","Julian Vane","30 Nov","Draft award"]]}],
+ users:[
+  {name:"Amara Hartley",email:"amara@hartleyvane.example",role:"Partner",status:"Active"},
+  {name:"Julian Vane",email:"julian@hartleyvane.example",role:"Partner",status:"Active"},
+  {name:"Priya Shah",email:"priya@hartleyvane.example",role:"Associate",status:"Active"},
+  {name:"Marcus Doyle",email:"marcus@hartleyvane.example",role:"Associate",status:"Active"},
+  {name:"Tom Reyes",email:"tom@hartleyvane.example",role:"Paralegal",status:"Active"},
+  {name:"Elena Marsh",email:"elena@chambers.example",role:"External counsel",status:"Invited"}],
+ shares:[
+  {doc:"Meridian_SPA_Draft.docx",perm:"View + download",expiry:"7 days",to:"counsel@chambers.example"},
+  {doc:"Kingsway_Title_Register.pdf",perm:"View only",expiry:"24 hours",to:"buyer-solicitor@example.com"}],
+ audit:[
+  {t:"09:41",msg:"Amara Hartley uploaded Particulars_of_Claim_v7.pdf (HV-2026-041)"},
+  {t:"09:12",msg:"Share link opened by counsel@chambers.example (Meridian SPA)"},
+  {t:"08:47",msg:"Backup completed — 1,842 GB verified, 0 errors"},
+  {t:"08:15",msg:"Julian Vane created version v12 of Meridian_SPA_Draft.docx"}],
+ alerts:[
+  {icon:"⚠",text:"5 share links expire within 7 days",read:false},
+  {icon:"💾",text:"Backup completed successfully (1,842 GB verified)",read:false},
+  {icon:"👤",text:"Elena Marsh accepted her external-counsel invitation",read:false}],
+ restores:[
+  {label:"Today 09:30 — automatic (15-min)",size:"1,842 GB"},
+  {label:"Today 08:00 — automatic",size:"1,841 GB"},
+  {label:"Yesterday 23:45 — automatic",size:"1,838 GB"},
+  {label:"20 Dec 02:00 — weekly archive",size:"1,801 GB"}],
+ settings:{mfa:true,sso:true,watermark:true,dlp:false,weeklyDigest:true,autoLock:true}
+});
+let S;
+try{S=JSON.parse(localStorage.getItem("lexvault-demo"))||seed();if(!S.matters)S=seed();}catch(e){S=seed();}
+function saveState(){try{localStorage.setItem("lexvault-demo",JSON.stringify(S));}catch(e){}}
+function resetDemo(){S=seed();saveState();renderAll();toast("Demo data reset to the original seed");audit("Demo data reset");}
+function toast(msg,undoFn){const d=document.createElement("div");d.className="toast";d.innerHTML=esc(msg);
+ if(undoFn){const b=document.createElement("button");b.textContent="Undo";b.onclick=()=>{undoFn();d.remove();};d.appendChild(b);}
+ $("toasts").appendChild(d);setTimeout(()=>d.remove(),5200);}
+function nowT(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});}
+function audit(msg){S.audit.unshift({t:nowT(),msg});saveState();renderAudit();renderRecent();}
+const titles={overview:"Overview",matters:"Matters",documents:"Document library",sharing:"Sharing & access",users:"Users & roles",security:"Security & backup",audit:"Audit log",alerts:"Alerts",billing:"Billing & plan",settings:"Settings"};
+function go(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id==="panel-"+id));
+ document.querySelectorAll("[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===id));
+ $("pageTitle").textContent=titles[id]||id;window.scrollTo({top:document.querySelector(".shell").offsetTop,behavior:"smooth"});}
+function globalSearchFn(q){q=q.trim().toLowerCase();const box=$("globalResults");
+ if(q.length<2){box.innerHTML="";return;}
+ const m=S.matters.filter(x=>(x.title+x.client+x.ref).toLowerCase().includes(q));
+ const d=S.docs.filter(x=>(x.name+x.matter).toLowerCase().includes(q));
+ box.innerHTML='<div class="card" style="margin-bottom:18px"><h3>Search results</h3>'+
+  (m.length?m.map(x=>`<div class="rowflex"><span>📁 <b>${esc(x.title)}</b> · ${esc(x.ref)}</span><button class="btn small plum" onclick="go('matters')">Open matters</button></div>`).join(""):"")+
+  (d.length?d.map(x=>`<div class="rowflex"><span>📄 <b>${esc(x.name)}</b> · ${esc(x.matter)}</span><button class="btn small plum" onclick="go('documents')">Open library</button></div>`).join(""):"")+
+  (!m.length&&!d.length?"<p>No matches in matters or documents.</p>":"")+"</div>";}
+/* Overview */
+function animateCounters(){document.querySelectorAll("[data-count]").forEach(el=>{const target=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||0);let start=null;
+ function step(ts){if(!start)start=ts;const p=Math.min((ts-start)/1400,1);el.textContent=(target*(1-Math.pow(1-p,3))).toLocaleString(undefined,{minimumFractionDigits:dec,maximumFractionDigits:dec});if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});
+ setTimeout(()=>$("storageBar").style.width="74%",150);}
+function renderRecent(){$("recentFeed").innerHTML=S.audit.slice(0,5).map(a=>`<li><span class="ico">🧾</span><span>${esc(a.msg)}</span><time>${esc(a.t)}</time></li>`).join("");
+ $("auditBadge").textContent=S.audit.length;$("auditToday").textContent=210+S.audit.length;}
+/* Matters */
+function renderMatters(){const q=$("matterSearch").value.toLowerCase(),f=$("matterFilter").value;
+ const list=S.matters.filter(m=>(!f||m.status===f)&&(m.title+m.client+m.ref+m.area).toLowerCase().includes(q));
+ $("matterCount").textContent=list.length+" of "+S.matters.length+" matters";$("matterBadge").textContent=S.matters.length;
+ $("matterList").innerHTML=list.map(m=>`<div class="card matter"><div style="display:flex;justify-content:space-between;gap:10px"><h3>${esc(m.title)}</h3><span class="tag ${m.status==="Closed"?"grey":m.status==="In court"?"red":"gold"}">${esc(m.status)}</span></div>
+  <p>${esc(m.ref)} · ${esc(m.client)} · ${esc(m.area)}<br>Lead: ${esc(m.lead)} · ${m.docs} documents · ${esc(m.size)}</p>
+  <button class="btn small plum" onclick="matterDetail('${esc(m.ref)}')">Open matter</button>
+  <button class="btn small" onclick="cycleStatus('${esc(m.ref)}')">Advance status</button></div>`).join("")||'<div class="card">No matters match your search/filter.</div>';
+ $("uploadMatter").innerHTML=S.matters.map(m=>`<option value="${esc(m.ref)}">${esc(m.ref)} — ${esc(m.title)}</option>`).join("");}
+function matterDetail(ref){const m=S.matters.find(x=>x.ref===ref);const docs=S.docs.filter(d=>d.matter===ref);
+ openModal(m.title,`<p><b>${esc(m.ref)}</b> · ${esc(m.client)} · ${esc(m.area)} · Lead ${esc(m.lead)} · <span class="tag gold">${esc(m.status)}</span></p>
+ <p>${m.docs} documents · ${esc(m.size)} in this encrypted workspace.</p>
+ ${docs.length?"<h4>Documents in this matter</h4>"+docs.map(d=>`<div class="rowflex"><span>📄 ${esc(d.name)}</span><span class="tag">v${d.ver}</span></div>`).join(""):"<p>No demo documents filed yet — upload one from the Document library.</p>"}`);
+ audit("Opened matter "+ref+" ("+m.title+")");}
+function cycleStatus(ref){const order=["Open","Discovery","In court","Closing","Closed"];const m=S.matters.find(x=>x.ref===ref);
+ m.status=order[Math.min(order.indexOf(m.status)+1,order.length-1)];saveState();renderMatters();audit("Matter "+ref+" moved to "+m.status);toast(ref+" → "+m.status);}
+$("matterForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+ const ref="HV-2026-"+String(42+S.matters.length).padStart(3,"0");
+ S.matters.unshift({ref,title:f.get("title"),client:f.get("client"),area:f.get("area"),lead:f.get("lead"),status:"Open",docs:0,size:"0 GB"});
+ saveState();renderMatters();e.target.reset();audit("Created matter "+ref+" — "+f.get("title"));toast("Matter workspace created: "+ref);});
+/* Documents */
+function renderDocs(){const q=$("docSearch").value.toLowerCase(),t=$("docType").value,sort=$("docSort").value;
+ let list=S.docs.filter(d=>(!t||d.type===t)&&(d.name+d.matter).toLowerCase().includes(q));
+ if(sort==="name")list=[...list].sort((a,b)=>a.name.localeCompare(b.name));
+ if(sort==="size")list=[...list].sort((a,b)=>b.size-a.size);
+ if(sort==="versions")list=[...list].sort((a,b)=>b.ver-a.ver);
+ $("docCount").textContent=list.length+" documents";
+ $("docRows").innerHTML=list.map(d=>{const i=S.docs.indexOf(d);return `<tr><td><b>${esc(d.name)}</b></td><td>${esc(d.matter)}</td><td><span class="tag">${esc(d.type)}</span></td><td>${d.size} MB</td><td>v${d.ver}</td><td>${esc(d.updated)}</td>
+ <td style="white-space:nowrap"><button class="btn small plum" onclick="previewDoc(${i})">Preview</button> <button class="btn small" onclick="showVersions(${i})">Versions</button> <button class="btn small danger" onclick="deleteDoc(${i})">Delete</button></td></tr>`;}).join("")||'<tr><td colspan="7">No documents match.</td></tr>';
+ $("shareDoc").innerHTML=S.docs.map(d=>`<option>${esc(d.name)}</option>`).join("");}
+function previewDoc(i){const d=S.docs[i];
+ openModal(d.name,`<div class="doc-preview"><h4>${esc(d.name.replace(/_/g," "))}</h4>
+ <p><b>Matter:</b> ${esc(d.matter)} · <b>Version:</b> v${d.ver} · <b>Size:</b> ${d.size} MB · <b>Updated:</b> ${esc(d.updated)}</p>
+ <p>This is a simulated in-browser preview. In production, LexVault renders PDF/Office files server-side with watermarking, redaction checks and page-level audit events — the original file never leaves the encrypted vault.</p>
+ <p style="color:var(--mut)">🔐 AES-256 encrypted · Watermark: Hartley &amp; Vane LLP · ${esc(nowT())}</p></div>
+ <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn small plum" onclick="downloadDoc(${i})">⬇ Download (simulated)</button><button class="btn small" onclick="closeModal();go('sharing')">Share this document</button></div>`);
+ audit("Previewed "+d.name);}
+function downloadDoc(i){audit("Downloaded "+S.docs[i].name+" (watermarked)");toast("Download started (simulated): "+S.docs[i].name);}
+function showVersions(i){const d=S.docs[i];$("versionHint").textContent="Version history — "+d.name;
+ $("versionList").innerHTML=d.versions.map(v=>`<li><span class="ico">🕘</span><span><b>${esc(v[0])}</b> · ${esc(v[1])}<br><small>${esc(v[3])}</small></span><time>${esc(v[2])}</time></li>`).join("");
+ audit("Viewed version history of "+d.name);}
+function deleteDoc(i){const removed=S.docs.splice(i,1)[0];saveState();renderDocs();audit("Deleted "+removed.name+" (moved to recycle bin)");
+ toast("Deleted "+removed.name,()=>{S.docs.splice(i,0,removed);saveState();renderDocs();audit("Restored "+removed.name);toast("Restored "+removed.name);});}
+$("uploadForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+ $("uploadBox").style.display="block";let p=0;
+ const iv=setInterval(()=>{p+=Math.random()*22;if(p>=100){p=100;clearInterval(iv);
+   const name=f.get("name");S.docs.unshift({name,matter:f.get("matter"),type:f.get("type"),size:+(Math.random()*8+0.4).toFixed(1),ver:1,updated:"Just now",versions:[["v1","You","Just now","Initial upload to vault"]]});
+   saveState();renderDocs();audit("Uploaded "+name+" to "+f.get("matter"));toast("Upload complete & encrypted: "+name);e.target.reset();
+   setTimeout(()=>{$("uploadBox").style.display="none";$("uploadBar").style.width="0";},900);}
+  $("uploadBar").style.width=p+"%";$("uploadLabel").textContent="Encrypting & uploading… "+Math.floor(p)+"%";},260);});
+/* Sharing + matrix */
+function renderShares(){$("shareList").innerHTML=S.shares.map((s,i)=>`<li><span class="ico">🔗</span><span><b>${esc(s.doc)}</b><br><small>${esc(s.perm)} · expires ${esc(s.expiry)} · ${esc(s.to)}</small></span><button class="btn small danger" onclick="revokeShare(${i})">Revoke</button></li>`).join("")||"<li>No active share links.</li>";}
+function revokeShare(i){const s=S.shares.splice(i,1)[0];saveState();renderShares();audit("Revoked share link for "+s.doc);toast("Share link revoked");}
+$("shareForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+ const token=Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);
+ const link="https://vault.lexvault.example/s/"+token;
+ S.shares.unshift({doc:f.get("doc"),perm:f.get("perm"),expiry:f.get("expiry"),to:f.get("email")||"link holder"});
+ saveState();renderShares();audit("Created share link ("+f.get("perm")+", "+f.get("expiry")+") for "+f.get("doc"));
+ $("shareOut").innerHTML=`<div class="notice"><b>Share link ready</b> (${esc(f.get("perm"))}, expires in ${esc(f.get("expiry"))}${f.get("signin")?", sign-in required":""})<br><code style="word-break:break-all">${link}</code><br><button class="btn small plum" style="margin-top:10px" onclick="copyLink('${link}')">📋 Copy link</button> <span id="copyMsg"></span></div>`;
+ toast("Secure share link generated");});
+function copyLink(link){const done=()=>{$("copyMsg").textContent="✓ Copied to clipboard";toast("Link copied");audit("Copied share link to clipboard");};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(link).then(done).catch(done);else done();}
+const roles=["Partner","Associate","Paralegal","External counsel","Read-only auditor"];
+const perms=["View","Download","Upload","Share externally","Delete","Manage users"];
+const matrixState={"Partner":[1,1,1,1,1,1],"Associate":[1,1,1,1,0,0],"Paralegal":[1,1,1,0,0,0],"External counsel":[1,1,0,0,0,0],"Read-only auditor":[1,0,0,0,0,0]};
+function renderMatrix(){$("matrix").innerHTML="<tr><th>Role</th>"+perms.map(p=>`<th>${p}</th>`).join("")+"</tr>"+
+ roles.map(r=>"<tr><td><b>"+r+"</b></td>"+perms.map((p,i)=>`<td><input type="checkbox" class="toggle" ${matrixState[r][i]?"checked":""} onchange="togglePerm('${r}','${p}',this.checked)"></td>`).join("")+"</tr>").join("");}
+function togglePerm(r,p,on){audit("Access matrix: "+r+" "+(on?"granted":"revoked")+" '"+p+"'");toast(r+" — "+p+" "+(on?"enabled":"disabled"));}
+/* Users */
+function renderUsers(){$("userRows").innerHTML=S.users.map((u,i)=>`<tr><td><b>${esc(u.name)}</b><br><small>${esc(u.email)}</small></td>
+ <td><select onchange="changeRole(${i},this.value)" ${u.status==="Deactivated"?"disabled":""}>${roles.map(r=>`<option ${r===u.role?"selected":""}>${r}</option>`).join("")}</select></td>
+ <td><span class="tag ${u.status==="Active"?"green":u.status==="Invited"?"gold":"red"}">${esc(u.status)}</span></td>
+ <td>${u.status==="Deactivated"?`<button class="btn small plum" onclick="reactivate(${i})">Reactivate</button>`:`<button class="btn small danger" onclick="deactivate(${i})">Deactivate</button>`}</td></tr>`).join("");}
+function changeRole(i,role){S.users[i].role=role;saveState();audit("Changed "+S.users[i].name+"'s role to "+role);toast(S.users[i].name+" is now "+role);}
+function deactivate(i){S.users[i].status="Deactivated";saveState();renderUsers();audit("Deactivated user "+S.users[i].name);toast(S.users[i].name+" deactivated — sessions revoked");}
+function reactivate(i){S.users[i].status="Active";saveState();renderUsers();audit("Reactivated user "+S.users[i].name);toast(S.users[i].name+" reactivated");}
+$("inviteForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+ S.users.push({name:f.get("name"),email:f.get("email"),role:f.get("role"),status:"Invited"});
+ saveState();renderUsers();audit("Invited "+f.get("name")+" ("+f.get("role")+")");toast("Invitation sent to "+f.get("email"));e.target.reset();});
+/* Security */
+function setRegion(){const[v,lat]=$("regionSel").value.split("|");$("latency").textContent=lat;$("regionEcho").textContent=v;
+ audit("Primary region set to "+v+" ("+lat+")");toast("Region: "+v+" · "+lat);}
+function renderRestores(){$("restoreList").innerHTML=S.restores.map(r=>`<li><span class="ico">💾</span><span><b>${esc(r.label)}</b><br><small>${esc(r.size)} · verified</small></span><button class="btn small" onclick="restorePoint('${esc(r.label)}')">Restore</button></li>`).join("");}
+function restorePoint(label){audit("Restore requested from: "+label);toast("Restore queued from "+label+" (demo — nothing overwritten)");}
+function runBackup(){$("backupBtn").disabled=true;$("backupBox").style.display="block";let p=0;
+ const stages=["Snapshotting matter vaults","Encrypting with KMS key","Copying to secondary region","Verifying checksums"];
+ const iv=setInterval(()=>{p+=Math.random()*16;if(p>=100){p=100;clearInterval(iv);$("backupBtn").disabled=false;
+   S.restores.unshift({label:"Just now — manual backup",size:"1,842 GB"});saveState();renderRestores();
+   $("lastBackup").textContent="Just now";audit("Manual backup completed — 1,842 GB verified");toast("Backup complete ✓ 1,842 GB verified");}
+  $("backupBar").style.width=p+"%";$("backupLabel").textContent=stages[Math.min(Math.floor(p/28),3)]+"… "+Math.floor(p)+"%";},340);}
+/* Audit / alerts */
+function renderAudit(){const q=($("auditSearch")?$("auditSearch").value:"").toLowerCase();
+ $("auditList").innerHTML=S.audit.filter(a=>a.msg.toLowerCase().includes(q)).map(a=>`<li><span class="ico">🧾</span><span>${esc(a.msg)}</span><time>${esc(a.t)}</time></li>`).join("")||"<li>No matching audit events.</li>";
+ renderRecent();}
+function exportAudit(){const csv="time,event\n"+S.audit.map(a=>`"${a.t}","${a.msg.replace(/"/g,'""')}"`).join("\n");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="lexvault-audit-demo.csv";a.click();
+ audit("Exported audit log (CSV)");toast("Audit CSV downloaded (demo data)");}
+function renderAlerts(){$("alertList").innerHTML=S.alerts.map(a=>`<li style="opacity:${a.read?.55:1}"><span class="ico">${a.icon}</span><span>${esc(a.text)}${a.read?" <small>(read)</small>":""}</span></li>`).join("");
+ $("alertBadge").textContent=S.alerts.filter(a=>!a.read).length;}
+function markAlertsRead(){S.alerts.forEach(a=>a.read=true);saveState();renderAlerts();toast("All alerts marked as read");}
+/* Billing */
+function calcPlan(){const seats=+$("seats").value,tb=+$("tbs").value,rate=+$("tier").value;
+ $("seatVal").textContent=seats;$("tbVal").textContent=tb;
+ const cost=Math.round(seats*rate+Math.max(0,tb-2.5)*40);
+ $("planCost").textContent="$"+cost.toLocaleString();}
+/* Settings */
+const settingDefs=[["mfa","Enforce MFA for all users"],["sso","Single sign-on (SAML / OIDC)"],["watermark","Watermark downloaded documents"],["dlp","Data-loss-prevention scanning"],["weeklyDigest","Weekly partner activity digest"],["autoLock","Auto-lock idle sessions (15 min)"]];
+function renderSettings(){$("settingsList").innerHTML=settingDefs.map(([k,label])=>`<div class="rowflex"><span>${label}</span><input type="checkbox" class="toggle" ${S.settings[k]?"checked":""} onchange="setSetting('${k}','${label}',this.checked)"></div>`).join("");}
+function setSetting(k,label,on){S.settings[k]=on;saveState();audit("Setting '"+label+"' "+(on?"enabled":"disabled"));toast(label+": "+(on?"on":"off"));}
+/* Modal */
+function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modal").classList.add("open");}
+function closeModal(){$("modal").classList.remove("open");}
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+function renderAll(){renderMatters();renderDocs();renderShares();renderMatrix();renderUsers();renderRestores();renderAudit();renderAlerts();renderSettings();calcPlan();}
+renderAll();animateCounters();
+</script>
+</body></html>

@@ -36,7 +36,7 @@ switch re-renders the whole experience for two audiences:
 
 Same projects, same builder — presented the way each visitor thinks.
 
-## Concept projects (10–28 working features each)
+## Concept projects (10–32 working features each)
 
 | Project | Stack | What it is | Features |
 |---|---|---|---|
@@ -69,6 +69,9 @@ Same projects, same builder — presented the way each visitor thinks.
 | [DeployFlow](projects/deployflow-devops/) | DevOps · CI/CD | DevOps CI/CD & monitoring platform | 24 |
 | [SenseGrid](projects/sensegrid-iot/) | IoT · MQTT | IoT smart factory dashboard | 24 |
 | [VoltEdge](projects/voltedge-embedded/) | Embedded · C / ESP32 | Embedded systems control & simulator | 26 |
+| [PawNest](projects/pawnest-wordpress/) | WordPress · WooCommerce | Pet store & veterinary booking | 32 |
+| [LexVault](projects/lexvault-cloud/) | Cloud · Terraform · AWS | Secure legal document vault | 32 |
+| [AgroSense](projects/agrosense-iot/) | IoT · MQTT · ESP32 | Smart irrigation & farm monitoring | 32 |
 
 Each project has:
 

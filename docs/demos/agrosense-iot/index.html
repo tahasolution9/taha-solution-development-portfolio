@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgroSense — Smart Irrigation & Farm Monitoring | Concept Build</title>
+<meta name="description" content="AgroSense concept build: IoT smart irrigation, soil sensing, weather-aware watering and crop health dashboard. Fictional brand, demo data.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#f4f1e6;color:#22301c}
+a{color:#2e7d32}button,input,select{font:inherit}
+.hero{background:linear-gradient(180deg,#ffe9a8 0%,#f7c873 34%,#8fbf5a 62%,#4e7a2e 100%);color:#1d2b14;overflow:hidden}
+.hero-in{max-width:1220px;margin:auto;padding:28px 20px 0;display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.badge{display:inline-block;background:#fff8e1;border:1px solid #d9a441;color:#7a4d00;padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+h1{font-size:clamp(38px,6vw,68px);line-height:.95;margin:14px 0}h1 span{color:#2e7d32}
+.lead{font-size:18px;line-height:1.55;max-width:620px}.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 26px}
+.btn{background:#2e7d32;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.amber{background:#e09a1f;color:#2b1c00}.btn.ghost{background:#fffdf4;color:#2e5b22;border:1px solid #b7c99a}.btn.small{padding:8px 12px;font-size:14px}.btn.danger{background:#b3261e;color:#fff}.btn:disabled{opacity:.55}
+.hero-art{width:100%;height:auto;display:block}
+.wrap{max-width:1220px;margin:auto;padding:22px 20px 50px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:-34px 0 20px;position:relative}
+.stat,.card{background:#fffdf6;border:1px solid #e2d9bd;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(90,70,20,.08)}
+.stat b{font-size:30px;display:block}.stat span{color:#6b725f;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}.grid2r{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px}
+section{margin:22px 0}h2{font-size:28px;margin:0 0 6px}h3{margin:0 0 10px}.sub{color:#68705c;margin:0 0 14px;line-height:1.5}
+.zone{border-top:6px solid #66a83a}.zone.dry{border-top-color:#e09a1f}.zone.wet{border-top-color:#7a5a2e}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;background:#e8f3d8;color:#2e5b22}.pill.warn{background:#fdeec9;color:#7a4d00}.pill.bad{background:#fde3e0;color:#8c1d18}.pill.water{background:#e0f2e4;color:#14532d}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.metrics div{background:#f6f2df;border-radius:12px;padding:10px}.metrics b{display:block;font-size:19px}.metrics span{font-size:12px;color:#77745f}
+.bar{height:10px;background:#e9e2c8;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8fbf5a,#2e7d32);border-radius:99px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.spacer{flex:1}
+label{font-size:13px;font-weight:700;color:#555f49;display:block;margin:10px 0 5px}
+input[type=text],input[type=number],input[type=time],input[type=date],select{width:100%;padding:10px 12px;border:1px solid #cfc7a5;border-radius:10px;background:#fff}
+input[type=range]{width:100%;accent-color:#2e7d32}
+.map{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plot{border:2px solid #8aa864;border-radius:14px;padding:16px;min-height:118px;cursor:pointer;background:repeating-linear-gradient(90deg,#b9d98a 0 14px,#a3c96f 14px 28px);text-align:left}
+.plot:nth-child(2){background:repeating-linear-gradient(90deg,#e7c46a 0 14px,#d9ae45 14px 28px)}
+.plot:nth-child(3){background:repeating-linear-gradient(90deg,#9ccb6b 0 14px,#7fb54f 14px 28px)}
+.plot:nth-child(4){background:repeating-linear-gradient(90deg,#c98d4b 0 14px,#b57a38 14px 28px)}
+.plot:nth-child(5){background:repeating-linear-gradient(90deg,#a8d08d 0 14px,#8fbf5a 14px 28px)}
+.plot:nth-child(6){background:repeating-linear-gradient(90deg,#e2b15c 0 14px,#c98d2e 14px 28px)}
+.plot b{font-size:17px}.plot small{display:block;margin-top:6px;background:rgba(255,253,246,.85);padding:5px;border-radius:8px}
+.weather{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.wday{background:#fff7d6;border:1px solid #ecd28a;border-radius:14px;padding:13px;text-align:center}.wday b{font-size:22px;display:block}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #eee3c2}th{color:#6b725f}
+.alert{padding:12px;border-radius:12px;margin:9px 0;background:#fff3cd;border:1px solid #ecd28a}.alert.bad{background:#fde3e0;border-color:#f0b3ad}.alert.ok{background:#e8f3d8;border-color:#b7d99a}
+.task{display:flex;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid #eee3c2}.task.done{opacity:.55;text-decoration:line-through}
+.days{display:flex;gap:6px;flex-wrap:wrap}.day{border:1px solid #b7c99a;background:#fff;border-radius:999px;padding:7px 10px;cursor:pointer;font-weight:700}.day.on{background:#2e7d32;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(30,40,18,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal.open{display:flex}
+.modal-box{background:#fffdf6;max-width:640px;width:100%;border-radius:20px;padding:24px;max-height:90vh;overflow:auto}
+.toast{position:fixed;right:18px;bottom:18px;background:#22301c;color:#fff;padding:14px 18px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);display:none;z-index:60;max-width:360px}
+.switch{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid #eee3c2}
+footer{background:#2b3a1e;color:#e8f3d8;padding:28px 20px;text-align:center}
+@media(max-width:900px){.hero-in,.grid2,.grid2r{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}.weather{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.grid,.map,.stats{grid-template-columns:1fr}.weather{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="hero"><div class="hero-in">
+<div><span class="badge">🌱 Concept build — fictional brand, demo data</span>
+<h1>Agro<span>Sense</span></h1>
+<p class="lead">IoT smart irrigation &amp; farm monitoring: soil sensors in every zone, weather-aware watering, pump control, crop health scores and water-saving reports — built for farms that can't afford to guess.</p>
+<div class="hero-cta"><a class="btn" href="#zones">View live zones</a><a class="btn amber" href="#irrigation">Control irrigation</a><a class="btn ghost" href="#reports">Export report</a></div>
+<p><strong>Live demo:</strong> sensor values tick every 4 seconds. Start a pump, set an auto-water threshold, simulate a fault — everything reacts.</p></div>
+<svg class="hero-art" viewBox="0 0 520 360" role="img" aria-label="Sun over crop fields with sensor nodes">
+<circle cx="420" cy="72" r="44" fill="#ffcf4d"/><circle cx="420" cy="72" r="62" fill="#ffcf4d" opacity=".25"/>
+<path d="M0 210 Q140 160 280 205 T520 195 V360 H0Z" fill="#6fa843"/>
+<path d="M0 255 Q160 220 320 250 T520 245 V360 H0Z" fill="#4e7a2e"/>
+<g stroke="#3c6122" stroke-width="5" opacity=".55"><path d="M40 360 L150 225"/><path d="M130 360 L220 228"/><path d="M230 360 L295 232"/><path d="M340 360 L375 235"/><path d="M450 360 L450 238"/></g>
+<g fill="#2e7d32"><path d="M120 250 q-18-34 4-52 q8 30-4 52"/><path d="M120 250 q20-30 38-28 q-10 28-38 28"/><path d="M330 275 q-18-34 4-52 q8 30-4 52"/><path d="M330 275 q20-30 38-28 q-10 28-38 28"/></g>
+<g><rect x="205" y="215" width="8" height="58" rx="4" fill="#7a5a2e"/><circle cx="209" cy="205" r="17" fill="#fffdf6" stroke="#e09a1f" stroke-width="5"/><circle cx="209" cy="205" r="5" fill="#2e7d32"/><path d="M232 190 a34 34 0 0 1 0 30M246 178 a52 52 0 0 1 0 54" fill="none" stroke="#fffdf6" stroke-width="5" stroke-linecap="round"/></g>
+<g><rect x="405" y="240" width="8" height="50" rx="4" fill="#7a5a2e"/><circle cx="409" cy="231" r="15" fill="#fffdf6" stroke="#e09a1f" stroke-width="5"/><circle cx="409" cy="231" r="4" fill="#2e7d32"/></g>
+<path d="M30 120 q35-28 72 0 q-35 14-72 0M95 92 q28-22 58 0 q-28 12-58 0" fill="#fff8e1" opacity=".9"/>
+</svg></div></header>
+
+<main class="wrap">
+<div class="stats" id="stats"></div>
+
+<section><h2>🗺️ Field layout</h2><p class="sub">Click any plot to open its zone detail. Colour shows crop type; the chip shows live soil moisture.</p>
+<div class="card"><div class="map" id="fieldMap"></div></div></section>
+
+<section id="zones"><div class="row"><div><h2>🌾 Zones — live sensors</h2><p class="sub">Soil moisture, temperature, humidity, battery and crop health per zone. Values update automatically.</p></div><div class="spacer"></div>
+<button class="btn ghost small" id="tickBtn">↻ Refresh readings now</button></div>
+<div class="grid" id="zoneGrid"></div></section>
+
+<section><div class="grid2">
+<div class="card"><h3>📈 Soil moisture chart</h3>
+<div class="row"><select id="chartZone" style="max-width:220px"></select>
+<button class="btn small" data-range="24h">24 hours</button><button class="btn small ghost" data-range="7d">7 days</button></div>
+<div id="chart" style="margin-top:14px"></div><p class="sub" id="chartNote"></p></div>
+<div class="card"><h3>☀️ Weather &amp; irrigation advice</h3><div class="weather" id="weather"></div>
+<div class="alert ok" id="advice"></div>
+<button class="btn amber small" id="rainBtn">🌧️ Simulate rain tomorrow</button></div>
+</div></section>
+
+<section id="irrigation"><h2>💧 Irrigation control</h2><p class="sub">Start/stop pumps, set run duration, schedule watering days, or let auto-mode water when soil gets too dry.</p>
+<div class="grid2">
+<div class="card"><h3>Pump control</h3>
+<label>Zone</label><select id="pumpZone"></select>
+<label>Duration: <span id="durLabel">30</span> minutes</label><input type="range" id="duration" min="5" max="120" step="5" value="30">
+<div class="row" style="margin-top:12px"><button class="btn" id="startPump">▶ Start pump</button><button class="btn danger" id="stopPump">■ Stop pump</button></div>
+<label style="margin-top:20px">Auto-mode: water when moisture falls below <span id="threshLabel">28</span>%</label>
+<input type="range" id="threshold" min="15" max="45" value="28">
+<div class="switch"><span><strong>Auto-irrigation</strong><br><small>Dry zones start watering automatically</small></span><input type="checkbox" id="autoMode"></div>
+<p class="sub" id="pumpStatus"></p></div>
+<div class="card"><h3>📅 Watering schedule</h3>
+<label>Zone</label><select id="schedZone"></select>
+<label>Days</label><div class="days" id="dayPicker"></div>
+<label>Start time</label><input type="time" id="schedTime" value="06:00">
+<label>Duration (minutes)</label><input type="number" id="schedDur" value="30" min="5" max="180">
+<button class="btn amber" id="addSchedule" style="margin-top:14px">+ Add schedule</button>
+<div id="scheduleList" style="margin-top:12px"></div></div>
+</div>
+<div class="grid2" style="margin-top:16px">
+<div class="card"><h3>🚰 Water usage tracker</h3><div id="waterUsage"></div></div>
+<div class="card"><h3>🧾 Irrigation history</h3><div id="history"></div></div>
+</div></section>
+
+<section><div class="grid2r">
+<div class="card"><h3>🚨 Alerts feed</h3><div id="alerts"></div>
+<div class="row"><button class="btn danger small" id="faultBtn">⚠️ Simulate pump fault</button>
+<button class="btn ghost small" id="clearAlerts">Clear resolved</button></div></div>
+<div class="card"><h3>📡 Sensors &amp; devices</h3>
+<div class="row"><input type="text" id="sensorSearch" placeholder="Search sensor, zone or type…" style="flex:1">
+<select id="sensorFilter" style="max-width:170px"><option value="all">All statuses</option><option>Online</option><option>Low battery</option><option>Offline</option></select></div>
+<div style="overflow:auto"><table><thead><tr><th>Sensor</th><th>Zone</th><th>Type</th><th>Battery</th><th>Signal</th><th>Status</th></tr></thead><tbody id="sensorRows"></tbody></table></div>
+<h3 style="margin-top:18px">➕ Add a sensor</h3>
+<div class="grid" style="grid-template-columns:1fr 1fr 1fr;gap:10px">
+<div><label>Name</label><input type="text" id="newSensorName" placeholder="e.g. SM-13"></div>
+<div><label>Zone</label><select id="newSensorZone"></select></div>
+<div><label>Type</label><select id="newSensorType"><option>Soil moisture</option><option>Temperature</option><option>Humidity</option><option>Flow meter</option><option>Weather station</option></select></div></div>
+<button class="btn small" id="addSensor" style="margin-top:12px">Add sensor</button></div>
+</div></section>
+
+<section><div class="grid2">
+<div class="card"><h3>🧪 Fertiliser schedule</h3><div id="fertList"></div>
+<div class="grid" style="grid-template-columns:1.2fr .8fr .8fr;gap:10px">
+<div><label>Task</label><input type="text" id="fertTask" placeholder="e.g. Urea — Zone B"></div>
+<div><label>Date</label><input type="date" id="fertDate"></div>
+<div><label>Amount (kg)</label><input type="number" id="fertKg" value="25" min="1"></div></div>
+<button class="btn small amber" id="addFert" style="margin-top:12px">+ Add fertiliser task</button></div>
+<div class="card"><h3>🌽 Yield estimate calculator</h3>
+<label>Crop</label><select id="yieldCrop"><option value="3.2">Wheat — 3.2 t/acre base</option><option value="2.4">Cotton — 2.4 t/acre base</option><option value="5.8">Maize — 5.8 t/acre base</option><option value="9.5">Sugarcane — 9.5 t/acre base</option><option value="1.8">Vegetables — 1.8 t/acre base</option></select>
+<label>Area (acres)</label><input type="number" id="yieldArea" value="12" min="0.5" step="0.5">
+<label>Expected yield factor: <span id="yieldFactorLabel">90</span>% of base</label><input type="range" id="yieldFactor" min="50" max="120" value="90">
+<label>Expected price per tonne ($)</label><input type="number" id="yieldPrice" value="320" min="0">
+<button class="btn" id="calcYield" style="margin-top:12px">Calculate estimate</button>
+<div class="alert ok" id="yieldOut" style="margin-top:14px">Enter values and calculate.</div></div>
+</div></section>
+
+<section id="reports"><div class="grid2">
+<div class="card"><h3>📊 Reports summary</h3><div id="report"></div>
+<div class="row"><button class="btn" id="exportCsv">⬇ Download readings CSV</button>
+<button class="btn ghost" id="exportWater">⬇ Download water-usage CSV</button></div></div>
+<div class="card"><h3>⚙️ Settings</h3>
+<div class="switch"><span><strong>Temperature unit</strong><br><small>Switch all readings between °C and °F</small></span>
+<select id="unitToggle" style="max-width:110px"><option value="C">°C</option><option value="F">°F</option></select></div>
+<div class="switch"><span><strong>Low-moisture alerts</strong></span><input type="checkbox" id="notifyDry" checked></div>
+<div class="switch"><span><strong>Low-battery alerts</strong></span><input type="checkbox" id="notifyBattery" checked></div>
+<div class="switch"><span><strong>Pump fault alerts</strong></span><input type="checkbox" id="notifyFault" checked></div>
+<div class="switch"><span><strong>Daily summary email</strong></span><input type="checkbox" id="notifyDaily"></div>
+<p class="sub">Settings &amp; schedules are saved in your browser (localStorage) and restored on reload.</p>
+<button class="btn ghost small" id="resetDemo">Reset demo data</button></div>
+</div></section>
+</main>
+<footer><strong>AgroSense</strong> — Concept build by Taha Solutions · Fictional brand, demo data · IoT smart irrigation &amp; farm monitoring</footer>
+
+<div class="modal" id="zoneModal"><div class="modal-box"><div class="row"><h2 id="modalTitle">Zone</h2><div class="spacer"></div><button class="btn ghost small" id="closeModal">✕ Close</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem("agrosense_"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("agrosense_"+k,JSON.stringify(v))}catch(e){}}};
+let settings=store.get("settings",{unit:"C",dry:true,battery:true,fault:true,daily:false,auto:false,threshold:28});
+let zones=[
+{id:"A",name:"Zone A — North Wheat",crop:"Wheat",area:14,moisture:34,temp:29,humidity:48,battery:86,pump:false,waterToday:820,waterWeek:5100,health:88},
+{id:"B",name:"Zone B — Cotton Rows",crop:"Cotton",area:11,moisture:24,temp:32,humidity:41,battery:72,pump:false,waterToday:640,waterWeek:4300,health:76},
+{id:"C",name:"Zone C — Maize Block",crop:"Maize",area:16,moisture:41,temp:28,humidity:55,battery:93,pump:true,waterToday:1180,waterWeek:6900,health:92},
+{id:"D",name:"Zone D — Orchard Edge",crop:"Citrus",area:8,moisture:31,temp:30,humidity:50,battery:18,pump:false,waterToday:390,waterWeek:2600,health:81},
+{id:"E",name:"Zone E — Vegetable Beds",crop:"Vegetables",area:6,moisture:47,temp:27,humidity:62,battery:79,pump:false,waterToday:520,waterWeek:3400,health:94},
+{id:"F",name:"Zone F — Sugarcane",crop:"Sugarcane",area:18,moisture:27,temp:33,humidity:44,battery:64,pump:false,waterToday:940,waterWeek:6100,health:73}];
+let sensors=[];
+zones.forEach((z,i)=>{sensors.push({name:"SM-"+String(i*2+1).padStart(2,"0"),zone:z.id,type:"Soil moisture",battery:z.battery,signal:-58-i*4,status:z.battery<25?"Low battery":"Online"});
+sensors.push({name:"TH-"+String(i*2+2).padStart(2,"0"),zone:z.id,type:"Temp / humidity",battery:Math.min(98,z.battery+6),signal:-62-i*3,status:i===5?"Offline":"Online"});});
+let weather=[{day:"Today",icon:"☀️",hi:34,lo:22,rain:5},{day:"Tue",icon:"🌤️",hi:33,lo:21,rain:15},{day:"Wed",icon:"☀️",hi:35,lo:23,rain:0},{day:"Thu",icon:"⛅",hi:32,lo:22,rain:30},{day:"Fri",icon:"🌦️",hi:30,lo:20,rain:45}];
+let alerts=[{kind:"warn",text:"Zone B moisture is low (24%) — cotton may need watering today.",time:"07:12"},
+{kind:"bad",text:"Zone D sensor battery low (18%) — schedule a battery swap.",time:"06:48"},
+{kind:"ok",text:"Zone C irrigation completed — 1,180 L applied, moisture now 41%.",time:"05:30"}];
+let schedules=store.get("schedules",[{zone:"B",days:["Mon","Wed","Fri"],time:"06:00",dur:35},{zone:"E",days:["Tue","Thu","Sat"],time:"05:30",dur:20}]);
+let fert=[{task:"Urea top-dress — Zone A wheat",date:"2026-12-28",kg:50,done:false},
+{task:"DAP basal dose — Zone C maize",date:"2026-12-30",kg:75,done:false},
+{task:"Potash — Zone D citrus",date:"2026-12-26",kg:30,done:true}];
+let history=[{zone:"C",when:"Today 05:00",dur:40,litres:1180,mode:"Scheduled"},
+{zone:"A",when:"Yesterday 06:10",dur:30,litres:820,mode:"Auto (dry soil)"},
+{zone:"F",when:"Yesterday 17:40",dur:45,litres:940,mode:"Manual"}];
+let readings=[];let chartRange="24h";let selectedDays=new Set(["Mon","Wed","Fri"]);
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(t._h);t._h=setTimeout(()=>t.style.display="none",3400);}
+function temp(c){return settings.unit==="F"?Math.round(c*9/5+32)+"°F":Math.round(c)+"°C";}
+function zoneStatus(z){if(z.pump)return["Watering","water"];if(z.moisture<26)return["Dry — needs water","warn"];if(z.moisture>52)return["Very wet","warn"];return["Healthy",""];}
+function healthScore(z){let s=100-Math.abs(z.moisture-38)*1.4-Math.max(0,z.temp-31)*2-(z.battery<25?6:0);return Math.max(35,Math.min(99,Math.round(s)));}
+function seedReadings(){readings=[];zones.forEach(z=>{for(let h=23;h>=0;h--){readings.push({zone:z.id,hoursAgo:h,moisture:Math.round((z.moisture+Math.sin(h/3+z.id.charCodeAt(0))*5+(Math.random()*4-2))*10)/10,temp:Math.round((z.temp-4+Math.cos(h/4)*3)*10)/10});}});}
+function renderStats(){const avg=Math.round(zones.reduce((a,z)=>a+z.moisture,0)/zones.length);
+const water=zones.reduce((a,z)=>a+z.waterToday,0),pumps=zones.filter(z=>z.pump).length;
+$("stats").innerHTML=[["Zones monitored",zones.length],["Avg soil moisture",avg+"%"],["Water today",water.toLocaleString()+" L"],["Pumps running",pumps],["Open alerts",alerts.filter(a=>a.kind!=="ok").length]]
+.map(x=>'<div class="stat"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>').join("");}
+function renderMap(){$("fieldMap").innerHTML=zones.map(z=>'<button class="plot" data-zone="'+z.id+'"><b>'+z.name+'</b><small>'+z.crop+' · '+z.area+' acres · 💧 '+Math.round(z.moisture)+'% moisture'+(z.pump?" · ▶ watering":"")+'</small></button>').join("");
+document.querySelectorAll(".plot").forEach(p=>p.onclick=()=>openZone(p.dataset.zone));}
+function renderZones(){$("zoneGrid").innerHTML=zones.map(z=>{const st=zoneStatus(z),h=healthScore(z);
+return '<article class="card zone '+(z.moisture<26?"dry":z.moisture>52?"wet":"")+'"><div class="row"><h3>'+z.name+'</h3><div class="spacer"></div><span class="pill '+st[1]+'">'+st[0]+'</span></div>'
++'<p class="sub">'+z.crop+' · '+z.area+' acres</p><div class="metrics">'
++'<div><span>Soil moisture</span><b>'+Math.round(z.moisture)+'%</b></div><div><span>Temperature</span><b>'+temp(z.temp)+'</b></div>'
++'<div><span>Humidity</span><b>'+Math.round(z.humidity)+'%</b></div><div><span>Sensor battery</span><b>'+Math.round(z.battery)+'%</b></div></div>'
++'<label>Crop health score — '+h+'/100</label><div class="bar"><i style="width:'+h+'%"></i></div>'
++'<div class="row" style="margin-top:14px"><button class="btn small" data-detail="'+z.id+'">Details</button>'
++'<button class="btn small '+(z.pump?"danger":"amber")+'" data-pump="'+z.id+'">'+(z.pump?"■ Stop pump":"▶ Water now")+'</button></div></article>';}).join("");
+document.querySelectorAll("[data-detail]").forEach(b=>b.onclick=()=>openZone(b.dataset.detail));
+document.querySelectorAll("[data-pump]").forEach(b=>b.onclick=()=>togglePump(b.dataset.pump,30,"Manual"));}
+function openZone(id){const z=zones.find(x=>x.id===id),st=zoneStatus(z);
+$("modalTitle").textContent=z.name;
+$("modalBody").innerHTML='<p><span class="pill '+st[1]+'">'+st[0]+'</span> &nbsp;'+z.crop+' · '+z.area+' acres</p>'
++'<div class="metrics"><div><span>Soil moisture</span><b>'+Math.round(z.moisture)+'%</b></div><div><span>Temperature</span><b>'+temp(z.temp)+'</b></div>'
++'<div><span>Humidity</span><b>'+Math.round(z.humidity)+'%</b></div><div><span>Battery</span><b>'+Math.round(z.battery)+'%</b></div>'
++'<div><span>Crop health</span><b>'+healthScore(z)+'/100</b></div><div><span>Water today</span><b>'+z.waterToday.toLocaleString()+' L</b></div></div>'
++'<p class="sub">Recommendation: '+(z.moisture<26?"water within the next few hours — soil is below the comfort band for "+z.crop+".":z.moisture>52?"hold irrigation — soil is saturated, extra water would waste supply and stress roots.":"no irrigation needed right now — moisture is in the healthy band for "+z.crop+".")+'</p>'
++'<div class="row"><button class="btn" id="modalPump">'+(z.pump?"■ Stop pump":"▶ Start watering (30 min)")+'</button>'
++'<button class="btn ghost" id="modalChart">View moisture chart</button></div>';
+$("zoneModal").classList.add("open");
+$("modalPump").onclick=()=>{togglePump(id,30,"Manual");openZone(id);};
+$("modalChart").onclick=()=>{$("chartZone").value=id;renderChart();$("zoneModal").classList.remove("open");$("chart").scrollIntoView({behavior:"smooth"});};}
+function togglePump(id,dur,mode){const z=zones.find(x=>x.id===id);
+if(z.pump){z.pump=false;history.unshift({zone:id,when:"Just now",dur:dur,litres:Math.round(dur*28),mode:mode+" (stopped)"});toast("Pump stopped in "+z.name+".");}
+else{z.pump=true;const litres=Math.round(dur*28);z.waterToday+=litres;z.waterWeek+=litres;
+history.unshift({zone:id,when:"Just now",dur:dur,litres:litres,mode:mode});
+alerts.unshift({kind:"ok",text:z.name+" watering started ("+mode.toLowerCase()+", "+dur+" min, ~"+litres.toLocaleString()+" L).",time:"now"});
+toast("▶ Watering "+z.name+" for "+dur+" minutes (~"+litres.toLocaleString()+" L).");}
+renderAll();}
+function renderChart(){const id=$("chartZone").value||"A",z=zones.find(x=>x.id===id);
+let pts;if(chartRange==="24h"){pts=readings.filter(r=>r.zone===id).slice().reverse().map((r,i)=>({x:i,y:r.moisture,label:(23-i)+"h ago"}));}
+else{pts=[];for(let d=6;d>=0;d--){pts.push({x:6-d,y:Math.round((z.moisture+Math.sin(d*1.3+id.charCodeAt(0))*7)*10)/10,label:d===0?"today":d+"d ago"});}}
+const W=640,H=230,P=36,max=65,min=10;
+const px=i=>P+i*(W-2*P)/(pts.length-1),py=v=>H-P-(v-min)/(max-min)*(H-2*P);
+const line=pts.map((p,i)=>(i?"L":"M")+px(i).toFixed(1)+" "+py(p.y).toFixed(1)).join(" ");
+const area=line+" L"+px(pts.length-1)+" "+(H-P)+" L"+P+" "+(H-P)+" Z";
+$("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Soil moisture chart">'
++'<rect x="'+P+'" y="'+py(45)+'" width="'+(W-2*P)+'" height="'+(py(28)-py(45))+'" fill="#dcefc4"/>'
++'<text x="'+(P+6)+'" y="'+(py(45)+16)+'" font-size="12" fill="#4e7a2e">healthy band 28–45%</text>'
++'<path d="'+area+'" fill="#a3c96f" opacity=".45"/><path d="'+line+'" fill="none" stroke="#2e7d32" stroke-width="3"/>'
++pts.map((p,i)=>'<circle cx="'+px(i)+'" cy="'+py(p.y)+'" r="3.5" fill="#e09a1f"><title>'+p.label+": "+p.y+'%</title></circle>').join("")
++'<text x="'+P+'" y="'+(H-10)+'" font-size="12" fill="#68705c">'+pts[0].label+'</text>'
++'<text x="'+(W-P-52)+'" y="'+(H-10)+'" font-size="12" fill="#68705c">'+pts[pts.length-1].label+'</text></svg>';
+$("chartNote").textContent=z.name+" — "+(chartRange==="24h"?"hourly readings, last 24 hours.":"daily average moisture, last 7 days.")+" Current: "+Math.round(z.moisture)+"%.";
+document.querySelectorAll("[data-range]").forEach(b=>b.className="btn small"+(b.dataset.range===chartRange?"":" ghost"));}
+function renderWeather(){$("weather").innerHTML=weather.map(w=>'<div class="wday"><span>'+w.day+'</span><b>'+w.icon+'</b>'+temp(w.hi)+" / "+temp(w.lo)+'<br><small>🌧️ '+w.rain+'% rain</small></div>').join("");
+const rainSoon=Math.max(weather[0].rain,weather[1].rain),dry=zones.filter(z=>z.moisture<26);
+$("advice").className="alert "+(rainSoon>=50?"warn":"ok");
+$("advice").innerHTML="<strong>Recommendation:</strong> "+(rainSoon>=50?"Rain is likely ("+rainSoon+"% chance) — delay scheduled irrigation and let the rain do the work. You could save roughly 1,500 L."
+:dry.length?"Low rain chance ahead. "+dry.map(z=>z.name.split("—")[0].trim()).join(", ")+" below 26% moisture — water those zones today, ideally early morning to cut evaporation."
+:"Moisture is healthy across zones and rain chance is low — keep the normal schedule.");}
+function renderWater(){const max=Math.max(...zones.map(z=>z.waterWeek));
+$("waterUsage").innerHTML=zones.map(z=>'<label>'+z.name+' — today '+z.waterToday.toLocaleString()+' L · week '+z.waterWeek.toLocaleString()+' L</label><div class="bar"><i style="width:'+Math.round(z.waterWeek/max*100)+'%"></i></div>').join("")
++'<p class="sub" style="margin-top:12px"><strong>Farm total today: '+zones.reduce((a,z)=>a+z.waterToday,0).toLocaleString()+' L</strong> · this week: '+zones.reduce((a,z)=>a+z.waterWeek,0).toLocaleString()+' L · estimated saving vs fixed schedule: 23%.</p>';}
+function renderHistory(){$("history").innerHTML='<table><thead><tr><th>Zone</th><th>When</th><th>Duration</th><th>Water</th><th>Mode</th></tr></thead><tbody>'
++history.slice(0,8).map(h=>'<tr><td>Zone '+h.zone+'</td><td>'+h.when+'</td><td>'+h.dur+' min</td><td>'+h.litres.toLocaleString()+' L</td><td>'+h.mode+'</td></tr>').join("")+'</tbody></table>';}
+function renderAlerts(){$("alerts").innerHTML=alerts.length?alerts.slice(0,8).map(a=>'<div class="alert '+(a.kind==="ok"?"ok":a.kind==="bad"?"bad":"")+'"><strong>'+a.time+'</strong> — '+a.text+'</div>').join(""):'<p class="sub">No alerts. All zones look good. 🌱</p>';}
+function renderSensors(){const q=($("sensorSearch").value||"").toLowerCase(),f=$("sensorFilter").value;
+const rows=sensors.filter(s=>(f==="all"||s.status===f)&&(s.name+" "+s.zone+" "+s.type).toLowerCase().includes(q));
+$("sensorRows").innerHTML=rows.length?rows.map(s=>'<tr><td><strong>'+s.name+'</strong></td><td>Zone '+s.zone+'</td><td>'+s.type+'</td><td>'+s.battery+'%</td><td>'+s.signal+' dBm</td><td><span class="pill '+(s.status==="Online"?"":s.status==="Offline"?"bad":"warn")+'">'+s.status+'</span></td></tr>').join("")
+:'<tr><td colspan="6">No sensors match your search/filter.</td></tr>';}
+function renderSchedules(){$("scheduleList").innerHTML=schedules.length?schedules.map((s,i)=>'<div class="task"><span style="flex:1"><strong>Zone '+s.zone+'</strong> · '+s.days.join(", ")+' at '+s.time+' · '+s.dur+' min</span><button class="btn ghost small" data-del-sched="'+i+'">Delete</button></div>').join("")
+:'<p class="sub">No schedules yet — add one above.</p>';
+document.querySelectorAll("[data-del-sched]").forEach(b=>b.onclick=()=>{schedules.splice(+b.dataset.delSched,1);store.set("schedules",schedules);renderSchedules();toast("Schedule deleted.");});}
+function renderFert(){$("fertList").innerHTML=fert.map((f,i)=>'<div class="task '+(f.done?"done":"")+'"><input type="checkbox" data-fert="'+i+'" '+(f.done?"checked":"")+'><span style="flex:1"><strong>'+f.task+'</strong><br><small>'+f.date+' · '+f.kg+' kg</small></span><span class="pill '+(f.done?"":"warn")+'">'+(f.done?"Done":"Pending")+'</span></div>').join("");
+document.querySelectorAll("[data-fert]").forEach(c=>c.onchange=()=>{fert[+c.dataset.fert].done=c.checked;renderFert();toast(c.checked?"Fertiliser task marked complete. ✅":"Task reopened.");});}
+function renderReport(){const avgHealth=Math.round(zones.reduce((a,z)=>a+healthScore(z),0)/zones.length);
+$("report").innerHTML='<div class="metrics"><div><span>Total farm area</span><b>'+zones.reduce((a,z)=>a+z.area,0)+' acres</b></div>'
++'<div><span>Average crop health</span><b>'+avgHealth+'/100</b></div>'
++'<div><span>Water this week</span><b>'+zones.reduce((a,z)=>a+z.waterWeek,0).toLocaleString()+' L</b></div>'
++'<div><span>Sensors online</span><b>'+sensors.filter(s=>s.status!=="Offline").length+" / "+sensors.length+'</b></div></div>'
++'<p class="sub">Driest zone: <strong>'+zones.slice().sort((a,b)=>a.moisture-b.moisture)[0].name+'</strong>. Healthiest: <strong>'+zones.slice().sort((a,b)=>healthScore(b)-healthScore(a))[0].name+'</strong>. Estimated water saving vs fixed timers: <strong>23%</strong>.</p>';}
+function renderPumpStatus(){const on=zones.filter(z=>z.pump);
+$("pumpStatus").textContent=on.length?"▶ Currently watering: "+on.map(z=>z.name).join(", ")+".":"No pumps running right now.";}
+function renderAll(){renderStats();renderMap();renderZones();renderChart();renderWeather();renderWater();renderHistory();renderAlerts();renderSensors();renderSchedules();renderFert();renderReport();renderPumpStatus();}
+function tick(){zones.forEach(z=>{const drift=(Math.random()-0.5)*1.6+(z.pump?2.2:-0.35);
+z.moisture=Math.max(12,Math.min(68,z.moisture+drift));z.temp=Math.max(20,Math.min(40,z.temp+(Math.random()-0.5)*0.6));
+z.humidity=Math.max(25,Math.min(85,z.humidity+(Math.random()-0.5)*2));z.battery=Math.max(5,z.battery-0.02);
+if(z.pump&&z.moisture>50){z.pump=false;alerts.unshift({kind:"ok",text:z.name+" reached 50% moisture — pump auto-stopped to avoid over-watering.",time:"now"});toast("✅ "+z.name+" moist enough — pump auto-stopped.");}
+if(settings.auto&&!z.pump&&z.moisture<settings.threshold){z.pump=true;z.waterToday+=840;z.waterWeek+=840;
+history.unshift({zone:z.id,when:"Just now",dur:30,litres:840,mode:"Auto (<"+settings.threshold+"%)"});
+alerts.unshift({kind:"warn",text:"Auto-irrigation started in "+z.name+" — moisture fell below "+settings.threshold+"%.",time:"now"});
+toast("🤖 Auto-irrigation started in "+z.name+" (moisture below "+settings.threshold+"%).");}
+if(settings.dry&&z.moisture<20&&!z._dryWarned){z._dryWarned=true;alerts.unshift({kind:"bad",text:z.name+" critically dry ("+Math.round(z.moisture)+"%) — water urgently.",time:"now"});}
+if(z.moisture>26)z._dryWarned=false;});
+seedReadings();renderAll();}
+function downloadCsv(name,rows){const csv=rows.map(r=>r.join(",")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name;a.click();URL.revokeObjectURL(a.href);toast("⬇ "+name+" downloaded.");}
+function fillZoneSelects(){const opts=zones.map(z=>'<option value="'+z.id+'">'+z.name+'</option>').join("");
+["chartZone","pumpZone","schedZone","newSensorZone"].forEach(id=>$(id).innerHTML=opts);}
+function init(){fillZoneSelects();seedReadings();
+$("dayPicker").innerHTML=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>'<button type="button" class="day'+(selectedDays.has(d)?" on":"")+'" data-day="'+d+'">'+d+'</button>').join("");
+document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selectedDays.has(b.dataset.day)?selectedDays.delete(b.dataset.day):selectedDays.add(b.dataset.day);b.classList.toggle("on");});
+$("unitToggle").value=settings.unit;$("notifyDry").checked=settings.dry;$("notifyBattery").checked=settings.battery;
+$("notifyFault").checked=settings.fault;$("notifyDaily").checked=settings.daily;
+$("autoMode").checked=settings.auto;$("threshold").value=settings.threshold;$("threshLabel").textContent=settings.threshold;
+$("fertDate").value=new Date().toISOString().slice(0,10);
+renderAll();
+$("tickBtn").onclick=()=>{tick();toast("↻ Sensor readings refreshed.");};
+document.querySelectorAll("[data-range]").forEach(b=>b.onclick=()=>{chartRange=b.dataset.range;renderChart();});
+$("chartZone").onchange=renderChart;
+$("duration").oninput=e=>$("durLabel").textContent=e.target.value;
+$("startPump").onclick=()=>{const z=zones.find(x=>x.id===$("pumpZone").value);if(z.pump){toast(z.name+" is already watering.");return;}togglePump(z.id,+$("duration").value,"Manual");};
+$("stopPump").onclick=()=>{const z=zones.find(x=>x.id===$("pumpZone").value);if(!z.pump){toast(z.name+" pump is not running.");return;}togglePump(z.id,+$("duration").value,"Manual");};
+$("threshold").oninput=e=>{settings.threshold=+e.target.value;$("threshLabel").textContent=e.target.value;store.set("settings",settings);};
+$("autoMode").onchange=e=>{settings.auto=e.target.checked;store.set("settings",settings);toast(settings.auto?"🤖 Auto-irrigation ON — dry zones below "+settings.threshold+"% will water automatically.":"Auto-irrigation off.");if(settings.auto)tick();};
+$("addSchedule").onclick=()=>{if(!selectedDays.size){toast("Pick at least one day for the schedule.");return;}
+schedules.push({zone:$("schedZone").value,days:[...selectedDays],time:$("schedTime").value||"06:00",dur:+$("schedDur").value||30});
+store.set("schedules",schedules);renderSchedules();toast("📅 Schedule saved for Zone "+$("schedZone").value+" (kept after reload).");};
+$("rainBtn").onclick=()=>{weather[1]={day:"Tue",icon:"🌧️",hi:27,lo:19,rain:85};renderWeather();toast("🌧️ Rain simulated for tomorrow — advice updated.");};
+$("faultBtn").onclick=()=>{const z=zones[Math.floor(Math.random()*zones.length)];z.pump=false;
+if(settings.fault)alerts.unshift({kind:"bad",text:"PUMP FAULT in "+z.name+" — flow sensor reads 0 L/min while pump is commanded on. Check valve & power.",time:"now"});
+renderAll();toast("⚠️ Pump fault simulated in "+z.name+". See alerts feed.");};
+$("clearAlerts").onclick=()=>{alerts=alerts.filter(a=>a.kind!=="ok");renderAlerts();renderStats();toast("Resolved alerts cleared.");};
+$("sensorSearch").oninput=renderSensors;$("sensorFilter").onchange=renderSensors;
+$("addSensor").onclick=()=>{const name=$("newSensorName").value.trim();if(!name){toast("Give the sensor a name first, e.g. SM-13.");return;}
+sensors.push({name:name,zone:$("newSensorZone").value,type:$("newSensorType").value,battery:100,signal:-55,status:"Online"});
+$("newSensorName").value="";renderSensors();renderReport();toast("📡 Sensor "+name+" added and online.");};
+$("addFert").onclick=()=>{const task=$("fertTask").value.trim();if(!task){toast("Describe the fertiliser task first.");return;}
+fert.push({task:task,date:$("fertDate").value||"—",kg:+$("fertKg").value||0,done:false});$("fertTask").value="";renderFert();toast("🧪 Fertiliser task added.");};
+$("yieldFactor").oninput=e=>$("yieldFactorLabel").textContent=e.target.value;
+$("calcYield").onclick=()=>{const base=+$("yieldCrop").value,area=+$("yieldArea").value||0,f=+$("yieldFactor").value/100,price=+$("yieldPrice").value||0;
+const tonnes=base*area*f;$("yieldOut").innerHTML="<strong>Estimated yield: "+tonnes.toFixed(1)+" tonnes</strong> from "+area+" acres ("+(base*f).toFixed(2)+" t/acre). Estimated revenue: <strong>$"+Math.round(tonnes*price).toLocaleString()+"</strong> at $"+price+"/tonne.";};
+$("exportCsv").onclick=()=>downloadCsv("agrosense-readings.csv",[["zone","hours_ago","soil_moisture_pct","temperature_c"]].concat(readings.map(r=>[r.zone,r.hoursAgo,r.moisture,r.temp])));
+$("exportWater").onclick=()=>downloadCsv("agrosense-water-usage.csv",[["zone","crop","area_acres","water_today_litres","water_week_litres"]].concat(zones.map(z=>[z.id,z.crop,z.area,z.waterToday,z.waterWeek])));
+$("unitToggle").onchange=e=>{settings.unit=e.target.value;store.set("settings",settings);renderAll();toast("Temperature unit set to °"+settings.unit+".");};
+[["notifyDry","dry"],["notifyBattery","battery"],["notifyFault","fault"],["notifyDaily","daily"]].forEach(([id,key])=>{$(id).onchange=e=>{settings[key]=e.target.checked;store.set("settings",settings);toast("Notification setting saved.");};});
+$("closeModal").onclick=()=>$("zoneModal").classList.remove("open");
+$("zoneModal").onclick=e=>{if(e.target.id==="zoneModal")$("zoneModal").classList.remove("open");};
+$("resetDemo").onclick=()=>{try{localStorage.removeItem("agrosense_settings");localStorage.removeItem("agrosense_schedules");}catch(e){}location.reload();};
+setInterval(tick,4000);}
+document.addEventListener("DOMContentLoaded",init);
+</script></body></html>

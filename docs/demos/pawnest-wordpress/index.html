@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PawNest — Pet Store & Vet Booking (Concept Build)</title>
+<meta name="description" content="PawNest concept build: fictional WordPress + WooCommerce pet store and veterinary booking platform by Taha Solutions.">
+<style>
+:root{--cream:#fff8ee;--paper:#fffdf8;--ink:#2d2118;--muted:#7a6a5c;--orange:#e86a17;--amber:#f5a623;--teal:#0e7c7b;--teal-d:#0a5e5d;--line:#f0e2cf;--red:#c0392b;--radius:16px;--shadow:0 10px 30px rgba(180,100,20,.14)}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.concept-bar{background:var(--teal-d);color:#eafffb;text-align:center;padding:8px 14px;font-size:.86rem;font-weight:600;letter-spacing:.02em}
+header{position:sticky;top:0;z-index:60;background:rgba(255,248,238,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{display:flex;align-items:center;gap:10px;font-size:1.5rem;font-weight:800}
+.logo .paw{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--orange),var(--amber));display:grid;place-items:center;box-shadow:var(--shadow)}
+.logo span em{color:var(--orange);font-style:normal}
+.nav-links{display:flex;gap:20px;margin-left:auto;font-weight:600;color:#5a4a3a}
+.nav-links a:hover{color:var(--orange)}
+.icon-btn{position:relative;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 13px;font-weight:700}
+.icon-btn:hover{border-color:var(--orange)}
+.badge{position:absolute;top:-8px;right:-8px;background:var(--orange);color:#fff;font-size:.7rem;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+.burger{display:none;border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:9px 13px;font-weight:800}
+/* HERO */
+.hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#ffedd5 0%,#fff3df 45%,#d9f2ef 100%)}
+.hero-paws{position:absolute;inset:0;opacity:.16;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding:64px 0 56px}
+.eyebrow{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--teal-d);font-weight:800;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.08;margin:16px 0}
+h1 .hl{color:var(--orange)}h1 .tl{color:var(--teal)}
+.hero p.lead{color:#5f4f40;font-size:1.12rem;max-width:540px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{border:none;border-radius:13px;padding:13px 22px;font-weight:800;transition:.15s}
+.btn-orange{background:linear-gradient(135deg,var(--orange),var(--amber));color:#fff;box-shadow:0 8px 20px rgba(232,106,23,.35)}
+.btn-orange:hover{transform:translateY(-2px)}
+.btn-teal{background:var(--teal);color:#fff}.btn-teal:hover{background:var(--teal-d)}
+.btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}.btn-ghost:hover{border-color:var(--teal)}
+.btn-sm{padding:9px 15px;font-size:.9rem;border-radius:11px}
+.hero-card{background:var(--paper);border-radius:24px;box-shadow:var(--shadow);padding:22px;border:1px solid var(--line)}
+.hero-card h3{margin-bottom:12px}
+.mini-pet{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px dashed var(--line)}
+.mini-pet:last-child{border:none}
+.avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.5rem;flex:none}
+.pill{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:99px;background:#e2f4f2;color:var(--teal-d)}
+.pill.warn{background:#ffe8d6;color:#b45309}.pill.out{background:#fde3e0;color:var(--red)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:34px 0 8px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;text-align:center}
+.stat b{font-size:1.9rem;color:var(--orange);display:block}
+.stat span{color:var(--muted);font-size:.9rem;font-weight:600}
+section{padding:52px 0 10px}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-size:clamp(1.6rem,3.4vw,2.2rem)}h2 em{color:var(--orange);font-style:normal}
+.sec-head p{color:var(--muted);max-width:560px}
+/* SHOP */
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:20px}
+.controls input[type=search]{flex:1;min-width:200px;padding:11px 14px;border:1.5px solid var(--line);border-radius:11px;background:var(--cream)}
+.controls select{padding:11px;border:1.5px solid var(--line);border-radius:11px;background:var(--cream);font-weight:600}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 15px;font-weight:700}
+.chip.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:.18s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.thumb{height:150px;display:grid;place-items:center;font-size:4rem;position:relative}
+.thumb .wish{position:absolute;top:10px;right:10px;border:none;background:#fff;width:36px;height:36px;border-radius:50%;font-size:1.05rem;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.thumb .wish.on{color:var(--red)}
+.thumb .tag{position:absolute;top:12px;left:12px}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h3{font-size:1.05rem}.cat{color:var(--teal-d);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em}
+.stars{color:var(--amber);font-size:.92rem}.stars small{color:var(--muted)}
+.price-row{display:flex;align-items:baseline;gap:8px;margin-top:auto}
+.price{font-size:1.3rem;font-weight:800;color:var(--orange)}.old{color:var(--muted);text-decoration:line-through;font-size:.92rem}
+.stock{font-size:.82rem;font-weight:700}.stock.ok{color:var(--teal)}.stock.low{color:#b45309}.stock.no{color:var(--red)}
+.card-actions{display:flex;gap:8px;margin-top:10px}.card-actions .btn{flex:1}
+.empty{grid-column:1/-1;text-align:center;padding:44px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius)}
+/* PANELS / FORMS */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:24px}
+.panel h3{font-size:1.25rem;margin-bottom:6px}.panel .sub{color:var(--muted);font-size:.93rem;margin-bottom:16px}
+.field{margin-bottom:13px}.field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--cream)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--amber);border-color:transparent}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:var(--red);font-size:.82rem;font-weight:600;min-height:1em;margin-top:3px}
+.slots{display:flex;gap:8px;flex-wrap:wrap}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;font-weight:700}
+.slot.sel{background:var(--orange);color:#fff;border-color:var(--orange)}
+.slot:disabled{opacity:.38;cursor:not-allowed;text-decoration:line-through}
+.list-item{display:flex;gap:12px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.list-item .grow{flex:1}.list-item small{color:var(--muted);display:block}
+.x-btn{border:none;background:#fff;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-weight:700}
+.x-btn:hover{border-color:var(--red);color:var(--red)}
+.check{display:flex;gap:9px;align-items:center;font-weight:600;padding:7px 0}
+.check input{width:18px;height:18px;accent-color:var(--teal)}
+.calc{background:linear-gradient(135deg,#fff1de,#e6f5f3);border-radius:14px;padding:16px;margin:14px 0;font-weight:600}
+.calc .row{display:flex;justify-content:space-between;padding:3px 0}
+.calc .total{border-top:1px dashed #d8c3a5;margin-top:8px;padding-top:9px;font-size:1.15rem;font-weight:800}
+.switch{position:relative;width:54px;height:30px;flex:none}
+.switch input{opacity:0;width:100%;height:100%;position:absolute;cursor:pointer;z-index:2;margin:0}
+.switch i{position:absolute;inset:0;background:#e5d8c3;border-radius:99px;transition:.2s}
+.switch i:after{content:"";position:absolute;top:4px;left:4px;width:22px;height:22px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.switch input:checked+i{background:var(--teal)}.switch input:checked+i:after{left:28px}
+.loyalty{background:linear-gradient(120deg,var(--teal-d),var(--teal));color:#eafffb;border-radius:20px;padding:26px;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.loyalty .pts{font-size:2.6rem;font-weight:800;color:#ffd98a}
+.progress{height:12px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden;margin-top:10px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),#ffd98a);border-radius:99px;transition:width .5s}
+/* REVIEWS / FAQ */
+.review{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.review p{color:#5f4f40;margin:8px 0}
+.faq-item{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:17px 20px;font-weight:800;display:flex;justify-content:space-between;gap:12px}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:#5f4f40}
+.faq-a div{padding:0 20px 18px}
+.newsletter{background:linear-gradient(120deg,#ffedd5,#d9f2ef);border-radius:22px;padding:34px;text-align:center;margin:46px 0}
+.newsletter form{display:flex;gap:10px;max-width:520px;margin:18px auto 0}
+.newsletter input{flex:1;padding:13px 16px;border:1.5px solid var(--line);border-radius:12px}
+footer{background:#2d2118;color:#e8dccb;margin-top:56px;padding:42px 0 26px}
+.foot{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:26px}
+footer h4{color:#fff;margin-bottom:12px}footer a{display:block;padding:4px 0;color:#cbb99f}footer a:hover{color:var(--amber)}
+.copy{border-top:1px solid #4a3828;margin-top:28px;padding-top:18px;font-size:.88rem;color:#b39d80;text-align:center}
+/* DRAWER / MODAL / TOAST */
+.overlay{position:fixed;inset:0;background:rgba(45,33,24,.55);z-index:80;opacity:0;pointer-events:none;transition:.25s}
+.overlay.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:-420px;width:min(400px,92vw);height:100dvh;background:var(--paper);z-index:90;transition:right .3s;display:flex;flex-direction:column;box-shadow:-12px 0 40px rgba(0,0,0,.2)}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line)}
+.drawer-body{flex:1;overflow-y:auto;padding:18px 20px}
+.drawer-foot{border-top:1px solid var(--line);padding:18px 20px}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.cart-item .thumb-s{width:56px;height:56px;border-radius:13px;display:grid;place-items:center;font-size:1.7rem;flex:none}
+.qty{display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--line);border-radius:99px;padding:3px 9px}
+.qty button{border:none;background:none;font-weight:900;font-size:1.05rem;color:var(--orange)}
+.ship-bar{height:9px;background:#f0e2cf;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.ship-bar i{display:block;height:100%;background:var(--teal);transition:width .4s}
+.modal{position:fixed;inset:0;z-index:95;display:none;place-items:center;padding:18px}
+.modal.open{display:grid}
+.modal-box{background:var(--paper);border-radius:22px;max-width:560px;width:100%;max-height:90dvh;overflow-y:auto;padding:28px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal-x{position:absolute;top:14px;right:14px;border:1px solid var(--line);background:#fff;width:36px;height:36px;border-radius:50%;font-weight:900}
+.qv-thumb{height:190px;border-radius:16px;display:grid;place-items:center;font-size:5.5rem;margin-bottom:18px}
+#toasts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:9px;align-items:center;width:min(430px,92vw)}
+.toast{background:#2d2118;color:#fff;padding:13px 19px;border-radius:13px;font-weight:700;box-shadow:0 12px 30px rgba(0,0,0,.3);animation:up .3s;text-align:center}
+.toast.ok{background:var(--teal-d)}.toast.bad{background:var(--red)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.confirm{text-align:center;padding:10px 0}.confirm .big{font-size:3.4rem}
+.order-no{background:var(--cream);border:1.5px dashed var(--amber);border-radius:13px;padding:13px;font-weight:800;font-size:1.1rem;margin:14px 0}
+@media(max-width:900px){.hero-grid,.two{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr}.loyalty{grid-template-columns:1fr}}
+@media(max-width:680px){.nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);flex-direction:column;padding:16px 22px;border-bottom:1px solid var(--line);margin:0}
+.nav-links.open{display:flex}.burger{display:block;margin-left:auto}.nav{gap:10px}.frow{grid-template-columns:1fr}.newsletter form{flex-direction:column}.hero-grid{padding:42px 0}}
+</style></head><body>
+
+<div class="concept-bar">🐾 Concept build — fictional brand, demo data. Built by Taha Solutions to show a WordPress + WooCommerce pet store &amp; vet booking platform.</div>
+
+<header><div class="wrap nav">
+  <a class="logo" href="#top"><span class="paw"><svg width="26" height="26" viewBox="0 0 100 100" fill="#fff"><ellipse cx="50" cy="68" rx="24" ry="19"/><ellipse cx="22" cy="42" rx="10" ry="14" transform="rotate(-18 22 42)"/><ellipse cx="42" cy="30" rx="10" ry="15"/><ellipse cx="62" cy="30" rx="10" ry="15"/><ellipse cx="80" cy="44" rx="10" ry="14" transform="rotate(18 80 44)"/></svg></span><span>Paw<em>Nest</em></span></a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <nav class="nav-links" id="navLinks">
+    <a href="#shop">Shop</a><a href="#grooming">Grooming</a><a href="#vet">Vet Booking</a><a href="#mypets">My Pets</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a>
+  </nav>
+  <button class="icon-btn" id="wishBtn" title="Wishlist">♥<span class="badge" id="wishCount">0</span></button>
+  <button class="icon-btn" id="cartBtn" title="Cart">🛒 Cart<span class="badge" id="cartCount">0</span></button>
+</div></header>
+
+<div class="hero" id="top">
+  <svg class="hero-paws" width="100%" height="100%" aria-hidden="true"><defs><pattern id="paws" width="150" height="150" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><g fill="#e86a17"><ellipse cx="50" cy="72" rx="17" ry="13"/><ellipse cx="28" cy="48" rx="7" ry="10"/><ellipse cx="45" cy="38" rx="7" ry="11"/><ellipse cx="62" cy="38" rx="7" ry="11"/><ellipse cx="78" cy="50" rx="7" ry="10"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#paws)"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Pet store · Vet clinic · Grooming</span>
+      <h1>Everything your pet needs, <span class="hl">under one</span> <span class="tl">cosy roof.</span></h1>
+      <p class="lead">Premium food, toys and care essentials delivered to your door — plus same-week veterinary appointments, grooming and vaccination reminders, all in one place.</p>
+      <div class="hero-cta">
+        <a class="btn btn-orange" href="#shop">Shop bestsellers</a>
+        <a class="btn btn-teal" href="#vet">Book a vet visit</a>
+      </div>
+      <p style="margin-top:16px;color:var(--muted);font-weight:600">🎉 Use code <b style="color:var(--orange)">PAW10</b> for 10% off your first order · Free delivery over $50</p>
+    </div>
+    <div class="hero-card">
+      <h3>🐶 Today's clinic board</h3>
+      <div class="mini-pet"><div class="avatar" style="background:#ffe8d6">🦮</div><div style="flex:1"><b>Buddy</b> — Golden Retriever<small style="display:block;color:var(--muted)">Annual checkup · Dr. Ayesha Khan</small></div><span class="pill">10:00 AM</span></div>
+      <div class="mini-pet"><div class="avatar" style="background:#d9f2ef">🐱</div><div style="flex:1"><b>Milo</b> — British Shorthair<small style="display:block;color:var(--muted)">Rabies booster due</small></div><span class="pill warn">Due today</span></div>
+      <div class="mini-pet"><div class="avatar" style="background:#fde8f3">🐰</div><div style="flex:1"><b>Coco</b> — Holland Lop<small style="display:block;color:var(--muted)">Nail trim &amp; grooming</small></div><span class="pill">2:30 PM</span></div>
+      <div class="mini-pet"><div class="avatar" style="background:#e8e4fd">🦜</div><div style="flex:1"><b>Kiwi</b> — Budgerigar<small style="display:block;color:var(--muted)">Wing &amp; beak check</small></div><span class="pill">4:00 PM</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap"><div class="stats" id="stats">
+  <div class="stat"><b data-count="12500">0</b><span>Happy pets served</span></div>
+  <div class="stat"><b data-count="480">0</b><span>Products in store</span></div>
+  <div class="stat"><b data-count="18">0</b><span>Vets &amp; groomers</span></div>
+  <div class="stat"><b data-count="49" data-decimal="1">0</b><span>Average rating ★</span></div>
+</div></div>
+
+<!-- SHOP -->
+<section id="shop"><div class="wrap">
+  <div class="sec-head"><div><h2>Shop <em>pet essentials</em></h2><p>Search, filter by category and sort by price — every product shows live stock and ratings, just like a real WooCommerce catalogue.</p></div></div>
+  <div class="controls">
+    <input type="search" id="search" placeholder="🔍 Search food, toys, beds…" aria-label="Search products">
+    <div class="chips" id="catChips"></div>
+    <select id="sort" aria-label="Sort products">
+      <option value="featured">Sort: Featured</option><option value="price-asc">Price: Low → High</option>
+      <option value="price-desc">Price: High → Low</option><option value="rating">Top rated</option><option value="name">Name A–Z</option>
+    </select>
+    <label class="check" style="padding:0"><input type="checkbox" id="wishOnly"> Wishlist only</label>
+  </div>
+  <p id="resultInfo" style="color:var(--muted);font-weight:600;margin-bottom:14px"></p>
+  <div class="grid" id="productGrid"></div>
+</div></section>
+
+<!-- GROOMING + AUTOSHIP -->
+<section id="grooming"><div class="wrap">
+  <div class="sec-head"><div><h2>Grooming &amp; <em>autoship</em></h2><p>Pick a grooming package and watch the price calculate live, or set food on autoship and save on every delivery.</p></div></div>
+  <div class="two">
+    <div class="panel">
+      <h3>✂️ Grooming price calculator</h3><p class="sub">Package + pet size + add-ons = instant quote.</p>
+      <div class="field"><label>Grooming package</label><select id="groomPkg">
+        <option value="25">Bath &amp; Brush — $25</option><option value="45" selected>Full Groom (bath, cut, nails) — $45</option>
+        <option value="70">Luxury Spa Day — $70</option><option value="15">Puppy First Groom — $15</option></select></div>
+      <div class="field"><label>Pet size</label><select id="groomSize">
+        <option value="0">Small (under 10 kg) — included</option><option value="10">Medium (10–25 kg) — +$10</option>
+        <option value="20">Large (over 25 kg) — +$20</option></select></div>
+      <label class="check"><input type="checkbox" class="groom-addon" value="8"> De-shedding treatment (+$8)</label>
+      <label class="check"><input type="checkbox" class="groom-addon" value="6"> Teeth brushing (+$6)</label>
+      <label class="check"><input type="checkbox" class="groom-addon" value="12"> Flea &amp; tick bath (+$12)</label>
+      <div class="calc" id="groomCalc"></div>
+      <button class="btn btn-orange" id="groomBook" style="width:100%">Add grooming to cart</button>
+    </div>
+    <div class="panel">
+      <h3>🔁 Autoship &amp; save</h3><p class="sub">Never run out of food again. Toggle autoship for an instant discount.</p>
+      <div class="field"><label>Product</label><select id="autoProduct"></select></div>
+      <div class="frow">
+        <div class="field"><label>Quantity</label><input type="number" id="autoQty" value="1" min="1" max="10"></div>
+        <div class="field"><label>Delivery every</label><select id="autoFreq"><option>2 weeks</option><option selected>4 weeks</option><option>6 weeks</option><option>8 weeks</option></select></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px;margin:8px 0">
+        <label class="switch"><input type="checkbox" id="autoToggle"><i></i></label>
+        <b>Autoship subscription <span class="pill">Save 15%</span></b>
+      </div>
+      <div class="calc" id="autoCalc"></div>
+      <button class="btn btn-teal" id="autoAdd" style="width:100%">Add to cart</button>
+    </div>
+  </div>
+</div></section>
+
+<!-- VET BOOKING -->
+<section id="vet"><div class="wrap">
+  <div class="sec-head"><div><h2>Book a <em>vet appointment</em></h2><p>Choose your vet, service, date and a free time slot. Booked slots grey out automatically.</p></div></div>
+  <div class="two">
+    <form class="panel" id="vetForm" novalidate>
+      <h3>🩺 New appointment</h3><p class="sub">We confirm instantly — no phone tag.</p>
+      <div class="frow">
+        <div class="field"><label>Your name</label><input id="vetName" placeholder="e.g. Sara Ahmed"><div class="err" data-err="vetName"></div></div>
+        <div class="field"><label>Pet name</label><input id="vetPet" placeholder="e.g. Buddy"><div class="err" data-err="vetPet"></div></div>
+      </div>
+      <div class="frow">
+        <div class="field"><label>Veterinarian</label><select id="vetDoc">
+          <option>Dr. Ayesha Khan — Dogs &amp; Cats</option><option>Dr. Omar Farooq — Surgery</option>
+          <option>Dr. Priya Nair — Exotics &amp; Birds</option><option>Dr. Daniel Lee — Dental</option></select></div>
+        <div class="field"><label>Service</label><select id="vetService">
+          <option>General checkup — $30</option><option>Vaccination — $25</option><option>Dental cleaning — $60</option>
+          <option>Skin &amp; allergy consult — $40</option><option>Senior pet screening — $55</option></select></div>
+      </div>
+      <div class="field"><label>Preferred date</label><input type="date" id="vetDate"><div class="err" data-err="vetDate"></div></div>
+      <div class="field"><label>Time slot</label><div class="slots" id="slotBox"></div><div class="err" data-err="vetSlot"></div></div>
+      <div class="field"><label>Notes for the vet (optional)</label><textarea id="vetNotes" rows="2" placeholder="Symptoms, questions…"></textarea></div>
+      <button class="btn btn-orange" type="submit" style="width:100%">Confirm appointment</button>
+    </form>
+    <div class="panel">
+      <h3>📅 My appointments</h3><p class="sub">Saved on this device — they survive a page refresh.</p>
+      <div id="apptList"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- MY PETS + VACCINATIONS -->
+<section id="mypets"><div class="wrap">
+  <div class="sec-head"><div><h2>My pets &amp; <em>vaccination reminders</em></h2><p>Keep a profile for every furry family member and never miss a booster shot.</p></div></div>
+  <div class="two">
+    <div class="panel">
+      <h3>🐾 Pet profiles</h3><p class="sub">Add each pet once — we tailor food and care suggestions.</p>
+      <form id="petForm" novalidate>
+        <div class="frow">
+          <div class="field"><label>Pet name</label><input id="petName" placeholder="e.g. Milo"><div class="err" data-err="petName"></div></div>
+          <div class="field"><label>Species</label><select id="petSpecies"><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option><option>Fish</option><option>Other</option></select></div>
+        </div>
+        <div class="frow">
+          <div class="field"><label>Age (years)</label><input type="number" id="petAge" min="0" max="40" step="0.5" placeholder="2"><div class="err" data-err="petAge"></div></div>
+          <div class="field"><label>Weight (kg)</label><input type="number" id="petWeight" min="0.1" max="120" step="0.1" placeholder="4.5"><div class="err" data-err="petWeight"></div></div>
+        </div>
+        <button class="btn btn-teal" type="submit" style="width:100%">Add pet profile</button>
+      </form>
+      <div id="petList" style="margin-top:18px"></div>
+    </div>
+    <div class="panel">
+      <h3>💉 Vaccination reminders</h3><p class="sub">Add a due date — we flag anything due within 14 days.</p>
+      <form id="vaxForm" novalidate>
+        <div class="frow">
+          <div class="field"><label>Pet</label><select id="vaxPet"></select></div>
+          <div class="field"><label>Vaccine</label><select id="vaxType"><option>Rabies</option><option>DHPP (distemper combo)</option><option>FVRCP (cat combo)</option><option>Bordetella</option><option>Leptospirosis</option><option>FeLV</option></select></div>
+        </div>
+        <div class="field"><label>Due date</label><input type="date" id="vaxDate"><div class="err" data-err="vaxDate"></div></div>
+        <button class="btn btn-orange" type="submit" style="width:100%">Add reminder</button>
+      </form>
+      <div id="vaxList" style="margin-top:18px"></div>
+    </div>
+  </div>
+  <div class="loyalty" style="margin-top:22px">
+    <div>
+      <h3 style="font-size:1.35rem">⭐ PawPoints loyalty</h3>
+      <p style="opacity:.92">Earn 1 point per $1 spent. 200 points = $10 off at checkout. Points grow automatically with every order you place in this demo.</p>
+      <div class="progress"><i id="loyaltyBar" style="width:0%"></i></div>
+      <p id="loyaltyMsg" style="margin-top:8px;font-weight:700"></p>
+    </div>
+    <div style="text-align:center"><div class="pts" id="loyaltyPts">0</div><div style="font-weight:700" id="loyaltyTier">Bronze member</div></div>
+  </div>
+</div></section>
+
+<!-- REVIEWS -->
+<section id="reviews"><div class="wrap">
+  <div class="sec-head"><div><h2>Pet parents <em>love PawNest</em></h2><p>Real-style reviews with star ratings — leave your own below.</p></div></div>
+  <div class="grid" id="reviewGrid" style="margin-bottom:20px"></div>
+  <form class="panel" id="reviewForm" novalidate style="max-width:640px">
+    <h3>✍️ Write a review</h3><p class="sub">Tell other pet parents how we did.</p>
+    <div class="frow">
+      <div class="field"><label>Your name</label><input id="revName" placeholder="e.g. Fatima R."><div class="err" data-err="revName"></div></div>
+      <div class="field"><label>Rating</label><select id="revStars"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></div>
+    </div>
+    <div class="field"><label>Your review</label><textarea id="revText" rows="3" placeholder="What did your pet think?"></textarea><div class="err" data-err="revText"></div></div>
+    <button class="btn btn-orange" type="submit">Publish review</button>
+  </form>
+</div></section>
+
+<!-- FAQ -->
+<section id="faq"><div class="wrap">
+  <div class="sec-head"><div><h2>Frequently asked <em>questions</em></h2></div></div>
+  <div id="faqBox" style="max-width:820px"></div>
+  <div class="newsletter">
+    <h2>Join the <em style="color:var(--orange);font-style:normal">PawNest pack</em> 🐾</h2>
+    <p style="color:#5f4f40">Pet-care tips, new arrivals and members-only offers — once a week, no spam.</p>
+    <form id="newsForm" novalidate>
+      <input type="email" id="newsEmail" placeholder="you@example.com" aria-label="Email address">
+      <button class="btn btn-orange" type="submit">Subscribe</button>
+    </form>
+    <div class="err" data-err="newsEmail" style="margin-top:8px"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="logo" href="#top" style="color:#fff"><span>Paw<em>Nest</em></span></a>
+      <p style="margin-top:12px;color:#cbb99f">A fictional pet store &amp; veterinary platform, designed and built as a concept demo by <b style="color:#fff">Taha Solutions</b> — WordPress + WooCommerce development.</p></div>
+    <div><h4>Shop</h4><a href="#shop">Dog supplies</a><a href="#shop">Cat supplies</a><a href="#shop">Food &amp; treats</a><a href="#shop">Toys</a></div>
+    <div><h4>Services</h4><a href="#vet">Vet appointments</a><a href="#grooming">Grooming</a><a href="#mypets">Vaccination reminders</a><a href="#grooming">Autoship</a></div>
+    <div><h4>Company</h4><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#mypets">My pets</a><a href="#top">Back to top</a></div>
+  </div>
+  <div class="copy">PawNest is a concept build — fictional brand, demo data. No real orders are processed. © 2026 Taha Solutions.</div>
+</div></footer>
+
+<!-- CART DRAWER -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head"><h3>🛒 Your cart</h3><button class="x-btn" id="closeCart">✕ Close</button></div>
+  <div class="drawer-body">
+    <div id="shipMsg" style="font-weight:700;font-size:.92rem"></div>
+    <div class="ship-bar"><i id="shipBar" style="width:0%"></i></div>
+    <div id="cartItems"></div>
+    <div style="display:flex;gap:8px;margin-top:16px">
+      <input id="coupon" placeholder="Coupon code (try PAW10)" style="flex:1;padding:11px;border:1.5px solid var(--line);border-radius:11px;background:var(--cream)">
+      <button class="btn btn-teal btn-sm" id="applyCoupon">Apply</button>
+    </div>
+    <div class="err" id="couponMsg"></div>
+    <label class="check"><input type="checkbox" id="redeemPts"> Redeem 200 PawPoints for $10 off</label>
+    <div class="calc" id="cartCalc"></div>
+  </div>
+  <div class="drawer-foot"><button class="btn btn-orange" id="checkoutBtn" style="width:100%">Proceed to checkout →</button></div>
+</aside>
+
+<!-- QUICK VIEW MODAL -->
+<div class="modal" id="qvModal"><div class="modal-box">
+  <button class="modal-x" data-close="qvModal">✕</button><div id="qvBody"></div>
+</div></div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal" id="checkoutModal"><div class="modal-box">
+  <button class="modal-x" data-close="checkoutModal">✕</button>
+  <div id="checkoutBody">
+    <h3 style="font-size:1.4rem;margin-bottom:4px">Checkout</h3>
+    <p style="color:var(--muted);margin-bottom:16px">Demo checkout — no real payment is taken.</p>
+    <form id="checkoutForm" novalidate>
+      <div class="frow">
+        <div class="field"><label>Full name</label><input id="coName" placeholder="Sara Ahmed"><div class="err" data-err="coName"></div></div>
+        <div class="field"><label>Email</label><input id="coEmail" placeholder="sara@example.com"><div class="err" data-err="coEmail"></div></div>
+      </div>
+      <div class="field"><label>Delivery address</label><input id="coAddress" placeholder="House 12, Street 4, Gulberg, Lahore"><div class="err" data-err="coAddress"></div></div>
+      <div class="frow">
+        <div class="field"><label>Phone</label><input id="coPhone" placeholder="+92 300 1234567"><div class="err" data-err="coPhone"></div></div>
+        <div class="field"><label>Payment</label><select id="coPay"><option>Cash on delivery</option><option>Debit / Credit card</option><option>Bank transfer</option></select></div>
+      </div>
+      <div class="calc" id="coCalc"></div>
+      <button class="btn btn-orange" type="submit" style="width:100%">Place order</button>
+    </form>
+  </div>
+</div></div>
+
+<div id="toasts"></div>
+
+<script>
+"use strict";
+/* ============ DATA ============ */
+const PRODUCTS=[
+ {id:1,name:"Salmon & Sweet Potato Dog Food 3kg",cat:"Food",price:34.99,old:42.99,rating:4.9,reviews:412,stock:26,emoji:"🐶",bg:"#ffe8d6",desc:"Grain-free, vet-formulated kibble with real salmon, omega-3 for a shiny coat and probiotics for happy tummies."},
+ {id:2,name:"Indoor Cat Food — Chicken 2kg",cat:"Food",price:24.50,old:29.99,rating:4.8,reviews:358,stock:31,emoji:"🐱",bg:"#d9f2ef",desc:"Hairball-control formula with taurine and balanced minerals, made for indoor cats of all ages."},
+ {id:3,name:"Squeaky Plush Duck Toy",cat:"Toys",price:9.99,old:null,rating:4.7,reviews:891,stock:64,emoji:"🦆",bg:"#fff3c9",desc:"Double-stitched plush with a gentle squeaker — hours of fetch and cuddle time for small and medium dogs."},
+ {id:4,name:"Interactive Feather Wand for Cats",cat:"Toys",price:7.49,old:11.99,rating:4.8,reviews:503,stock:8,emoji:"🪶",bg:"#fde8f3",desc:"Extendable carbon-fibre wand with replaceable feather lures to spark your cat's hunting instinct."},
+ {id:5,name:"Orthopaedic Memory-Foam Dog Bed",cat:"Beds & Homes",price:59.99,old:79.99,rating:4.9,reviews:267,stock:14,emoji:"🛏️",bg:"#e8e4fd",desc:"Pressure-relieving memory foam with a washable cover — ideal for senior dogs and sore joints."},
+ {id:6,name:"Cat Tree Tower with Scratching Posts",cat:"Beds & Homes",price:89.99,old:119.99,rating:4.6,reviews:189,stock:6,emoji:"🏰",bg:"#ffe8d6",desc:"Five-level tower with sisal posts, cosy hideaway and dangling toys. Assembles in 15 minutes."},
+ {id:7,name:"Oatmeal & Aloe Pet Shampoo 500ml",cat:"Care",price:12.99,old:null,rating:4.8,reviews:644,stock:42,emoji:"🧴",bg:"#d9f2ef",desc:"Soap-free, pH-balanced shampoo that soothes itchy skin and leaves coats soft and fresh."},
+ {id:8,name:"Dental Sticks for Dogs (28 pack)",cat:"Care",price:14.99,old:18.99,rating:4.7,reviews:729,stock:53,emoji:"🦷",bg:"#e2f4f2",desc:"Vet-approved chews that reduce plaque and freshen breath — one a day keeps the dentist away."},
+ {id:9,name:"No-Pull Reflective Dog Harness",cat:"Accessories",price:27.99,old:35.99,rating:4.8,reviews:438,stock:19,emoji:"🦮",bg:"#fff3c9",desc:"Padded, adjustable harness with front and back clips and reflective stitching for night walks."},
+ {id:10,name:"Automatic Water Fountain 2.4L",cat:"Accessories",price:39.99,old:49.99,rating:4.6,reviews:315,stock:0,emoji:"⛲",bg:"#d9f2ef",desc:"Whisper-quiet filtered fountain that encourages cats and small dogs to drink more water."},
+ {id:11,name:"Freeze-Dried Chicken Treats 200g",cat:"Food",price:11.49,old:null,rating:4.9,reviews:1024,stock:77,emoji:"🍗",bg:"#ffe8d6",desc:"Single-ingredient, protein-packed training treats — no fillers, no artificial anything."},
+ {id:12,name:"Small Pet Habitat Starter Kit",cat:"Beds & Homes",price:74.99,old:94.99,rating:4.5,reviews:132,stock:9,emoji:"🐹",bg:"#fde8f3",desc:"Complete home for hamsters and gerbils: habitat, wheel, hideout, bottle and starter bedding."}
+];
+const CATS=["All","Food","Toys","Beds & Homes","Care","Accessories"];
+const SLOTS=["09:00","10:00","11:00","12:30","14:00","15:30","17:00","18:30"];
+const TAKEN=["10:00","15:30"]; /* demo: pre-booked slots */
+const SPECIES_EMOJI={Dog:"🐶",Cat:"🐱",Rabbit:"🐰",Bird:"🦜",Fish:"🐠",Other:"🐾"};
+let REVIEWS=[
+ {name:"Fatima R.",stars:5,pet:"Buddy the Labrador",text:"Ordered food on Monday, delivered Wednesday. Buddy's coat has never looked better and the autoship discount is a lifesaver."},
+ {name:"James W.",stars:5,pet:"Milo the cat",text:"Booked a vet visit online in two minutes. Dr. Ayesha was gentle with Milo and explained everything clearly."},
+ {name:"Areeba S.",stars:4,pet:"Coco the rabbit",text:"Grooming team treated Coco so patiently. The vaccination reminders mean I never miss a booster now."}
+];
+const FAQS=[
+ ["How fast is delivery?","Orders placed before 4 PM ship the same day. Standard delivery takes 2–3 working days and is free on orders over $50 (otherwise $4.99)."],
+ ["Can I reschedule a vet appointment?","Yes — cancel from 'My appointments' up to 3 hours before your slot and rebook instantly at no charge."],
+ ["How does autoship work?","Choose a product and delivery frequency; you save 15% on every autoship order and can pause or cancel anytime from your account."],
+ ["What if my pet doesn't like the food?","Every food bag carries our 30-day taste guarantee — return it for a full refund or a different flavour, no questions asked."],
+ ["How do PawPoints work?","You earn 1 point per $1 spent. Every 200 points can be redeemed for $10 off at checkout. Points never expire while your account is active."]
+];
+/* ============ STATE + PERSISTENCE ============ */
+const store={get(k,d){try{const v=localStorage.getItem("pawnest_"+k);return v?JSON.parse(v):d}catch(e){return d}},
+             set(k,v){try{localStorage.setItem("pawnest_"+k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get("cart",[]);           /* {id,name,price,qty,emoji,bg,note} */
+let wishlist=store.get("wishlist",[]);
+let pets=store.get("pets",[{name:"Buddy",species:"Dog",age:3,weight:24},{name:"Milo",species:"Cat",age:2,weight:4.2}]);
+let appts=store.get("appts",[]);
+let vax=store.get("vax",[]);
+let points=store.get("points",120);
+let couponApplied=false, activeCat="All", selectedSlot=null;
+const $=id=>document.getElementById(id);
+const money=n=>"$"+n.toFixed(2);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function saveAll(){store.set("cart",cart);store.set("wishlist",wishlist);store.set("pets",pets);
+  store.set("appts",appts);store.set("vax",vax);store.set("points",points);}
+function toast(msg,type){const t=document.createElement("div");t.className="toast "+(type||"");t.textContent=msg;
+  $("toasts").appendChild(t);setTimeout(()=>t.remove(),3400);}
+function setErr(id,msg){const el=document.querySelector('[data-err="'+id+'"]');if(el)el.textContent=msg||"";}
+function starStr(r){const f=Math.round(r);return "★".repeat(f)+"☆".repeat(5-f);}
+
+/* ============ SHOP ============ */
+function renderChips(){$("catChips").innerHTML=CATS.map(c=>
+  `<button class="chip ${c===activeCat?"active":""}" data-cat="${c}">${c}</button>`).join("");
+  document.querySelectorAll("#catChips .chip").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderChips();renderProducts();});}
+function filteredProducts(){
+  const q=$("search").value.trim().toLowerCase();
+  let list=PRODUCTS.filter(p=>(activeCat==="All"||p.cat===activeCat)&&
+    (!q||(p.name+" "+p.cat).toLowerCase().includes(q))&&
+    (!$("wishOnly").checked||wishlist.includes(p.id)));
+  const s=$("sort").value;
+  if(s==="price-asc")list.sort((a,b)=>a.price-b.price);
+  if(s==="price-desc")list.sort((a,b)=>b.price-a.price);
+  if(s==="rating")list.sort((a,b)=>b.rating-a.rating);
+  if(s==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+  return list;}
+function stockHtml(p){if(p.stock===0)return '<span class="stock no">● Out of stock</span>';
+  if(p.stock<=10)return `<span class="stock low">● Only ${p.stock} left</span>`;
+  return `<span class="stock ok">● In stock (${p.stock})</span>`;}
+function renderProducts(){
+  const list=filteredProducts();
+  $("resultInfo").textContent=list.length+" product"+(list.length===1?"":"s")+" found"+
+    (activeCat!=="All"?" in "+activeCat:"")+($("wishOnly").checked?" (wishlist)":"");
+  $("productGrid").innerHTML=list.length?list.map(p=>`
+   <article class="card">
+    <div class="thumb" style="background:${p.bg}">${p.emoji}
+      ${p.old?`<span class="tag pill warn">Save ${money(p.old-p.price)}</span>`:""}
+      <button class="wish ${wishlist.includes(p.id)?"on":""}" data-wish="${p.id}" title="Toggle wishlist">${wishlist.includes(p.id)?"♥":"♡"}</button></div>
+    <div class="card-body"><span class="cat">${p.cat}</span><h3>${p.name}</h3>
+      <div class="stars">${starStr(p.rating)} <small>${p.rating} (${p.reviews} reviews)</small></div>
+      ${stockHtml(p)}
+      <div class="price-row"><span class="price">${money(p.price)}</span>${p.old?`<span class="old">${money(p.old)}</span>`:""}</div>
+      <div class="card-actions">
+        <button class="btn btn-ghost btn-sm" data-quick="${p.id}">Quick view</button>
+        <button class="btn btn-orange btn-sm" data-add="${p.id}" ${p.stock===0?"disabled style='opacity:.45'":""}>${p.stock===0?"Sold out":"Add to cart"}</button>
+      </div></div></article>`).join("")
+   :'<div class="empty">🐾 No products match your search. Try a different keyword or category.</div>';
+  document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(+b.dataset.add));
+  document.querySelectorAll("[data-quick]").forEach(b=>b.onclick=()=>openQuick(+b.dataset.quick));
+  document.querySelectorAll("[data-wish]").forEach(b=>b.onclick=()=>toggleWish(+b.dataset.wish));
+}
+function toggleWish(id){const p=PRODUCTS.find(x=>x.id===id);
+  if(wishlist.includes(id)){wishlist=wishlist.filter(x=>x!==id);toast("Removed from wishlist: "+p.name);}
+  else{wishlist.push(id);toast("♥ Saved to wishlist: "+p.name,"ok");}
+  saveAll();renderBadges();renderProducts();}
+function openQuick(id){const p=PRODUCTS.find(x=>x.id===id);
+  $("qvBody").innerHTML=`<div class="qv-thumb" style="background:${p.bg}">${p.emoji}</div>
+   <span class="cat">${p.cat}</span><h3 style="font-size:1.45rem;margin:4px 0">${p.name}</h3>
+   <div class="stars">${starStr(p.rating)} <small>${p.rating} · ${p.reviews} verified reviews</small></div>
+   <p style="color:#5f4f40;margin:12px 0">${p.desc}</p>${stockHtml(p)}
+   <div class="price-row" style="margin:12px 0"><span class="price">${money(p.price)}</span>
+   ${p.old?`<span class="old">${money(p.old)}</span><span class="pill warn">Save ${money(p.old-p.price)}</span>`:""}</div>
+   <div style="display:flex;gap:10px">
+     <button class="btn btn-orange" style="flex:1" id="qvAdd" ${p.stock===0?"disabled style='opacity:.45'":""}>Add to cart</button>
+     <button class="btn btn-ghost" id="qvWish">${wishlist.includes(p.id)?"♥ Wishlisted":"♡ Wishlist"}</button></div>
+   <p style="color:var(--muted);font-size:.88rem;margin-top:14px">🚚 Free delivery over $50 · ↩️ 30-day returns · ⭐ Earn ${Math.floor(p.price)} PawPoints</p>`;
+  $("qvModal").classList.add("open");
+  const a=$("qvAdd");if(a)a.onclick=()=>{addToCart(id);$("qvModal").classList.remove("open");};
+  $("qvWish").onclick=()=>{toggleWish(id);openQuick(id);};}
+
+/* ============ CART ============ */
+function addToCart(id,qty,custom){
+  if(custom){const ex=cart.find(i=>i.key===custom.key);
+    if(ex)ex.qty+=custom.qty||1;else cart.push(Object.assign({qty:1},custom));
+    toast("🛒 Added: "+custom.name,"ok");}
+  else{const p=PRODUCTS.find(x=>x.id===id);const ex=cart.find(i=>i.id===id);
+    if(ex){if(ex.qty>=p.stock){toast("Only "+p.stock+" in stock for "+p.name,"bad");return;}ex.qty+=(qty||1);}
+    else cart.push({id:p.id,name:p.name,price:p.price,qty:qty||1,emoji:p.emoji,bg:p.bg});
+    toast("🛒 Added to cart: "+p.name,"ok");}
+  saveAll();renderCart();renderBadges();}
+function cartTotals(){
+  const sub=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const coupon=couponApplied?sub*0.10:0;
+  const redeem=($("redeemPts").checked&&points>=200)?10:0;
+  const afterDisc=Math.max(0,sub-coupon-redeem);
+  const ship=sub===0?0:(afterDisc>=50?0:4.99);
+  return{sub,coupon,redeem,ship,total:afterDisc+ship};}
+function totalsHtml(t){return `
+  <div class="row"><span>Subtotal</span><span>${money(t.sub)}</span></div>
+  ${t.coupon?`<div class="row" style="color:var(--teal-d)"><span>Coupon PAW10 (−10%)</span><span>−${money(t.coupon)}</span></div>`:""}
+  ${t.redeem?`<div class="row" style="color:var(--teal-d)"><span>PawPoints redeemed</span><span>−${money(t.redeem)}</span></div>`:""}
+  <div class="row"><span>Delivery</span><span>${t.ship===0?"FREE":money(t.ship)}</span></div>
+  <div class="row total"><span>Total</span><span>${money(t.total)}</span></div>`;}
+function renderCart(){
+  $("cartItems").innerHTML=cart.length?cart.map((i,idx)=>`
+   <div class="cart-item"><div class="thumb-s" style="background:${i.bg||"#ffe8d6"}">${i.emoji||"🐾"}</div>
+    <div style="flex:1"><b>${esc(i.name)}</b>${i.note?`<small style="display:block;color:var(--teal-d);font-weight:700">${esc(i.note)}</small>`:""}
+     <div style="display:flex;align-items:center;gap:12px;margin-top:7px">
+      <span class="qty"><button data-dec="${idx}">−</button><b>${i.qty}</b><button data-inc="${idx}">+</button></span>
+      <b style="color:var(--orange)">${money(i.price*i.qty)}</b></div></div>
+    <button class="x-btn" data-remove="${idx}" title="Remove">✕</button></div>`).join("")
+   :'<p style="text-align:center;color:var(--muted);padding:34px 0">🐾 Your cart is empty.<br>Add something your pet will love!</p>';
+  document.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{cart[+b.dataset.inc].qty++;saveAll();renderCart();renderBadges();});
+  document.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const i=+b.dataset.dec;
+    cart[i].qty--;if(cart[i].qty<1)cart.splice(i,1);saveAll();renderCart();renderBadges();});
+  document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);
+    saveAll();renderCart();renderBadges();toast("Item removed from cart.");});
+  const t=cartTotals();$("cartCalc").innerHTML=totalsHtml(t);
+  const pct=Math.min(100,(t.sub/50)*100);$("shipBar").style.width=pct+"%";
+  $("shipMsg").innerHTML=t.sub>=50?"🎉 You've unlocked <span style='color:var(--teal)'>FREE delivery!</span>"
+    :"Add <b style='color:var(--orange)'>"+money(Math.max(0,50-t.sub))+"</b> more for free delivery";
+  $("coCalc").innerHTML=totalsHtml(t);}
+function renderBadges(){
+  $("cartCount").textContent=cart.reduce((s,i)=>s+i.qty,0);
+  $("wishCount").textContent=wishlist.length;}
+function openCart(){$("cartDrawer").classList.add("open");$("overlay").classList.add("show");renderCart();}
+function closeCart(){$("cartDrawer").classList.remove("open");$("overlay").classList.remove("show");}
+
+/* ============ CHECKOUT ============ */
+function validateCheckout(){
+  let ok=true;
+  const name=$("coName").value.trim(),email=$("coEmail").value.trim(),
+        addr=$("coAddress").value.trim(),phone=$("coPhone").value.trim();
+  setErr("coName",name.length>=3?"":"Please enter your full name.");if(name.length<3)ok=false;
+  const em=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  setErr("coEmail",em?"":"Please enter a valid email address.");if(!em)ok=false;
+  setErr("coAddress",addr.length>=10?"":"Please enter your full delivery address.");if(addr.length<10)ok=false;
+  const ph=phone.replace(/[^\d]/g,"").length>=10;
+  setErr("coPhone",ph?"":"Please enter a valid phone number.");if(!ph)ok=false;
+  return ok;}
+function placeOrder(e){e.preventDefault();
+  if(!cart.length){toast("Your cart is empty.","bad");return;}
+  if(!validateCheckout()){toast("Please fix the highlighted fields.","bad");return;}
+  const t=cartTotals();
+  const orderNo="PN-"+new Date().getFullYear()+"-"+Math.floor(100000+Math.random()*900000);
+  const earned=Math.floor(t.sub);
+  if($("redeemPts").checked&&points>=200)points-=200;
+  points+=earned;
+  const name=esc($("coName").value.trim()),pay=esc($("coPay").value);
+  $("checkoutBody").innerHTML=`<div class="confirm"><div class="big">🎉</div>
+    <h3 style="font-size:1.5rem">Order confirmed, ${name}!</h3>
+    <p style="color:var(--muted)">Thank you for shopping with PawNest. A confirmation email is on its way (demo).</p>
+    <div class="order-no">Order number: ${orderNo}</div>
+    <div class="calc" style="text-align:left">${totalsHtml(t)}
+      <div class="row"><span>Payment method</span><span>${pay}</span></div>
+      <div class="row" style="color:var(--teal-d)"><span>⭐ PawPoints earned</span><span>+${earned} pts</span></div></div>
+    <p style="font-weight:700">Estimated delivery: 2–3 working days 🚚</p>
+    <button class="btn btn-orange" style="margin-top:16px" onclick="document.getElementById('checkoutModal').classList.remove('open')">Continue shopping</button></div>`;
+  cart=[];couponApplied=false;$("coupon").value="";$("redeemPts").checked=false;
+  saveAll();renderCart();renderBadges();renderLoyalty();
+  toast("🎉 Order "+orderNo+" placed successfully!","ok");}
+
+/* ============ GROOMING + AUTOSHIP ============ */
+function groomTotal(){let t=+$("groomPkg").value+(+$("groomSize").value);
+  document.querySelectorAll(".groom-addon:checked").forEach(c=>t+=+c.value);return t;}
+function renderGroom(){const pkg=$("groomPkg").selectedOptions[0].text.split(" — ")[0];
+  $("groomCalc").innerHTML=`<div class="row"><span>${pkg}</span><span>${money(+$("groomPkg").value)}</span></div>
+   <div class="row"><span>Size surcharge</span><span>${money(+$("groomSize").value)}</span></div>
+   <div class="row"><span>Add-ons</span><span>${money(groomTotal()-+$("groomPkg").value-+$("groomSize").value)}</span></div>
+   <div class="row total"><span>Grooming total</span><span>${money(groomTotal())}</span></div>`;}
+function renderAuto(){
+  const p=PRODUCTS.find(x=>x.id===+$("autoProduct").value);if(!p)return;
+  const qty=Math.max(1,Math.min(10,+$("autoQty").value||1));
+  const on=$("autoToggle").checked,base=p.price*qty,disc=on?base*0.15:0;
+  $("autoCalc").innerHTML=`<div class="row"><span>${esc(p.name)} × ${qty}</span><span>${money(base)}</span></div>
+   ${on?`<div class="row" style="color:var(--teal-d)"><span>Autoship saving (15%, every ${$("autoFreq").value})</span><span>−${money(disc)}</span></div>`
+       :`<div class="row" style="color:var(--muted)"><span>Turn on autoship to save</span><span>${money(base*0.15)}</span></div>`}
+   <div class="row total"><span>${on?"Per delivery":"One-time total"}</span><span>${money(base-disc)}</span></div>
+   ${on?`<div class="row"><span>You save per year</span><span style="color:var(--teal-d)">${money(disc*13)}</span></div>`:""}`;}
+
+/* ============ VET BOOKING ============ */
+function renderSlots(){
+  const date=$("vetDate").value;
+  const booked=appts.filter(a=>a.date===date).map(a=>a.slot);
+  $("slotBox").innerHTML=SLOTS.map(s=>{
+    const taken=TAKEN.includes(s)||booked.includes(s);
+    return `<button type="button" class="slot ${selectedSlot===s?"sel":""}" data-slot="${s}" ${taken?"disabled":""}>${s}${taken?" · booked":""}</button>`;}).join("");
+  document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{selectedSlot=b.dataset.slot;setErr("vetSlot","");renderSlots();});}
+function renderAppts(){
+  $("apptList").innerHTML=appts.length?appts.map((a,i)=>`
+   <div class="list-item"><div class="avatar" style="background:#d9f2ef">🩺</div>
+    <div class="grow"><b>${esc(a.pet)}</b> — ${esc(a.service.split(" — ")[0])}
+     <small>${esc(a.vet.split(" — ")[0])} · ${a.date} at ${a.slot} · for ${esc(a.name)}</small></div>
+    <span class="pill">Confirmed</span><button class="x-btn" data-cancel-appt="${i}">Cancel</button></div>`).join("")
+   :'<p style="color:var(--muted)">No appointments yet. Book your first visit on the left 🐾</p>';
+  document.querySelectorAll("[data-cancel-appt]").forEach(b=>b.onclick=()=>{
+    const a=appts.splice(+b.dataset.cancelAppt,1)[0];saveAll();renderAppts();renderSlots();
+    toast("Appointment cancelled for "+a.pet+" on "+a.date);});}
+function bookVet(e){e.preventDefault();let ok=true;
+  const name=$("vetName").value.trim(),pet=$("vetPet").value.trim(),date=$("vetDate").value;
+  setErr("vetName",name.length>=2?"":"Please enter your name.");if(name.length<2)ok=false;
+  setErr("vetPet",pet?"":"Please enter your pet's name.");if(!pet)ok=false;
+  const today=new Date();today.setHours(0,0,0,0);
+  const dOk=date&&new Date(date+"T00:00")>=today;
+  setErr("vetDate",dOk?"":"Please choose today or a future date.");if(!dOk)ok=false;
+  setErr("vetSlot",selectedSlot?"":"Please pick a time slot.");if(!selectedSlot)ok=false;
+  if(!ok){toast("Please complete the appointment form.","bad");return;}
+  appts.push({name,pet,vet:$("vetDoc").value,service:$("vetService").value,date,slot:selectedSlot,notes:$("vetNotes").value.trim()});
+  appts.sort((a,b)=>(a.date+a.slot).localeCompare(b.date+b.slot));
+  saveAll();renderAppts();renderSlots();
+  toast(`✅ Appointment confirmed: ${pet} on ${date} at ${selectedSlot} with ${$("vetDoc").value.split(" — ")[0]}`,"ok");
+  selectedSlot=null;renderSlots();e.target.reset();initDates();renderSlots();}
+
+/* ============ PETS + VACCINATIONS ============ */
+function renderPets(){
+  $("petList").innerHTML=pets.length?pets.map((p,i)=>`
+   <div class="list-item"><div class="avatar" style="background:#ffe8d6">${SPECIES_EMOJI[p.species]||"🐾"}</div>
+    <div class="grow"><b>${esc(p.name)}</b><small>${p.species} · ${p.age} yrs · ${p.weight} kg</small></div>
+    <button class="x-btn" data-del-pet="${i}">Delete</button></div>`).join("")
+   :'<p style="color:var(--muted)">No pet profiles yet — add your first pet above.</p>';
+  document.querySelectorAll("[data-del-pet]").forEach(b=>b.onclick=()=>{
+    const p=pets.splice(+b.dataset.delPet,1)[0];saveAll();renderPets();renderVaxPetOptions();
+    toast("Pet profile deleted: "+p.name);});
+  renderVaxPetOptions();}
+function renderVaxPetOptions(){
+  $("vaxPet").innerHTML=pets.length?pets.map(p=>`<option>${esc(p.name)}</option>`).join("")
+    :'<option value="">Add a pet first</option>';}
+function addPet(e){e.preventDefault();let ok=true;
+  const name=$("petName").value.trim(),age=+$("petAge").value,weight=+$("petWeight").value;
+  setErr("petName",name?"":"Please enter your pet's name.");if(!name)ok=false;
+  const aOk=$("petAge").value!==""&&age>=0&&age<=40;
+  setErr("petAge",aOk?"":"Enter an age between 0 and 40.");if(!aOk)ok=false;
+  const wOk=$("petWeight").value!==""&&weight>0&&weight<=120;
+  setErr("petWeight",wOk?"":"Enter a weight between 0.1 and 120 kg.");if(!wOk)ok=false;
+  if(!ok)return;
+  pets.push({name,species:$("petSpecies").value,age,weight});
+  saveAll();renderPets();e.target.reset();
+  toast("🐾 Pet profile added: "+name,"ok");}
+function renderVax(){
+  const today=new Date();today.setHours(0,0,0,0);
+  $("vaxList").innerHTML=vax.length?vax.map((v,i)=>{
+    const days=Math.round((new Date(v.date+"T00:00")-today)/86400000);
+    const badge=v.done?'<span class="pill">Done ✓</span>'
+      :days<0?`<span class="pill out">${-days}d overdue</span>`
+      :days<=14?`<span class="pill warn">Due in ${days}d</span>`
+      :`<span class="pill">Due in ${days}d</span>`;
+    return `<div class="list-item" style="${v.done?"opacity:.55":""}"><div class="avatar" style="background:#e2f4f2">💉</div>
+     <div class="grow"><b>${esc(v.type)}</b> for ${esc(v.pet)}<small>Due ${v.date}</small></div>${badge}
+     ${v.done?"":`<button class="x-btn" data-vax-done="${i}">Complete</button>`}
+     <button class="x-btn" data-vax-del="${i}">✕</button></div>`;}).join("")
+   :'<p style="color:var(--muted)">No vaccination reminders yet.</p>';
+  document.querySelectorAll("[data-vax-done]").forEach(b=>b.onclick=()=>{
+    vax[+b.dataset.vaxDone].done=true;saveAll();renderVax();toast("💉 Vaccination marked complete. Well done!","ok");});
+  document.querySelectorAll("[data-vax-del]").forEach(b=>b.onclick=()=>{
+    vax.splice(+b.dataset.vaxDel,1);saveAll();renderVax();toast("Reminder deleted.");});}
+function addVax(e){e.preventDefault();
+  const pet=$("vaxPet").value,date=$("vaxDate").value;
+  if(!pet){toast("Add a pet profile first.","bad");return;}
+  setErr("vaxDate",date?"":"Please choose a due date.");if(!date)return;
+  vax.push({pet,type:$("vaxType").value,date,done:false});
+  vax.sort((a,b)=>a.date.localeCompare(b.date));
+  saveAll();renderVax();e.target.reset();renderVaxPetOptions();
+  toast("💉 Reminder set: "+$("vaxType").value+" for "+pet+" on "+date,"ok");}
+
+/* ============ LOYALTY / REVIEWS / FAQ / NEWSLETTER ============ */
+function renderLoyalty(){
+  $("loyaltyPts").textContent=points;
+  const tier=points>=1000?"Gold member 🏆":points>=500?"Silver member 🥈":"Bronze member 🥉";
+  $("loyaltyTier").textContent=tier;
+  const next=points>=1000?1000:points>=500?1000:500;
+  $("loyaltyBar").style.width=Math.min(100,(points/next)*100)+"%";
+  $("loyaltyMsg").textContent=points>=200
+    ?"You can redeem 200 points for $10 off in your cart right now!"
+    :"Earn "+(200-points)+" more points to unlock $10 off.";}
+function renderReviews(){
+  $("reviewGrid").innerHTML=REVIEWS.map(r=>`
+   <div class="review"><div class="stars">${starStr(r.stars)}</div>
+    <p>"${esc(r.text)}"</p><b>${esc(r.name)}</b>
+    <small style="display:block;color:var(--muted)">${esc(r.pet||"Verified buyer")}</small></div>`).join("");}
+function addReview(e){e.preventDefault();let ok=true;
+  const name=$("revName").value.trim(),text=$("revText").value.trim();
+  setErr("revName",name.length>=2?"":"Please enter your name.");if(name.length<2)ok=false;
+  setErr("revText",text.length>=10?"":"Please write at least 10 characters.");if(text.length<10)ok=false;
+  if(!ok)return;
+  REVIEWS.unshift({name,stars:+$("revStars").value,text,pet:"Verified buyer"});
+  renderReviews();e.target.reset();toast("⭐ Thanks! Your review is live.","ok");}
+function renderFaq(){
+  $("faqBox").innerHTML=FAQS.map((f,i)=>`
+   <div class="faq-item"><button class="faq-q" data-faq="${i}">${f[0]}<span>＋</span></button>
+    <div class="faq-a" id="faqA${i}"><div>${f[1]}</div></div></div>`).join("");
+  document.querySelectorAll("[data-faq]").forEach(b=>b.onclick=()=>{
+    const a=$("faqA"+b.dataset.faq),open=a.style.maxHeight&&a.style.maxHeight!=="0px";
+    document.querySelectorAll(".faq-a").forEach(x=>x.style.maxHeight="0px");
+    document.querySelectorAll(".faq-q span").forEach(x=>x.textContent="＋");
+    if(!open){a.style.maxHeight=a.scrollHeight+"px";b.querySelector("span").textContent="−";}});}
+function subscribe(e){e.preventDefault();
+  const email=$("newsEmail").value.trim();
+  const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+  setErr("newsEmail",ok?"":"Please enter a valid email address.");
+  if(!ok){toast("That email doesn't look right.","bad");return;}
+  e.target.reset();toast("🐾 Welcome to the pack! Check your inbox for 10% off.","ok");}
+
+/* ============ COUNTERS ============ */
+function animateCounters(){
+  document.querySelectorAll("[data-count]").forEach(el=>{
+    const target=+el.dataset.count,dec=+(el.dataset.decimal||0),t0=performance.now();
+    function tick(now){const p=Math.min(1,(now-t0)/1600),v=target*(1-Math.pow(1-p,3));
+      el.textContent=dec?(v/10).toFixed(1):Math.round(v).toLocaleString()+"+";
+      if(p<1)requestAnimationFrame(tick);}
+    requestAnimationFrame(tick);});}
+
+/* ============ INIT ============ */
+function initDates(){const t=new Date().toISOString().slice(0,10);
+  $("vetDate").min=t;if(!$("vetDate").value)$("vetDate").value=t;$("vaxDate").min=t;}
+function init(){
+  renderChips();renderProducts();renderCart();renderBadges();
+  $("autoProduct").innerHTML=PRODUCTS.filter(p=>p.cat==="Food")
+    .map(p=>`<option value="${p.id}">${p.name} — ${money(p.price)}</option>`).join("");
+  renderGroom();renderAuto();initDates();renderSlots();renderAppts();
+  renderPets();renderVax();renderLoyalty();renderReviews();renderFaq();animateCounters();
+  /* events */
+  $("search").addEventListener("input",renderProducts);
+  $("sort").addEventListener("change",renderProducts);
+  $("wishOnly").addEventListener("change",renderProducts);
+  $("burger").onclick=()=>$("navLinks").classList.toggle("open");
+  document.querySelectorAll("#navLinks a").forEach(a=>a.onclick=()=>$("navLinks").classList.remove("open"));
+  $("cartBtn").onclick=openCart;$("closeCart").onclick=closeCart;$("overlay").onclick=closeCart;
+  $("wishBtn").onclick=()=>{$("wishOnly").checked=true;renderProducts();
+    document.getElementById("shop").scrollIntoView({behavior:"smooth"});
+    toast(wishlist.length?"Showing your wishlist ♥":"Your wishlist is empty — tap ♡ on any product.");};
+  $("applyCoupon").onclick=()=>{
+    const code=$("coupon").value.trim().toUpperCase();
+    if(code==="PAW10"){couponApplied=true;$("couponMsg").style.color="var(--teal-d)";
+      $("couponMsg").textContent="✓ PAW10 applied — 10% off!";toast("🎉 Coupon PAW10 applied: 10% off","ok");}
+    else{couponApplied=false;$("couponMsg").style.color="var(--red)";
+      $("couponMsg").textContent="That code isn't valid. Hint: try PAW10.";toast("Invalid coupon code.","bad");}
+    renderCart();};
+  $("redeemPts").addEventListener("change",()=>{
+    if($("redeemPts").checked&&points<200){$("redeemPts").checked=false;
+      toast("You need 200 PawPoints to redeem — you have "+points+".","bad");return;}
+    renderCart();});
+  const checkoutTemplate=$("checkoutBody").innerHTML;
+  $("checkoutBtn").onclick=()=>{if(!cart.length){toast("Your cart is empty.","bad");return;}
+    if(!$("checkoutForm")){$("checkoutBody").innerHTML=checkoutTemplate;
+      $("checkoutForm").addEventListener("submit",placeOrder);}
+    closeCart();renderCart();$("checkoutModal").classList.add("open");};
+  $("checkoutForm").addEventListener("submit",placeOrder);
+  document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).classList.remove("open"));
+  document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)m.classList.remove("open");}));
+  ["groomPkg","groomSize"].forEach(id=>$(id).addEventListener("change",renderGroom));
+  document.querySelectorAll(".groom-addon").forEach(c=>c.addEventListener("change",renderGroom));
+  $("groomBook").onclick=()=>{const pkg=$("groomPkg").selectedOptions[0].text.split(" — ")[0];
+    addToCart(null,1,{key:"groom-"+Date.now(),name:"Grooming: "+pkg,price:groomTotal(),emoji:"✂️",bg:"#fde8f3",note:"Book at clinic — pay online or in store"});openCart();};
+  ["autoProduct","autoQty","autoFreq","autoToggle"].forEach(id=>$(id).addEventListener("change",renderAuto));
+  $("autoQty").addEventListener("input",renderAuto);
+  $("autoAdd").onclick=()=>{const p=PRODUCTS.find(x=>x.id===+$("autoProduct").value);
+    const qty=Math.max(1,Math.min(10,+$("autoQty").value||1)),on=$("autoToggle").checked;
+    const unit=on?p.price*0.85:p.price;
+    addToCart(null,1,{key:"auto-"+p.id+"-"+(on?"sub":"once"),name:p.name,qty:qty,price:unit,emoji:p.emoji,bg:p.bg,
+      note:on?("Autoship every "+$("autoFreq").value+" — 15% saved"):"One-time purchase"});openCart();};
+  $("vetDate").addEventListener("change",()=>{selectedSlot=null;renderSlots();});
+  $("vetForm").addEventListener("submit",bookVet);
+  $("petForm").addEventListener("submit",addPet);
+  $("vaxForm").addEventListener("submit",addVax);
+  $("reviewForm").addEventListener("submit",addReview);
+  $("newsForm").addEventListener("submit",subscribe);
+}
+document.addEventListener("DOMContentLoaded",init);
+</script></body></html>
