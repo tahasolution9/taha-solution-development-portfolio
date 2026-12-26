@@ -731,6 +731,7 @@
     });
     btn.addEventListener("click", function(e){
       e.stopPropagation();
+      if(window.innerWidth <= 860){ pinned = !wrap.classList.contains("open"); setOpen(pinned); return; }
       pinned = !pinned;
       setOpen(pinned || desktopHover());
     });
@@ -759,7 +760,7 @@
   btn.setAttribute('aria-controls',nav.id);
   function paint(open){btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close menu':'Open menu');btn.innerHTML='<span aria-hidden="true">'+(open?'\u00d7':'\u2630')+'</span> '+(open?'Close':'Menu');}
   paint(false);
-  function close(){bar.classList.remove('nav-open');paint(false);}
+  function close(){bar.classList.remove('nav-open');paint(false);nav.querySelectorAll('.nav-services.open,.nav-more.open').forEach(function(w){w.classList.remove('open');var t=w.querySelector(':scope > a, :scope > button');if(t)t.setAttribute('aria-expanded','false');});}
   btn.addEventListener('click',function(e){e.stopPropagation();paint(bar.classList.toggle('nav-open'));});
   nav.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')) close();});
   document.addEventListener('click',function(e){if(!bar.contains(e.target)) close();});
@@ -866,7 +867,8 @@ var orb=document.getElementById("service-orbit");if(orb)orb.addEventListener("mo
  wrap.addEventListener("mouseenter",function(){if(!desktop())return;if(timer){clearTimeout(timer);timer=null;}setOpen(true);});
  wrap.addEventListener("mouseleave",function(){if(!desktop()||pinned)return;timer=setTimeout(function(){setOpen(false);},300);});
  link.addEventListener("click",function(e){
-   if(window.innerWidth>860&&!pinned){e.preventDefault();pinned=true;setOpen(true);}
+   if(window.innerWidth<=860){e.preventDefault();e.stopPropagation();pinned=!wrap.classList.contains("open");setOpen(pinned);}
+   else if(!pinned){e.preventDefault();pinned=true;setOpen(true);}
  });
  document.addEventListener("click",function(e){if(!wrap.contains(e.target)){pinned=false;setOpen(false);}});
  document.addEventListener("keydown",function(e){if(e.key==="Escape"){pinned=false;setOpen(false);}});

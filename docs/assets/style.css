@@ -1142,3 +1142,17 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
  .nav-dropdown{position:static;display:flex;background:transparent;border:0;box-shadow:none;padding:.1rem 0 .35rem .9rem}
  .nav-dropdown a{color:var(--ink);padding:.58rem .75rem;font-weight:600}
 }
+
+/* ---- Mobile dropdowns collapsed 2026-12-26 ----
+   Services and More stay closed in the mobile menu until the user
+   taps them; tapping again closes. Desktop hover behaviour unchanged. */
+@media(max-width:860px){
+ .mega-menu{display:none}
+ .nav-services.open .mega-menu{display:block}
+ .nav-dropdown{display:none}
+ .nav-more.open .nav-dropdown{display:flex}
+ .nav-services>a,.nav-more-btn{cursor:pointer}
+ .mega-intro{display:block;padding:.2rem .6rem}
+ .mega-intro .mega-eyebrow,.mega-intro h3,.mega-intro p{display:none}
+ .mega-intro .mega-all{color:var(--ink);font-weight:700}
+}
