@@ -1156,3 +1156,13 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
  .mega-intro .mega-eyebrow,.mega-intro h3,.mega-intro p{display:none}
  .mega-intro .mega-all{color:var(--ink);font-weight:700}
 }
+
+/* ---- Nav dropdowns mutually exclusive 2026-12-26 ----
+   Only one of Services / More open at a time; opening one closes
+   the other (JS removes .open, these rules also beat hover/focus CSS). */
+.topnav:has(.nav-services.open) .nav-more .nav-dropdown{display:none!important}
+.topnav:has(.nav-more.open) .mega-menu{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:860px){
+ .topnav:has(.nav-more.open) .mega-menu{display:none!important}
+ .nav-services.open .mega-menu{display:block}
+}
