@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReelCraft — Video Editing &amp; Animation Studio (Concept Build)</title>
+<meta name="description" content="ReelCraft concept build: professional video editing, e-commerce product video, wedding films, explainer animation and AI video creation with an interactive timeline studio.">
+<style>
+:root{--bg:#16121d;--bg2:#1e1829;--card:#241c33;--card2:#2b2140;--violet:#7c3aed;--violet2:#a78bfa;--amber:#f5b942;--amber2:#ffd166;--ink:#f4effc;--muted:#b9aed1;--line:#3d2f57;--ok:#4ade80;--bad:#fb7185;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1000px 500px at 85% -5%,rgba(124,58,237,.35),transparent 60%),radial-gradient(800px 420px at -10% 30%,rgba(245,185,66,.14),transparent 55%),var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--amber2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:rgba(22,18,29,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;padding:12px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.3rem;letter-spacing:.3px}
+.logo span{color:var(--amber)}
+.badge{background:linear-gradient(90deg,var(--violet),#9333ea);color:#fff;font-size:.72rem;font-weight:700;padding:5px 11px;border-radius:999px;border:1px solid var(--amber)}
+.nav nav{margin-left:auto;display:flex;gap:18px;flex-wrap:wrap}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:600}
+.nav nav a:hover{color:var(--amber2)}
+.hero{padding:56px 0 34px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.eyebrow{color:var(--amber);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:.75rem}
+h1{font-size:clamp(2rem,4.6vw,3.3rem);line-height:1.08;margin:12px 0}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--violet2),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:1.06rem;max-width:34rem}
+.cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{background:linear-gradient(90deg,var(--violet),#9333ea);color:#fff;border:0;padding:12px 22px;border-radius:12px;font-weight:700;cursor:pointer;font-size:.95rem;text-decoration:none;display:inline-block}
+.btn:hover{filter:brightness(1.15)}
+.btn.amber{background:linear-gradient(90deg,#d97706,var(--amber));color:#241703}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.small{padding:7px 13px;font-size:.85rem;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.stats b{font-size:1.45rem;color:var(--amber2);display:block}
+.stats small{color:var(--muted)}
+.hero-art{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+section{padding:38px 0}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:22px;max-width:46rem}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.svc .ic{font-size:1.7rem}
+.svc h3{margin:8px 0 6px;font-size:1.02rem}
+.svc p{color:var(--muted);font-size:.9rem}
+.svc .from{color:var(--amber2);font-weight:800;margin-top:10px;font-size:.9rem}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+input,select,textarea{background:var(--bg2);border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 13px;font:inherit;font-size:.93rem}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--violet2);outline-offset:1px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);padding:8px 15px;border-radius:999px;cursor:pointer;font-weight:700;font-size:.86rem}
+.chip.active{background:var(--violet);color:#fff;border-color:var(--amber)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(245px,1fr));gap:16px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.thumb{height:128px;position:relative;display:flex;align-items:center;justify-content:center}
+.thumb .play{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.45);border:2px solid var(--amber);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem}
+.thumb .dur{position:absolute;right:10px;bottom:8px;background:rgba(0,0,0,.65);padding:2px 8px;border-radius:6px;font-size:.75rem}
+.proj .body{padding:14px 16px}
+.tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--amber);border:1px solid rgba(245,185,66,.5);padding:2px 8px;border-radius:999px}
+.proj h3{margin:8px 0 4px;font-size:1rem}
+.proj p{color:var(--muted);font-size:.87rem}
+.proj .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.studio{background:linear-gradient(180deg,var(--bg2),var(--bg));border:1px solid var(--line);border-radius:22px;padding:24px}
+.studio-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:24px}
+.preview-shell{display:flex;flex-direction:column;align-items:center;gap:12px}
+.preview{position:relative;width:100%;max-width:640px;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);transition:max-width .35s ease,aspect-ratio .35s ease}
+.preview.ratio-916{aspect-ratio:9/16;max-width:300px}
+.preview.ratio-11{aspect-ratio:1/1;max-width:440px}
+.preview canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#beforeCanvas{clip-path:inset(0 calc(100% - var(--split,0%)) 0 0);z-index:2}
+.ba-label{position:absolute;top:10px;z-index:4;background:rgba(0,0,0,.6);font-size:.68rem;font-weight:800;letter-spacing:1px;padding:3px 8px;border-radius:6px}
+#baBefore{left:10px;display:none}
+#baAfter{right:10px;display:none}
+.title-overlay{position:absolute;top:12%;left:0;right:0;text-align:center;z-index:5;font-weight:900;font-size:clamp(1.1rem,3.4vw,1.9rem);text-shadow:0 3px 14px rgba(0,0,0,.8);color:#fff;padding:0 16px;pointer-events:none}
+.caption-overlay{position:absolute;bottom:9%;left:6%;right:6%;text-align:center;z-index:5;pointer-events:none}
+.caption-overlay span{display:inline-block;padding:5px 14px;border-radius:8px;font-weight:700}
+.cap-classic span{background:rgba(0,0,0,.75);color:#fff}
+.cap-bold span{background:var(--amber);color:#241703;text-transform:uppercase;letter-spacing:.5px}
+.cap-neon span{background:rgba(76,29,149,.85);color:var(--amber2);box-shadow:0 0 18px rgba(167,139,250,.9)}
+.cap-minimal span{background:transparent;color:#fff;text-shadow:0 2px 8px #000;font-weight:600}
+.watermark{position:absolute;z-index:6;font-weight:900;font-size:.85rem;color:rgba(255,255,255,.9);background:rgba(0,0,0,.35);padding:4px 10px;border-radius:8px;border:1px solid rgba(245,185,66,.6)}
+.wm-tr{top:10px;right:10px}.wm-tl{top:10px;left:10px}.wm-br{bottom:10px;right:10px}.wm-bl{bottom:10px;left:10px}
+@keyframes trFade{from{opacity:.15}to{opacity:1}}
+@keyframes trZoom{from{transform:scale(1.14)}to{transform:scale(1)}}
+@keyframes trSlide{from{transform:translateX(46px);opacity:.3}to{transform:none;opacity:1}}
+.tr-fade{animation:trFade .55s ease}.tr-zoom{animation:trZoom .55s ease}.tr-slide{animation:trSlide .55s ease}
+.transport{display:flex;gap:10px;align-items:center;width:100%;max-width:640px;flex-wrap:wrap}
+.transport input[type=range]{flex:1;accent-color:var(--amber)}
+.time{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.88rem;min-width:92px;text-align:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:16px}
+.panel h3{font-size:1rem;margin-bottom:12px;color:var(--amber2)}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%}
+.inline{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inline>*{flex:1}
+input[type=range]{accent-color:var(--amber);padding:0}
+.eq{display:flex;gap:3px;align-items:flex-end;height:26px}
+.eq i{width:5px;background:linear-gradient(180deg,var(--amber),var(--violet));border-radius:2px;height:30%}
+.eq.playing i{animation:eqB .5s ease-in-out infinite alternate}
+.eq i:nth-child(2){animation-delay:.12s}.eq i:nth-child(3){animation-delay:.24s}.eq i:nth-child(4){animation-delay:.06s}.eq i:nth-child(5){animation-delay:.3s}
+@keyframes eqB{from{height:18%}to{height:100%}}
+.timeline{margin-top:22px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.timeline h3{color:var(--amber2);margin-bottom:6px}
+.ruler{height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 2px,transparent 2px 48px);margin:10px 0}
+.clips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px}
+.clip{flex:0 0 auto;border-radius:12px;padding:10px;color:#fff;min-width:128px;border:2px solid transparent;position:relative}
+.clip.active{border-color:var(--amber)}
+.clip b{font-size:.85rem;display:block}
+.clip small{opacity:.85;font-size:.74rem}
+.clip .ops{display:flex;gap:4px;margin-top:8px}
+.clip .ops button{background:rgba(0,0,0,.45);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:6px;padding:2px 8px;cursor:pointer;font-size:.78rem}
+.clip input[type=range]{width:100%;margin-top:8px;accent-color:#fff}
+.story{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.story .frame{border-radius:12px;padding:14px;color:#fff;min-height:104px;display:flex;flex-direction:column;justify-content:flex-end;border:2px solid transparent}
+.story .frame.active{border-color:var(--amber)}
+.progress{height:12px;background:var(--bg);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--amber));width:0%;transition:width .3s ease}
+.job,.comment{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.job .grow,.comment .grow{flex:1;min-width:170px}
+.comment.resolved{opacity:.55}
+.comment.resolved .txt{text-decoration:line-through}
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:700}
+.switch input{width:20px;height:20px;accent-color:var(--violet)}
+.check{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{width:18px;height:18px;accent-color:var(--amber)}
+.price-out{font-size:1.9rem;font-weight:900;color:var(--amber2)}
+.err{color:var(--bad);font-size:.84rem;min-height:1.2em}
+.okmsg{color:var(--ok);font-size:.9rem;font-weight:700}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.thumbs figure{width:104px;cursor:pointer;border:3px solid transparent;border-radius:10px;overflow:hidden;background:#000}
+.thumbs figure.sel{border-color:var(--amber)}
+.thumbs img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.thumbs figcaption{font-size:.7rem;text-align:center;padding:3px;color:var(--muted)}
+.features{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;list-style:none;counter-reset:feat}
+.features li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px 48px;position:relative;font-size:.92rem}
+.features li::before{counter-increment:feat;content:counter(feat);position:absolute;left:12px;top:50%;transform:translateY(-50%);width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--violet),#9333ea);border:1px solid var(--amber);color:#fff;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#toasts{position:fixed;bottom:20px;right:20px;z-index:99;display:flex;flex-direction:column;gap:10px}
+.toast{background:var(--card2);border:1px solid var(--amber);color:var(--ink);padding:13px 18px;border-radius:12px;box-shadow:0 14px 34px rgba(0,0,0,.5);font-weight:600;font-size:.92rem;animation:trSlide .35s ease;max-width:330px}
+footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--muted);margin-top:20px}
+footer .links{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}
+.muted{color:var(--muted)} .small{font-size:.86rem}
+@media(max-width:900px){.hero,.studio-grid,.two{grid-template-columns:1fr}.nav nav{margin-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <div class="logo" aria-label="ReelCraft home">
+      <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect x="3" y="10" width="42" height="28" rx="6" fill="#7c3aed"/><rect x="3" y="10" width="42" height="8" rx="4" fill="#f5b942"/><path d="M10 10l5 8M20 10l5 8M30 10l5 8" stroke="#241703" stroke-width="3"/><path d="M20 24l12 6-12 6z" fill="#fff"/></svg>
+      Reel<span>Craft</span>
+    </div>
+    <span class="badge">Concept build — fictional brand, demo data</span>
+    <nav aria-label="Main">
+      <a href="#services">Services</a><a href="#library">Project Library</a><a href="#studio">Studio</a><a href="#pricing">Pricing</a><a href="#brief">Start a Brief</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HERO -->
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Video Editing · Animation · AI Video</p>
+      <h1>Films that make people <em>stop scrolling</em> — and start buying.</h1>
+      <p class="lede">ReelCraft is a concept video studio for brands, couples and creators: professional editing, e-commerce product films, wedding stories, explainer animation and AI video creation — all managed in one timeline studio below. Try every control; it all works.</p>
+      <div class="cta">
+        <a class="btn amber" href="#studio">Open the Studio</a>
+        <a class="btn ghost" href="#pricing">Calculate my price</a>
+      </div>
+      <div class="stats">
+        <div><b>1,240+</b><small>videos delivered (demo)</small></div>
+        <div><b>48h</b><small>standard turnaround</small></div>
+        <div><b>4.9★</b><small>average client rating</small></div>
+        <div><b>32</b><small>working demo features</small></div>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 340" width="100%" role="img" aria-label="Illustrated video timeline with film strip and play button">
+        <defs>
+          <linearGradient id="hg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset="1" stop-color="#4c1d95"/></linearGradient>
+          <linearGradient id="hg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5b942"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+        </defs>
+        <rect x="10" y="14" width="500" height="196" rx="16" fill="url(#hg1)"/>
+        <circle cx="418" cy="66" r="30" fill="url(#hg2)"/>
+        <path d="M10 176 L140 96 L240 156 L330 84 L510 188 L510 210 L10 210 Z" fill="#2b2140" opacity=".85"/>
+        <circle cx="260" cy="112" r="38" fill="rgba(0,0,0,.45)" stroke="#f5b942" stroke-width="3"/>
+        <path d="M248 92 L282 112 L248 132 Z" fill="#fff"/>
+        <rect x="30" y="34" width="128" height="16" rx="8" fill="#f5b942"/>
+        <rect x="30" y="58" width="84" height="11" rx="5" fill="#e9d5ff" opacity=".8"/>
+        <rect x="10" y="228" width="500" height="98" rx="14" fill="#1e1829" stroke="#3d2f57"/>
+        <g font-family="sans-serif" font-size="11" fill="#fff" font-weight="bold">
+          <rect x="26" y="246" width="118" height="34" rx="8" fill="#7c3aed"/><text x="38" y="267">INTRO</text>
+          <rect x="152" y="246" width="150" height="34" rx="8" fill="#d97706"/><text x="164" y="267">PRODUCT HERO</text>
+          <rect x="310" y="246" width="92" height="34" rx="8" fill="#9333ea"/><text x="322" y="267">DEMO</text>
+          <rect x="410" y="246" width="84" height="34" rx="8" fill="#b45309"/><text x="422" y="267">CTA</text>
+          <rect x="26" y="290" width="300" height="18" rx="9" fill="#4c1d95"/><text x="38" y="303">♪ MUSIC TRACK</text>
+          <rect x="334" y="290" width="160" height="18" rx="9" fill="#78350f"/><text x="346" y="303">CAPTIONS</text>
+        </g>
+        <line x1="218" y1="236" x2="218" y2="318" stroke="#f5b942" stroke-width="3"/>
+        <path d="M210 228 h16 l-8 12 z" fill="#f5b942"/>
+      </svg>
+      <p class="small muted" style="text-align:center;margin-top:8px">Timeline, music &amp; captions — recreated live in the studio below.</p>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2>What ReelCraft makes</h2>
+    <p class="sub">Five services, one studio. Every service below is represented in the project library and the editable timeline.</p>
+    <div class="services">
+      <article class="svc"><div class="ic">🎬</div><h3>Professional Video Editing</h3><p>Cuts, pacing, colour grade, sound design and captions for ads, YouTube and brand films.</p><p class="from">From $49 / video</p></article>
+      <article class="svc"><div class="ic">🛍️</div><h3>E-commerce Product Video</h3><p>Scroll-stopping product heroes, unboxings and demo loops sized for every storefront and feed.</p><p class="from">From $39 / video</p></article>
+      <article class="svc"><div class="ic">💍</div><h3>Wedding Video Editing</h3><p>Highlight films and full ceremonies with vows, speeches and a grade that flatters every frame.</p><p class="from">From $149 / film</p></article>
+      <article class="svc"><div class="ic">✨</div><h3>Animation / Explainer Videos</h3><p>Script-to-screen explainers with character animation, kinetic type and voiceover sync.</p><p class="from">From $99 / minute</p></article>
+      <article class="svc"><div class="ic">🤖</div><h3>AI Video Creation</h3><p>AI-generated scenes, avatars and b-roll, directed and finished by a human editor.</p><p class="from">From $59 / video</p></article>
+    </div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="library">
+    <h2>Project library</h2>
+    <p class="sub">Search and filter past concept projects, then load any of them into the studio timeline to keep editing.</p>
+    <div class="toolbar">
+      <input id="libSearch" type="search" placeholder="Search projects… e.g. wedding, serum, app" aria-label="Search projects" style="flex:1;min-width:220px">
+      <div role="group" aria-label="Filter by project type" id="libFilters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="wedding">Wedding</button>
+        <button class="chip" data-filter="product">Product</button>
+        <button class="chip" data-filter="explainer">Explainer</button>
+        <button class="chip" data-filter="ad">Ad</button>
+        <button class="chip" data-filter="ai">AI Video</button>
+      </div>
+    </div>
+    <div class="grid" id="libGrid" aria-live="polite"></div>
+    <p class="muted small" id="libCount" style="margin-top:12px"></p>
+  </section>
+
+  <!-- STUDIO -->
+  <section id="studio">
+    <h2>The ReelCraft studio</h2>
+    <p class="sub">A working miniature edit suite. Press play, trim clips, grade the picture, add captions and music, then queue a render — everything updates live.</p>
+    <div class="studio">
+      <div class="studio-grid">
+        <div class="preview-shell">
+          <div class="preview" id="preview">
+            <canvas id="mainCanvas" width="960" height="540" aria-label="Animated video preview"></canvas>
+            <canvas id="beforeCanvas" width="960" height="540" aria-hidden="true"></canvas>
+            <span class="ba-label" id="baBefore">BEFORE</span>
+            <span class="ba-label" id="baAfter">AFTER</span>
+            <div class="title-overlay" id="titleOverlay">Aurelia Glow Serum</div>
+            <div class="caption-overlay cap-bold" id="captionOverlay"><span id="captionText">One drop. All-day glow. ✨</span></div>
+            <div class="watermark wm-tr" id="watermark">▶ ReelCraft</div>
+          </div>
+          <div class="transport">
+            <button class="btn amber small" id="playBtn" aria-label="Play or pause preview">▶ Play</button>
+            <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Seek playhead">
+            <span class="time" id="timeLabel">0.0s / 0.0s</span>
+          </div>
+          <div class="inline" style="width:100%;max-width:640px">
+            <div class="field" style="margin:0"><label for="ratioSel">Aspect ratio</label>
+              <select id="ratioSel"><option value="169">16:9 — YouTube / web</option><option value="916">9:16 — Reels / TikTok</option><option value="11">1:1 — Feed square</option></select></div>
+            <div class="field" style="margin:0"><label for="speedSel">Playback speed</label>
+              <select id="speedSel"><option value="0.5">0.5× slow-mo</option><option value="1" selected>1× normal</option><option value="1.5">1.5×</option><option value="2">2× review</option></select></div>
+            <div class="field" style="margin:0"><label for="transitionSel">Clip transition</label>
+              <select id="transitionSel"><option value="fade">Fade</option><option value="zoom">Zoom punch</option><option value="slide">Slide wipe</option><option value="none">Hard cut</option></select></div>
+          </div>
+          <div style="width:100%;max-width:640px">
+            <label for="baSlider" class="small muted" style="font-weight:700">Before / after grade compare — drag to reveal the ungraded picture</label>
+            <input type="range" id="baSlider" min="0" max="100" value="0" style="width:100%" aria-label="Before after grade comparison slider">
+          </div>
+          <div style="width:100%;max-width:640px">
+            <div class="inline">
+              <button class="btn ghost small" id="captureBtn">📸 Capture thumbnail frame</button>
+              <span class="small muted" id="thumbHint">Capture frames, then click one to set it as the poster thumbnail.</span>
+            </div>
+            <div class="thumbs" id="thumbRow" aria-label="Thumbnail picker"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel">
+            <h3>✍️ Title &amp; captions</h3>
+            <div class="field"><label for="titleInput">Title overlay text</label><input id="titleInput" value="Aurelia Glow Serum" maxlength="60"></div>
+            <div class="field"><label for="captionInput">Caption text (live overlay)</label><input id="captionInput" value="One drop. All-day glow. ✨" maxlength="80"></div>
+            <div class="field"><label for="captionStyle">Caption style</label>
+              <select id="captionStyle"><option value="bold" selected>Bold Amber</option><option value="classic">Classic Subtitle</option><option value="neon">Violet Neon</option><option value="minimal">Minimal</option></select></div>
+          </div>
+          <div class="panel">
+            <h3>🎨 Colour grade &amp; branding</h3>
+            <div class="field"><label for="gradeSel">Grade preset (applies to preview)</label>
+              <select id="gradeSel">
+                <option value="none">Natural — no grade</option>
+                <option value="warm" selected>Warm Gold</option>
+                <option value="cinema">Violet Cinema</option>
+                <option value="vivid">Vivid Pop</option>
+                <option value="mono">Mono Film</option>
+              </select></div>
+            <label class="switch" style="margin-bottom:10px"><input type="checkbox" id="wmToggle" checked> Show logo watermark</label>
+            <div class="field"><label for="wmPos">Watermark position</label>
+              <select id="wmPos"><option value="wm-tr" selected>Top right</option><option value="wm-tl">Top left</option><option value="wm-br">Bottom right</option><option value="wm-bl">Bottom left</option></select></div>
+          </div>
+          <div class="panel">
+            <h3>🎵 Music</h3>
+            <div class="field"><label for="musicSel">Music track</label>
+              <select id="musicSel">
+                <option value="Golden Hour Piano — 92 BPM">Golden Hour Piano — 92 BPM</option>
+                <option value="Violet Skyline Lo-Fi — 76 BPM">Violet Skyline Lo-Fi — 76 BPM</option>
+                <option value="Amber Rush Corporate — 118 BPM">Amber Rush Corporate — 118 BPM</option>
+                <option value="String Quartet No.2 — Wedding">String Quartet No.2 — Wedding</option>
+                <option value="No music">No music</option>
+              </select></div>
+            <div class="field"><label for="volume">Music volume: <span id="volLabel">70%</span></label>
+              <input type="range" id="volume" min="0" max="100" value="70"></div>
+            <div class="inline"><div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <span class="small muted" id="musicNow">Golden Hour Piano — 92 BPM</span></div>
+          </div>
+          <div class="panel">
+            <h3>💾 Project</h3>
+            <div class="inline">
+              <button class="btn small" id="saveBtn">Save project</button>
+              <button class="btn ghost small" id="loadBtn">Load saved</button>
+            </div>
+            <div class="inline" style="margin-top:10px">
+              <button class="btn ghost small" id="undoBtn">↩ Undo timeline change</button>
+              <button class="btn ghost small" id="resetBtn">Reset project</button>
+            </div>
+            <p class="small muted" style="margin-top:10px" id="saveState">Saved projects live in your browser (localStorage).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="timeline">
+        <div class="inline" style="align-items:center">
+          <h3 style="flex:2">🎞️ Timeline — <span id="projName">Aurelia Glow Serum (Product)</span></h3>
+          <button class="btn ghost small" id="viewToggle" aria-pressed="false">Storyboard view</button>
+        </div>
+        <p class="small muted">Add scenes, reorder with ◀ ▶, trim with each clip's slider, remove with ✕. Total runtime updates everywhere.</p>
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="clips" id="clipRow"></div>
+        <div class="story" id="storyRow" hidden></div>
+        <div class="inline" style="margin-top:14px">
+          <div class="field" style="margin:0"><label for="newClipType">New scene type</label>
+            <select id="newClipType">
+              <option value="hook">Hook / Opening</option><option value="product">Product Hero</option>
+              <option value="demo">Demo / How-to</option><option value="wedding">Wedding Moment</option>
+              <option value="explainer">Explainer Beat</option><option value="testimonial">Testimonial</option>
+              <option value="cta">Call to Action</option>
+            </select></div>
+          <button class="btn amber" id="addClipBtn" style="align-self:flex-end">＋ Add clip to timeline</button>
+          <p class="small muted" style="align-self:center" id="runtimeLabel"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPORT + RENDER -->
+  <section>
+    <div class="two">
+      <div class="panel" style="margin:0">
+        <h3>📤 Export settings</h3>
+        <div class="field"><label for="resSel">Resolution</label>
+          <select id="resSel"><option value="720">720p HD</option><option value="1080" selected>1080p Full HD</option><option value="2160">2160p 4K</option></select></div>
+        <div class="field"><label for="fmtSel">Format</label>
+          <select id="fmtSel"><option value="mp4" selected>MP4 (H.264)</option><option value="mov">MOV (ProRes-style)</option><option value="webm">WebM (web)</option><option value="gif">GIF loop</option></select></div>
+        <p class="small muted">Estimated file size for current timeline: <b id="sizeEst" style="color:var(--amber2)"></b></p>
+        <button class="btn amber" id="renderBtn" style="margin-top:14px">🎬 Queue render</button>
+      </div>
+      <div class="panel" style="margin:0">
+        <h3>🖥️ Render queue</h3>
+        <div id="jobList"><p class="muted small">No renders yet — queue one from Export settings.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section>
+    <div class="two">
+      <div class="panel" style="margin:0">
+        <h3>💬 Revision comments</h3>
+        <div class="inline">
+          <input id="commentInput" placeholder="e.g. Make the logo bigger at the end" aria-label="New revision comment" maxlength="140">
+          <button class="btn small" id="commentBtn" style="flex:0 0 auto">Add at <span id="commentTime">0.0s</span></button>
+        </div>
+        <div id="commentList" style="margin-top:14px"></div>
+      </div>
+      <div>
+        <div class="panel">
+          <h3>✅ Client approval</h3>
+          <label class="switch"><input type="checkbox" id="approvalToggle"> Client has approved this cut</label>
+          <p class="small muted" style="margin-top:8px" id="approvalState">Status: awaiting client review.</p>
+        </div>
+        <div class="panel" style="margin:0">
+          <h3>📦 Delivery checklist — <span id="checkPct">0%</span></h3>
+          <div class="progress" role="progressbar" aria-label="Delivery checklist progress"><i id="checkBar"></i></div>
+          <div id="checkList" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <h2>Package pricing calculator</h2>
+    <p class="sub">Transparent starter pricing. Adjust the options and the estimate updates instantly — final quote confirmed on your brief.</p>
+    <div class="two">
+      <div class="panel" style="margin:0">
+        <div class="field"><label for="pkgSel">Package</label>
+          <select id="pkgSel">
+            <option value="39">Product Video — $39 base</option>
+            <option value="49" selected>Professional Edit — $49 base</option>
+            <option value="99">Explainer Animation — $99 base</option>
+            <option value="149">Wedding Film — $149 base</option>
+            <option value="59">AI Video — $59 base</option>
+          </select></div>
+        <div class="field"><label for="minutes">Finished length: <span id="minLabel">1.0</span> minute(s) (+$25 / extra minute)</label>
+          <input type="range" id="minutes" min="0.5" max="10" step="0.5" value="1"></div>
+        <div class="field"><label for="revisions">Revision rounds included: <span id="revLabel">2</span> (+$10 each beyond 2)</label>
+          <input type="range" id="revisions" min="1" max="6" step="1" value="2"></div>
+        <label class="switch" style="margin-bottom:10px"><input type="checkbox" id="optCaptions" checked> Burned-in captions (+$15)</label>
+        <label class="switch" style="margin-bottom:10px"><input type="checkbox" id="optThumb"> Thumbnail / poster design (+$10)</label>
+        <label class="switch"><input type="checkbox" id="optRush"> Rush 24-hour delivery (+40%)</label>
+      </div>
+      <div class="panel" style="margin:0;display:flex;flex-direction:column;justify-content:center">
+        <p class="muted small">Your estimate</p>
+        <p class="price-out" id="priceOut">$64</p>
+        <p class="small muted" id="priceBreakdown"></p>
+        <a class="btn amber" href="#brief" style="margin-top:16px;align-self:flex-start">Send this as my brief ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRIEF -->
+  <section id="brief">
+    <h2>Start your brief</h2>
+    <p class="sub">Tell us about the video. We validate the form here, then hand it to WhatsApp with everything pre-filled.</p>
+    <form class="panel" id="briefForm" novalidate style="max-width:720px">
+      <div class="two">
+        <div class="field"><label for="bfName">Your name *</label><input id="bfName" autocomplete="name" placeholder="e.g. Ayesha Khan"></div>
+        <div class="field"><label for="bfEmail">Email *</label><input id="bfEmail" type="email" autocomplete="email" placeholder="you@brand.com"></div>
+      </div>
+      <div class="two">
+        <div class="field"><label for="bfType">Video type *</label>
+          <select id="bfType"><option value="">Choose…</option><option>Professional Video Editing</option><option>E-commerce Product Video</option><option>Wedding Video Editing</option><option>Animation / Explainer Video</option><option>AI Video Creation</option></select></div>
+        <div class="field"><label for="bfBudget">Budget (USD)</label><input id="bfBudget" type="number" min="10" placeholder="e.g. 120"></div>
+      </div>
+      <div class="field"><label for="bfMsg">About your video * (min 20 characters)</label>
+        <textarea id="bfMsg" rows="4" placeholder="What is the video for, how long should it be, and when do you need it?"></textarea></div>
+      <p class="err" id="bfErr" role="alert"></p>
+      <p class="okmsg" id="bfOk"></p>
+      <div class="inline">
+        <button type="submit" class="btn">Validate brief</button>
+        <a class="btn amber" id="waBtn" href="#" target="_blank" rel="noopener" aria-disabled="true" style="opacity:.45;pointer-events:none;text-align:center">Send via WhatsApp 💬</a>
+      </div>
+    </form>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <h2>32 working features in this demo</h2>
+    <p class="sub">Every item below is implemented and usable on this page — no dead buttons.</p>
+    <ol class="features" id="featureList">
+      <li>Project library search by name or keyword</li>
+      <li>Project library filter by type (wedding, product, explainer, ad, AI)</li>
+      <li>Add clips to the timeline by scene type</li>
+      <li>Remove clips from the timeline</li>
+      <li>Reorder timeline clips left and right</li>
+      <li>Trim each clip duration with sliders</li>
+      <li>Play/pause animated preview with moving playhead and seek</li>
+      <li>Aspect ratio switcher (16:9, 9:16, 1:1) resizing the preview</li>
+      <li>Caption editor with live on-video overlay</li>
+      <li>Caption style picker (bold, classic, neon, minimal)</li>
+      <li>Music track picker with now-playing indicator</li>
+      <li>Music volume control with animated equalizer</li>
+      <li>Colour grade presets with before/after compare slider</li>
+      <li>Transition picker applied between clips</li>
+      <li>Title/text overlay editor</li>
+      <li>Logo watermark toggle and position picker</li>
+      <li>Playback speed control (0.5×–2×)</li>
+      <li>Render queue with live progress simulation</li>
+      <li>Cancel a render job mid-progress</li>
+      <li>Export settings (resolution/format) with file-size estimate</li>
+      <li>Storyboard view toggle for the timeline</li>
+      <li>Add timestamped revision comments</li>
+      <li>Resolve / reopen revision comments</li>
+      <li>Client approval toggle with status</li>
+      <li>Package pricing calculator (length, revisions, captions, rush)</li>
+      <li>Delivery checklist with progress percentage</li>
+      <li>Brief form validation with inline errors</li>
+      <li>WhatsApp handoff with pre-filled brief message</li>
+      <li>Save and load project via localStorage</li>
+      <li>Undo timeline changes and reset project</li>
+      <li>Toast notifications for key actions</li>
+      <li>Thumbnail picker — capture frames and choose a poster</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Concept build by Taha Solutions · Fictional brand, demo data</b></p>
+    <p class="small">ReelCraft is a fictional studio created to demonstrate video editing &amp; animation services. No real client work is shown.</p>
+    <div class="links">
+      <a href="../../past-work.html">← Past Work</a>
+      <a href="../../services/video-editing.html">Video Editing Service</a>
+      <a href="../../contact.html">Contact Taha Solutions</a>
+    </div>
+  </div>
+</footer>
+
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- Toasts (feature 31) ---------- */
+function toast(msg){
+  var t = document.createElement("div");
+  t.className = "toast"; t.textContent = msg;
+  $("toasts").appendChild(t);
+  setTimeout(function(){ t.remove(); }, 3400);
+}
+
+/* ---------- Data ---------- */
+var SCENES = {
+  hook:       {label:"Hook / Opening",   c1:"#7c3aed", c2:"#4c1d95", icon:"⚡"},
+  product:    {label:"Product Hero",     c1:"#d97706", c2:"#92400e", icon:"🛍️"},
+  demo:       {label:"Demo / How-to",    c1:"#9333ea", c2:"#581c87", icon:"▶"},
+  wedding:    {label:"Wedding Moment",   c1:"#be185d", c2:"#831843", icon:"💍"},
+  explainer:  {label:"Explainer Beat",   c1:"#6d28d9", c2:"#312e81", icon:"💡"},
+  testimonial:{label:"Testimonial",      c1:"#b45309", c2:"#78350f", icon:"★"},
+  cta:        {label:"Call to Action",   c1:"#f59e0b", c2:"#b45309", icon:"➜"}
+};
+var PROJECTS = [
+  {name:"Aurelia Glow Serum Launch", type:"product", dur:"0:30", desc:"E-commerce hero film with macro texture shots and caption-first cut.", grad:"linear-gradient(135deg,#d97706,#7c3aed)", clips:[["hook",4],["product",8],["demo",10],["cta",5]]},
+  {name:"Sara & Daniyal — Wedding Highlight", type:"wedding", dur:"3:45", desc:"Golden-hour vows, family speeches and a warm film grade.", grad:"linear-gradient(135deg,#be185d,#f5b942)", clips:[["hook",6],["wedding",12],["wedding",10],["testimonial",8],["cta",4]]},
+  {name:"FinchPay App Explainer", type:"explainer", dur:"1:15", desc:"Animated explainer: problem, product walkthrough, social proof.", grad:"linear-gradient(135deg,#6d28d9,#312e81)", clips:[["hook",5],["explainer",12],["demo",12],["cta",6]]},
+  {name:"Velocity Sneakers — 15s Ad", type:"ad", dur:"0:15", desc:"Fast-cut vertical ad built for Reels with beat-synced zooms.", grad:"linear-gradient(135deg,#9333ea,#d97706)", clips:[["hook",3],["product",6],["cta",4]]},
+  {name:"AI Avatar Course Promo", type:"ai", dur:"0:45", desc:"AI presenter scenes directed and finished with human polish.", grad:"linear-gradient(135deg,#4c1d95,#b45309)", clips:[["hook",5],["explainer",10],["testimonial",8],["cta",5]]},
+  {name:"Noor Jewellery Collection", type:"product", dur:"0:40", desc:"Slow-motion product film with sparkle grade for a festive drop.", grad:"linear-gradient(135deg,#92400e,#be185d)", clips:[["hook",4],["product",12],["product",8],["cta",5]]},
+  {name:"Hira & Ahmed — Mehndi Film", type:"wedding", dur:"2:30", desc:"Colourful mehndi highlights cut to dholki rhythm.", grad:"linear-gradient(135deg,#b45309,#be185d)", clips:[["hook",5],["wedding",11],["wedding",9],["cta",4]]},
+  {name:"CloudDesk SaaS Explainer", type:"explainer", dur:"1:30", desc:"Character animation explaining dashboards in ninety seconds.", grad:"linear-gradient(135deg,#581c87,#d97706)", clips:[["hook",5],["explainer",14],["demo",10],["testimonial",7],["cta",5]]},
+  {name:"AI Travel Reel — Hunza", type:"ai", dur:"0:35", desc:"AI-generated mountain scenes graded like a travel film.", grad:"linear-gradient(135deg,#7c3aed,#f59e0b)", clips:[["hook",6],["product",9],["cta",5]]}
+];
+
+var clipSeq = 0;
+function makeClip(type, dur){ clipSeq++; return {id:clipSeq, type:type, dur:dur}; }
+var DEFAULT_CLIPS = [["hook",4],["product",8],["demo",10],["testimonial",6],["cta",5]];
+var state = {
+  clips: DEFAULT_CLIPS.map(function(c){ return makeClip(c[0], c[1]); }),
+  playing:false, time:0, speed:1, transition:"fade",
+  projectName:"Aurelia Glow Serum (Product)"
+};
+var history = [];
+function totalDur(){ return state.clips.reduce(function(s,c){ return s + c.dur; }, 0); }
+function snapshot(){ history.push(JSON.stringify(state.clips)); if(history.length > 40) history.shift(); }
+
+/* ---------- Library: search (1) + filter (2) ---------- */
+var libFilter = "all";
+function renderLibrary(){
+  var q = $("libSearch").value.trim().toLowerCase();
+  var list = PROJECTS.filter(function(p){
+    return (libFilter === "all" || p.type === libFilter) &&
+      (q === "" || (p.name + " " + p.desc + " " + p.type).toLowerCase().indexOf(q) > -1);
+  });
+  $("libGrid").innerHTML = list.map(function(p){
+    var idx = PROJECTS.indexOf(p);
+    return '<article class="proj"><div class="thumb" style="background:' + p.grad + '">' +
+      '<span class="play">▶</span><span class="dur">' + p.dur + '</span></div>' +
+      '<div class="body"><span class="tag">' + p.type + '</span><h3>' + p.name + '</h3><p>' + p.desc + '</p>' +
+      '<div class="row"><span class="small muted">' + p.clips.length + ' scenes</span>' +
+      '<button class="btn small" data-load="' + idx + '">Load in studio</button></div></div></article>';
+  }).join("") || '<p class="muted">No projects match — try another search or filter.</p>';
+  $("libCount").textContent = "Showing " + list.length + " of " + PROJECTS.length + " concept projects.";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-load]"), function(btn){
+    btn.addEventListener("click", function(){
+      var p = PROJECTS[Number(btn.getAttribute("data-load"))];
+      snapshot();
+      state.clips = p.clips.map(function(c){ return makeClip(c[0], c[1]); });
+      state.projectName = p.name; state.time = 0;
+      $("projName").textContent = p.name;
+      $("titleInput").value = p.name.split("—")[0].trim();
+      syncTitle(); renderTimeline(); drawFrame();
+      toast("Loaded “" + p.name + "” into the studio 🎬");
+      document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+    });
+  });
+}
+$("libSearch").addEventListener("input", renderLibrary);
+$("libFilters").addEventListener("click", function(e){
+  if(e.target.tagName !== "BUTTON") return;
+  libFilter = e.target.getAttribute("data-filter");
+  Array.prototype.forEach.call(this.children, function(b){ b.classList.toggle("active", b === e.target); });
+  renderLibrary();
+});
+
+/* ---------- Preview canvas (7) ---------- */
+var mainCtx = $("mainCanvas").getContext("2d");
+var beforeCtx = $("beforeCanvas").getContext("2d");
+var currentClipIdx = -1;
+function clipAt(t){
+  var acc = 0;
+  for(var i = 0; i < state.clips.length; i++){
+    if(t < acc + state.clips[i].dur) return {idx:i, local:t - acc, clip:state.clips[i]};
+    acc += state.clips[i].dur;
+  }
+  var last = state.clips[state.clips.length - 1];
+  return {idx:state.clips.length - 1, local:last ? last.dur : 0, clip:last};
+}
+function drawScene(ctx, w, h, t){
+  var info = clipAt(t), clip = info.clip;
+  if(!clip){ ctx.fillStyle = "#1e1829"; ctx.fillRect(0,0,w,h); return info; }
+  var s = SCENES[clip.type], p = clip.dur ? info.local / clip.dur : 0;
+  var g = ctx.createLinearGradient(0,0,w,h);
+  g.addColorStop(0, s.c1); g.addColorStop(1, s.c2);
+  ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+  /* sun / glow orb drifting */
+  var ox = w * (0.18 + 0.64 * p), oy = h * (0.34 - 0.12 * Math.sin(p * Math.PI));
+  var rg = ctx.createRadialGradient(ox,oy,4,ox,oy,h*0.42);
+  rg.addColorStop(0,"rgba(255,209,102,.95)"); rg.addColorStop(1,"rgba(255,209,102,0)");
+  ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(ox,oy,h*0.42,0,7); ctx.fill();
+  /* rolling hills / waves */
+  for(var layer = 0; layer < 3; layer++){
+    ctx.fillStyle = "rgba(20,14,32," + (0.25 + layer*0.22) + ")";
+    ctx.beginPath(); ctx.moveTo(0,h);
+    for(var x = 0; x <= w; x += 16){
+      var y = h*(0.62 + layer*0.11) + Math.sin(x/90 + t*1.4 + layer*2) * h*0.035;
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(w,h); ctx.closePath(); ctx.fill();
+  }
+  /* floating particles */
+  ctx.fillStyle = "rgba(255,255,255,.75)";
+  for(var i = 0; i < 26; i++){
+    var px = (i*173 + t*36*(1 + i%3)) % w;
+    var py = (i*97 + Math.sin(t*2 + i)*14) % (h*0.7);
+    ctx.beginPath(); ctx.arc(px, py, 2 + (i%3), 0, 7); ctx.fill();
+  }
+  /* scene label + progress ring */
+  ctx.fillStyle = "rgba(255,255,255,.95)";
+  ctx.font = "900 " + Math.round(h*0.085) + "px system-ui,sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(s.icon + "  " + s.label.toUpperCase(), w/2, h*0.46);
+  ctx.font = "600 " + Math.round(h*0.042) + "px system-ui,sans-serif";
+  ctx.fillStyle = "rgba(255,255,255,.8)";
+  ctx.fillText("Scene " + (info.idx+1) + " of " + state.clips.length + " · " + clip.dur + "s", w/2, h*0.55);
+  ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.arc(w/2, h*0.46 - h*0.16, h*0.075, 0, 7); ctx.stroke();
+  ctx.strokeStyle = "#f5b942";
+  ctx.beginPath(); ctx.arc(w/2, h*0.46 - h*0.16, h*0.075, -Math.PI/2, -Math.PI/2 + p*Math.PI*2); ctx.stroke();
+  return info;
+}
+var GRADES = {
+  none:"none",
+  warm:"sepia(.35) saturate(1.35) contrast(1.06) brightness(1.04)",
+  cinema:"contrast(1.18) saturate(1.1) hue-rotate(-14deg) brightness(.96)",
+  vivid:"saturate(1.75) contrast(1.12)",
+  mono:"grayscale(1) contrast(1.15)"
+};
+function drawFrame(){
+  var info = drawScene(mainCtx, 960, 540, state.time);
+  drawScene(beforeCtx, 960, 540, state.time);
+  if(info.idx !== currentClipIdx){
+    if(currentClipIdx !== -1 && state.transition !== "none" && state.playing){
+      var pv = $("preview");
+      pv.classList.remove("tr-fade","tr-zoom","tr-slide");
+      void pv.offsetWidth;
+      pv.classList.add("tr-" + state.transition);
+    }
+    currentClipIdx = info.idx;
+    markActiveClip();
+  }
+  var total = totalDur();
+  $("seek").value = total ? (state.time / total * 100) : 0;
+  $("timeLabel").textContent = state.time.toFixed(1) + "s / " + total.toFixed(1) + "s";
+  $("commentTime").textContent = state.time.toFixed(1) + "s";
+}
+var lastTick = null;
+function loop(ts){
+  if(!state.playing) return;
+  if(lastTick === null) lastTick = ts;
+  var dt = (ts - lastTick) / 1000 * state.speed;
+  lastTick = ts;
+  state.time += dt;
+  if(state.time >= totalDur()){ state.time = totalDur(); pause(); toast("Preview finished — press play to watch again ▶"); }
+  drawFrame();
+  if(state.playing) requestAnimationFrame(loop);
+}
+function play(){
+  if(state.time >= totalDur()) state.time = 0;
+  state.playing = true; lastTick = null;
+  $("playBtn").textContent = "⏸ Pause";
+  $("eq").classList.toggle("playing", $("musicSel").value !== "No music" && Number($("volume").value) > 0);
+  requestAnimationFrame(loop);
+}
+function pause(){
+  state.playing = false;
+  $("playBtn").textContent = "▶ Play";
+  $("eq").classList.remove("playing");
+}
+$("playBtn").addEventListener("click", function(){ state.playing ? pause() : play(); });
+$("seek").addEventListener("input", function(){
+  state.time = Number(this.value) / 100 * totalDur();
+  currentClipIdx = -1; drawFrame();
+});
+
+/* ---------- Aspect ratio (8), speed (17), transition (14) ---------- */
+$("ratioSel").addEventListener("change", function(){
+  var pv = $("preview");
+  pv.classList.remove("ratio-916","ratio-11");
+  if(this.value === "916") pv.classList.add("ratio-916");
+  if(this.value === "11") pv.classList.add("ratio-11");
+  toast("Preview ratio: " + this.options[this.selectedIndex].text);
+});
+$("speedSel").addEventListener("change", function(){ state.speed = Number(this.value); toast("Playback speed " + this.value + "×"); });
+$("transitionSel").addEventListener("change", function(){ state.transition = this.value; toast("Transition: " + this.options[this.selectedIndex].text); });
+
+/* ---------- Title (15), captions (9,10) ---------- */
+function syncTitle(){ $("titleOverlay").textContent = $("titleInput").value; }
+$("titleInput").addEventListener("input", syncTitle);
+$("captionInput").addEventListener("input", function(){ $("captionText").textContent = this.value; });
+$("captionStyle").addEventListener("change", function(){
+  $("captionOverlay").className = "caption-overlay cap-" + this.value;
+});
+
+/* ---------- Grade (13) + before/after ---------- */
+$("gradeSel").addEventListener("change", function(){
+  $("mainCanvas").style.filter = GRADES[this.value];
+  toast("Grade applied: " + this.options[this.selectedIndex].text + " 🎨");
+});
+$("baSlider").addEventListener("input", function(){
+  var v = Number(this.value);
+  $("preview").style.setProperty("--split", v + "%");
+  $("baBefore").style.display = v > 2 ? "block" : "none";
+  $("baAfter").style.display = v > 2 && v < 98 ? "block" : "none";
+});
+
+/* ---------- Watermark (16) ---------- */
+$("wmToggle").addEventListener("change", function(){
+  $("watermark").style.display = this.checked ? "block" : "none";
+  toast(this.checked ? "Watermark shown" : "Watermark hidden");
+});
+$("wmPos").addEventListener("change", function(){ $("watermark").className = "watermark " + this.value; });
+
+/* ---------- Music (11,12) ---------- */
+$("musicSel").addEventListener("change", function(){
+  $("musicNow").textContent = this.value;
+  $("eq").classList.toggle("playing", state.playing && this.value !== "No music" && Number($("volume").value) > 0);
+  toast(this.value === "No music" ? "Music removed" : "Music: " + this.value + " 🎵");
+});
+$("volume").addEventListener("input", function(){
+  $("volLabel").textContent = this.value + "%";
+  $("eq").style.opacity = 0.25 + Number(this.value) / 100 * 0.75;
+  $("eq").classList.toggle("playing", state.playing && $("musicSel").value !== "No music" && Number(this.value) > 0);
+});
+
+/* ---------- Timeline (3,4,5,6) + storyboard (21) ---------- */
+var storyboard = false;
+function markActiveClip(){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-clip]"), function(el, i){
+    el.classList.toggle("active", i === currentClipIdx);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-frame]"), function(el, i){
+    el.classList.toggle("active", i === currentClipIdx);
+  });
+}
+function renderTimeline(){
+  $("clipRow").innerHTML = state.clips.map(function(c, i){
+    var s = SCENES[c.type];
+    return '<div class="clip" data-clip style="background:linear-gradient(135deg,' + s.c1 + ',' + s.c2 + ');width:' + (104 + c.dur*9) + 'px">' +
+      '<b>' + s.icon + ' ' + s.label + '</b><small>Clip ' + (i+1) + ' · <span data-dur>' + c.dur + 's</span></small>' +
+      '<div class="ops"><button data-op="left" data-i="' + i + '" aria-label="Move clip ' + (i+1) + ' left">◀</button>' +
+      '<button data-op="right" data-i="' + i + '" aria-label="Move clip ' + (i+1) + ' right">▶</button>' +
+      '<button data-op="del" data-i="' + i + '" aria-label="Remove clip ' + (i+1) + '">✕</button></div>' +
+      '<input type="range" min="2" max="15" step="1" value="' + c.dur + '" data-trim="' + i + '" aria-label="Trim clip ' + (i+1) + ' duration"></div>';
+  }).join("");
+  $("storyRow").innerHTML = state.clips.map(function(c, i){
+    var s = SCENES[c.type];
+    return '<div class="frame" data-frame style="background:linear-gradient(160deg,' + s.c1 + ',' + s.c2 + ')">' +
+      '<b>' + s.icon + ' Frame ' + (i+1) + '</b><small>' + s.label + ' · ' + c.dur + 's</small></div>';
+  }).join("");
+  $("clipRow").hidden = storyboard;
+  $("storyRow").hidden = !storyboard;
+  $("runtimeLabel").textContent = state.clips.length + " clips · total runtime " + totalDur() + "s";
+  updateEstimate();
+  markActiveClip();
+}
+$("clipRow").addEventListener("click", function(e){
+  var btn = e.target.closest("button[data-op]");
+  if(!btn) return;
+  var i = Number(btn.getAttribute("data-i")), op = btn.getAttribute("data-op");
+  if(op === "del"){
+    if(state.clips.length <= 1){ toast("Keep at least one clip in the timeline"); return; }
+    snapshot(); var removed = state.clips.splice(i,1)[0];
+    toast("Removed " + SCENES[removed.type].label + " clip");
+  } else {
+    var j = op === "left" ? i - 1 : i + 1;
+    if(j < 0 || j >= state.clips.length) return;
+    snapshot();
+    var tmp = state.clips[i]; state.clips[i] = state.clips[j]; state.clips[j] = tmp;
+  }
+  if(state.time > totalDur()) state.time = 0;
+  currentClipIdx = -1; renderTimeline(); drawFrame();
+});
+$("clipRow").addEventListener("input", function(e){
+  if(!e.target.hasAttribute("data-trim")) return;
+  var i = Number(e.target.getAttribute("data-trim"));
+  state.clips[i].dur = Number(e.target.value);
+  e.target.closest(".clip").querySelector("[data-dur]").textContent = e.target.value + "s";
+  e.target.closest(".clip").style.width = (104 + state.clips[i].dur*9) + "px";
+  $("runtimeLabel").textContent = state.clips.length + " clips · total runtime " + totalDur() + "s";
+  updateEstimate(); drawFrame();
+});
+$("clipRow").addEventListener("change", function(e){
+  if(e.target.hasAttribute("data-trim")) renderTimeline();
+});
+$("addClipBtn").addEventListener("click", function(){
+  snapshot();
+  var type = $("newClipType").value;
+  state.clips.push(makeClip(type, 6));
+  renderTimeline(); drawFrame();
+  toast("Added " + SCENES[type].label + " clip (6s) — trim it with its slider 🎞️");
+});
+$("viewToggle").addEventListener("click", function(){
+  storyboard = !storyboard;
+  this.textContent = storyboard ? "Timeline view" : "Storyboard view";
+  this.setAttribute("aria-pressed", String(storyboard));
+  renderTimeline();
+});
+
+/* ---------- Thumbnails (32) ---------- */
+var thumbCount = 0;
+$("captureBtn").addEventListener("click", function(){
+  thumbCount++;
+  var fig = document.createElement("figure");
+  fig.innerHTML = '<img alt="Captured thumbnail frame at ' + state.time.toFixed(1) + ' seconds">' +
+    '<figcaption>Frame ' + thumbCount + ' · ' + state.time.toFixed(1) + 's</figcaption>';
+  fig.querySelector("img").src = $("mainCanvas").toDataURL("image/png");
+  fig.title = "Click to set as poster thumbnail";
+  fig.addEventListener("click", function(){
+    Array.prototype.forEach.call($("thumbRow").children, function(f){ f.classList.remove("sel"); });
+    fig.classList.add("sel");
+    toast("Poster thumbnail set ✓");
+    setCheck("thumb", true);
+  });
+  $("thumbRow").appendChild(fig);
+  toast("Thumbnail frame captured 📸 — click it to select");
+});
+
+/* ---------- Export estimate (20) + render queue (18,19) ---------- */
+function updateEstimate(){
+  var res = Number($("resSel").value), fmt = $("fmtSel").value;
+  var mbPerSec = {720:0.55, 1080:1.15, 2160:4.4}[res] * {mp4:1, mov:6.5, webm:0.72, gif:1.9}[fmt];
+  var mb = mbPerSec * totalDur();
+  $("sizeEst").textContent = (mb >= 1024 ? (mb/1024).toFixed(2) + " GB" : mb.toFixed(1) + " MB") +
+    " (" + totalDur() + "s · " + res + "p · " + fmt.toUpperCase() + ")";
+}
+$("resSel").addEventListener("change", updateEstimate);
+$("fmtSel").addEventListener("change", updateEstimate);
+var jobSeq = 0, jobs = {};
+$("renderBtn").addEventListener("click", function(){
+  jobSeq++;
+  var id = jobSeq;
+  var name = state.projectName + " — " + $("resSel").value + "p " + $("fmtSel").value.toUpperCase();
+  if($("jobList").querySelector("p")) $("jobList").innerHTML = "";
+  var row = document.createElement("div");
+  row.className = "job"; row.id = "job-" + id;
+  row.innerHTML = '<div class="grow"><b>' + name + '</b><div class="progress" style="margin-top:8px"><i></i></div>' +
+    '<span class="small muted" data-status>Rendering… 0%</span></div>' +
+    '<button class="btn ghost small" data-cancel>Cancel</button>';
+  $("jobList").prepend(row);
+  var pct = 0;
+  var timer = setInterval(function(){
+    pct += 4 + Math.random() * 9;
+    if(pct >= 100){
+      pct = 100; clearInterval(timer);
+      row.querySelector("[data-status]").textContent = "✓ Render complete — ready for delivery";
+      row.querySelector("[data-cancel]").remove();
+      toast("Render complete: " + name + " 🎬");
+      setCheck("render", true);
+    } else {
+      row.querySelector("[data-status]").textContent = "Rendering… " + Math.floor(pct) + "%";
+    }
+    row.querySelector(".progress i").style.width = pct + "%";
+  }, 260);
+  jobs[id] = timer;
+  row.querySelector("[data-cancel]").addEventListener("click", function(){
+    clearInterval(jobs[id]);
+    row.querySelector("[data-status]").textContent = "✕ Render cancelled at " + Math.floor(pct) + "%";
+    this.remove();
+    toast("Render cancelled");
+  });
+  toast("Render queued 🖥️");
+});
+
+/* ---------- Comments (22,23) ---------- */
+var comments = [
+  {text:"Logo sting feels perfect at the end.", time:28.0, resolved:true},
+  {text:"Can the product shot be a touch brighter?", time:9.5, resolved:false}
+];
+function renderComments(){
+  $("commentList").innerHTML = comments.map(function(c, i){
+    return '<div class="comment' + (c.resolved ? " resolved" : "") + '">' +
+      '<span class="tag">@ ' + c.time.toFixed(1) + 's</span>' +
+      '<span class="grow txt">' + c.text.replace(/</g,"&lt;") + '</span>' +
+      '<button class="btn ghost small" data-resolve="' + i + '">' + (c.resolved ? "Reopen" : "Resolve") + '</button></div>';
+  }).join("") || '<p class="muted small">No comments yet.</p>';
+}
+$("commentBtn").addEventListener("click", function(){
+  var v = $("commentInput").value.trim();
+  if(!v){ toast("Write a comment first 💬"); return; }
+  comments.unshift({text:v, time:state.time, resolved:false});
+  $("commentInput").value = "";
+  renderComments();
+  toast("Comment added at " + state.time.toFixed(1) + "s");
+});
+$("commentList").addEventListener("click", function(e){
+  var btn = e.target.closest("[data-resolve]");
+  if(!btn) return;
+  var c = comments[Number(btn.getAttribute("data-resolve"))];
+  c.resolved = !c.resolved;
+  renderComments();
+  toast(c.resolved ? "Comment resolved ✓" : "Comment reopened");
+});
+
+/* ---------- Approval (24) + checklist (26) ---------- */
+var CHECKS = [
+  {id:"cut", label:"Final cut locked", done:true},
+  {id:"captions", label:"Captions proofread", done:false},
+  {id:"music", label:"Music licence confirmed", done:false},
+  {id:"thumb", label:"Poster thumbnail chosen", done:false},
+  {id:"render", label:"Final render exported", done:false},
+  {id:"sizes", label:"All aspect-ratio versions delivered", done:false}
+];
+function renderChecks(){
+  $("checkList").innerHTML = CHECKS.map(function(c){
+    return '<label class="check"><input type="checkbox" data-check="' + c.id + '"' + (c.done ? " checked" : "") + '> ' + c.label + '</label>';
+  }).join("");
+  var done = CHECKS.filter(function(c){ return c.done; }).length;
+  var pct = Math.round(done / CHECKS.length * 100);
+  $("checkPct").textContent = pct + "%";
+  $("checkBar").style.width = pct + "%";
+}
+function setCheck(id, val){
+  var c = CHECKS.filter(function(x){ return x.id === id; })[0];
+  if(c && c.done !== val){ c.done = val; renderChecks(); }
+}
+$("checkList").addEventListener("change", function(e){
+  var id = e.target.getAttribute("data-check");
+  if(!id) return;
+  setCheck(id, e.target.checked);
+  if(CHECKS.every(function(c){ return c.done; })) toast("Delivery checklist 100% — ready to ship 📦");
+});
+$("approvalToggle").addEventListener("change", function(){
+  $("approvalState").textContent = this.checked
+    ? "Status: ✓ approved by client — proceed to final delivery."
+    : "Status: awaiting client review.";
+  toast(this.checked ? "Client approval recorded ✅" : "Approval withdrawn");
+});
+
+/* ---------- Pricing (25) ---------- */
+function updatePrice(){
+  var base = Number($("pkgSel").value);
+  var mins = Number($("minutes").value);
+  var revs = Number($("revisions").value);
+  $("minLabel").textContent = mins.toFixed(1);
+  $("revLabel").textContent = revs;
+  var extraMin = Math.max(0, mins - 1) * 25;
+  var extraRev = Math.max(0, revs - 2) * 10;
+  var cap = $("optCaptions").checked ? 15 : 0;
+  var th = $("optThumb").checked ? 10 : 0;
+  var subtotal = base + extraMin + extraRev + cap + th;
+  var rush = $("optRush").checked ? Math.round(subtotal * 0.4) : 0;
+  $("priceOut").textContent = "$" + (subtotal + rush);
+  $("priceBreakdown").textContent = "Base $" + base +
+    (extraMin ? " + extra length $" + extraMin : "") +
+    (extraRev ? " + extra revisions $" + extraRev : "") +
+    (cap ? " + captions $15" : "") + (th ? " + thumbnail $10" : "") +
+    (rush ? " + rush $" + rush : "") + ". Starter pricing — final quote on brief.";
+}
+["pkgSel","minutes","revisions","optCaptions","optThumb","optRush"].forEach(function(id){
+  $(id).addEventListener("input", updatePrice);
+  $(id).addEventListener("change", updatePrice);
+});
+
+/* ---------- Save / load (29), undo & reset (30) ---------- */
+$("saveBtn").addEventListener("click", function(){
+  var data = {
+    clips: state.clips, projectName: state.projectName,
+    title: $("titleInput").value, caption: $("captionInput").value,
+    captionStyle: $("captionStyle").value, grade: $("gradeSel").value,
+    music: $("musicSel").value, volume: $("volume").value,
+    ratio: $("ratioSel").value, transition: state.transition
+  };
+  try{
+    localStorage.setItem("reelcraft-project", JSON.stringify(data));
+    $("saveState").textContent = "Saved “" + state.projectName + "” at " + new Date().toLocaleTimeString() + ".";
+    toast("Project saved 💾");
+  }catch(err){ toast("Save failed — browser storage unavailable"); }
+});
+$("loadBtn").addEventListener("click", function(){
+  var raw = null;
+  try{ raw = localStorage.getItem("reelcraft-project"); }catch(err){}
+  if(!raw){ toast("No saved project found yet"); return; }
+  var d = JSON.parse(raw);
+  snapshot();
+  state.clips = d.clips; state.projectName = d.projectName; state.time = 0;
+  state.transition = d.transition || "fade";
+  $("projName").textContent = d.projectName;
+  $("titleInput").value = d.title; syncTitle();
+  $("captionInput").value = d.caption; $("captionText").textContent = d.caption;
+  $("captionStyle").value = d.captionStyle;
+  $("captionOverlay").className = "caption-overlay cap-" + d.captionStyle;
+  $("gradeSel").value = d.grade; $("mainCanvas").style.filter = GRADES[d.grade];
+  $("musicSel").value = d.music; $("musicNow").textContent = d.music;
+  $("volume").value = d.volume; $("volLabel").textContent = d.volume + "%";
+  $("ratioSel").value = d.ratio; $("ratioSel").dispatchEvent(new Event("change"));
+  $("transitionSel").value = state.transition;
+  currentClipIdx = -1; renderTimeline(); drawFrame();
+  toast("Saved project loaded ✓");
+});
+$("undoBtn").addEventListener("click", function(){
+  if(!history.length){ toast("Nothing to undo"); return; }
+  state.clips = JSON.parse(history.pop());
+  if(state.time > totalDur()) state.time = 0;
+  currentClipIdx = -1; renderTimeline(); drawFrame();
+  toast("Undid last timeline change ↩");
+});
+$("resetBtn").addEventListener("click", function(){
+  snapshot();
+  state.clips = DEFAULT_CLIPS.map(function(c){ return makeClip(c[0], c[1]); });
+  state.projectName = "Aurelia Glow Serum (Product)"; state.time = 0;
+  $("projName").textContent = state.projectName;
+  $("titleInput").value = "Aurelia Glow Serum"; syncTitle();
+  currentClipIdx = -1; renderTimeline(); drawFrame();
+  toast("Project reset to the starter cut");
+});
+
+/* ---------- Brief validation (27) + WhatsApp (28) ---------- */
+$("briefForm").addEventListener("submit", function(e){
+  e.preventDefault();
+  var name = $("bfName").value.trim(), email = $("bfEmail").value.trim(),
+      type = $("bfType").value, msg = $("bfMsg").value.trim(), budget = $("bfBudget").value;
+  var errors = [];
+  if(name.length < 2) errors.push("please enter your name");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.push("please enter a valid email");
+  if(!type) errors.push("please choose a video type");
+  if(msg.length < 20) errors.push("tell us a bit more about the video (20+ characters)");
+  var wa = $("waBtn");
+  if(errors.length){
+    $("bfErr").textContent = "Almost there — " + errors.join("; ") + ".";
+    $("bfOk").textContent = "";
+    wa.style.opacity = ".45"; wa.style.pointerEvents = "none"; wa.setAttribute("aria-disabled","true");
+    return;
+  }
+  $("bfErr").textContent = "";
+  $("bfOk").textContent = "✓ Brief looks good, " + name.split(" ")[0] + "! Send it via WhatsApp and we reply with a quote.";
+  var text = "Assalam-o-Alaikum Taha Solutions! I saw the ReelCraft video demo and want a quote.\n" +
+    "Name: " + name + "\nEmail: " + email + "\nVideo type: " + type +
+    (budget ? "\nBudget: $" + budget : "") +
+    "\nEstimate from calculator: " + $("priceOut").textContent +
+    "\nAbout my video: " + msg;
+  wa.href = "https://wa.me/923241016136?text=" + encodeURIComponent(text);
+  wa.style.opacity = "1"; wa.style.pointerEvents = "auto"; wa.setAttribute("aria-disabled","false");
+  toast("Brief validated — WhatsApp button is ready 💬");
+});
+
+/* ---------- Init ---------- */
+$("mainCanvas").style.filter = GRADES[$("gradeSel").value];
+renderLibrary();
+renderTimeline();
+renderComments();
+renderChecks();
+updatePrice();
+drawFrame();
+</script>
+</body>
+</html>

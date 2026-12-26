@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TestPilot — QA Command Centre | Concept build by Taha Solutions</title>
+<meta name="description" content="TestPilot fictional QA software testing command centre: test cases, runs, bugs, device matrix Windows Android iPhone Mac, regression and release readiness.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#FFFBF2;color:#12312C;line-height:1.55}
+a{color:#0F766E}header{position:sticky;top:0;z-index:20;background:#FFFBF2ee;backdrop-filter:blur(8px);border-bottom:3px solid #A3E635}
+.nav{max-width:1180px;margin:auto;padding:12px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}.logo{font-weight:900;font-size:1.4rem;color:#0F766E}.logo span{color:#65A30D}
+.nav a{text-decoration:none;font-weight:650;color:#12312C}.badge{background:#ECFCCB;border:1px solid #A3E635;padding:4px 10px;border-radius:999px;font-size:.82rem;font-weight:700}
+.hero{max-width:1180px;margin:auto;padding:48px 20px 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}
+h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.05;margin:.2em 0}h1 em{color:#0F766E;font-style:normal}h2{color:#0F766E;margin-top:0}
+.lead{font-size:1.12rem;color:#3F5A54}.btn{background:#0F766E;color:#fff;border:0;padding:11px 18px;border-radius:12px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.lime{background:#A3E635;color:#1A2E05}.btn.ghost{background:#fff;color:#0F766E;border:2px solid #0F766E}.btn.small{padding:6px 11px;font-size:.88rem}.btn.danger{background:#DC2626}
+main{max-width:1180px;margin:auto;padding:10px 20px 50px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #D9EAD3;border-top:5px solid #14B8A6;border-radius:18px;padding:20px;box-shadow:0 8px 24px #0f766e14;margin:18px 0}
+.card.lime{border-top-color:#A3E635}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
+.kpi{background:#F0FDF9;border-radius:14px;padding:16px}.kpi b{font-size:2rem;color:#0F766E;display:block}
+label{font-weight:700;display:block;margin:10px 0 4px}input,select,textarea{width:100%;padding:10px;border:1.5px solid #B9D8CE;border-radius:10px;background:#fff;font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>*{flex:1}.row .btn{flex:0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px;border-bottom:1px solid #E5EFE8;vertical-align:top}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:#ECFCCB;font-size:.8rem;font-weight:800}.pill.crit{background:#FEE2E2}.pill.high{background:#FFEDD5}.pill.pass{background:#BBF7D0}.pill.fail{background:#FECACA}.pill.blocked{background:#FDE68A}
+.bar{height:14px;background:#E7F3EC;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#14B8A6,#A3E635);transition:width .3s}
+.donut{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:auto}.donut div{background:#fff;width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-weight:900;text-align:center}
+.check{display:flex;gap:9px;align-items:flex-start;margin:8px 0}.check input{width:auto;margin-top:5px}
+#toast{position:fixed;right:18px;bottom:18px;z-index:50;display:grid;gap:8px}.toast{background:#12312C;color:#ECFCCB;padding:12px 16px;border-radius:12px;box-shadow:0 10px 30px #0003;font-weight:700}
+.features{columns:2;column-gap:36px}.features li{break-inside:avoid;margin:7px 0}
+footer{background:#12312C;color:#ECFCCB;padding:28px 20px;text-align:center}footer a{color:#A3E635;margin:0 10px}
+:focus-visible{outline:3px solid #A3E635;outline-offset:2px}@media(max-width:760px){.hero{grid-template-columns:1fr}.features{columns:1}table{font-size:.9rem}}
+@media print{header,.btn,#toast{display:none}}
+</style></head><body>
+<header><nav class="nav" aria-label="Main"><span class="logo">Test<span>Pilot</span> ✓</span>
+<a href="#dashboard">Dashboard</a><a href="#cases">Test Cases</a><a href="#run">Runs</a><a href="#bugs">Bugs</a><a href="#devices">Devices</a><a href="#quote">Quote</a>
+<span class="badge">Concept build — fictional brand, demo data</span></nav></header>
+
+<section class="hero"><div>
+<p class="badge">QA SOFTWARE TESTING · FUNCTIONAL &amp; REGRESSION</p>
+<h1>Ship it only when <em>every device</em> says yes.</h1>
+<p class="lead">TestPilot is a fictional QA command centre for functional &amp; regression testing across <strong>Windows, Android, iPhone and Mac</strong> — test cases, live runs, bug workflow, device coverage and a release-readiness score in one place.</p>
+<p><a class="btn" href="#run">Start a test run</a> <a class="btn lime" href="#quote">Get a QA quote</a></p>
+<p>✓ Cross-device &nbsp; ✓ Regression suites &nbsp; ✓ Evidence-backed bugs &nbsp; ✓ Release gate</p></div>
+<svg viewBox="0 0 520 360" role="img" aria-label="Illustration of laptop, phone and tablet showing passed checklists" style="width:100%;height:auto">
+<rect x="30" y="60" width="300" height="200" rx="18" fill="#0F766E"/><rect x="48" y="80" width="264" height="150" rx="10" fill="#FFFBF2"/>
+<rect x="70" y="100" width="150" height="16" rx="8" fill="#A3E635"/><g font-family="sans-serif" font-size="15" fill="#12312C">
+<text x="70" y="150">✓ Login — Pass</text><text x="70" y="180">✓ Checkout — Pass</text><text x="70" y="210">✓ Search — Pass</text></g>
+<rect x="15" y="260" width="330" height="18" rx="9" fill="#134E4A"/>
+<rect x="360" y="40" width="110" height="220" rx="24" fill="#12312C"/><rect x="372" y="66" width="86" height="160" rx="12" fill="#ECFCCB"/>
+<circle cx="415" cy="120" r="30" fill="#14B8A6"/><path d="M400 120l11 11 20-22" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/>
+<rect x="386" y="170" width="58" height="12" rx="6" fill="#65A30D"/><rect x="386" y="194" width="58" height="12" rx="6" fill="#14B8A6"/>
+<rect x="300" y="270" width="190" height="62" rx="16" fill="#A3E635"/><text x="322" y="298" font-family="sans-serif" font-weight="bold" fill="#1A2E05">Release ready 92%</text>
+<rect x="322" y="308" width="140" height="10" rx="5" fill="#fff"/><rect x="322" y="308" width="129" height="10" rx="5" fill="#0F766E"/></svg>
+</section>
+
+<main>
+<section class="card" id="dashboard"><h2>📊 Live dashboard</h2>
+<div class="kpis">
+<div class="kpi"><b id="kpiPass">—</b>Pass rate (current run)</div>
+<div class="kpi"><b id="kpiCases">—</b>Test cases in library</div>
+<div class="kpi"><b id="kpiOpen">—</b>Open bugs</div>
+<div class="kpi"><b id="kpiCritical">—</b>Critical / high open</div>
+<div class="kpi"><b id="kpiCoverage">—</b>Device coverage</div></div>
+<div class="grid" style="margin-top:18px"><div><h3>Run results donut</h3><div class="donut" id="donut" role="img" aria-label="Donut chart of pass fail blocked"><div id="donutLabel">No run</div></div>
+<p id="donutLegend" style="text-align:center"></p></div>
+<div><h3>Open bugs by severity</h3><div id="sevBars"></div>
+<h3>Environment &amp; build</h3>
+<p>Environment: <strong id="envLabel">Staging</strong></p>
+<p><button class="btn small" data-env="Staging">Staging</button> <button class="btn small ghost" data-env="Production">Production</button></p>
+<form id="buildForm"><div class="row"><div><label for="buildVersion">Build / version</label><input id="buildVersion" placeholder="v2.4.1 (build 318)" required></div>
+<div><label for="buildNote">Note</label><input id="buildNote" placeholder="Hotfix for checkout"></div><button class="btn">Add build</button></div></form>
+<ul id="buildList"></ul></div></div></section>
+
+<section class="card lime" id="cases"><h2>🧪 Test case library</h2>
+<div class="row"><div><label for="searchCase">Search test cases</label><input id="searchCase" type="search" placeholder="e.g. checkout, login…"></div>
+<div><label for="filterModule">Module</label><select id="filterModule"><option value="">All modules</option><option>Auth</option><option>Checkout</option><option>Search</option><option>Profile</option><option>Payments</option><option>API</option></select></div>
+<div><label for="filterPriority">Priority</label><select id="filterPriority"><option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select></div></div>
+<div style="overflow:auto"><table aria-label="Test cases"><thead><tr><th>ID</th><th>Title</th><th>Module</th><th>Priority</th><th>Steps / expected</th><th>Actions</th></tr></thead><tbody id="caseList"></tbody></table></div>
+<form id="caseForm"><h3 id="caseFormTitle">Add test case</h3><input type="hidden" id="editCaseId">
+<div class="row"><div><label for="cTitle">Title</label><input id="cTitle" required placeholder="Guest checkout with card"></div>
+<div><label for="cModule">Module</label><select id="cModule"><option>Auth</option><option>Checkout</option><option>Search</option><option>Profile</option><option>Payments</option><option>API</option></select></div>
+<div><label for="cPriority">Priority</label><select id="cPriority"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select></div></div>
+<label for="cSteps">Steps / expected result</label><textarea id="cSteps" rows="2" placeholder="1. Add item  2. Pay  → order confirmed"></textarea>
+<p><button class="btn" id="caseSubmitBtn">Add test case</button> <button class="btn ghost" type="button" id="cancelCaseEdit" hidden>Cancel edit</button></p></form></section>
+
+<section class="card" id="run"><h2>▶️ Test run builder &amp; execution</h2>
+<p>Tick cases to build a run, then mark each <strong>Pass / Fail / Blocked</strong>. Progress and dashboard update live.</p>
+<div id="runBuilder"></div>
+<p><button class="btn" id="buildRunBtn">Build run from selected</button>
+<button class="btn lime" id="selectCriticalBtn">Select all Critical</button></p>
+<div id="runArea"><p>No run yet — build one above.</p></div>
+<p id="runCounts" aria-live="polite"></p><div class="bar" aria-label="Run progress"><i id="runProgress" style="width:0%"></i></div>
+<hr><h3>Regression suite selector</h3>
+<div class="row"><div><label for="regSuite">Suite</label><select id="regSuite"><option value="Critical">Critical regression (release gate)</option><option value="High">High priority regression</option><option value="Checkout">Checkout module regression</option><option value="Auth">Auth module regression</option><option value="all">Full regression (all cases)</option></select></div>
+<button class="btn" id="loadRegressionBtn">Load suite into run</button></div><p id="regResult" aria-live="polite"></p>
+<h3>Smoke test quick run</h3><p>Simulates the 6-point smoke check (home, login, search, cart, checkout, API health).</p>
+<button class="btn lime" id="smokeBtn">Run smoke test</button><div id="smokeResult" aria-live="polite"></div></section>
+
+<section class="card lime" id="bugs"><h2>🐞 Bug tracker</h2>
+<div class="row"><div><label for="bugSearch">Search bugs</label><input id="bugSearch" type="search" placeholder="Search title / assignee…"></div>
+<div><label for="bugFilterStatus">Status</label><select id="bugFilterStatus"><option value="">All statuses</option><option>New</option><option>In Progress</option><option>Fixed</option><option>Retest</option><option>Closed</option></select></div>
+<div><label for="bugSort">Sort by</label><select id="bugSort"><option value="severity">Severity</option><option value="age">Oldest first</option><option value="title">Title A–Z</option></select></div></div>
+<div style="overflow:auto"><table aria-label="Bugs"><thead><tr><th>ID</th><th>Bug</th><th>Severity</th><th>Status</th><th>Assignee</th><th>Age</th><th>Actions</th></tr></thead><tbody id="bugList"></tbody></table></div>
+<form id="bugForm"><h3 id="bugFormTitle">Report a bug</h3><input type="hidden" id="editBugId">
+<div class="row"><div><label for="bTitle">Bug title</label><input id="bTitle" required placeholder="Pay button does nothing on iPhone Safari"></div>
+<div><label for="bSeverity">Severity</label><select id="bSeverity"><option>Critical</option><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+<div><label for="bStatus">Status</label><select id="bStatus"><option>New</option><option>In Progress</option><option>Fixed</option><option>Retest</option><option>Closed</option></select></div>
+<div><label for="bAssignee">Assignee</label><select id="bAssignee"><option>Ayesha (QA)</option><option>Bilal (Dev)</option><option>Chen (Dev)</option><option>Dana (QA)</option></select></div></div>
+<p><button class="btn" id="bugSubmitBtn">Add bug</button> <button class="btn ghost" type="button" id="cancelBugEdit" hidden>Cancel edit</button></p></form>
+<div class="grid"><div><h3>⏳ Defect ageing (open, oldest first)</h3><ol id="ageingList"></ol></div>
+<div><h3>👥 Assignee workload (open bugs)</h3><div id="workloadList"></div></div></div></section>
+
+<section class="card" id="devices"><h2>📱 Device &amp; browser matrix</h2>
+<p>Toggle every combination actually tested. Coverage feeds the dashboard and readiness score.</p>
+<div id="deviceMatrix" class="grid"></div><p><strong id="coverageText" aria-live="polite"></strong></p><div class="bar"><i id="coverageBar" style="width:0%"></i></div></section>
+
+<div class="grid">
+<section class="card"><h2>🚦 Release readiness calculator</h2>
+<label for="rPass">Pass rate %</label><input id="rPass" type="number" min="0" max="100" value="92">
+<label for="rCrit">Open critical bugs</label><input id="rCrit" type="number" min="0" value="0">
+<label for="rCoverage">Device coverage %</label><input id="rCoverage" type="number" min="0" max="100" value="75">
+<label for="rSmoke">Smoke test</label><select id="rSmoke"><option value="1">Passed</option><option value="0">Failed / not run</option></select>
+<p><button class="btn" id="syncReadinessBtn">Sync from live dashboard</button></p>
+<p style="font-size:1.3rem">Score: <strong id="readinessScore">—</strong></p><p id="readinessVerdict" aria-live="polite"></p></section>
+
+<section class="card lime"><h2>📝 Test plan generator</h2>
+<label for="planProduct">Product / feature</label><input id="planProduct" value="Shop checkout v2">
+<label for="planScope">Scope</label><select id="planScope"><option>Smoke test</option><option selected>Full functional + regression</option><option>Cross-device pass</option><option>Release gate</option></select>
+<label for="planDays">Days available</label><input id="planDays" type="number" min="1" max="30" value="3">
+<p><button class="btn" id="generatePlanBtn">Generate test plan</button></p><div id="planOut" aria-live="polite"></div></section>
+</div>
+
+<div class="grid">
+<section class="card"><h2>🔍 Exploratory session</h2>
+<p style="font-size:2rem;font-weight:900" id="timerDisplay" aria-live="polite">25:00</p>
+<p><button class="btn small" id="startTimerBtn">Start</button> <button class="btn small ghost" id="pauseTimerBtn">Pause</button> <button class="btn small ghost" id="resetTimerBtn">Reset 25:00</button></p>
+<label for="expNotes">Session note / charter finding</label><textarea id="expNotes" rows="3" placeholder="Charter: explore checkout edge cases…"></textarea>
+<p><button class="btn" id="saveNoteBtn">Save note</button></p><ul id="notesList"></ul></section>
+
+<section class="card lime"><h2>📸 Screenshot / evidence checklist</h2><div id="evidenceList"></div>
+<p><strong id="evidencePct"></strong></p><div class="bar"><i id="evidenceBar" style="width:0%"></i></div></section>
+</div>
+
+<div class="grid">
+<section class="card"><h2>✅ Checklist templates</h2>
+<label for="tplSelect">Template</label><select id="tplSelect"><option value="login">Login &amp; auth</option><option value="checkout">Checkout</option><option value="forms">Forms &amp; validation</option></select>
+<div id="tplList"></div><p><strong id="tplPct"></strong></p></section>
+
+<section class="card lime"><h2>♿ Accessibility checks</h2><div id="a11yList"></div><p><strong id="a11yPct"></strong></p></section>
+</div>
+
+<div class="grid">
+<section class="card"><h2>⚡ Performance budget checker</h2>
+<label for="pLcp">LCP (seconds, budget ≤ 2.5)</label><input id="pLcp" type="number" step="0.1" value="2.1">
+<label for="pCls">CLS (budget ≤ 0.1)</label><input id="pCls" type="number" step="0.01" value="0.06">
+<label for="pWeight">Page weight KB (budget ≤ 1500)</label><input id="pWeight" type="number" value="1180">
+<label for="pRequests">Requests (budget ≤ 60)</label><input id="pRequests" type="number" value="44">
+<p><button class="btn" id="perfBtn">Check budget</button></p><div id="perfOut" aria-live="polite"></div></section>
+
+<section class="card lime"><h2>🔌 API test cases</h2><p>Enter the actual status code returned and check it against the expectation.</p>
+<div id="apiList"></div><p id="apiResult" aria-live="polite"></p></section>
+</div>
+
+<section class="card"><h2>📤 Export &amp; report</h2>
+<p><button class="btn" id="exportCasesBtn">Download test cases CSV</button>
+<button class="btn" id="exportBugsBtn">Download bugs CSV</button>
+<button class="btn lime" id="copyReportBtn">Copy report summary</button>
+<button class="btn ghost" id="printReportBtn">Print report</button></p>
+<label for="reportOut">Report summary</label><textarea id="reportOut" rows="7" readonly></textarea>
+<p><button class="btn ghost" id="toastBtn">Test toast notification</button>
+<button class="btn danger" id="resetBtn">Reset demo data</button></p>
+<p>Your changes are saved automatically in this browser (localStorage) and restored on reload.</p></section>
+
+<div class="grid">
+<section class="card lime" id="quote"><h2>💬 QA engagement calculator</h2>
+<fieldset><legend><strong>Platforms to test</strong></legend>
+<label class="check"><input type="checkbox" class="qPlatform" value="Windows" checked> Windows</label>
+<label class="check"><input type="checkbox" class="qPlatform" value="Android" checked> Android</label>
+<label class="check"><input type="checkbox" class="qPlatform" value="iPhone" checked> iPhone</label>
+<label class="check"><input type="checkbox" class="qPlatform" value="Mac"> Mac</label></fieldset>
+<label for="qScope">Scope</label><select id="qScope"><option value="15">Smoke test — from $15</option><option value="49" selected>Full functional pass — from $49</option><option value="99">Multi-platform pass — from $99</option></select>
+<label for="qRounds">Retest rounds</label><input id="qRounds" type="number" min="0" max="5" value="1">
+<p style="font-size:1.25rem" id="quoteOut" aria-live="polite"></p>
+<p>Indicative starter pricing; final quote after a short discovery chat.</p></section>
+
+<section class="card"><h2>✉️ Send a QA brief</h2>
+<form id="contactForm" novalidate>
+<label for="ctName">Your name</label><input id="ctName" autocomplete="name">
+<label for="ctEmail">Email</label><input id="ctEmail" type="email" autocomplete="email">
+<label for="ctMsg">What needs testing?</label><textarea id="ctMsg" rows="4" placeholder="Website / app, platforms, deadline…"></textarea>
+<p id="ctError" role="alert" style="color:#B91C1C;font-weight:700"></p>
+<button class="btn lime" type="submit">Send brief on WhatsApp</button></form></section>
+</div>
+
+<section class="card"><h2>🧩 32 features in this demo</h2><ol class="features" id="featureList"></ol></section>
+</main>
+<footer><p><strong>Concept build by Taha Solutions · Fictional brand, demo data</strong></p>
+<p><a href="../../past-work.html">Past Work</a><a href="../../services/qa-software-testing.html">QA Software Testing service</a><a href="../../contact.html">Contact</a></p></footer>
+<div id="toast" aria-live="polite"></div>
+<script>
+"use strict";
+const FEATURES=[
+"Test case library live search",
+"Test case module & priority filters",
+"Add test case",
+"Edit & delete test case",
+"Test run builder (select cases)",
+"Run execution — Pass / Fail / Blocked with live progress",
+"Bug tracker — add bug",
+"Bug edit — severity & status workflow",
+"Bug search, filter & sort",
+"Device & browser matrix toggles (Windows / Android / iPhone / Mac)",
+"Regression suite selector",
+"Smoke test quick-run simulation",
+"Live dashboard KPIs & charts (CSS bars + conic-gradient donut)",
+"Release readiness score calculator",
+"Test plan generator",
+"Exploratory session timer + notes",
+"Screenshot / evidence checklist",
+"Defect ageing list",
+"Assignee workload view",
+"CSV export (bugs & test cases, download)",
+"Report summary copy & print",
+"Environment switcher (Staging / Production)",
+"Build / version tracker",
+"Checklist templates (login / checkout / forms)",
+"Accessibility checks list",
+"Performance budget checker",
+"API test cases with status-code expectations",
+"Saved state (localStorage)",
+"Reset demo data",
+"Toast notifications",
+"Quote / engagement calculator",
+"Contact brief form validation + WhatsApp handoff"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;$("toast").appendChild(t);setTimeout(()=>t.remove(),3200);}
+const DEVICES=[["Windows 11","Chrome"],["Windows 11","Edge"],["Windows 11","Firefox"],["Android 14","Chrome"],["Android 14","Samsung Internet"],["iPhone iOS 17","Safari"],["iPhone iOS 17","Chrome"],["Mac macOS","Safari"],["Mac macOS","Chrome"],["Mac macOS","Firefox"]];
+const EVIDENCE=["Screenshot of failing step","Screen recording (steps to reproduce)","Device + OS + browser noted","Build / version noted","Console / network errors captured","Expected vs actual written","Severity justified","Retest evidence attached"];
+const A11Y=["Keyboard-only navigation works","Visible focus indicator","Colour contrast ≥ 4.5:1","Alt text on meaningful images","Form labels linked to inputs","Headings in logical order","Touch targets ≥ 44px","Works at 200% zoom"];
+const TEMPLATES={
+login:["Valid login succeeds","Wrong password shows clear error","Password reset email arrives","Session expires after logout","Locked after repeated failures","Social login returns to right page"],
+checkout:["Guest checkout completes","Card decline handled gracefully","Promo code applies / rejects correctly","Totals incl. tax & shipping correct","Order confirmation email sent","Back button does not double-charge"],
+forms:["Required fields validated","Email / phone format checked","Error messages next to fields","Long text does not break layout","Submit disabled while sending","Success message confirmed"]};
+const API_CASES=[["GET","/api/products",200],["POST","/api/login (valid)",200],["POST","/api/login (wrong password)",401],["GET","/api/orders/999999",404],["POST","/api/checkout (empty cart)",422],["DELETE","/api/cart/item/5",204]];
+function defaults(){return{
+cases:[
+{id:"TC-01",title:"Login with valid credentials",module:"Auth",priority:"Critical",steps:"Enter valid email/password → dashboard opens"},
+{id:"TC-02",title:"Login with wrong password",module:"Auth",priority:"High",steps:"Wrong password → clear error, no lockout on 1st try"},
+{id:"TC-03",title:"Guest checkout with card",module:"Checkout",priority:"Critical",steps:"Add item → guest checkout → pay → confirmation"},
+{id:"TC-04",title:"Promo code applies discount",module:"Checkout",priority:"High",steps:"Apply SAVE10 → total reduced 10%"},
+{id:"TC-05",title:"Search returns relevant results",module:"Search",priority:"High",steps:"Search 'shoes' → relevant, sorted results"},
+{id:"TC-06",title:"Search with no results",module:"Search",priority:"Medium",steps:"Gibberish query → helpful empty state"},
+{id:"TC-07",title:"Update profile photo",module:"Profile",priority:"Medium",steps:"Upload JPG → photo updates everywhere"},
+{id:"TC-08",title:"Card payment declined",module:"Payments",priority:"Critical",steps:"Declined card → error, order not created"},
+{id:"TC-09",title:"Refund to original card",module:"Payments",priority:"High",steps:"Admin refunds → status + email correct"},
+{id:"TC-10",title:"API login returns token",module:"API",priority:"Critical",steps:"POST /api/login → 200 + token"},
+{id:"TC-11",title:"Password reset flow",module:"Auth",priority:"High",steps:"Request reset → email link → new password works"},
+{id:"TC-12",title:"Cart persists after reload",module:"Checkout",priority:"Medium",steps:"Add items → reload → cart intact"}],
+bugs:[
+{id:"BUG-101",title:"Pay button does nothing on iPhone Safari",severity:"Critical",status:"In Progress",assignee:"Bilal (Dev)",ageDays:2},
+{id:"BUG-102",title:"Promo code accepts expired codes",severity:"High",status:"New",assignee:"Chen (Dev)",ageDays:5},
+{id:"BUG-103",title:"Search results overlap footer on Android",severity:"Medium",status:"Retest",assignee:"Ayesha (QA)",ageDays:8},
+{id:"BUG-104",title:"Profile photo rotates sideways (EXIF)",severity:"Low",status:"New",assignee:"Dana (QA)",ageDays:12},
+{id:"BUG-105",title:"Double charge on double-tap pay",severity:"Critical",status:"Fixed",assignee:"Bilal (Dev)",ageDays:3},
+{id:"BUG-106",title:"Reset email lands in spam",severity:"High",status:"New",assignee:"Chen (Dev)",ageDays:1}],
+runIds:[],results:{},devices:DEVICES.map((d,i)=>i%3!==2),env:"Staging",
+builds:[{version:"v2.4.0 (build 312)",note:"Release candidate"},{version:"v2.3.9 (build 305)",note:"Hotfix: cart totals"}],
+evidence:EVIDENCE.map((e,i)=>i<5),a11y:A11Y.map((e,i)=>i<6),
+tplChecks:{login:[true,true,false,false,false,false],checkout:[true,false,false,false,false,false],forms:[true,true,false,false,false,false]},
+notes:["Charter: checkout edge cases — found promo-code bug BUG-102"],seqCase:13,seqBug:107};}
+let state;
+try{state=JSON.parse(localStorage.getItem("testpilot-qa-v1"))||defaults();}catch(e){state=defaults();}
+if(!state.cases||!state.bugs)state=defaults();
+function save(){try{localStorage.setItem("testpilot-qa-v1",JSON.stringify(state));}catch(e){}}
+function runStats(){let p=0,f=0,b=0;state.runIds.forEach(id=>{const r=state.results[id];if(r==="Pass")p++;else if(r==="Fail")f++;else if(r==="Blocked")b++;});
+const done=p+f+b,total=state.runIds.length;return{p,f,b,done,total,passRate:done?Math.round(p/done*100):0};}
+function openBugs(){return state.bugs.filter(x=>x.status!=="Closed");}
+function coverage(){return Math.round(state.devices.filter(Boolean).length/state.devices.length*100);}
+
+function renderCases(){const q=$("searchCase").value.toLowerCase(),m=$("filterModule").value,pr=$("filterPriority").value;
+const rows=state.cases.filter(c=>(!q||(c.title+" "+c.id+" "+c.steps).toLowerCase().includes(q))&&(!m||c.module===m)&&(!pr||c.priority===pr));
+$("caseList").innerHTML=rows.length?rows.map(c=>`<tr><td>${esc(c.id)}</td><td><strong>${esc(c.title)}</strong></td><td>${esc(c.module)}</td><td><span class="pill ${c.priority==="Critical"?"crit":c.priority==="High"?"high":""}">${esc(c.priority)}</span></td><td>${esc(c.steps)}</td>
+<td><button class="btn small ghost" data-edit-case="${esc(c.id)}">Edit</button> <button class="btn small danger" data-del-case="${esc(c.id)}">Delete</button></td></tr>`).join("")
+:'<tr><td colspan="6">No test cases match — try clearing search/filters.</td></tr>';
+$("runBuilder").innerHTML=state.cases.map(c=>`<label class="check"><input type="checkbox" class="runPick" value="${esc(c.id)}" ${state.runIds.includes(c.id)?"checked":""}> <span><strong>${esc(c.id)}</strong> ${esc(c.title)} <span class="pill">${esc(c.priority)}</span></span></label>`).join("");}
+function renderRun(){const s=runStats();
+if(!state.runIds.length){$("runArea").innerHTML="<p>No run yet — build one above.</p>";}
+else{$("runArea").innerHTML="<table aria-label='Run execution'><thead><tr><th>Case</th><th>Result</th><th>Mark</th></tr></thead><tbody>"+
+state.runIds.map(id=>{const c=state.cases.find(x=>x.id===id);if(!c)return"";const r=state.results[id]||"Not run";
+return `<tr><td><strong>${esc(c.id)}</strong> ${esc(c.title)}</td><td><span class="pill ${r.toLowerCase()}">${esc(r)}</span></td>
+<td>${["Pass","Fail","Blocked"].map(v=>`<button class="btn small ${r===v?"":"ghost"}" data-mark="${esc(id)}:${v}">${v}</button>`).join(" ")}</td></tr>`;}).join("")+"</tbody></table>";}
+$("runCounts").textContent=s.total?`Run: ${s.done}/${s.total} executed · ${s.p} pass · ${s.f} fail · ${s.b} blocked · pass rate ${s.passRate}%`:"";
+$("runProgress").style.width=(s.total?s.done/s.total*100:0)+"%";}
+const SEV_RANK={Critical:0,High:1,Medium:2,Low:3};
+function renderBugs(){const q=$("bugSearch").value.toLowerCase(),st=$("bugFilterStatus").value,sort=$("bugSort").value;
+let rows=state.bugs.filter(b=>(!q||(b.title+" "+b.assignee+" "+b.id).toLowerCase().includes(q))&&(!st||b.status===st));
+rows.sort((a,b)=>sort==="age"?b.ageDays-a.ageDays:sort==="title"?a.title.localeCompare(b.title):SEV_RANK[a.severity]-SEV_RANK[b.severity]);
+$("bugList").innerHTML=rows.length?rows.map(b=>`<tr><td>${esc(b.id)}</td><td><strong>${esc(b.title)}</strong></td>
+<td><span class="pill ${b.severity==="Critical"?"crit":b.severity==="High"?"high":""}">${esc(b.severity)}</span></td><td>${esc(b.status)}</td><td>${esc(b.assignee)}</td><td>${b.ageDays}d</td>
+<td><button class="btn small ghost" data-edit-bug="${esc(b.id)}">Edit</button>
+<select aria-label="Move ${esc(b.id)} status" data-status-bug="${esc(b.id)}">${["New","In Progress","Fixed","Retest","Closed"].map(s=>`<option ${s===b.status?"selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")
+:'<tr><td colspan="7">No bugs match.</td></tr>';
+const open=openBugs().slice().sort((a,b)=>b.ageDays-a.ageDays);
+$("ageingList").innerHTML=open.length?open.map(b=>`<li><strong>${esc(b.id)}</strong> ${esc(b.title)} — <span class="pill ${b.ageDays>=7?"crit":""}">${b.ageDays} days</span> (${esc(b.severity)}, ${esc(b.status)})</li>`).join(""):"<li>No open bugs 🎉</li>";
+const people=[...new Set(state.bugs.map(b=>b.assignee))];
+$("workloadList").innerHTML=people.map(p=>{const n=open.filter(b=>b.assignee===p).length;
+return `<p><strong>${esc(p)}</strong>: ${n} open</p><div class="bar"><i style="width:${open.length?n/open.length*100:0}%"></i></div>`;}).join("");}
+function renderDevices(){$("deviceMatrix").innerHTML=DEVICES.map((d,i)=>`<label class="check" style="background:#F0FDF9;padding:12px;border-radius:12px">
+<input type="checkbox" data-device="${i}" ${state.devices[i]?"checked":""}><span><strong>${d[0]}</strong><br>${d[1]} ${state.devices[i]?"✓ tested":"— not yet"}</span></label>`).join("");
+$("coverageText").textContent=`Coverage: ${state.devices.filter(Boolean).length}/${DEVICES.length} combinations (${coverage()}%)`;
+$("coverageBar").style.width=coverage()+"%";}
+function renderDashboard(){const s=runStats(),open=openBugs();
+$("kpiPass").textContent=s.done?s.passRate+"%":"—";$("kpiCases").textContent=state.cases.length;
+$("kpiOpen").textContent=open.length;$("kpiCritical").textContent=open.filter(b=>b.severity==="Critical"||b.severity==="High").length;
+$("kpiCoverage").textContent=coverage()+"%";$("envLabel").textContent=state.env;
+const total=Math.max(s.done,1),pDeg=s.p/total*360,fDeg=s.f/total*360;
+$("donut").style.background=s.done?`conic-gradient(#14B8A6 0 ${pDeg}deg,#DC2626 ${pDeg}deg ${pDeg+fDeg}deg,#F59E0B ${pDeg+fDeg}deg 360deg)`:"conic-gradient(#E7F3EC 0 360deg)";
+$("donutLabel").textContent=s.done?s.passRate+"% pass":"No run";
+$("donutLegend").textContent=s.done?`Pass ${s.p} · Fail ${s.f} · Blocked ${s.b}`:"Build & execute a run to see results.";
+$("sevBars").innerHTML=["Critical","High","Medium","Low"].map(sev=>{const n=open.filter(b=>b.severity===sev).length;
+return `<p><strong>${sev}</strong>: ${n}</p><div class="bar"><i style="width:${open.length?n/open.length*100:0}%;background:${sev==="Critical"?"#DC2626":sev==="High"?"#F59E0B":"#14B8A6"}"></i></div>`;}).join("");
+$("buildList").innerHTML=state.builds.map(b=>`<li><strong>${esc(b.version)}</strong> — ${esc(b.note)} <span class="pill">${esc(state.env)}</span></li>`).join("");
+$("reportOut").value=reportText();}
+function reportText(){const s=runStats(),open=openBugs();
+return `TestPilot QA Report (${state.env})\nBuild: ${state.builds[0]?state.builds[0].version:"—"}\nTest cases: ${state.cases.length} · Run: ${s.done}/${s.total} executed, ${s.p} pass / ${s.f} fail / ${s.b} blocked (pass rate ${s.passRate}%)\nOpen bugs: ${open.length} (Critical ${open.filter(b=>b.severity==="Critical").length}, High ${open.filter(b=>b.severity==="High").length})\nDevice coverage: ${coverage()}% across Windows / Android / iPhone / Mac\nConcept build by Taha Solutions · Fictional brand, demo data`;}
+function renderChecks(){
+$("evidenceList").innerHTML=EVIDENCE.map((e,i)=>`<label class="check"><input type="checkbox" data-evidence="${i}" ${state.evidence[i]?"checked":""}><span>${e}</span></label>`).join("");
+const ep=Math.round(state.evidence.filter(Boolean).length/EVIDENCE.length*100);
+$("evidencePct").textContent=`Evidence complete: ${ep}%`;$("evidenceBar").style.width=ep+"%";
+$("a11yList").innerHTML=A11Y.map((e,i)=>`<label class="check"><input type="checkbox" data-a11y="${i}" ${state.a11y[i]?"checked":""}><span>${e}</span></label>`).join("");
+$("a11yPct").textContent=`Accessibility: ${state.a11y.filter(Boolean).length}/${A11Y.length} checks passing`;
+renderTemplate();
+$("notesList").innerHTML=state.notes.map(n=>`<li>${esc(n)}</li>`).join("");}
+function renderTemplate(){const key=$("tplSelect").value,items=TEMPLATES[key];
+$("tplList").innerHTML=items.map((e,i)=>`<label class="check"><input type="checkbox" data-tpl="${i}" ${state.tplChecks[key][i]?"checked":""}><span>${e}</span></label>`).join("");
+$("tplPct").textContent=`${key} checklist: ${state.tplChecks[key].filter(Boolean).length}/${items.length} done`;}
+function renderApi(){$("apiList").innerHTML=API_CASES.map((a,i)=>`<div class="row" style="margin:8px 0"><div style="flex:2"><strong>${a[0]}</strong> ${esc(a[1])}<br>Expected <span class="pill">${a[2]}</span></div>
+<div><label for="apiActual${i}">Actual status</label><input id="apiActual${i}" type="number" placeholder="${a[2]}"></div>
+<button class="btn small" data-api="${i}">Check</button><span id="apiOut${i}" aria-live="polite"></span></div>`).join("");}
+function renderAll(){renderCases();renderRun();renderBugs();renderDevices();renderChecks();renderDashboard();save();}
+
+/* events */
+["searchCase","filterModule","filterPriority"].forEach(id=>$(id).addEventListener("input",renderCases));
+["bugSearch","bugFilterStatus","bugSort"].forEach(id=>$(id).addEventListener("input",renderBugs));
+$("caseForm").addEventListener("submit",e=>{e.preventDefault();const id=$("editCaseId").value;
+const data={title:$("cTitle").value.trim(),module:$("cModule").value,priority:$("cPriority").value,steps:$("cSteps").value.trim()};
+if(id){Object.assign(state.cases.find(c=>c.id===id),data);toast("Test case "+id+" updated ✓");}
+else{const nid="TC-"+String(state.seqCase++).padStart(2,"0");state.cases.push({id:nid,...data});toast("Test case "+nid+" added ✓");}
+e.target.reset();$("editCaseId").value="";$("caseFormTitle").textContent="Add test case";$("caseSubmitBtn").textContent="Add test case";$("cancelCaseEdit").hidden=true;renderAll();});
+$("cancelCaseEdit").addEventListener("click",()=>{$("caseForm").reset();$("editCaseId").value="";$("caseFormTitle").textContent="Add test case";$("caseSubmitBtn").textContent="Add test case";$("cancelCaseEdit").hidden=true;});
+$("bugForm").addEventListener("submit",e=>{e.preventDefault();const id=$("editBugId").value;
+const data={title:$("bTitle").value.trim(),severity:$("bSeverity").value,status:$("bStatus").value,assignee:$("bAssignee").value};
+if(id){Object.assign(state.bugs.find(b=>b.id===id),data);toast("Bug "+id+" updated ✓");}
+else{const nid="BUG-"+(state.seqBug++);state.bugs.push({id:nid,...data,ageDays:0});toast("Bug "+nid+" reported 🐞");}
+e.target.reset();$("editBugId").value="";$("bugFormTitle").textContent="Report a bug";$("bugSubmitBtn").textContent="Add bug";$("cancelBugEdit").hidden=true;renderAll();});
+$("cancelBugEdit").addEventListener("click",()=>{$("bugForm").reset();$("editBugId").value="";$("bugFormTitle").textContent="Report a bug";$("bugSubmitBtn").textContent="Add bug";$("cancelBugEdit").hidden=true;});
+document.addEventListener("click",e=>{const t=e.target;
+if(t.dataset.editCase){const c=state.cases.find(x=>x.id===t.dataset.editCase);$("editCaseId").value=c.id;$("cTitle").value=c.title;$("cModule").value=c.module;$("cPriority").value=c.priority;$("cSteps").value=c.steps;$("caseFormTitle").textContent="Edit "+c.id;$("caseSubmitBtn").textContent="Save changes";$("cancelCaseEdit").hidden=false;$("cTitle").focus();}
+if(t.dataset.delCase){if(confirm("Delete test case "+t.dataset.delCase+"?")){state.cases=state.cases.filter(c=>c.id!==t.dataset.delCase);state.runIds=state.runIds.filter(id=>id!==t.dataset.delCase);delete state.results[t.dataset.delCase];toast("Test case deleted");renderAll();}}
+if(t.dataset.editBug){const b=state.bugs.find(x=>x.id===t.dataset.editBug);$("editBugId").value=b.id;$("bTitle").value=b.title;$("bSeverity").value=b.severity;$("bStatus").value=b.status;$("bAssignee").value=b.assignee;$("bugFormTitle").textContent="Edit "+b.id;$("bugSubmitBtn").textContent="Save bug";$("cancelBugEdit").hidden=false;$("bTitle").focus();}
+if(t.dataset.mark){const[id,v]=t.dataset.mark.split(":");state.results[id]=v;toast(id+" marked "+v);renderRun();renderDashboard();save();}
+if(t.dataset.env){state.env=t.dataset.env;toast("Environment: "+state.env);renderDashboard();save();}
+if(t.dataset.api!==undefined){const i=+t.dataset.api,exp=API_CASES[i][2],act=+$("apiActual"+i).value;
+$("apiOut"+i).innerHTML=act===exp?'<span class="pill pass">✓ PASS</span>':'<span class="pill fail">✗ FAIL (expected '+exp+')</span>';
+toast("API check: "+API_CASES[i][0]+" "+API_CASES[i][1]+" → "+(act===exp?"PASS":"FAIL"));}
+});
+document.addEventListener("change",e=>{const t=e.target;
+if(t.dataset.device!==undefined){state.devices[+t.dataset.device]=t.checked;renderDevices();renderDashboard();save();toast("Device coverage now "+coverage()+"%");}
+if(t.dataset.evidence!==undefined){state.evidence[+t.dataset.evidence]=t.checked;renderChecks();save();}
+if(t.dataset.a11y!==undefined){state.a11y[+t.dataset.a11y]=t.checked;renderChecks();save();}
+if(t.dataset.tpl!==undefined){state.tplChecks[$("tplSelect").value][+t.dataset.tpl]=t.checked;renderTemplate();save();}
+if(t.dataset.statusBug){const b=state.bugs.find(x=>x.id===t.dataset.statusBug);b.status=t.value;toast(b.id+" → "+t.value);renderBugs();renderDashboard();save();}
+});
+$("tplSelect").addEventListener("change",renderTemplate);
+$("buildRunBtn").addEventListener("click",()=>{state.runIds=[...document.querySelectorAll(".runPick:checked")].map(x=>x.value);
+if(!state.runIds.length){toast("Tick at least one test case first");return;}
+state.results={};toast("Run built with "+state.runIds.length+" cases ▶️");renderRun();renderDashboard();save();});
+$("selectCriticalBtn").addEventListener("click",()=>{document.querySelectorAll(".runPick").forEach(cb=>{const c=state.cases.find(x=>x.id===cb.value);cb.checked=c&&c.priority==="Critical";});toast("Critical cases selected");});
+$("loadRegressionBtn").addEventListener("click",()=>{const v=$("regSuite").value;
+const picked=state.cases.filter(c=>v==="all"||c.priority===v||c.module===v);
+state.runIds=picked.map(c=>c.id);state.results={};
+$("regResult").textContent=`Regression suite loaded: ${picked.length} cases (${picked.map(c=>c.id).join(", ")||"none"}). Mark results in the run table above.`;
+toast("Regression suite loaded: "+picked.length+" cases");renderAll();});
+$("smokeBtn").addEventListener("click",()=>{const checks=["Home page loads","Login works","Search responds","Cart adds item","Checkout reachable","API health 200"];
+$("smokeResult").innerHTML="<p>Running smoke test…</p>";let i=0,out=[];
+const iv=setInterval(()=>{const pass=Math.random()>0.12;out.push(`<li>${pass?"✅":"❌"} ${checks[i]} ${pass?"":"— investigate before release"}</li>`);
+$("smokeResult").innerHTML="<ul>"+out.join("")+"</ul>";i++;
+if(i>=checks.length){clearInterval(iv);const ok=out.every(x=>x.includes("✅"));
+$("smokeResult").innerHTML+="<p><strong>"+(ok?"Smoke test PASSED — safe to continue testing.":"Smoke test FAILED — fix blockers first.")+"</strong></p>";
+$("rSmoke").value=ok?"1":"0";calcReadiness();toast(ok?"Smoke test passed ✅":"Smoke test failed ❌");}},350);});
+function calcReadiness(){const pass=+$("rPass").value||0,crit=+$("rCrit").value||0,cov=+$("rCoverage").value||0,smoke=+$("rSmoke").value;
+let score=Math.round(pass*0.5+cov*0.3+(smoke?20:0)-crit*15);score=Math.max(0,Math.min(100,score));
+$("readinessScore").textContent=score+" / 100";
+$("readinessVerdict").innerHTML=crit>0?"🚫 <strong>Do not release</strong> — open critical bugs must be fixed/retested first."
+:score>=85?"✅ <strong>Release ready</strong> — pass rate, coverage and smoke all healthy."
+:score>=65?"⚠️ <strong>Release with caution</strong> — raise coverage / pass rate, note known issues."
+:"🚫 <strong>Not ready</strong> — more testing and fixes needed.";return score;}
+["rPass","rCrit","rCoverage","rSmoke"].forEach(id=>$(id).addEventListener("input",calcReadiness));
+$("syncReadinessBtn").addEventListener("click",()=>{const s=runStats();$("rPass").value=s.done?s.passRate:0;
+$("rCrit").value=openBugs().filter(b=>b.severity==="Critical").length;$("rCoverage").value=coverage();calcReadiness();toast("Readiness synced from live dashboard");});
+$("generatePlanBtn").addEventListener("click",()=>{const p=$("planProduct").value.trim()||"Product",scope=$("planScope").value,days=Math.max(1,+$("planDays").value||1);
+const crit=state.cases.filter(c=>c.priority==="Critical").length;
+$("planOut").innerHTML=`<h3>Test plan — ${esc(p)}</h3><ul>
+<li><strong>Scope:</strong> ${esc(scope)} on ${esc(state.env)} (${esc(state.builds[0]?state.builds[0].version:"latest build")})</li>
+<li><strong>Day 1:</strong> Smoke test + ${crit} critical cases; log blockers immediately.</li>
+<li><strong>Day ${Math.min(2,days)}:</strong> Full library (${state.cases.length} cases), device matrix Windows/Android/iPhone/Mac (target ≥80% coverage).</li>
+${days>=3?`<li><strong>Day 3–${days}:</strong> Regression suite, bug retest, exploratory charter, evidence pack.</li>`:""}
+<li><strong>Exit criteria:</strong> pass rate ≥95%, zero open Critical, smoke passed, readiness ≥85.</li>
+<li><strong>Deliverables:</strong> run report, bug list with evidence, device coverage matrix, release recommendation.</li></ul>`;
+toast("Test plan generated 📝");});
+/* timer */
+let secs=25*60,timerIv=null;
+function showTimer(){$("timerDisplay").textContent=String(Math.floor(secs/60)).padStart(2,"0")+":"+String(secs%60).padStart(2,"0");}
+$("startTimerBtn").addEventListener("click",()=>{if(timerIv)return;timerIv=setInterval(()=>{if(secs>0){secs--;showTimer();}else{clearInterval(timerIv);timerIv=null;toast("Exploratory session complete ⏰");}},1000);toast("Exploratory timer started");});
+$("pauseTimerBtn").addEventListener("click",()=>{clearInterval(timerIv);timerIv=null;toast("Timer paused at "+$("timerDisplay").textContent);});
+$("resetTimerBtn").addEventListener("click",()=>{clearInterval(timerIv);timerIv=null;secs=25*60;showTimer();});
+$("saveNoteBtn").addEventListener("click",()=>{const n=$("expNotes").value.trim();if(!n){toast("Write a note first");return;}
+state.notes.unshift("["+$("timerDisplay").textContent+" left] "+n);$("expNotes").value="";renderChecks();save();toast("Session note saved");});
+$("buildForm").addEventListener("submit",e=>{e.preventDefault();state.builds.unshift({version:$("buildVersion").value.trim(),note:$("buildNote").value.trim()||"—"});e.target.reset();renderDashboard();save();toast("Build added");});
+function downloadCSV(name,rows){const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
+const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download=name;a.click();URL.revokeObjectURL(a.href);toast(name+" downloaded");}
+$("exportCasesBtn").addEventListener("click",()=>downloadCSV("testpilot-test-cases.csv",[["ID","Title","Module","Priority","Steps"],...state.cases.map(c=>[c.id,c.title,c.module,c.priority,c.steps])]));
+$("exportBugsBtn").addEventListener("click",()=>downloadCSV("testpilot-bugs.csv",[["ID","Title","Severity","Status","Assignee","AgeDays"],...state.bugs.map(b=>[b.id,b.title,b.severity,b.status,b.assignee,b.ageDays])]));
+$("copyReportBtn").addEventListener("click",async()=>{renderDashboard();try{await navigator.clipboard.writeText($("reportOut").value);toast("Report copied 📋");}
+catch(e){$("reportOut").select();document.execCommand("copy");toast("Report copied 📋");}});
+$("printReportBtn").addEventListener("click",()=>window.print());
+$("toastBtn").addEventListener("click",()=>toast("Toast notifications working ✓"));
+$("resetBtn").addEventListener("click",()=>{if(confirm("Reset all demo data to defaults?")){localStorage.removeItem("testpilot-qa-v1");state=defaults();renderAll();renderApi();calcReadiness();calcQuote();toast("Demo data reset");}});
+$("perfBtn").addEventListener("click",()=>{const checks=[["LCP",+$("pLcp").value,2.5,"s"],["CLS",+$("pCls").value,0.1,""],["Page weight",+$("pWeight").value,1500,"KB"],["Requests",+$("pRequests").value,60,""]];
+$("perfOut").innerHTML="<ul>"+checks.map(c=>`<li>${c[1]<=c[2]?"✅":"❌"} ${c[0]}: ${c[1]}${c[3]} (budget ≤ ${c[2]}${c[3]})</li>`).join("")+"</ul><p><strong>"+
+(checks.every(c=>c[1]<=c[2])?"Within performance budget ⚡":"Over budget — optimise before release.")+"</strong></p>";});
+function calcQuote(){const platforms=[...document.querySelectorAll(".qPlatform:checked")].map(x=>x.value);
+const base=+$("qScope").value,rounds=Math.max(0,+$("qRounds").value||0);
+const extra=Math.max(0,platforms.length-1)*15,total=base+extra+rounds*10;
+$("quoteOut").innerHTML=platforms.length?`Estimate: <strong>$${total}</strong> <span style="font-size:.95rem">(${esc(platforms.join(", "))} · base $${base}${extra?" + $"+extra+" extra platforms":""}${rounds?" + $"+(rounds*10)+" retest":""})</span>`
+:"Select at least one platform.";return{platforms,total};}
+document.querySelectorAll(".qPlatform").forEach(x=>x.addEventListener("change",calcQuote));
+["qScope","qRounds"].forEach(id=>$(id).addEventListener("input",calcQuote));
+$("contactForm").addEventListener("submit",e=>{e.preventDefault();const name=$("ctName").value.trim(),email=$("ctEmail").value.trim(),msg=$("ctMsg").value.trim();
+if(name.length<2){$("ctError").textContent="Please enter your name.";return;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){$("ctError").textContent="Please enter a valid email address.";return;}
+if(msg.length<10){$("ctError").textContent="Tell us a little more about what needs testing (10+ characters).";return;}
+$("ctError").textContent="";const q=calcQuote();
+const text=`Assalam-o-Alaikum Taha Solutions, QA testing brief:\nName: ${name}\nEmail: ${email}\nPlatforms: ${q.platforms.join(", ")||"—"} (estimate $${q.total})\nNeeds: ${msg}`;
+toast("Opening WhatsApp with your brief…");
+window.open("https://wa.me/923241016136?text="+encodeURIComponent(text),"_blank");});
+$("featureList").innerHTML=FEATURES.map(f=>"<li>"+esc(f)+"</li>").join("");
+renderAll();renderApi();calcReadiness();calcQuote();showTimer();
+</script></body></html>

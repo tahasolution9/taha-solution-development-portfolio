@@ -72,6 +72,9 @@ Same projects, same builder — presented the way each visitor thinks.
 | [PawNest](projects/pawnest-wordpress/) | WordPress · WooCommerce | Pet store & veterinary booking | 32 |
 | [LexVault](projects/lexvault-cloud/) | Cloud · Terraform · AWS | Secure legal document vault | 32 |
 | [AgroSense](projects/agrosense-iot/) | IoT · MQTT · ESP32 | Smart irrigation & farm monitoring | 32 |
+| [BrandForge](projects/brandforge-design/) | Design · Brand Identity | Brand identity & graphic design studio | 32 |
+| [ReelCraft](projects/reelcraft-video/) | Video · Animation | Video editing & animation studio | 32 |
+| [TestPilot](projects/testpilot-qa/) | QA · Software Testing | QA testing command centre | 32 |
 
 Each project has:
 
@@ -295,7 +298,7 @@ Available for freelance projects via Guru — [Taha Solutions on Guru.com](https
 ## Industries page (standing rule)
 
 `docs/industries.html` lists every industry demonstrated by a concept build
-(currently 12; homepage shows 3 featured). **Update the Industries page as
+(currently 24; homepage shows 3 featured). **Update the Industries page as
 new demos are built daily** — add the new sector card with its demo link,
 keep the homepage at 3 featured, and only list industries backed by a real
 demo or listed service.

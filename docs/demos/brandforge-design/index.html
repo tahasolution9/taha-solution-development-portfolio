@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BrandForge — Brand Identity & Graphic Design Studio | Concept Build</title>
+<meta name="description" content="BrandForge concept build: logo, social media, business card, flyer, packaging, book cover and YouTube thumbnail design studio demo by Taha Solutions.">
+<style>
+:root{--primary:#E85D4D;--accent:#B8325F;--ink:#2B2320;--cream:#FFF6EC;--paper:#FFFDF9;--muted:#7A6A63;--line:#F0DCD2;--gold:#E9A13B;--font-display:Georgia,'Times New Roman',serif;--font-body:'Segoe UI',Arial,sans-serif;--radius:18px}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font-body);background:var(--cream);color:var(--ink);line-height:1.55}
+a{color:var(--accent)}button,input,select,textarea{font:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:rgba(255,246,236,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.brand{font-family:var(--font-display);font-size:26px;font-weight:700}.brand span{color:var(--primary)}
+.badge{background:var(--ink);color:#FFE9D6;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:52px 0 40px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;font-size:13px}
+h1{font-family:var(--font-display);font-size:clamp(38px,6vw,64px);line-height:1.05;margin:10px 0}
+h1 em{color:var(--primary);font-style:normal}
+.lead{color:var(--muted);font-size:18px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{background:var(--primary);color:#fff;border:0;padding:13px 22px;border-radius:999px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.btn:hover{background:var(--accent)}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.btn.small{padding:8px 14px;font-size:14px}.btn.dark{background:var(--ink)}
+.stats{display:flex;gap:26px;margin-top:28px;flex-wrap:wrap}.stats b{font-size:24px;display:block}.stats span{color:var(--muted);font-size:13px}
+.hero-art{background:linear-gradient(145deg,#FFD9C7,#FFB3A0 55%,#E85D4D);border-radius:28px;padding:22px;box-shadow:0 24px 50px rgba(184,50,95,.25)}
+.hero-art svg{width:100%;height:auto;display:block}
+section{padding:38px 0}h2{font-family:var(--font-display);font-size:clamp(28px,4vw,40px);margin:0 0 8px}
+.sub{color:var(--muted);max-width:720px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 8px 24px rgba(43,35,32,.05)}
+.card h3{margin-top:0;font-family:var(--font-display)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 5px}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input[type=color]{width:56px;height:42px;border:1.5px solid var(--line);border-radius:10px;background:#fff;padding:3px;cursor:pointer}
+.row{display:flex;gap:12px;align-items:end;flex-wrap:wrap}.row>*{flex:1}.row .narrow{flex:0 0 auto}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.swatch{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;cursor:pointer;padding:0;text-align:left;min-width:104px}
+.swatch i{display:block;height:44px}.swatch span{display:block;padding:6px 9px;font-size:12px;font-weight:700}
+.marks{display:flex;gap:10px;flex-wrap:wrap}.mark-btn{width:62px;height:62px;border-radius:14px;border:2px solid var(--line);background:#fff;cursor:pointer;display:grid;place-items:center}
+.mark-btn[aria-pressed=true]{border-color:var(--primary);background:#FFF0E8}
+.pills{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:600}
+.pill[aria-pressed=true]{background:var(--ink);color:#FFE9D6;border-color:var(--ink)}
+.lockup{display:flex;align-items:center;gap:14px;padding:20px;border-radius:14px;background:#fff;border:1px dashed var(--line);min-height:104px}
+.lockup .name{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1.1}
+.lockup .tag{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.lockup.stacked{flex-direction:column;text-align:center}.lockup.mono{filter:grayscale(1)}
+.lockup.reverse{background:var(--ink);color:var(--cream)}.lockup.reverse .tag{color:#E8CFC2}
+.flip-wrap{perspective:900px}.bcard{position:relative;height:210px;transition:transform .6s;transform-style:preserve-3d;cursor:pointer}
+.bcard.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;padding:22px;overflow:hidden}
+.face.front{background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff}
+.face.back{background:#fff;border:1.5px solid var(--line);transform:rotateY(180deg)}
+.face .big{font-family:var(--font-display);font-size:28px;font-weight:700}
+.social{margin:0 auto;background:linear-gradient(150deg,var(--accent),var(--primary) 60%,var(--gold));color:#fff;border-radius:16px;padding:26px;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:all .3s;width:100%}
+.social.square{aspect-ratio:1/1;max-width:340px}.social.story{aspect-ratio:9/16;max-width:220px}.social.landscape{aspect-ratio:16/9;max-width:460px}
+.social .hl{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1.15}
+.flyer{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.flyer .head{background:var(--ink);color:var(--cream);padding:24px;text-align:center}
+.flyer .body{padding:20px;text-align:center}
+.pack{display:flex;justify-content:center;padding:10px 0}
+.jar{width:190px;height:250px;background:linear-gradient(160deg,#FFE3D3,#FFC9B3);border-radius:26px 26px 34px 34px;position:relative;box-shadow:inset 0 0 0 2px rgba(184,50,95,.15)}
+.jar:before{content:"";position:absolute;top:-16px;left:34px;right:34px;height:30px;background:var(--ink);border-radius:8px}
+.label{position:absolute;left:18px;right:18px;top:64px;background:#fff;border-radius:12px;padding:16px 10px;text-align:center;border-top:6px solid var(--primary)}
+.book{width:210px;height:300px;margin:0 auto;background:linear-gradient(160deg,var(--accent),#6E1E3C);color:#FFF3E4;border-radius:6px 16px 16px 6px;padding:26px 22px;box-shadow:10px 14px 28px rgba(43,35,32,.25);display:flex;flex-direction:column}
+.book .bt{font-family:var(--font-display);font-size:27px;font-weight:700;line-height:1.2}
+.thumb{aspect-ratio:16/9;border-radius:14px;background:radial-gradient(circle at 82% 20%,var(--gold),transparent 42%),linear-gradient(130deg,var(--ink),#5A2A35);color:#fff;padding:22px;position:relative;overflow:hidden}
+.thumb .tt{font-family:var(--font-display);font-size:clamp(24px,4vw,36px);font-weight:700;max-width:75%;line-height:1.12}
+.thumb .tb{position:absolute;right:18px;bottom:18px;background:var(--primary);padding:7px 13px;border-radius:8px;font-weight:800;transform:rotate(-3deg)}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tpl{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.tpl .art{height:130px;display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-size:22px;font-weight:700;text-align:center;padding:12px}
+.tpl .meta{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tpl .meta small{color:var(--muted);display:block}
+.fav{border:0;background:#FFF0E8;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:18px;color:#C9A79B}
+.fav.on{color:var(--accent)}
+.progress{height:12px;background:#F3E2D8;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));width:0;transition:width .3s}
+.check{display:flex;gap:10px;align-items:center;padding:8px 0}.check input{width:19px;height:19px;accent-color:var(--accent)}
+ul.clean{list-style:none;padding:0;margin:0}ul.clean li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.total{font-size:30px;font-weight:800;color:var(--accent)}
+.features{columns:2;column-gap:40px;padding-left:22px}.features li{margin:7px 0;break-inside:avoid}
+.err{color:#B3261E;font-size:13px;min-height:18px}.ok{color:#1E7A3C;font-weight:600}
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#FFE9D6;padding:13px 22px;border-radius:999px;font-weight:600;transition:transform .35s;z-index:50;max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+footer{background:var(--ink);color:#F3DCCB;padding:36px 0;margin-top:30px}footer a{color:#FFB59D}
+.sheet{display:none}
+@media(max-width:900px){.hero,.grid,.grid2{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.features{columns:1}}
+@media(max-width:520px){.gallery{grid-template-columns:1fr}.lockup .name{font-size:24px}}
+@media print{header.top,.no-print,#toast{display:none!important}body{background:#fff}.sheet{display:block}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap topbar">
+  <div class="brand">Brand<span>Forge</span></div>
+  <span class="badge">Concept build — fictional brand, demo data</span>
+  <nav aria-label="Demo sections"><a href="#studio">Studio</a> · <a href="#previews">Previews</a> · <a href="#templates">Templates</a> · <a href="#order">Order</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Logo · Social · Print · Packaging</p>
+      <h1>Forge a brand people <em>remember</em>.</h1>
+      <p class="lead">A fictional design-studio platform by Taha Solutions. Type a brand name below and watch its logo, business card, social posts, flyer, packaging, book cover and YouTube thumbnail update live — then export the whole kit.</p>
+      <div class="cta"><a class="btn" href="#studio">Start designing</a><a class="btn ghost" href="#order">Order a design</a></div>
+      <div class="stats"><div><b>7</b><span>design services</span></div><div><b>32</b><span>working features</span></div><div><b>48h</b><span>first concepts*</span></div></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 400" role="img" aria-label="Mockups of a logo, social post, business card and flyer">
+        <rect x="30" y="36" width="220" height="150" rx="18" fill="#FFF6EC"/>
+        <circle cx="92" cy="96" r="30" fill="#B8325F"/><path d="M92 76 L104 104 L80 104 Z" fill="#FFF6EC"/>
+        <text x="136" y="98" font-family="Georgia" font-size="27" font-weight="bold" fill="#2B2320">Nora Bloom</text>
+        <text x="137" y="122" font-size="12" letter-spacing="3" fill="#7A6A63">BAKERY &amp; CAFÉ</text>
+        <rect x="285" y="30" width="190" height="190" rx="18" fill="#2B2320"/>
+        <circle cx="430" cy="72" r="34" fill="#E9A13B"/>
+        <text x="312" y="128" font-family="Georgia" font-size="30" font-weight="bold" fill="#FFF6EC">Fresh</text>
+        <text x="312" y="162" font-family="Georgia" font-size="30" font-weight="bold" fill="#FF9D8A">every</text>
+        <text x="312" y="196" font-family="Georgia" font-size="30" font-weight="bold" fill="#FFF6EC">morning</text>
+        <rect x="52" y="222" width="250" height="140" rx="14" fill="#B8325F" transform="rotate(-4 177 292)"/>
+        <text x="82" y="282" font-family="Georgia" font-size="26" font-weight="bold" fill="#fff" transform="rotate(-4 177 292)">Nora Bloom</text>
+        <text x="84" y="308" font-size="14" fill="#FFD9C7" transform="rotate(-4 177 292)">Owner · +92 300 0000000</text>
+        <rect x="330" y="246" width="150" height="128" rx="12" fill="#FFF6EC"/>
+        <rect x="330" y="246" width="150" height="42" rx="12" fill="#E85D4D"/>
+        <text x="405" y="274" text-anchor="middle" font-family="Georgia" font-size="19" font-weight="bold" fill="#fff">GRAND</text>
+        <text x="405" y="318" text-anchor="middle" font-size="15" fill="#2B2320">Opening Day</text>
+        <text x="405" y="342" text-anchor="middle" font-size="12" fill="#7A6A63">Sat · 10 AM · Lahore</text>
+      </svg>
+    </div>
+  </div>
+
+  <section id="studio" class="no-print">
+    <h2>1 · Brand studio</h2>
+    <p class="sub">Everything on this page reacts to these controls. Try a name, swap the mark, shuffle a palette.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Identity</h3>
+        <label for="brandName">Brand name</label>
+        <input type="text" id="brandName" value="Nora Bloom" maxlength="28">
+        <label for="tagline">Tagline</label>
+        <input type="text" id="tagline" value="Bakery & Café" maxlength="36">
+        <label>Logo mark</label>
+        <div class="marks" id="marks" role="group" aria-label="Logo mark picker"></div>
+        <label for="fontPair">Font pairing</label>
+        <select id="fontPair">
+          <option value="0">Classic Serif — Georgia + Segoe UI</option>
+          <option value="1">Bold Modern — Verdana + Arial</option>
+          <option value="2">Friendly Round — Trebuchet + Segoe UI</option>
+          <option value="3">Typewriter — Courier + Georgia</option>
+        </select>
+        <div class="row" style="margin-top:16px">
+          <button class="btn small dark" id="undoBtn" type="button">↩ Undo</button>
+          <button class="btn small ghost" id="resetBtn" type="button">Reset defaults</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Colour palette</h3>
+        <button class="btn small" id="shufflePalette" type="button">🎲 Generate palette</button>
+        <div class="swatches" id="swatches" aria-label="Palette colours, click to copy hex"></div>
+        <div class="row">
+          <div class="narrow"><label for="cPrimary">Primary</label><input type="color" id="cPrimary" value="#E85D4D"></div>
+          <div class="narrow"><label for="cAccent">Accent</label><input type="color" id="cAccent" value="#B8325F"></div>
+          <div class="narrow"><label for="cInk">Ink</label><input type="color" id="cInk" value="#2B2320"></div>
+        </div>
+        <h3 style="margin-top:22px">Contrast checker</h3>
+        <div class="row">
+          <div class="narrow"><label for="ccFg">Text</label><input type="color" id="ccFg" value="#B8325F"></div>
+          <div class="narrow"><label for="ccBg">Background</label><input type="color" id="ccBg" value="#FFF6EC"></div>
+          <div><label>Result</label><div id="ccResult" aria-live="polite"></div></div>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <button class="btn small" id="exportSvg" type="button">⬇ Export logo SVG</button>
+          <button class="btn small dark" id="copyCss" type="button">Copy palette CSS</button>
+          <button class="btn small ghost" id="downloadCss" type="button">⬇ CSS file</button>
+        </div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Logo variations</h3>
+      <div class="grid" id="variations"></div>
+    </div>
+    <div class="card" style="margin-top:18px">
+      <h3>Saved brand kits</h3>
+      <div class="row">
+        <div><label for="kitName">Kit name</label><input type="text" id="kitName" placeholder="e.g. Nora Bloom — final"></div>
+        <div class="narrow"><button class="btn" id="saveKit" type="button">Save kit</button></div>
+      </div>
+      <ul class="clean" id="kitList"></ul>
+      <p class="sub" id="kitEmpty">No kits saved yet — kits live in your browser (localStorage).</p>
+    </div>
+  </section>
+
+  <section id="previews">
+    <h2>2 · Live previews</h2>
+    <p class="sub">One identity, every deliverable. Edit the fields and the mockups follow.</p>
+    <div class="grid">
+      <div class="card">
+        <h3>Business card</h3>
+        <div class="flip-wrap"><div class="bcard" id="bcard" role="button" tabindex="0" aria-label="Business card, activate to flip">
+          <div class="face front"><div id="cardMark"></div><div class="big" data-bind="brand"></div><div data-bind="tagline"></div></div>
+          <div class="face back"><div class="big" id="cardPerson">Nora Ahmed</div><div id="cardRoleOut">Founder &amp; Head Baker</div><hr><div id="cardPhoneOut">+92 300 1234567</div><div>hello@example.com</div></div>
+        </div></div>
+        <div class="no-print">
+          <label for="cardPersonIn">Person name</label><input type="text" id="cardPersonIn" value="Nora Ahmed">
+          <label for="cardRole">Role</label><input type="text" id="cardRole" value="Founder & Head Baker">
+          <label for="cardPhone">Phone</label><input type="tel" id="cardPhone" value="+92 300 1234567">
+          <button class="btn small dark" id="flipBtn" type="button" style="margin-top:12px">Flip card</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Social media post</h3>
+        <div class="social square" id="socialBox"><div data-bind="brand" style="font-weight:700"></div><div class="hl" id="socialHlOut">Fresh every morning</div><div id="socialSubOut">Sourdough, croissants &amp; cakes</div></div>
+        <div class="no-print">
+          <label for="socialHl">Headline</label><input type="text" id="socialHl" value="Fresh every morning">
+          <label for="socialSub">Subtext</label><input type="text" id="socialSub" value="Sourdough, croissants & cakes">
+          <label>Size</label>
+          <div class="pills" id="socialSizes" role="group" aria-label="Social post size">
+            <button class="pill" data-size="square" aria-pressed="true" type="button">Square 1:1</button>
+            <button class="pill" data-size="story" aria-pressed="false" type="button">Story 9:16</button>
+            <button class="pill" data-size="landscape" aria-pressed="false" type="button">Landscape 16:9</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Flyer</h3>
+        <div class="flyer"><div class="head"><div data-bind="brand" style="font-family:var(--font-display);font-size:22px"></div><div id="flyerTitleOut" style="font-size:28px;font-weight:800">Grand Opening</div></div>
+        <div class="body"><p id="flyerWhenOut">Saturday · 10 AM</p><p id="flyerWhereOut">Main Boulevard, Lahore</p><p><strong>First 50 guests: free croissant</strong></p></div></div>
+        <div class="no-print">
+          <label for="flyerTitle">Flyer title</label><input type="text" id="flyerTitle" value="Grand Opening">
+          <label for="flyerWhen">Date &amp; time</label><input type="text" id="flyerWhen" value="Saturday · 10 AM">
+          <label for="flyerWhere">Venue</label><input type="text" id="flyerWhere" value="Main Boulevard, Lahore">
+        </div>
+      </div>
+      <div class="card">
+        <h3>Packaging label</h3>
+        <div class="pack"><div class="jar"><div class="label"><div data-bind="brand" style="font-family:var(--font-display);font-weight:700"></div><div id="packProductOut" style="font-size:20px;font-weight:800">Strawberry Jam</div><div id="packFlavourOut">Small-batch · No preservatives</div><div id="packWeightOut">250 g</div></div></div></div>
+        <div class="no-print">
+          <label for="packProduct">Product</label><input type="text" id="packProduct" value="Strawberry Jam">
+          <label for="packFlavour">Descriptor</label><input type="text" id="packFlavour" value="Small-batch · No preservatives">
+          <label for="packWeight">Net weight</label><input type="text" id="packWeight" value="250 g">
+        </div>
+      </div>
+      <div class="card">
+        <h3>Book cover</h3>
+        <div class="book"><div id="bookGenreOut" style="letter-spacing:.2em;font-size:12px">COOKBOOK</div><div class="bt" id="bookTitleOut">The Morning Bakery</div><div style="flex:1"></div><div id="bookAuthorOut">by Nora Ahmed</div></div>
+        <div class="no-print">
+          <label for="bookTitle">Book title</label><input type="text" id="bookTitle" value="The Morning Bakery">
+          <label for="bookAuthor">Author</label><input type="text" id="bookAuthor" value="by Nora Ahmed">
+          <label for="bookGenre">Genre</label>
+          <select id="bookGenre"><option>Cookbook</option><option>Novel</option><option>Business</option><option>Children</option><option>Poetry</option></select>
+        </div>
+      </div>
+      <div class="card">
+        <h3>YouTube thumbnail</h3>
+        <div class="thumb"><div class="tt" id="ytTitleOut">I Baked 100 Croissants!</div><div class="tb" id="ytBadgeOut">NEW</div></div>
+        <div class="no-print">
+          <label for="ytTitle">Thumbnail title</label><input type="text" id="ytTitle" value="I Baked 100 Croissants!" maxlength="42">
+          <label for="ytBadge">Badge text</label><input type="text" id="ytBadge" value="NEW" maxlength="12">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="templates" class="no-print">
+    <h2>3 · Template gallery</h2>
+    <p class="sub">Search, filter by category and favourite the styles you like.</p>
+    <div class="row" style="margin-bottom:14px">
+      <div><label for="tplSearch">Search templates</label><input type="text" id="tplSearch" placeholder="Try “cafe”, “sale”, “wedding”…"></div>
+      <div class="narrow"><label>&nbsp;</label><button class="pill" id="favOnly" aria-pressed="false" type="button">♥ Favourites only</button></div>
+    </div>
+    <div class="pills" id="tplFilters" role="group" aria-label="Template category filter" style="margin-bottom:16px"></div>
+    <div class="gallery" id="gallery"></div>
+    <p class="sub" id="galleryEmpty" hidden>No templates match — clear the search or filter.</p>
+  </section>
+
+  <section class="no-print">
+    <h2>4 · Pricing &amp; project tracking</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Package calculator</h3>
+        <div id="priceServices"></div>
+        <label for="revisions">Extra revision rounds (<span id="revCount">1</span> × $5)</label>
+        <input type="range" id="revisions" min="0" max="6" value="1" style="width:100%;accent-color:var(--accent)">
+        <p>Total <span class="total" id="priceTotal">$0</span> <span class="ok" id="priceNote"></span></p>
+      </div>
+      <div class="card">
+        <h3>Revision tracker</h3>
+        <div class="row"><div><label for="revInput">New revision note</label><input type="text" id="revInput" placeholder="e.g. Make the mark bolder"></div>
+        <div class="narrow"><button class="btn small" id="addRev" type="button">Add</button></div></div>
+        <ul class="clean" id="revList"></ul>
+      </div>
+      <div class="card">
+        <h3>Deliverables checklist</h3>
+        <div class="progress" aria-hidden="true"><i id="deliverBar"></i></div>
+        <p class="sub" id="deliverText" aria-live="polite"></p>
+        <div id="deliverList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="no-print">
+    <h2>5 · Order brief</h2>
+    <p class="sub">Fill the brief, validate it, then send it straight to Taha Solutions on WhatsApp.</p>
+    <form class="card" id="briefForm" novalidate>
+      <div class="grid2">
+        <div><label for="bfName">Your name *</label><input type="text" id="bfName" autocomplete="name"></div>
+        <div><label for="bfEmail">Email *</label><input type="email" id="bfEmail" autocomplete="email"></div>
+        <div><label for="bfService">Service *</label>
+          <select id="bfService"><option value="">Choose a service…</option><option>Logo &amp; Graphic Design</option><option>Social Media Design</option><option>Business Card</option><option>Flyer</option><option>Packaging / Label</option><option>Book Cover</option><option>YouTube Thumbnail</option><option>Full Brand Kit</option></select></div>
+        <div><label for="bfBudget">Budget (USD)</label><input type="number" id="bfBudget" min="5" placeholder="50"></div>
+      </div>
+      <label for="bfMsg">Tell us about your project *</label>
+      <textarea id="bfMsg" rows="4" placeholder="Brand name, style you like, deadline…"></textarea>
+      <p class="err" id="briefErr" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn" type="submit">Validate brief</button>
+        <a class="btn dark" id="waLink" href="https://wa.me/923241016136" target="_blank" rel="noopener">Send via WhatsApp</a>
+        <button class="btn ghost" id="printBtn" type="button">🖨 Print brand sheet</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card sheet" id="brandSheet" aria-label="Printable brand sheet">
+    <h2>Brand sheet — <span data-bind="brand"></span></h2>
+    <p data-bind="tagline"></p>
+    <div id="sheetSwatches" class="swatches"></div>
+    <p>Concept build by Taha Solutions · Fictional brand, demo data</p>
+  </section>
+
+  <section class="card no-print">
+    <h2>32 features in this demo</h2>
+    <ol class="features" id="featureList">
+      <li>Live brand name &amp; tagline editor updating every lockup</li>
+      <li>Logo mark picker with six inline SVG marks</li>
+      <li>Colour palette generator with curated palettes</li>
+      <li>Custom colour pickers for primary, accent and ink</li>
+      <li>Click-to-copy hex codes</li>
+      <li>Font pairing picker with four pairings</li>
+      <li>Logo variations viewer (primary, stacked, mono, reverse)</li>
+      <li>Business card designer (person, role, phone)</li>
+      <li>Business card flip front/back</li>
+      <li>Social post designer (headline and subtext)</li>
+      <li>Social size switcher (square, story, landscape)</li>
+      <li>Flyer designer (title, date, venue)</li>
+      <li>Packaging label preview (product, descriptor, weight)</li>
+      <li>Book cover preview (title, author, genre)</li>
+      <li>YouTube thumbnail preview (title and badge)</li>
+      <li>Save brand kits to localStorage</li>
+      <li>Load and delete saved brand kits</li>
+      <li>Export logo as downloadable SVG</li>
+      <li>Export palette as CSS variables (copy or download)</li>
+      <li>WCAG contrast checker</li>
+      <li>Mockup gallery filter by category</li>
+      <li>Template search</li>
+      <li>Favourite templates toggle</li>
+      <li>Pricing package calculator with bundle discount</li>
+      <li>Revision tracker (add and complete rounds)</li>
+      <li>Deliverables checklist with progress bar</li>
+      <li>Order brief form with validation</li>
+      <li>WhatsApp handoff link built from the brief</li>
+      <li>Toast notifications</li>
+      <li>Undo last design change</li>
+      <li>Reset to defaults</li>
+      <li>Print brand sheet</li>
+    </ol>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p><strong>BrandForge</strong> — Concept build by Taha Solutions · Fictional brand, demo data</p>
+  <p>*Turnaround shown is illustrative demo copy. <a href="../../past-work.html">← Back to Past Work</a> · <a href="../../services/logo-graphic-design.html">Logo &amp; Graphic Design service</a> · <a href="../../contact.html">Contact Taha Solutions</a></p>
+</div></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var DEFAULTS={brand:"Nora Bloom",tagline:"Bakery & Café",mark:0,font:0,primary:"#E85D4D",accent:"#B8325F",ink:"#2B2320",cream:"#FFF6EC",gold:"#E9A13B"};
+var state=Object.assign({},DEFAULTS);
+var history=[JSON.stringify(state)];
+var FONTS=[["Georgia,'Times New Roman',serif","'Segoe UI',Arial,sans-serif"],["Verdana,Geneva,sans-serif","Arial,Helvetica,sans-serif"],["'Trebuchet MS','Segoe UI',sans-serif","'Segoe UI',Arial,sans-serif"],["'Courier New',Courier,monospace","Georgia,serif"]];
+var PALETTES=[
+ {primary:"#E85D4D",accent:"#B8325F",ink:"#2B2320",cream:"#FFF6EC",gold:"#E9A13B"},
+ {primary:"#D1495B",accent:"#7C2D4E",ink:"#33272A",cream:"#FFF1E6",gold:"#F2A65A"},
+ {primary:"#E07A3F",accent:"#9C3848",ink:"#2E2118",cream:"#FDF3E3",gold:"#C98A2D"},
+ {primary:"#C94F6D",accent:"#6E1E3C",ink:"#2B2320",cream:"#FFF0F0",gold:"#E9A13B"},
+ {primary:"#E4572E",accent:"#A4133C",ink:"#241A15",cream:"#FFF6EC",gold:"#F2B705"},
+ {primary:"#B8325F",accent:"#E85D4D",ink:"#33272A",cream:"#FFEFE6",gold:"#D98E4A"}
+];
+var paletteIdx=0;
+function markSVG(i,color,size){
+  size=size||56;var c=color||state.primary,a=state.accent;
+  var shapes=[
+   '<circle cx="30" cy="30" r="27" fill="'+c+'"/><path d="M30 14 L43 44 L17 44 Z" fill="#FFF6EC"/><circle cx="30" cy="36" r="5" fill="'+a+'"/>',
+   '<rect x="8" y="8" width="44" height="44" rx="12" fill="'+c+'"/><text x="30" y="42" text-anchor="middle" font-family="Georgia" font-size="30" font-weight="bold" fill="#FFF6EC">'+esc((state.brand||"B").charAt(0).toUpperCase())+'</text>',
+   '<path d="M30 5 C48 20 48 42 30 55 C12 42 12 20 30 5 Z" fill="'+c+'"/><path d="M30 14 L30 48" stroke="#FFF6EC" stroke-width="3" stroke-linecap="round"/>',
+   '<circle cx="30" cy="30" r="26" fill="none" stroke="'+c+'" stroke-width="6"/><path d="M12 34 Q21 24 30 34 T48 34" fill="none" stroke="'+a+'" stroke-width="5" stroke-linecap="round"/>',
+   '<path d="M30 5 L52 30 L30 55 L8 30 Z" fill="'+c+'"/><path d="M30 17 L41 30 L30 43 L19 30 Z" fill="#FFF6EC"/>',
+   '<path d="M12 54 L12 30 A18 18 0 0 1 48 30 L48 54 Z" fill="'+c+'"/><circle cx="30" cy="32" r="8" fill="'+state.gold+'"/>'
+  ];
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 60 60" role="img" aria-label="Logo mark">'+shapes[i%shapes.length]+'</svg>';
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(ch){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]})}
+var toastTimer=null;
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+function record(){var s=JSON.stringify(state);if(history[history.length-1]!==s){history.push(s);if(history.length>60)history.shift()}}
+function applyVars(){
+  var r=document.documentElement.style;
+  r.setProperty("--primary",state.primary);r.setProperty("--accent",state.accent);
+  r.setProperty("--ink",state.ink);r.setProperty("--cream",state.cream);r.setProperty("--gold",state.gold);
+  r.setProperty("--font-display",FONTS[state.font][0]);r.setProperty("--font-body",FONTS[state.font][1]);
+}
+function lockupHTML(cls){
+  return '<div class="lockup '+cls+'">'+markSVG(state.mark,cls==="reverse"?"#FF9D8A":state.primary,58)+
+   '<div><div class="name">'+esc(state.brand||"Your Brand")+'</div><div class="tag">'+esc(state.tagline||"")+'</div></div></div>';
+}
+function render(){
+  applyVars();
+  document.querySelectorAll('[data-bind="brand"]').forEach(function(el){el.textContent=state.brand||"Your Brand"});
+  document.querySelectorAll('[data-bind="tagline"]').forEach(function(el){el.textContent=state.tagline||""});
+  $("variations").innerHTML=lockupHTML("")+lockupHTML("stacked")+lockupHTML("mono")+lockupHTML("reverse");
+  $("cardMark").innerHTML=markSVG(state.mark,"#FFF6EC",52);
+  var marks=$("marks");marks.innerHTML="";
+  for(var i=0;i<6;i++){(function(i){
+    var b=document.createElement("button");b.type="button";b.className="mark-btn";
+    b.setAttribute("aria-pressed",state.mark===i?"true":"false");
+    b.setAttribute("aria-label","Logo mark "+(i+1));b.innerHTML=markSVG(i,state.primary,40);
+    b.addEventListener("click",function(){state.mark=i;record();render();toast("Logo mark "+(i+1)+" selected")});
+    marks.appendChild(b);
+  })(i)}
+  var cols=[["Primary",state.primary],["Accent",state.accent],["Ink",state.ink],["Cream",state.cream],["Gold",state.gold]];
+  $("swatches").innerHTML=cols.map(function(c){
+    return '<button type="button" class="swatch" data-hex="'+c[1]+'" aria-label="Copy '+c[0]+' hex '+c[1]+'"><i style="background:'+c[1]+'"></i><span>'+c[0]+'<br>'+c[1].toUpperCase()+'</span></button>';
+  }).join("");
+  $("sheetSwatches").innerHTML=$("swatches").innerHTML;
+  document.querySelectorAll(".swatch[data-hex]").forEach(function(b){
+    b.addEventListener("click",function(){copyText(b.getAttribute("data-hex"),"Copied "+b.getAttribute("data-hex").toUpperCase())});
+  });
+  $("cPrimary").value=state.primary;$("cAccent").value=state.accent;$("cInk").value=state.ink;
+  checkContrast();
+}
+function copyText(text,msg){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast(msg)},function(){toast(text)})}
+  else{var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast(msg)}catch(e){toast(text)}ta.remove()}
+}
+function download(name,content,type){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},800);
+}
+/* Identity controls */
+$("brandName").addEventListener("input",function(e){state.brand=e.target.value;record();render()});
+$("tagline").addEventListener("input",function(e){state.tagline=e.target.value;record();render()});
+$("fontPair").addEventListener("change",function(e){state.font=+e.target.value;record();render();toast("Font pairing updated")});
+$("shufflePalette").addEventListener("click",function(){
+  paletteIdx=(paletteIdx+1)%PALETTES.length;Object.assign(state,PALETTES[paletteIdx]);record();render();toast("New palette generated");
+});
+[["cPrimary","primary"],["cAccent","accent"],["cInk","ink"]].forEach(function(pair){
+  $(pair[0]).addEventListener("input",function(e){state[pair[1]]=e.target.value;record();render()});
+});
+$("undoBtn").addEventListener("click",function(){
+  if(history.length<2){toast("Nothing to undo");return}
+  history.pop();state=JSON.parse(history[history.length-1]);
+  $("brandName").value=state.brand;$("tagline").value=state.tagline;$("fontPair").value=state.font;render();toast("Undone");
+});
+$("resetBtn").addEventListener("click",function(){
+  state=Object.assign({},DEFAULTS);paletteIdx=0;
+  $("brandName").value=state.brand;$("tagline").value=state.tagline;$("fontPair").value="0";record();render();toast("Reset to defaults");
+});
+/* Contrast */
+function lum(hex){var c=hex.replace("#","");var rgb=[0,2,4].map(function(i){var v=parseInt(c.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2]}
+function checkContrast(){
+  var l1=lum($("ccFg").value),l2=lum($("ccBg").value);
+  var ratio=(Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+  var grade=ratio>=7?"AAA — excellent":ratio>=4.5?"AA — good for text":ratio>=3?"AA large text only":"Too low — adjust colours";
+  $("ccResult").innerHTML="<strong>"+ratio.toFixed(2)+" : 1</strong><br>"+grade;
+}
+$("ccFg").addEventListener("input",checkContrast);$("ccBg").addEventListener("input",checkContrast);
+/* Export */
+$("exportSvg").addEventListener("click",function(){
+  var svg='<svg xmlns="http://www.w3.org/2000/svg" width="640" height="220" viewBox="0 0 640 220"><rect width="640" height="220" fill="'+state.cream+'"/><g transform="translate(40,55) scale(1.85)">'+markSVG(state.mark,state.primary,60).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")+'</g><text x="190" y="112" font-family="Georgia,serif" font-size="52" font-weight="bold" fill="'+state.ink+'">'+esc(state.brand)+'</text><text x="193" y="150" font-family="Arial" font-size="19" letter-spacing="5" fill="'+state.accent+'">'+esc((state.tagline||"").toUpperCase())+'</text></svg>';
+  download((state.brand||"brand").toLowerCase().replace(/[^a-z0-9]+/g,"-")+"-logo.svg",svg,"image/svg+xml");toast("Logo SVG downloaded");
+});
+function paletteCss(){return ":root{\n  --brand-primary: "+state.primary+";\n  --brand-accent: "+state.accent+";\n  --brand-ink: "+state.ink+";\n  --brand-cream: "+state.cream+";\n  --brand-gold: "+state.gold+";\n}"}
+$("copyCss").addEventListener("click",function(){copyText(paletteCss(),"Palette CSS copied")});
+$("downloadCss").addEventListener("click",function(){download("brand-palette.css",paletteCss(),"text/css");toast("Palette CSS downloaded")});
+/* Brand kits */
+function getKits(){try{return JSON.parse(localStorage.getItem("brandforgeKits")||"[]")}catch(e){return[]}}
+function setKits(k){try{localStorage.setItem("brandforgeKits",JSON.stringify(k))}catch(e){}}
+function renderKits(){
+  var kits=getKits();$("kitEmpty").style.display=kits.length?"none":"block";
+  $("kitList").innerHTML="";
+  kits.forEach(function(k,i){
+    var li=document.createElement("li");
+    li.innerHTML="<span><strong>"+esc(k.name)+"</strong> <small>"+esc(k.state.brand)+"</small></span>";
+    var load=document.createElement("button");load.className="btn small";load.type="button";load.textContent="Load";
+    load.addEventListener("click",function(){state=Object.assign({},DEFAULTS,k.state);
+      $("brandName").value=state.brand;$("tagline").value=state.tagline;$("fontPair").value=state.font;record();render();toast("Kit loaded: "+k.name)});
+    var del=document.createElement("button");del.className="btn small ghost";del.type="button";del.textContent="Delete";
+    del.addEventListener("click",function(){var ks=getKits();ks.splice(i,1);setKits(ks);renderKits();toast("Kit deleted")});
+    var wrap=document.createElement("span");wrap.appendChild(load);wrap.appendChild(document.createTextNode(" "));wrap.appendChild(del);
+    li.appendChild(wrap);$("kitList").appendChild(li);
+  });
+}
+$("saveKit").addEventListener("click",function(){
+  var name=$("kitName").value.trim()||state.brand+" kit";var kits=getKits();
+  kits.push({name:name,state:Object.assign({},state)});setKits(kits);$("kitName").value="";renderKits();toast("Brand kit saved: "+name);
+});
+/* Preview field bindings */
+function bind(input,out,transform){$(input).addEventListener("input",function(e){$(out).textContent=transform?transform(e.target.value):e.target.value})}
+bind("cardPersonIn","cardPerson");bind("cardRole","cardRoleOut");bind("cardPhone","cardPhoneOut");
+bind("socialHl","socialHlOut");bind("socialSub","socialSubOut");
+bind("flyerTitle","flyerTitleOut");bind("flyerWhen","flyerWhenOut");bind("flyerWhere","flyerWhereOut");
+bind("packProduct","packProductOut");bind("packFlavour","packFlavourOut");bind("packWeight","packWeightOut");
+bind("bookTitle","bookTitleOut");bind("bookAuthor","bookAuthorOut");
+bind("ytTitle","ytTitleOut");bind("ytBadge","ytBadgeOut");
+$("bookGenre").addEventListener("change",function(e){$("bookGenreOut").textContent=e.target.value.toUpperCase()});
+function flip(){$("bcard").classList.toggle("flipped")}
+$("flipBtn").addEventListener("click",flip);
+$("bcard").addEventListener("click",flip);
+$("bcard").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();flip()}});
+$("socialSizes").addEventListener("click",function(e){
+  var b=e.target.closest("[data-size]");if(!b)return;
+  $("socialBox").className="social "+b.getAttribute("data-size");
+  this.querySelectorAll(".pill").forEach(function(p){p.setAttribute("aria-pressed",p===b?"true":"false")});
+  toast("Social size: "+b.textContent.trim());
+});
+/* Templates */
+var TEMPLATES=[
+ {name:"Café Minimal",cat:"Logo",desc:"cafe coffee bakery",g:"linear-gradient(135deg,#E85D4D,#B8325F)"},
+ {name:"Sale Burst",cat:"Social",desc:"sale offer discount shop",g:"linear-gradient(135deg,#E9A13B,#E4572E)"},
+ {name:"Wedding Elegance",cat:"Print",desc:"wedding invitation flyer",g:"linear-gradient(135deg,#C94F6D,#6E1E3C)"},
+ {name:"Jam Jar Label",cat:"Packaging",desc:"jam honey label jar",g:"linear-gradient(135deg,#D1495B,#7C2D4E)"},
+ {name:"Bold Thumbnail",cat:"YouTube",desc:"youtube video bold title",g:"linear-gradient(135deg,#2B2320,#B8325F)"},
+ {name:"Novel Cover",cat:"Book",desc:"novel book cover story",g:"linear-gradient(135deg,#6E1E3C,#2B2320)"},
+ {name:"Real Estate Post",cat:"Social",desc:"property house real estate",g:"linear-gradient(135deg,#E07A3F,#9C3848)"},
+ {name:"Luxury Card",cat:"Print",desc:"business card luxury gold",g:"linear-gradient(135deg,#33272A,#C98A2D)"}
+];
+var tplCat="All",favOnly=false,favs={};
+try{favs=JSON.parse(localStorage.getItem("brandforgeFavs")||"{}")}catch(e){favs={}}
+var CATS=["All","Logo","Social","Print","Packaging","Book","YouTube"];
+$("tplFilters").innerHTML=CATS.map(function(c){return '<button type="button" class="pill" data-cat="'+c+'" aria-pressed="'+(c==="All")+'">'+c+'</button>'}).join("");
+$("tplFilters").addEventListener("click",function(e){
+  var b=e.target.closest("[data-cat]");if(!b)return;tplCat=b.getAttribute("data-cat");
+  this.querySelectorAll(".pill").forEach(function(p){p.setAttribute("aria-pressed",p===b?"true":"false")});renderGallery();
+});
+$("tplSearch").addEventListener("input",renderGallery);
+$("favOnly").addEventListener("click",function(){favOnly=!favOnly;this.setAttribute("aria-pressed",favOnly?"true":"false");renderGallery()});
+function renderGallery(){
+  var q=$("tplSearch").value.trim().toLowerCase();var shown=0;$("gallery").innerHTML="";
+  TEMPLATES.forEach(function(t){
+    if(tplCat!=="All"&&t.cat!==tplCat)return;
+    if(favOnly&&!favs[t.name])return;
+    if(q&&(t.name+" "+t.cat+" "+t.desc).toLowerCase().indexOf(q)===-1)return;
+    shown++;
+    var d=document.createElement("div");d.className="tpl";
+    d.innerHTML='<div class="art" style="background:'+t.g+'">'+esc(t.name)+'</div><div class="meta"><span><strong>'+esc(t.name)+'</strong><small>'+esc(t.cat)+'</small></span></div>';
+    var f=document.createElement("button");f.type="button";f.className="fav"+(favs[t.name]?" on":"");
+    f.textContent="♥";f.setAttribute("aria-label","Favourite "+t.name);f.setAttribute("aria-pressed",favs[t.name]?"true":"false");
+    f.addEventListener("click",function(){favs[t.name]=!favs[t.name];
+      try{localStorage.setItem("brandforgeFavs",JSON.stringify(favs))}catch(e){}
+      renderGallery();toast(favs[t.name]?"Added to favourites":"Removed from favourites")});
+    d.querySelector(".meta").appendChild(f);$("gallery").appendChild(d);
+  });
+  $("galleryEmpty").hidden=shown>0;
+}
+/* Pricing */
+var SERVICES=[["Logo & Graphic Design",15],["Social Media Design pack",25],["Business Card",10],["Flyer",10],["Packaging / Label",20],["Book Cover",18],["YouTube Thumbnail pack",12]];
+$("priceServices").innerHTML=SERVICES.map(function(s,i){
+  return '<label class="check"><input type="checkbox" class="svc" value="'+s[1]+'"'+(i<2?" checked":"")+'> '+s[0]+' — $'+s[1]+'</label>';
+}).join("");
+function calcPrice(){
+  var boxes=document.querySelectorAll(".svc:checked");var sum=0;
+  boxes.forEach(function(b){sum+=+b.value});
+  var rev=+$("revisions").value;$("revCount").textContent=rev;sum+=rev*5;
+  var note="";
+  if(boxes.length>=4){var disc=Math.round(sum*0.15);sum-=disc;note="includes 15% bundle discount (−$"+disc+")"}
+  $("priceTotal").textContent="$"+sum;$("priceNote").textContent=note;
+}
+document.querySelectorAll(".svc").forEach(function(b){b.addEventListener("change",calcPrice)});
+$("revisions").addEventListener("input",calcPrice);
+/* Revision tracker */
+var revisions=[{text:"Round 1 — three logo concepts sent",done:true},{text:"Round 2 — bolder mark, warmer palette",done:false}];
+function renderRevisions(){
+  $("revList").innerHTML="";
+  revisions.forEach(function(r,i){
+    var li=document.createElement("li");
+    li.innerHTML="<span>"+(r.done?"✅ ":"🕓 ")+esc(r.text)+"</span>";
+    var b=document.createElement("button");b.type="button";b.className="btn small "+(r.done?"ghost":"dark");
+    b.textContent=r.done?"Reopen":"Mark done";
+    b.addEventListener("click",function(){r.done=!r.done;renderRevisions();toast(r.done?"Revision completed":"Revision reopened")});
+    li.appendChild(b);$("revList").appendChild(li);
+  });
+}
+$("addRev").addEventListener("click",function(){
+  var v=$("revInput").value.trim();if(!v){toast("Type a revision note first");return}
+  revisions.push({text:"Round "+(revisions.length+1)+" — "+v,done:false});$("revInput").value="";renderRevisions();toast("Revision round added");
+});
+/* Deliverables */
+var DELIVERABLES=["Logo SVG + PNG (transparent)","Logo variations sheet","Business card print PDF","Social post templates (3 sizes)","Flyer print PDF","Packaging label print file","Book cover (ebook + print)","YouTube thumbnail pack","Brand guidelines one-pager"];
+$("deliverList").innerHTML=DELIVERABLES.map(function(d,i){
+  return '<label class="check"><input type="checkbox" class="deliv"'+(i<3?" checked":"")+'> '+d+'</label>';
+}).join("");
+function calcDeliver(){
+  var all=document.querySelectorAll(".deliv"),done=document.querySelectorAll(".deliv:checked");
+  var pct=Math.round(done.length/all.length*100);
+  $("deliverBar").style.width=pct+"%";
+  $("deliverText").textContent=done.length+" of "+all.length+" deliverables ready ("+pct+"%)"+(pct===100?" — kit complete 🎉":"");
+}
+document.querySelectorAll(".deliv").forEach(function(b){b.addEventListener("change",function(){calcDeliver();toast("Deliverables updated")})});
+/* Brief form + WhatsApp */
+function updateWa(){
+  var msg="Assalam o Alaikum Taha Solutions! Main "+($("bfName").value.trim()||"…")+" hoon. Service: "+($("bfService").value||"…")+
+    ($("bfBudget").value?". Budget: $"+$("bfBudget").value:"")+". Project: "+($("bfMsg").value.trim()||"…")+
+    " (BrandForge demo se bheja gaya)";
+  $("waLink").href="https://wa.me/923241016136?text="+encodeURIComponent(msg);
+}
+["bfName","bfService","bfBudget","bfMsg"].forEach(function(id){$(id).addEventListener("input",updateWa);$(id).addEventListener("change",updateWa)});
+$("briefForm").addEventListener("submit",function(e){
+  e.preventDefault();var errs=[];
+  if($("bfName").value.trim().length<2)errs.push("your name");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("bfEmail").value.trim()))errs.push("a valid email");
+  if(!$("bfService").value)errs.push("a service");
+  if($("bfMsg").value.trim().length<10)errs.push("project details (10+ characters)");
+  if(errs.length){$("briefErr").textContent="Please add: "+errs.join(", ")+".";toast("Brief needs a little more detail");return}
+  $("briefErr").innerHTML='<span class="ok">Brief looks good — tap “Send via WhatsApp” to hand it over.</span>';
+  updateWa();toast("Brief validated ✓");
+});
+$("printBtn").addEventListener("click",function(){toast("Opening print view — brand sheet included");setTimeout(function(){window.print()},350)});
+/* Init */
+render();renderKits();renderGallery();calcPrice();renderRevisions();calcDeliver();updateWa();
+</script>
+</body>
+</html>
