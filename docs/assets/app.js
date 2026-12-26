@@ -746,16 +746,21 @@
 /* Mobile hamburger: inject button, slide-down nav panel on all pages */
 (function(){
   var bar=document.querySelector('.topbar'), nav=document.querySelector('.topnav');
-  if(!bar||!nav||bar.querySelector('.nav-toggle')) return;
-  var btn=document.createElement('button');
-  btn.type='button'; btn.className='nav-toggle'; btn.textContent='☰';
-  btn.setAttribute('aria-label','Open menu'); btn.setAttribute('aria-expanded','false');
+  if(!bar||!nav) return;
+  /* Static button in .topbar (2026-12-26). Never insert before .header-cta:
+     it lives inside .door-switch, whose pill clipped the toggle on mobile. */
+  var btn=bar.querySelector('.nav-toggle');
+  if(!btn){
+    btn=document.createElement('button');
+    btn.type='button'; btn.className='nav-toggle';
+    bar.appendChild(btn);
+  }
   if(!nav.id) nav.id='main-nav';
   btn.setAttribute('aria-controls',nav.id);
-  var cta=bar.querySelector('.header-cta');
-  if(cta) bar.insertBefore(btn,cta); else bar.appendChild(btn);
-  function close(){bar.classList.remove('nav-open');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open menu');btn.textContent='☰';}
-  btn.addEventListener('click',function(e){e.stopPropagation();var open=bar.classList.toggle('nav-open');btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close menu':'Open menu');btn.textContent=open?'×':'☰';});
+  function paint(open){btn.setAttribute('aria-expanded',String(open));btn.setAttribute('aria-label',open?'Close menu':'Open menu');btn.innerHTML='<span aria-hidden="true">'+(open?'\u00d7':'\u2630')+'</span> '+(open?'Close':'Menu');}
+  paint(false);
+  function close(){bar.classList.remove('nav-open');paint(false);}
+  btn.addEventListener('click',function(e){e.stopPropagation();paint(bar.classList.toggle('nav-open'));});
   nav.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('a')) close();});
   document.addEventListener('click',function(e){if(!bar.contains(e.target)) close();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape') close();});

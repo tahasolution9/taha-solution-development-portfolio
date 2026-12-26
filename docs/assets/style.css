@@ -1096,3 +1096,27 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
 @media(max-width:1100px){.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}.footer-brand{grid-column:1/-1}.footer-note{max-width:62ch}}
 @media(max-width:700px){.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:2.2rem 1.6rem}.footer-brand{grid-column:1/-1}}
 @media(max-width:460px){.footer-grid{grid-template-columns:minmax(0,1fr)}.footer-meta{flex-direction:column;align-items:flex-start}.footer-brand-name{font-size:1.3rem}}
+
+/* ---- Mobile header fix 2026-12-26: clear hamburger, utility number intact ----
+   Bug: JS injected the toggle inside .door-switch (the CTA lives there),
+   so the pill clipped it and mobile had no visible menu. Button is now
+   static HTML in .topbar on every page; layout below puts brand + Menu
+   on row 1 and the Lounge/Workshop switch full-width on row 2. */
+.ub-right{display:inline-flex;flex-wrap:wrap;gap:.3rem 1.1rem;justify-content:flex-end;align-items:center}
+.utility-bar a{margin-left:0;white-space:nowrap}
+@media(max-width:860px){
+ .topbar{flex-wrap:wrap;row-gap:.5rem}
+ .brand{order:1}
+ .nav-toggle{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;order:2;margin-left:auto;width:auto;min-width:96px;height:44px;padding:0 1rem;font-size:1rem;font-weight:700;background:#0B1220;color:#F8FAFC;border:2px solid #0B1220;border-radius:12px;box-shadow:0 6px 16px rgba(11,18,32,.25)}
+ .nav-toggle span{font-size:1.25rem;line-height:1}
+ body[data-mode="workshop"] .nav-toggle{background:#3978FF;border-color:#3978FF;color:#fff;border-radius:6px}
+ .door-switch{order:3;flex-basis:100%;width:100%;margin-left:0}
+ .door{flex:1;padding:.5rem .5rem;font-size:.8rem}
+ .topnav{order:4}
+}
+@media(max-width:640px){
+ .utility-bar{justify-content:center;text-align:center;padding:.5rem .8rem;font-size:.82rem}
+ .ub-left{display:none}
+ .ub-right{justify-content:center}
+ .utility-bar a[href^="mailto:"],.utility-bar a[href*="guru.com"]{display:none}
+}
