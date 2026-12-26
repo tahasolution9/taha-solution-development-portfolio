@@ -673,8 +673,9 @@
       var result = document.getElementById("quote-result");
       if (!result || result.hidden) return;
       var text = document.getElementById("quote-summary").value;
-      if (channel === "whatsapp") {
-        window.open("https://wa.me/923241016136?text=" + encodeURIComponent(text), "_blank", "noopener");
+      if (channel === "whatsapp" || channel === "whatsapp-au") {
+        var waNumber = channel === "whatsapp-au" ? "61452483785" : "923241016136";
+        window.open("https://wa.me/" + waNumber + "?text=" + encodeURIComponent(text), "_blank", "noopener");
       } else {
         var service = svcSelect ? svcSelect.value : "";
         window.location.href = "mailto:tahasolutions9@gmail.com?subject=" +
@@ -698,6 +699,8 @@
     }
     var waBtn = document.getElementById("quote-whatsapp");
     if (waBtn) waBtn.addEventListener("click", function () { sendEnquiry("whatsapp"); });
+    var waAuBtn = document.getElementById("quote-whatsapp-au");
+    if (waAuBtn) waAuBtn.addEventListener("click", function () { sendEnquiry("whatsapp-au"); });
     var emBtn = document.getElementById("quote-email");
     if (emBtn) emBtn.addEventListener("click", function () { sendEnquiry("email"); });
   }
@@ -837,11 +840,28 @@
     bar.setAttribute("role", "region");
     bar.setAttribute("aria-label", "Quick contact");
     bar.innerHTML =
-      '<a class="mcta-wa" href="https://wa.me/923241016136" target="_blank" rel="noopener">WhatsApp</a>' +
+      '<span class="mcta-wa-wrap">' +
+        '<button type="button" class="mcta-wa" aria-haspopup="true" aria-expanded="false">WhatsApp ▾</button>' +
+        '<span class="mcta-wa-menu" hidden>' +
+          '<a href="https://wa.me/923241016136" target="_blank" rel="noopener">Pakistan<br>+92 324 1016136</a>' +
+          '<a href="https://wa.me/61452483785" target="_blank" rel="noopener">Australia<br>+61 452 483 785</a>' +
+        '</span>' +
+      '</span>' +
       '<a class="mcta-quote" href="' + quoteHref + '">Get a Quote</a>' +
       '<button type="button" class="mcta-dismiss" aria-label="Dismiss quick contact bar">×</button>';
     document.body.appendChild(bar);
     document.body.classList.add("has-mobile-cta");
+    var waToggle = bar.querySelector(".mcta-wa");
+    var waMenu = bar.querySelector(".mcta-wa-menu");
+    waToggle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = waMenu.hidden;
+      waMenu.hidden = !open;
+      waToggle.setAttribute("aria-expanded", String(open));
+    });
+    document.addEventListener("click", function (e) {
+      if (!bar.contains(e.target)) { waMenu.hidden = true; waToggle.setAttribute("aria-expanded", "false"); }
+    });
     bar.querySelector(".mcta-dismiss").addEventListener("click", function () {
       bar.remove();
       document.body.classList.remove("has-mobile-cta");
