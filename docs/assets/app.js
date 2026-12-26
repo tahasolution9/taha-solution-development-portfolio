@@ -732,7 +732,7 @@
     });
     btn.addEventListener("click", function(e){
       e.stopPropagation();
-      if(window.innerWidth <= 860){ pinned = !wrap.classList.contains("open"); setOpen(pinned); return; }
+      if(window.innerWidth <= 860){ pinned = !wrap.classList.contains("open"); setOpen(pinned); if(!pinned) btn.blur(); return; }
       pinned = !pinned;
       setOpen(pinned || desktopHover());
     });
@@ -869,7 +869,7 @@ var orb=document.getElementById("service-orbit");if(orb)orb.addEventListener("mo
  wrap.addEventListener("mouseenter",function(){if(!desktop())return;if(timer){clearTimeout(timer);timer=null;}setOpen(true);});
  wrap.addEventListener("mouseleave",function(){if(!desktop()||pinned)return;timer=setTimeout(function(){setOpen(false);},300);});
  link.addEventListener("click",function(e){
-   if(window.innerWidth<=860){e.preventDefault();e.stopPropagation();pinned=!wrap.classList.contains("open");setOpen(pinned);}
+   if(window.innerWidth<=860){e.preventDefault();e.stopPropagation();pinned=!wrap.classList.contains("open");setOpen(pinned);if(!pinned)link.blur();}
    else if(!pinned){e.preventDefault();pinned=true;setOpen(true);}
  });
  document.addEventListener("click",function(e){if(!wrap.contains(e.target)){pinned=false;setOpen(false);}});

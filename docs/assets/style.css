@@ -1166,3 +1166,18 @@ body[data-mode="lounge"] .brand-wordmark{font-family:Georgia,serif}
  .topnav:has(.nav-more.open) .mega-menu{display:none!important}
  .nav-services.open .mega-menu{display:block}
 }
+
+/* ---- Mobile Services blank fix 2026-12-26 ----
+   Desktop .nav-services.open/:focus-within rules set
+   transform:translate(-50%,0) with higher specificity than the
+   mobile .mega-menu{transform:none}, so on phones the opened
+   Services list was shifted half its width off-screen: blank
+   panel, only the Services label visible. Focus-within also
+   kept More displayed after a second tap meant to close it.
+   Mobile state is now driven only by .open, with !important. */
+@media(max-width:860px){
+ .topnav .mega-menu{display:none!important;transform:none!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;position:static!important;left:auto!important;width:auto!important}
+ .topnav .nav-services.open .mega-menu{display:block!important;transform:none!important}
+ .topnav .nav-dropdown{display:none!important;transform:none!important;position:static!important}
+ .topnav .nav-more.open .nav-dropdown{display:flex!important}
+}
